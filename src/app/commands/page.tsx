@@ -1,0 +1,25 @@
+import type { Metadata } from "next";
+import { Connection } from "@chrishayuk/hause/components/forms/Connection";
+import { Hero } from "@chrishayuk/hause/components/forms/Hero";
+import { COMMANDS } from "@/data/walkthrough";
+
+export const metadata: Metadata = { title: "Knotrail Commands in Plain Words", description: "The nine Knotrail commands: what each one does and an example you can copy.", alternates: { canonical: "/commands" } };
+export default function Page() {
+	return (
+		<main>
+			<Hero kicker="THE COMMAND LINE" title="NINE COMMANDS" dek="Start with the first two. Come back for the rest when you need them." />
+			<div className="pb-16">
+				{COMMANDS.map((c) => (
+					<section key={c.name} className="hause-grid gap-y-4 py-8 border-t" style={{ borderColor: "var(--color-mist)" }}>
+						<div className="col-span-12 lg:col-span-5"><h2 className="voice-editorial text-3xl">{c.name}</h2><p className="voice-system text-lg opacity-85 mt-2">{c.does}</p></div>
+						<div className="col-span-12 lg:col-span-7 min-w-0">
+							<pre className="voice-evidence text-sm border p-4 whitespace-pre-wrap break-words" style={{ borderColor: "var(--color-mist)", background: "var(--color-ink)", color: "var(--color-white)" }}>{c.type}</pre>
+							{c.note && <p className="voice-system text-base opacity-75 mt-3">{c.note}</p>}
+						</div>
+					</section>
+				))}
+			</div>
+			<Connection text="Knotrail never writes over a file. If a name is taken, pick another." links={[{ href: "/explorer", label: "TRY THEM HERE" }, { href: "/tutorials", label: "WATCH THEM" }, { href: "/docs/cli", label: "THE FULL GUIDE" }]} />
+		</main>
+	);
+}

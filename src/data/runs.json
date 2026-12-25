@@ -1,0 +1,444 @@
+{
+	"commit": "7c1eaf7fa4d69e5c1c8a79b1775e2419e9916009",
+	"version": "knotrail 0.2.0",
+	"recorded": "2026-12-25",
+	"base": "7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77",
+	"child": "96d91f2c397c56d1b40909d0fb4a28172ae4304de14ae735dd75e1a9fd2e92c6",
+	"grid": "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",
+	"incremental": "first observation: town receives Some(129.60), ran [1, 2, 3, 4, 5, 6]\none stronger line: town receives Some(138.60), ran [6]\nnorth fails: town receives Some(92.70), ran [1, 2, 3, 4, 6]\nafter a restart: town receives Some(92.70), ran []",
+	"branches": "changed nodes=309 edges=309\nnodes=1000 commits=12 all states reproduced after compaction and restore",
+	"cli": [
+		{
+			"args": [
+				"demo",
+				"grid.ktr"
+			],
+			"code": 0,
+			"out": "{\"edges\":16,\"nodes\":12,\"parent\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"profile\":\"ordered1\",\"root\":\"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77\"}"
+		},
+		{
+			"args": [
+				"demo",
+				"grid.ktr"
+			],
+			"code": 1,
+			"out": "knotrail: Os { code: 17, kind: AlreadyExists, message: \"File exists\" }"
+		},
+		{
+			"args": [
+				"inspect",
+				"grid.ktr"
+			],
+			"code": 0,
+			"out": "{\"edges\":16,\"nodes\":12,\"parent\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"profile\":\"ordered1\",\"root\":\"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77\"}"
+		},
+		{
+			"args": [
+				"inspect",
+				"absent.ktr"
+			],
+			"code": 1,
+			"out": "knotrail: Os { code: 2, kind: NotFound, message: \"No such file or directory\" }"
+		},
+		{
+			"args": [
+				"verify",
+				"grid.ktr",
+				"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77"
+			],
+			"code": 0,
+			"out": "{\"edges\":16,\"nodes\":12,\"parent\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"profile\":\"ordered1\",\"root\":\"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77\"}"
+		},
+		{
+			"args": [
+				"verify",
+				"grid.ktr",
+				"96d91f2c397c56d1b40909d0fb4a28172ae4304de14ae735dd75e1a9fd2e92c6"
+			],
+			"code": 1,
+			"out": "knotrail: Stale"
+		},
+		{
+			"args": [
+				"verify",
+				"grid.ktr",
+				"abc"
+			],
+			"code": 1,
+			"out": "knotrail: expected a 64-digit hex root"
+		},
+		{
+			"args": [
+				"query",
+				"grid.ktr",
+				"4",
+				"MATCH (s {id:1})-[:FEEDS]->(t) RETURN t.id"
+			],
+			"code": 0,
+			"out": "{\"query\":\"MATCH (s {id:1})-[:FEEDS]->(t) RETURN t.id\",\"result\":[\"4\",\"4\",\"5\"],\"root\":\"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77\",\"visits\":4}"
+		},
+		{
+			"args": [
+				"query",
+				"grid.ktr",
+				"3",
+				"MATCH (s {id:1})-[:FEEDS]->(t) RETURN t.id"
+			],
+			"code": 1,
+			"out": "knotrail: Limit"
+		},
+		{
+			"args": [
+				"query",
+				"grid.ktr",
+				"0",
+				"MATCH (s {id:1})-[:FEEDS]->(t) RETURN t.id"
+			],
+			"code": 1,
+			"out": "knotrail: Limit"
+		},
+		{
+			"args": [
+				"query",
+				"grid.ktr",
+				"x",
+				"MATCH (s {id:1})-[:FEEDS]->(t) RETURN t.id"
+			],
+			"code": 1,
+			"out": "knotrail: ParseIntError { kind: InvalidDigit }"
+		},
+		{
+			"args": [
+				"query",
+				"grid.ktr",
+				"100001",
+				"MATCH (s {id:1})-[:FEEDS]->(t) RETURN t.id"
+			],
+			"code": 1,
+			"out": "knotrail: at most 100000 visits"
+		},
+		{
+			"args": [
+				"query",
+				"grid.ktr",
+				"4",
+				"MATCH (s {id:4})<-[:FEEDS]-(t) RETURN t.id"
+			],
+			"code": 0,
+			"out": "{\"query\":\"MATCH (s {id:4})<-[:FEEDS]-(t) RETURN t.id\",\"result\":[\"1\",\"1\",\"3\"],\"root\":\"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77\",\"visits\":4}"
+		},
+		{
+			"args": [
+				"query",
+				"grid.ktr",
+				"10",
+				"MATCH (s {id:1})-[:FEEDS*2..2]->(t) RETURN t.id"
+			],
+			"code": 0,
+			"out": "{\"query\":\"MATCH (s {id:1})-[:FEEDS*2..2]->(t) RETURN t.id\",\"result\":[\"6\",\"7\",\"6\",\"7\",\"7\",\"8\"],\"root\":\"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77\",\"visits\":10}"
+		},
+		{
+			"args": [
+				"query",
+				"grid.ktr",
+				"100",
+				"MATCH (s {id:1})-[:FEEDS*1..4]->(t) RETURN count(t)"
+			],
+			"code": 0,
+			"out": "{\"query\":\"MATCH (s {id:1})-[:FEEDS*1..4]->(t) RETURN count(t)\",\"result\":21,\"root\":\"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77\",\"visits\":22}"
+		},
+		{
+			"args": [
+				"query",
+				"grid.ktr",
+				"100",
+				"match (s:Generator)-[:FEEDS]->(t:Switch) where t.id = 5 return t"
+			],
+			"code": 0,
+			"out": "{\"query\":\"match (s:Generator)-[:FEEDS]->(t:Switch) where t.id = 5 return t\",\"result\":[{\"id\":\"5\",\"label\":\"Switch\",\"origin\":\"5\",\"value\":\"50\"},{\"id\":\"5\",\"label\":\"Switch\",\"origin\":\"5\",\"value\":\"50\"}],\"root\":\"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77\",\"visits\":16}"
+		},
+		{
+			"args": [
+				"query",
+				"grid.ktr",
+				"100",
+				"MATCH (s:Battery)-[:FEEDS]->(t) RETURN t"
+			],
+			"code": 0,
+			"out": "{\"query\":\"MATCH (s:Battery)-[:FEEDS]->(t) RETURN t\",\"result\":[{\"id\":\"4\",\"label\":\"Switch\",\"origin\":\"4\",\"value\":\"60\"},{\"id\":\"5\",\"label\":\"Switch\",\"origin\":\"5\",\"value\":\"50\"}],\"root\":\"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77\",\"visits\":14}"
+		},
+		{
+			"args": [
+				"query",
+				"grid.ktr",
+				"100",
+				"MATCH (s)-[:FEEDS]->(t) RETURN count(t)"
+			],
+			"code": 0,
+			"out": "{\"query\":\"MATCH (s)-[:FEEDS]->(t) RETURN count(t)\",\"result\":16,\"root\":\"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77\",\"visits\":28}"
+		},
+		{
+			"args": [
+				"query",
+				"grid.ktr",
+				"100",
+				"MATCH (s {id:99})-[:FEEDS]->(t) RETURN t.id"
+			],
+			"code": 0,
+			"out": "{\"query\":\"MATCH (s {id:99})-[:FEEDS]->(t) RETURN t.id\",\"result\":[],\"root\":\"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77\",\"visits\":1}"
+		},
+		{
+			"args": [
+				"query",
+				"grid.ktr",
+				"100",
+				"MATCH (s {id:1})-[:OTHER]->(t) RETURN t.id"
+			],
+			"code": 0,
+			"out": "{\"query\":\"MATCH (s {id:1})-[:OTHER]->(t) RETURN t.id\",\"result\":[],\"root\":\"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77\",\"visits\":4}"
+		},
+		{
+			"args": [
+				"query",
+				"grid.ktr",
+				"100",
+				"MATCH (m:Meter)<-[:FEEDS*1..3]-(s:Generator) RETURN s.id"
+			],
+			"code": 0,
+			"out": "{\"query\":\"MATCH (m:Meter)<-[:FEEDS*1..3]-(s:Generator) RETURN s.id\",\"result\":[\"1\",\"1\",\"1\",\"1\",\"1\",\"1\",\"1\",\"2\",\"1\",\"1\",\"1\",\"2\",\"1\",\"2\",\"1\",\"2\"],\"root\":\"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77\",\"visits\":50}"
+		},
+		{
+			"args": [
+				"query",
+				"grid.ktr",
+				"100",
+				"MATCH (s {id:1})-[:FEEDS*1..17]->(t) RETURN t.id"
+			],
+			"code": 1,
+			"out": "knotrail: Limit"
+		},
+		{
+			"args": [
+				"query",
+				"grid.ktr",
+				"100",
+				"MATCH (s {id:1})-[:FEEDS]->(t) DELETE t"
+			],
+			"code": 1,
+			"out": "knotrail: Syntax"
+		},
+		{
+			"args": [
+				"query",
+				"grid.ktr",
+				"100",
+				"MATCH (s)-[:FEEDS]-(t) RETURN t"
+			],
+			"code": 1,
+			"out": "knotrail: Syntax"
+		},
+		{
+			"args": [
+				"publish",
+				"grid.db",
+				"grid.ktr",
+				"genesis"
+			],
+			"code": 0,
+			"out": "{\"edges\":16,\"nodes\":12,\"parent\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"profile\":\"ordered1\",\"root\":\"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77\"}"
+		},
+		{
+			"args": [
+				"publish",
+				"grid.db",
+				"grid.ktr",
+				"genesis"
+			],
+			"code": 1,
+			"out": "knotrail: Graph(Stale)"
+		},
+		{
+			"args": [
+				"repoint",
+				"grid.ktr",
+				"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77",
+				"1",
+				"1",
+				"5",
+				"edited.ktr"
+			],
+			"code": 0,
+			"out": "{\"edges\":16,\"nodes\":12,\"parent\":\"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77\",\"profile\":\"ordered1\",\"root\":\"96d91f2c397c56d1b40909d0fb4a28172ae4304de14ae735dd75e1a9fd2e92c6\"}"
+		},
+		{
+			"args": [
+				"repoint",
+				"grid.ktr",
+				"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77",
+				"1",
+				"1",
+				"4",
+				"same.ktr"
+			],
+			"code": 1,
+			"out": "knotrail: Invalid"
+		},
+		{
+			"args": [
+				"repoint",
+				"grid.ktr",
+				"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77",
+				"1",
+				"7",
+				"5",
+				"slot.ktr"
+			],
+			"code": 1,
+			"out": "knotrail: Missing"
+		},
+		{
+			"args": [
+				"repoint",
+				"grid.ktr",
+				"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77",
+				"1",
+				"1",
+				"50",
+				"target.ktr"
+			],
+			"code": 1,
+			"out": "knotrail: Missing"
+		},
+		{
+			"args": [
+				"repoint",
+				"grid.ktr",
+				"96d91f2c397c56d1b40909d0fb4a28172ae4304de14ae735dd75e1a9fd2e92c6",
+				"1",
+				"1",
+				"5",
+				"root.ktr"
+			],
+			"code": 1,
+			"out": "knotrail: Stale"
+		},
+		{
+			"args": [
+				"query",
+				"edited.ktr",
+				"4",
+				"MATCH (s {id:1})-[:FEEDS]->(t) RETURN t.id"
+			],
+			"code": 0,
+			"out": "{\"query\":\"MATCH (s {id:1})-[:FEEDS]->(t) RETURN t.id\",\"result\":[\"4\",\"5\",\"5\"],\"root\":\"96d91f2c397c56d1b40909d0fb4a28172ae4304de14ae735dd75e1a9fd2e92c6\",\"visits\":4}"
+		},
+		{
+			"args": [
+				"publish",
+				"grid.db",
+				"edited.ktr",
+				"genesis"
+			],
+			"code": 1,
+			"out": "knotrail: parent mismatch"
+		},
+		{
+			"args": [
+				"publish",
+				"grid.db",
+				"edited.ktr",
+				"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77"
+			],
+			"code": 0,
+			"out": "{\"edges\":16,\"nodes\":12,\"parent\":\"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77\",\"profile\":\"ordered1\",\"root\":\"96d91f2c397c56d1b40909d0fb4a28172ae4304de14ae735dd75e1a9fd2e92c6\"}"
+		},
+		{
+			"args": [
+				"publish",
+				"grid.db",
+				"edited.ktr",
+				"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77"
+			],
+			"code": 1,
+			"out": "knotrail: Graph(Stale)"
+		},
+		{
+			"args": [
+				"audit",
+				"grid.db",
+				"96d91f2c397c56d1b40909d0fb4a28172ae4304de14ae735dd75e1a9fd2e92c6",
+				"2"
+			],
+			"code": 0,
+			"out": "{\"revisions\":2,\"root\":\"96d91f2c397c56d1b40909d0fb4a28172ae4304de14ae735dd75e1a9fd2e92c6\"}"
+		},
+		{
+			"args": [
+				"audit",
+				"grid.db",
+				"96d91f2c397c56d1b40909d0fb4a28172ae4304de14ae735dd75e1a9fd2e92c6",
+				"1"
+			],
+			"code": 1,
+			"out": "knotrail: Graph(Limit)"
+		},
+		{
+			"args": [
+				"audit",
+				"grid.db",
+				"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77",
+				"2"
+			],
+			"code": 1,
+			"out": "knotrail: Graph(Stale)"
+		},
+		{
+			"args": [
+				"audit",
+				"absent.db",
+				"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77",
+				"2"
+			],
+			"code": 1,
+			"out": "knotrail: missing journal"
+		},
+		{
+			"args": [
+				"restore",
+				"grid.db",
+				"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77",
+				"original.ktr"
+			],
+			"code": 0,
+			"out": "{\"edges\":16,\"nodes\":12,\"parent\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"profile\":\"ordered1\",\"root\":\"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77\"}"
+		},
+		{
+			"args": [
+				"restore",
+				"grid.db",
+				"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77",
+				"original.ktr"
+			],
+			"code": 1,
+			"out": "knotrail: Os { code: 17, kind: AlreadyExists, message: \"File exists\" }"
+		},
+		{
+			"args": [
+				"restore",
+				"grid.db",
+				"abababababababababababababababababababababababababababababababab",
+				"lost.ktr"
+			],
+			"code": 1,
+			"out": "knotrail: Graph(Missing)"
+		},
+		{
+			"args": [
+				"inspect",
+				"original.ktr"
+			],
+			"code": 0,
+			"out": "{\"edges\":16,\"nodes\":12,\"parent\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"profile\":\"ordered1\",\"root\":\"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77\"}"
+		}
+	]
+}

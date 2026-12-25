@@ -1,0 +1,10 @@
+import type { MetadataRoute } from "next";
+import { ANSWERS } from "@/data/answers";
+import { CHAPTERS } from "@/data/chapters";
+import { SITE } from "@/data/citation";
+import { DOCS } from "@/data/docs";
+import { OPERATIONS } from "@/data/operations";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+	return ["", ...CHAPTERS.map((c) => c.slug), "/how-it-works", "/what-it-can-do", "/explorer", "/tutorials", "/commands", "/file-format", "/vindex3", "/get-started", "/workbench", "/ask", "/docs", "/cite", ...OPERATIONS.map((o) => `/what-it-can-do/${o.slug}`), ...ANSWERS.map((a) => `/ask/${a.slug}`), ...DOCS.map((d) => `/docs/${d.slug}`)].map((p) => ({ url: SITE + p }));
+}

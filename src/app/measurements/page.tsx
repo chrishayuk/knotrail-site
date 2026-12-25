@@ -1,0 +1,25 @@
+import { Statement } from "@chrishayuk/hause/components/forms/Statement";
+import { Observation } from "@chrishayuk/hause/components/forms/Observation";
+import { Connection } from "@chrishayuk/hause/components/forms/Connection";
+import { Measured } from "@/components/Exhibit";
+import { Chapter, chapterMeta } from "@/components/Chapter";
+export const metadata = chapterMeta("/measurements");
+
+export default function Page() {
+	return (
+		<Chapter slug="/measurements">
+			<Statement text="A number without its machine is a rumour." />
+			<Observation label="HOW TO READ THESE" text="The tables come straight from the guides, at one pinned commit. They were taken on a shared macOS arm64 machine, and the state of its caches was not controlled. Compare rows within a table. Do not compare one table with another, and repeat the run before you decide anything by it." />
+			<Measured doc="performance" heading="Measuring the grid" caption="The supported journal, by graph size" note="Times in milliseconds, sizes in bytes. Medians of 15 fresh processes, or 7 at one million nodes. Every walk starts at the same node, so walk times say nothing about cold or scattered rows." />
+			<Observation label="WHAT THE FIRST TABLE SHOWS" text="Walks barely notice the size of the graph. Revisions do. A revision rebuilds and checks everything, so ten times the nodes is close to ten times the wait. That is the cost ordered2 was built to remove." />
+			<Measured doc="ordered2" heading="Measurements" caption="Experimental ordered2 storage" note="Milliseconds unless stated. Single runs, except one million nodes, which is the median of three." />
+			<Measured doc="ordered2" heading="Measurements" nth={1} caption="Both formats in memory, with the same content" note="The git graph is the unfavourable case. Most of its uses lead to files, which have empty rows, and an empty row costs ordered2 two lookups." />
+			<Measured doc="ordered2" heading="Measurements" nth={2} caption="Targets set for ordered2, and what happened" />
+			<div id="compute" className="scroll-mt-24" />
+			<Observation label="WARM AGAINST COLD" text="For the compute engine the question is how much of a computation a change disturbs. A warm run keeps what it can. A cold one rebuilds from storage in a new process. In this sequence, run by hand on a trained QLM model, every distribution matched bit for bit." />
+			<Measured doc="compute" heading="Evidence" caption="One block of a trained model, step by step" note="Single runs on a busy machine, excluding loading." />
+			<Measured doc="compute" heading="Evidence" nth={1} caption="The whole model" note="Uses QLM's sparse rule on the trained weights, because the checkpoint was fitted to read every earlier token and would never block one." />
+			<Connection text="Speed is only interesting if the answer is right. What would it take to believe that?" links={[{"href":"/conformance","label":"CONFORMANCE: KNOWN BY ITS REFUSALS"},{"href":"/docs/performance","label":"THE GUIDE: RUN THE BENCHMARK YOURSELF"}]} />
+		</Chapter>
+	);
+}

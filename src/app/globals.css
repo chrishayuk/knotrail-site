@@ -1,0 +1,40 @@
+@import "tailwindcss";
+@import "@chrishayuk/hause/tokens.css";
+@import "@chrishayuk/hause/exhibition.css";
+
+/* Tailwind skips node_modules, so name the package whose classes we use. */
+@source "../../node_modules/@chrishayuk/hause";
+
+/* The index of chapters on the home page. */
+.act { margin-top: 3rem; }
+.row { display: grid; grid-template-columns: 12rem 1fr; gap: 1.5rem; border-top: 1px solid var(--color-mist); padding-block: 1rem; }
+a.row:hover { color: var(--color-accent); }
+
+/* The guides are long reading. They use the three voices and nothing else. */
+.guide { overflow-wrap: anywhere; }
+.guide > * { max-width: 46rem; }
+.guide h1 { font: 480 clamp(2.5rem, 5vw, 4.5rem)/1.02 var(--font-display); letter-spacing: -.01em; margin-bottom: 2.5rem; }
+.guide h2 { font: 480 clamp(1.7rem, 3vw, 2.4rem)/1.15 var(--font-display); margin: 4rem 0 1.25rem; padding-top: 1.5rem; border-top: 1px solid var(--color-mist); }
+.guide h3 { font: 480 1.4rem/1.25 var(--font-display); margin: 2.5rem 0 1rem; }
+.guide :is(h1, h2, h3) { scroll-margin-top: 2rem; }
+.guide :is(p, li) { line-height: 1.75; }
+.guide :is(p, ul, ol, blockquote) { margin-block: 1.1rem; }
+.guide ul { list-style: square; padding-left: 1.2rem; }
+.guide ol { list-style: decimal; padding-left: 1.4rem; }
+.guide li { margin-block: .5rem; }
+.guide li::marker { color: var(--color-accent); font-family: var(--font-evidence); font-size: .8em; }
+.guide a { text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: .25em; }
+.guide blockquote { border-left: 2px solid var(--color-accent); padding-left: 1.25rem; font: 480 1.35rem/1.4 var(--font-display); }
+.guide code { font: .88em var(--font-evidence); color: var(--color-accent); }
+.guide pre { max-width: none; overflow-x: auto; border: 1px solid var(--color-mist); background: var(--color-ink); color: var(--color-white); padding: 1.25rem; margin-block: 1.5rem; font-size: .82rem; line-height: 1.7; }
+.guide pre code { color: inherit; font-size: inherit; }
+.guide .scroll { max-width: none; overflow-x: auto; margin-block: 1.75rem; }
+.guide table { border-collapse: collapse; width: 100%; font: .78rem/1.6 var(--font-evidence); font-variant-numeric: tabular-nums; overflow-wrap: normal; }
+.guide :is(th, td) { text-align: left; vertical-align: top; padding: .7rem 1.25rem .7rem 0; border-bottom: 1px solid var(--color-mist); min-width: 6rem; }
+.guide th { font-weight: 500; opacity: .7; }
+.guide input[type="checkbox"] { accent-color: var(--color-accent); margin-right: .6rem; }
+.shelf a[aria-current] { color: var(--color-accent); opacity: 1; }
+@media (max-width: 640px) { .row { grid-template-columns: 1fr; gap: .4rem; } }
+
+/* Hashes and one-line JSON replies have no spaces to break at. */
+main p { overflow-wrap: anywhere; }

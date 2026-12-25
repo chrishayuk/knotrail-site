@@ -1,0 +1,45 @@
+import { citationMeta, type CitationRecord } from "@chrishayuk/hause/cite";
+import type { ProvenanceEvent } from "@chrishayuk/hause/components/forms/Provenance";
+import { buildIdentifiers } from "./build";
+import { chapter } from "./chapters";
+import { PIN, REPO } from "./docs";
+
+/** Publication records. No DOI is listed because none is registered. */
+export const SITE = "https://knotrail.org";
+export const VERSION = "0.2.0";
+const AUTHORS = ["Chris Hay"];
+/** First published at these URLs. A later change sets a revision date instead. */
+const PUBLISHED = "2026-12-25";
+
+export const SOFTWARE: CitationRecord = {
+	title: "Knotrail",
+	authors: AUTHORS,
+	published: "2026-12-25",
+	version: VERSION,
+	url: `${REPO}/releases/tag/v${VERSION}`,
+	publisher: "Knotrail",
+	kind: "software",
+	license: "Apache-2.0",
+	abstract: "An embedded computational graph engine in Rust. Ordered uses, immutable snapshots, a linear journal, and experimental branching storage and incremental execution.",
+	about: ["computational graphs", "graph storage", "incremental computation"],
+	identifiers: [
+		{ label: "crate", value: `knotrail ${VERSION}`, href: `https://crates.io/crates/knotrail/${VERSION}` },
+		{ label: "guides quoted from", value: PIN.slice(0, 12), href: `${REPO}/commit/${PIN}` },
+		...buildIdentifiers(),
+	],
+};
+
+export const HISTORY: ProvenanceEvent[] = [
+	{ date: "2026-12-25", text: "v0.2.1. Forty-one operation guides and a guided tour in Workbench. The Rust API and file formats are unchanged. Released on GitHub." },
+	{ date: "2026-12-25", text: "v0.2.0. First version on crates.io, with faster hashing and experimental ordered2 storage and incremental execution." },
+	{ date: "2026-12-25", text: "v0.1.0. First public engineering preview: ordered traversal, snapshots, the journal, the CLI and Workbench." },
+];
+
+export function record(slug: string): CitationRecord {
+	const c = chapter(slug);
+	return {
+		title: c.name, authors: AUTHORS, published: PUBLISHED, version: VERSION, url: SITE + slug, publisher: "Knotrail", kind: "page",
+		abstract: c.description, partOf: { title: "Knotrail", url: SOFTWARE.url, version: VERSION }, identifiers: buildIdentifiers(),
+	};
+}
+export const citeMeta = (slug: string) => citationMeta(record(slug));

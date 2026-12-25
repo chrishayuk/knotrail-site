@@ -1,0 +1,30 @@
+{
+	"adapter": "adapters/vindex3 at 49fc27c, not published",
+	"recorded": "2026-12-25",
+	"models": [
+		{
+			"name": "GPT-2",
+			"weights": 497759232,
+			"map": 26220,
+			"parts": 196,
+			"files": 4,
+			"checked": true
+		},
+		{
+			"name": "GPT-1",
+			"weights": 466139136,
+			"map": 25888,
+			"parts": 194,
+			"files": 3,
+			"checked": true
+		},
+		{
+			"name": "Qwen3 0.6B",
+			"weights": 1503264768,
+			"map": 41400,
+			"parts": 311,
+			"files": 4,
+			"checked": true
+		}
+	]
+}

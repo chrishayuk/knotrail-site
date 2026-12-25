@@ -1,0 +1,77 @@
+import docsJson from "./docs.json";
+import type { EvidenceTableData } from "@chrishayuk/hause/evidence";
+
+/** The guides, exactly as committed at one Knotrail revision. */
+export type Doc = { slug: string; path: string; title: string; markdown: string };
+export const DOCS: Doc[] = docsJson.docs;
+export const PIN = docsJson.commit;
+export const PIN_DATE = docsJson.date;
+export const REPO = "https://github.com/chrishayuk/knotrail";
+
+/** The reference shelf, in reading order. The label is what the shelf calls a guide. */
+export const SHELVES: { label: string; docs: [slug: string, label: string][] }[] = [
+	{ label: "USE IT", docs: [["overview", "Overview"], ["getting-started", "Getting started"], ["cli", "CLI and revisions"], ["workbench", "Workbench"]] },
+	{ label: "THE CONTRACTS", docs: [["architecture", "Graph model"], ["query-planning", "Queries"], ["storage-format", "File formats"], ["transactions-and-revisions", "Journal and recovery"]] },
+	{ label: "EXPERIMENTAL", docs: [["ordered2", "ordered2 storage"], ["compute", "Incremental execution"]] },
+	{ label: "THE EVIDENCE", docs: [["performance", "Measurements"], ["conformance", "Conformance"], ["roadmap", "Roadmap"], ["changelog", "Changelog"]] },
+];
+
+export function doc(slug: string): Doc {
+	const d = DOCS.find((x) => x.slug === slug);
+	if (!d) throw new Error(`No guide called ${slug}`);
+	return d;
+}
+export const sourceLink = (path: string) => `${REPO}/blob/${PIN}/${path}`;
+
+/** GitHub's heading anchors. */
+export const anchor = (heading: string) => heading.toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, "").trim().replace(/\s/g, "-");
+
+function body(slug: string, heading: string): string {
+	const lines = doc(slug).markdown.split("\n");
+	let fenced = false;
+	let level = 0;
+	const out: string[] = [];
+	for (const line of lines) {
+		if (line.startsWith("```")) fenced = !fenced;
+		const h = fenced ? null : line.match(/^(#+) (.+)$/);
+		if (h && level && h[1].length <= level) break;
+		if (h && !level && h[2] === heading) level = h[1].length;
+		else if (level) out.push(line);
+	}
+	if (!level) throw new Error(`${slug} has no section "${heading}". Update the page that quotes it.`);
+	return out.join("\n").trim();
+}
+
+export type Quote = { key: string; source: string; heading: string; text: string; href: string };
+
+/** One section, for a page that quotes it. Link targets are dropped, words are not. */
+export function section(slug: string, heading: string): Quote {
+	const d = doc(slug);
+	const text = body(slug, heading)
+		.replace(/```mermaid[\s\S]*?```\n*/g, "")
+		.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+		.replace(/^#+ (.+)$/gm, "**$1**");
+	return { key: slug + heading, source: d.path, heading, text, href: `/docs/${slug}#${anchor(heading)}` };
+}
+
+/** A published table as evidence, so no figure is ever typed twice. */
+export function table(slug: string, heading: string, nth = 0): EvidenceTableData & { rowLabel: string } {
+	const blocks: string[][] = [];
+	let open = false;
+	for (const line of body(slug, heading).split("\n")) {
+		if (!line.startsWith("|")) { open = false; continue; }
+		if (!open) blocks.push([]);
+		open = true;
+		blocks.at(-1)!.push(line);
+	}
+	const block = blocks[nth];
+	if (!block) throw new Error(`${slug} "${heading}" has no table ${nth}`);
+	const cells = (line: string) => line.trim().slice(1, -1).split("|").map((c) => c.trim().replace(/\*\*/g, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/`/g, ""));
+	const [head, , ...rest] = block.map(cells);
+	const columns = head.slice(1).map((label, i) => ({ id: `c${i}`, label }));
+	return {
+		rowLabel: head[0] || "Measure",
+		columns,
+		rows: rest.map((r, i) => ({ id: `r${i}`, label: r[0], values: Object.fromEntries(columns.map((c, j) => [c.id, r[j + 1] || { missing: "not-measured" as const }])) })),
+	};
+}

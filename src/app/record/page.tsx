@@ -1,0 +1,39 @@
+import { Statement } from "@chrishayuk/hause/components/forms/Statement";
+import { Observation } from "@chrishayuk/hause/components/forms/Observation";
+import { Connection } from "@chrishayuk/hause/components/forms/Connection";
+import { Evidence } from "@chrishayuk/hause/components/forms/Evidence";
+import { Ladder } from "@chrishayuk/hause/components/forms/Ladder";
+import { Question } from "@chrishayuk/hause/components/forms/Question";
+import { Timeline } from "@chrishayuk/hause/components/forms/Timeline";
+import { Measured, Clause } from "@/components/Exhibit";
+import { HISTORY } from "@/data/citation";
+import { Chapter, chapterMeta } from "@/components/Chapter";
+export const metadata = chapterMeta("/record");
+
+export default function Page() {
+	return (
+		<Chapter slug="/record">
+			<Evidence items={[
+				{ label: "Ordered traversal", status: "SUPPORTED", detail: "The dependency-free visitor. Order, duplicates, early errors and arithmetic order are tested over exhaustive small wirings." },
+				{ label: "ordered1 snapshots and bounded queries", status: "SUPPORTED", detail: "Pinned bytes, damaged files and resealed indexes are tested. The profile is still an opt-in review draft, and incompatible changes will use a new name." },
+				{ label: "The linear SQLite journal", status: "SUPPORTED", detail: "Stale writers, interruption and damaged history are tested. Power loss is not." },
+				{ label: "ordered2 storage", status: "ONGOING", detail: "Experimental. Branches, merges, diffs, packs and backup work in the tests. Its bytes will change." },
+				{ label: "Incremental execution", status: "ONGOING", detail: "Experimental. Warm results equal cold ones in random histories and on one trained model. Its API will change." },
+				{ label: "ordered2 walks within 25% of ordered1", status: "REFUTED", detail: "Met on a synthetic graph and missed on git's own history, where walks were 1.8 times slower." },
+			]} />
+			<Ladder kicker="THE RELEASES, AND WHAT CLOSES EACH ONE" rungs={[
+				{ id: "v0.1", question: "An embedded foundation", status: "PASSED", gate: "Released as a source preview." },
+				{ id: "v0.2", question: "Faster hashing, Workbench, experimental storage and computation", status: "PASSED", gate: "Both crates are on crates.io." },
+				{ id: "v0.3", question: "Storage that qualifies, and graphs that evolve", status: "BUILDING", gate: "ordered2 passes its qualification list. ordered1 files still open.", detail: "Open: power-loss tests, an independent reader and slower reads on some real graphs." },
+				{ id: "v0.4", question: "An incremental runtime fit for production", status: "BUILDING", gate: "The acceptance test passes under independent review, for more than one consumer on the same engine.", detail: "Open: independent review, a stable API, graph changes made by running operations, resource accounting and a second consumer." },
+				{ id: "v0.5", question: "Replacing part of a computation", status: "OPEN", gate: "A replaced region is accepted only with evidence that covers later edits and observations." },
+				{ id: "v0.6", question: "Wider queries and graph algorithms", status: "OPEN", gate: "A consumer uses each one that is added." },
+				{ id: "v0.7", question: "Language bindings", status: "OPEN", gate: "A consumer outside Rust runs the conformance fixture." },
+			]} caption="Priorities, not promised dates. A release is done only when its own gate is met." />
+			<Clause quotes={[["ordered2", "Before this can replace ordered1"], ["ordered2", "Open questions"], ["compute", "Not done yet"]]} />
+			<Question status="ONGOING" text="Does it hold when the power goes?" detail="Twenty-five killed processes recovered a complete history. Nobody has yet cut the power to a real device in the middle of a write. Until someone does, this stays open for both storages." />
+			<Timeline entries={HISTORY} />
+			<Connection text="The best way to test a claim is to try to break it." links={[{"href":"/explorer","label":"THE EXPLORER: BREAK ONE GRAPH"},{"href":"/get-started","label":"GET STARTED: ON YOUR OWN MACHINE"},{"href":"/docs/roadmap","label":"THE GUIDE: ROADMAP"}]} />
+		</Chapter>
+	);
+}

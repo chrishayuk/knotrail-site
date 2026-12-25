@@ -1,0 +1,66 @@
+// Run the released CLI and the incremental example, and keep what they print.
+// node scripts/record-runs.mjs [/path/to/clean/knotrail]
+import { execFileSync, spawnSync } from "node:child_process";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+
+const repo = resolve(process.argv[2] ?? "../../knotrail");
+const git = (...args) => execFileSync("git", ["-C", repo, ...args], { encoding: "utf8" }).trim();
+if (git("status", "--porcelain")) throw new Error("Record from a clean checkout.");
+const commit = git("rev-parse", "HEAD");
+const target = process.env.CARGO_TARGET_DIR ?? join(repo, "target");
+const cargo = (...args) => execFileSync("cargo", args, { cwd: repo, encoding: "utf8", env: { ...process.env, CARGO_TARGET_DIR: target } });
+
+cargo("build", "--locked", "-q", "-p", "knotrail-cli");
+const tool = join(target, "debug/knotrail");
+const work = mkdtempSync(join(tmpdir(), "knotrail-site-"));
+const BASE = "7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77";
+const CHILD = "96d91f2c397c56d1b40909d0fb4a28172ae4304de14ae735dd75e1a9fd2e92c6";
+const q = (budget, text, f = "grid.ktr") => ["query", f, String(budget), text];
+const one = "MATCH (s {id:1})-[:FEEDS]->(t) RETURN t.id";
+const session = [
+	["demo", "grid.ktr"], ["demo", "grid.ktr"], ["inspect", "grid.ktr"], ["inspect", "absent.ktr"],
+	["verify", "grid.ktr", BASE], ["verify", "grid.ktr", CHILD], ["verify", "grid.ktr", "abc"],
+	q(4, one), q(3, one), q(0, one), q("x", one), q(100001, one),
+	q(4, "MATCH (s {id:4})<-[:FEEDS]-(t) RETURN t.id"),
+	q(10, "MATCH (s {id:1})-[:FEEDS*2..2]->(t) RETURN t.id"),
+	q(100, "MATCH (s {id:1})-[:FEEDS*1..4]->(t) RETURN count(t)"),
+	q(100, "match (s:Generator)-[:FEEDS]->(t:Switch) where t.id = 5 return t"),
+	q(100, "MATCH (s:Battery)-[:FEEDS]->(t) RETURN t"),
+	q(100, "MATCH (s)-[:FEEDS]->(t) RETURN count(t)"),
+	q(100, "MATCH (s {id:99})-[:FEEDS]->(t) RETURN t.id"),
+	q(100, "MATCH (s {id:1})-[:OTHER]->(t) RETURN t.id"),
+	q(100, "MATCH (m:Meter)<-[:FEEDS*1..3]-(s:Generator) RETURN s.id"),
+	q(100, "MATCH (s {id:1})-[:FEEDS*1..17]->(t) RETURN t.id"),
+	q(100, "MATCH (s {id:1})-[:FEEDS]->(t) DELETE t"),
+	q(100, "MATCH (s)-[:FEEDS]-(t) RETURN t"),
+	["publish", "grid.db", "grid.ktr", "genesis"],
+	["publish", "grid.db", "grid.ktr", "genesis"],
+	["repoint", "grid.ktr", BASE, "1", "1", "5", "edited.ktr"],
+	["repoint", "grid.ktr", BASE, "1", "1", "4", "same.ktr"],
+	["repoint", "grid.ktr", BASE, "1", "7", "5", "slot.ktr"],
+	["repoint", "grid.ktr", BASE, "1", "1", "50", "target.ktr"],
+	["repoint", "grid.ktr", CHILD, "1", "1", "5", "root.ktr"],
+	q(4, one, "edited.ktr"),
+	["publish", "grid.db", "edited.ktr", "genesis"],
+	["publish", "grid.db", "edited.ktr", BASE],
+	["publish", "grid.db", "edited.ktr", BASE],
+	["audit", "grid.db", CHILD, "2"], ["audit", "grid.db", CHILD, "1"], ["audit", "grid.db", BASE, "2"], ["audit", "absent.db", BASE, "2"],
+	["restore", "grid.db", BASE, "original.ktr"], ["restore", "grid.db", BASE, "original.ktr"],
+	["restore", "grid.db", "ab".repeat(32), "lost.ktr"],
+	["inspect", "original.ktr"],
+];
+const cli = session.map((args) => {
+	const run = spawnSync(tool, args, { cwd: work, encoding: "utf8" });
+	return { args, code: run.status, out: (run.stdout + run.stderr).trimEnd() };
+});
+const incremental = cargo("run", "--locked", "-q", "-p", "knotrail", "--example", "incremental", "--all-features").trimEnd();
+// Timings of a debug build are noise. Keep only what the example establishes.
+const branches = cargo("run", "--locked", "-q", "-p", "knotrail", "--example", "branches", "--all-features", "--", "1000")
+	.split("\n").filter((line) => line && !/_ms=/.test(line)).join("\n");
+const grid = readFileSync(join(work, "grid.ktr"));
+if (!grid.equals(readFileSync(join(work, "original.ktr")))) throw new Error("Restore did not return the original bytes.");
+const record = { commit, version: execFileSync(tool, ["--version"], { encoding: "utf8" }).trim(), recorded: new Date().toISOString().slice(0, 10), base: BASE, child: CHILD, grid: grid.toString("base64"), incremental, branches, cli };
+writeFileSync("src/data/runs.json", JSON.stringify(record, null, "\t") + "\n");
+console.log(cli.length + " commands and 2 examples recorded at " + commit.slice(0, 7));

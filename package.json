@@ -1,0 +1,34 @@
+{
+  "name": "knotrail-site",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run check:hause && tsx --test tests/*.test.ts",
+    "check:hause": "node node_modules/@chrishayuk/hause/scripts/consumer-sync.mjs",
+    "sync:docs": "tsx scripts/ingest-docs.ts",
+    "check:docs": "tsx scripts/ingest-docs.ts --check",
+    "sync:operations": "tsx scripts/ingest-operations.ts",
+    "check:operations": "tsx scripts/ingest-operations.ts --check",
+    "record": "node scripts/record-runs.mjs"
+  },
+  "dependencies": {
+    "@chrishayuk/hause": "github:chrishayuk/hause#60efcd6555bb688676944f891da1076f888ccda0",
+    "marked": "^16.0.0",
+    "next": "16.3.3",
+    "react": "^19.1.7",
+    "react-dom": "^19.1.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20.19.43",
+    "@types/react": "^19.1.7",
+    "@types/react-dom": "^19.1.7",
+    "tailwindcss": "^4",
+    "tsx": "^4.23.12",
+    "typescript": "^5.7.4"
+  }
+}

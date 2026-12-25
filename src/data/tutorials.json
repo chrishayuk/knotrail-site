@@ -1,0 +1,48 @@
+[
+	{
+		"slug": "first-graph",
+		"title": "Your first graph",
+		"where": "In the terminal",
+		"text": "Make a graph, ask it a question and move a wire.",
+		"steps": [
+			"Make an example power grid. It is one small file.",
+			"Ask what generator 1 feeds. The answer is 4, 4 and 5.",
+			"Move the second wire to switch 5. This makes a new file.",
+			"Ask the new file. Now the answer is 4, 5 and 5.",
+			"The first file is just as it was."
+		]
+	},
+	{
+		"slug": "move-a-wire",
+		"title": "Move a wire",
+		"where": "In the Mac app",
+		"text": "The same change, with a mouse.",
+		"steps": [
+			"Generator 1 has three wires. Two go to Switch 4, one to Switch 5.",
+			"Press Run to ask what it feeds: 4, 4 and 5.",
+			"Press Repoint on the second wire and type 5.",
+			"Press Apply. The wire moves, and version 2 appears on the left.",
+			"Press Run again. Now it is 4, 5 and 5.",
+			"Compare the two versions. One wire is different.",
+			"Choose version 1 to go back. It is 4, 4 and 5 again."
+		]
+	},
+	{
+		"slug": "power-grid",
+		"title": "What one change does",
+		"where": "In the Mac app",
+		"text": "A guided tour of a small power grid, in ten steps.",
+		"steps": [
+			"Three plants, two junctions, one town. The town gets 129.6.",
+			"Improve one line. Only the town is worked out again: 138.6.",
+			"North nearly fails. The town's answer is now waiting.",
+			"Ask for the town's power. The reserve plant steps in: 92.7.",
+			"Close the program and reopen it. The answer is still there.",
+			"Correct an old reading. What depends on it is redone: 99.9.",
+			"Undo the correction. The earlier answer comes back: 92.7.",
+			"Try a different change on its own branch: 132.8.",
+			"Combine both changes: 141.8.",
+			"Go back to the original: 129.6."
+		]
+	}
+]

@@ -1,40 +1,47 @@
 # knotrail.org
 
-Standalone static site for the Knotrail embedded graph engine. Open [public/index.html](public/index.html) directly or run `python3 -m http.server 8080 --directory public` from this directory.
+The Knotrail website, built with HAUSE on the same stack as vindex3.org.
 
-## Design
+## Who each page is for
 
-The site uses the [HAUSE](../hause-design/hause) grid, editorial, system and evidence voices, exhibition labels, route transitions and stored light/dark preference. The mode button adapts the HAUSE ModeToggle markup to plain HTML. The orange accent and layered graph belong to Knotrail. [hause.lock.json](hause.lock.json) records the VINDEX3 revision and content hashes. Font licences live in public/fonts.
+- **Home and Get started** are for someone who has never heard of Knotrail. One idea, one picture, one thing to press. If it needs a paragraph, it belongs on another page.
+- **The main sections** are in the top bar and drawn on the home page. The menu lists every page except the individual answers and guides.
+- **The eleven chapters** explain one idea each, in three acts: the graph, the change, the evidence. They live in `src/data/chapters.ts`.
+- **Questions** give one short answer each, with the passage it rests on.
+- **From VINDEX3** describes the unreleased `v3k` adapter. Its sizes were recorded on real containers in `src/data/vindex3.json`. Update the page when the adapter ships.
+- **File format** draws the real example file and explains its parts. The layout comes from `src/lib/snapshot.ts`, not from the page.
+- **Try it, Tutorials and Commands** show the same small change three ways: press a button, watch it, type it.
+- **Docs** are the project's own guides, unedited, each with a plain introduction from `src/data/plain.ts`.
 
-Run `node scripts/sync-hause.mjs` under Node 24+ to refresh the local styles, pre-paint mode script and Latin WOFF2 files from the adjacent HAUSE checkout and VINDEX3 build. Review changed fingerprints before changing the font mapping. Deployment needs neither sibling project.
-
-## Check the demos
-
-With Node 24+ install the test-only dependency using `npm install --no-save --package-lock=false jsdom@27.3.0`. Run `node scripts/test.cjs`. Check light and dark modes, media playback, narrow screens and keyboard interaction in a browser as well.
-
-The browser illustrations need no engine or server. The grid follows the [CLI exercise](https://github.com/chrishayuk/knotrail/blob/main/docs/cli.md) and the [native Workbench guide](https://github.com/chrishayuk/knotrail/tree/main/workbench). The spreadsheet mirrors the experimental substitution example at local revision 99aeb5f. It compares two formulas on a finite panel. It is separate from Workbench and has no Excel file handling.
-
-The films are silent animated diagrams with adjacent text descriptions. Regenerate them with `python3 scripts/films.py` using Pillow, fontTools, Brotli and FFmpeg with libx264. The MP4s and posters are included in public.
-
-## Fly.io
-
-Serve only public/ with nginx. The app name in fly.toml is proposed. Check availability and account ownership with `fly apps list` and create `knotrail-org` in the intended organisation if needed. Never deploy over an unrelated app.
+## Run it
 
 ```sh
-fly config validate
-fly deploy --remote-only
-fly status
-curl -fI https://knotrail-org.fly.dev/
-fly certs add knotrail.org
-fly certs add www.knotrail.org
+npm ci
+npm run dev
+npm test
+npm run build
 ```
 
-Apply the DNS records supplied by Fly for each hostname, check them with `fly certs check knotrail.org` and `fly certs check www.knotrail.org`, then verify HTTPS and video range requests. The container listens on 8080 in London and can scale to zero. The optional manual workflow requires an app-scoped FLY_API_TOKEN repository secret.
+## Where the facts come from
 
-## On-site documentation
+| File | Source | Refresh |
+|---|---|---|
+| `src/data/docs.json` | The guides at one Knotrail commit | `npm run sync:docs -- ../../knotrail` |
+| `src/data/operations.json` | The 41 operation guides, at their own commit | `npm run sync:operations -- ../../knotrail v0.2.1` |
+| `src/data/runs.json` | Output of the released CLI and examples | `npm run record -- ../../knotrail` |
+| `src/fonts` | Fraunces, Inter and Geist Mono, Latin only, with their licence | Copied from the first Knotrail site |
+| `public/app` | Workbench v0.2.1, drawing its own windows | Replace by hand when the app changes |
+| `public/tutorials` | The app screens and live CLI replies, captioned from `src/data/tutorials.json` | `python3 scripts/tutorials.py path/to/knotrail` |
+| `hause.lock.json` | HAUSE at one commit | See HAUSE's SYNC.md |
 
-The 56 pages in public/docs and the sitemap are generated and ship with the site. To refresh, update the source pin in scripts/docs.py and run `python3 scripts/docs.py` with Python-Markdown 3.6 and the sibling Knotrail Git checkout. Rebuild after changing the homepage header or footer. Run `node scripts/test.cjs` to check the rendered links, then run `python3 scripts/check-docs.py` in the matching Knotrail checkout to exercise the examples.
+The main guides stay at v0.2.0 until v0.2.1 is on crates.io, because the newer install guide tells readers to expect 0.2.1.
 
-The grid tutorial uses the same Git pin as every guide. Override the repository path with `KNOTRAIL_REPO`. Run `scripts/check.sh` there before regenerating. To change the source recording, build the CLI there and review the outputs of `python3 scripts/grid-tour.py --write` and `python3 scripts/operations.py --write`. Commit the fixtures with the examples. The site generator copies the checked recordings, six query receipts and snapshot into public. The browser replays the results offline. The Workbench query lab executes them through the Rust bridge.
+Benchmark tables and quoted passages are read from `docs.json`. If a guide's heading changes, the build fails until the page that quotes it is updated.
 
-The documentation generator uses scripts/plates.py for static HTML equivalents of HAUSE VisualPlate, SequencePlayer and ByteMap. The pinned exhibition-media.css supplies the shared composition rules. Local adjustments live in public/manual.css and public/manual.js. The benchmark figure reads the pinned table. Check the snapshot byte map against workbench/Fixtures/grid.ktr when changing the format or fixture. The diagrams explain the examples without running a graph engine in the browser.
+The browser examples use a small reader in `src/lib`. Tests replay every recorded CLI command through it and compare the text exactly. It covers the demo grid only.
+
+## Deploy
+
+Fly.io, app `knotrail-org`, from the Dockerfile. Deploy from this folder with `fly deploy --remote-only --build-arg GIT_COMMIT=$(git rev-parse HEAD) --build-arg BUILD_DATE=$(date -u +%Y-%m-%d)`. The workflow does the same when started by hand, once the repository is on GitHub with a `FLY_API_TOKEN` secret.
+
+The site before this one is kept at the git tag `first-site`.

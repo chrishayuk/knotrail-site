@@ -1,19 +1,29 @@
-name: Deploy knotrail.org
-on: workflow_dispatch
+name: Check and deploy knotrail.org
+on:
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
-concurrency: knotrail-org
+concurrency: knotrail-org-${{ github.ref }}
 jobs:
-  deploy:
+  check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 24
-      - run: npm install --ignore-scripts --no-save --package-lock=false jsdom@27.3.0
-      - run: node scripts/test.cjs
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: npm run typecheck
+  deploy:
+    needs: check
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
       - uses: superfly/flyctl-actions/setup-flyctl@master
-      - run: flyctl deploy --remote-only
+      - run: flyctl deploy --remote-only --build-arg GIT_COMMIT=${{ github.sha }} --build-arg BUILD_DATE=$(date -u +%Y-%m-%d)
         env:
           FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
