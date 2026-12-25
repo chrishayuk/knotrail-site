@@ -5,6 +5,7 @@ The Knotrail website, built with HAUSE on the same stack as vindex3.org.
 ## Who each page is for
 
 - **Home and Get started** are for someone who has never heard of Knotrail. One idea, one picture, one thing to press. If it needs a paragraph, it belongs on another page.
+- **The problem** (computational graphs: what does a change affect?) is on the home page and at the top of How it works, from `src/components/Problem.tsx`.
 - **The main sections** are in the top bar and drawn on the home page. The menu lists every page except the individual answers and guides.
 - **The eleven chapters** explain one idea each, in three acts: the graph, the change, the evidence. They live in `src/data/chapters.ts`.
 - **Questions** give one short answer each, with the passage it rests on.

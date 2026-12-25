@@ -13,10 +13,10 @@ const fraunces = localFont({ src: "../fonts/Fraunces.woff2", variable: "--font-f
 const inter = localFont({ src: "../fonts/Inter.woff2", variable: "--font-inter", weight: "100 900" });
 const geistMono = localFont({ src: "../fonts/GeistMono.woff2", variable: "--font-geist-mono", weight: "100 900" });
 
-const DESCRIPTION = "A free tool for programmers that keeps track of how things depend on each other. See what a change affects, keep every version and go back. Written in Rust.";
+const DESCRIPTION = "A free computational graph engine for Rust. Change one step, see what it affects, keep every version and go back.";
 export const metadata: Metadata = {
 	metadataBase: new URL(SITE),
-	title: { default: "Knotrail: See What a Change Affects | Graph Engine for Rust", template: "%s | Knotrail" },
+	title: { default: "Knotrail: See What a Change Affects | Computational Graphs in Rust", template: "%s | Knotrail" },
 	description: DESCRIPTION,
 	icons: { icon: "/icon.svg" },
 	openGraph: { siteName: "Knotrail", type: "website" },
