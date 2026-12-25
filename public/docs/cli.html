@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLI &amp; revisions — Knotrail docs</title>
+<meta name="description" content="Knotrail v0.2.1 documentation — CLI &amp; revisions">
+<link rel="canonical" href="https://knotrail.org/docs/cli.html">
+<link rel="icon" href="../icon.svg">
+<script src="../mode.js"></script>
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../fonts/Fraunces.woff2">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../exhibition.css">
+<link rel="stylesheet" href="../site.css">
+<script defer src="../site.js"></script>
+<link rel="stylesheet" href="../exhibition-media.css">
+<link rel="stylesheet" href="../manual.css">
+<script defer src="../manual.js"></script>
+</head>
+<body class="voice-system">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0a12 12 0 0 0-3.79 23.38c.6.11.82-.26.82-.58v-2.24c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.54 11.54 0 0 1 6 0c2.3-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18a4.64 4.64 0 0 1 1.23 3.22c0 4.61-2.81 5.62-5.49 5.92.43.37.82 1.1.82 2.22v3.31c0 .32.22.7.83.58A12 12 0 0 0 12 0Z"/></symbol>
+<defs>
+<marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="var(--dim)"/></marker>
+<marker id="hot-tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="var(--accent)"/></marker>
+</defs></svg>
+<header><div class="wrap bar">
+<a class="brand" href="../index.html"><img src="../icon.svg" alt="" width="36" height="36">Knotrail</a>
+<nav id="nav"><a href="../index.html#engine">Engine</a><a href="../index.html#workbench">Workbench</a><a href="../index.html#tour">Grid tour</a><a href="../docs/index.html">Docs</a><a href="../docs/roadmap.html">Roadmap</a></nav>
+<a class="git" href="https://github.com/chrishayuk/knotrail"><svg><use href="#github"/></svg> GitHub</a>
+<button id="mode" aria-label="Switch to light mode">
+<svg viewBox="0 0 17 17" fill="none" stroke="currentColor" aria-hidden="true">
+<path d="M8.5 3.2a3.9 3.9 0 0 1 2.2 7.1c-.5.4-.7.9-.7 1.4h-3c0-.5-.2-1-.7-1.4A3.9 3.9 0 0 1 8.5 3.2z" stroke-linejoin="round"/>
+<path d="M7.2 13.4h2.6M7.7 14.9h1.6" stroke-linecap="round"/>
+<path class="rays" d="M8.5.9v1M3.4 3.1l.8.7M13.6 3.1l-.8.7M1.6 8h1M13.9 8h1.5" stroke-linecap="round"/>
+</svg></button>
+<button class="menu" aria-controls="nav" aria-expanded="false">Menu</button>
+</div></header>
+<main class="wrap manual hause-grid hause-bleed">
+<aside><div class="book"><div class="mono">Knotrail / v0.2.1</div>
+<nav aria-label="Documentation"><span class="exhibition-label voice-evidence">Explore</span><a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="cli.html" aria-current="page">CLI &amp; revisions</a>
+<a href="workbench.html">Workbench</a>
+<span class="exhibition-label voice-evidence">Understand</span><a href="architecture.html">Graph model</a>
+<a href="query-planning.html">Cypher queries</a>
+<span class="exhibition-label voice-evidence">Persist & run</span><a href="storage-format.html">File formats</a>
+<a href="transactions-and-revisions.html">Journal &amp; recovery</a>
+<a href="ordered2.html">Experimental storage</a>
+<a href="compute.html">Incremental execution</a>
+<span class="exhibition-label voice-evidence">Qualify</span><a href="performance.html">Benchmarks</a>
+<a href="conformance.html">Conformance</a>
+<a href="roadmap.html">Roadmap</a>
+<span class="exhibition-label voice-evidence">Practise</span><a href="operations.html">Fundamental operations</a>
+<a href="cookbook.html">Cookbook</a>
+<a href="https://docs.rs/knotrail/0.2.0/knotrail/">Rust API ↗</a></nav></div></aside>
+<article><h1 class="voice-editorial" id="change-one-connection-and-restore-its-history">Change one connection and restore its history</h1><figure class="hause-visual-plate">
+    <div class="hause-visual-plate-media"><div class="hause-sequence-player">
+    <div class="hause-sequence-steps voice-evidence" role="group" aria-label="Compare views"><button type="button" aria-pressed="true">Original</button><button type="button" aria-pressed="false">Repoint slot 1</button><button type="button" aria-pressed="false">Restore</button></div>
+    <div class="hause-sequence-stage" aria-live="polite"><div class="step"><svg class="schematic" viewBox="0 0 620 260" role="img" aria-label="Generator 1 sends three wires to two switches">
+    <rect x="20.0" y="123" width="156" height="46" rx="5" class="node lit"/><text x="98" y="152" class="" text-anchor="middle">Generator 1</text><rect x="459.0" y="62" width="140" height="46" rx="5" class="node lit"/><text x="529" y="91" class="" text-anchor="middle">Switch 4</text><rect x="459.0" y="184" width="140" height="46" rx="5" class="node lit"/><text x="529" y="213" class="" text-anchor="middle">Switch 5</text><path d="M176 132 C235 132 230 72 275 72 H451" class="wire " marker-end="url(#tip)"/><text x="355" y="66" class="micro" text-anchor="middle">slot 0 ×1</text><path d="M176 146 C235 146 230 98 275 98 H451" class="wire live" marker-end="url(#hot-tip)"/><text x="355" y="92" class="micro" text-anchor="middle">slot 1 ×0.5</text><path d="M176 160 C235 160 230 220 275 220 H451" class="wire " marker-end="url(#tip)"/><text x="355" y="214" class="micro" text-anchor="middle">slot 2 ×1</text></svg><p>Targets 4, 4, 5. The first two wires point to the same switch.</p></div><div class="step" hidden><svg class="schematic" viewBox="0 0 620 260" role="img" aria-label="Generator 1 sends three wires to two switches">
+    <rect x="20.0" y="123" width="156" height="46" rx="5" class="node lit"/><text x="98" y="152" class="" text-anchor="middle">Generator 1</text><rect x="459.0" y="62" width="140" height="46" rx="5" class="node lit"/><text x="529" y="91" class="" text-anchor="middle">Switch 4</text><rect x="459.0" y="184" width="140" height="46" rx="5" class="node lit"/><text x="529" y="213" class="" text-anchor="middle">Switch 5</text><path d="M176 132 C235 132 230 72 275 72 H451" class="wire " marker-end="url(#tip)"/><text x="355" y="66" class="micro" text-anchor="middle">slot 0 ×1</text><path d="M176 146 C235 146 230 194 275 194 H451" class="wire live" marker-end="url(#hot-tip)"/><text x="355" y="188" class="micro" text-anchor="middle">slot 1 ×0.5</text><path d="M176 160 C235 160 230 220 275 220 H451" class="wire " marker-end="url(#tip)"/><text x="355" y="214" class="micro" text-anchor="middle">slot 2 ×1</text></svg><p>Targets 4, 5, 5. Only the orange wire moves.</p></div><div class="step" hidden><svg class="schematic" viewBox="0 0 620 260" role="img" aria-label="Generator 1 sends three wires to two switches">
+    <rect x="20.0" y="123" width="156" height="46" rx="5" class="node lit"/><text x="98" y="152" class="" text-anchor="middle">Generator 1</text><rect x="459.0" y="62" width="140" height="46" rx="5" class="node lit"/><text x="529" y="91" class="" text-anchor="middle">Switch 4</text><rect x="459.0" y="184" width="140" height="46" rx="5" class="node lit"/><text x="529" y="213" class="" text-anchor="middle">Switch 5</text><path d="M176 132 C235 132 230 72 275 72 H451" class="wire " marker-end="url(#tip)"/><text x="355" y="66" class="micro" text-anchor="middle">slot 0 ×1</text><path d="M176 146 C235 146 230 98 275 98 H451" class="wire live" marker-end="url(#hot-tip)"/><text x="355" y="92" class="micro" text-anchor="middle">slot 1 ×0.5</text><path d="M176 160 C235 160 230 220 275 220 H451" class="wire " marker-end="url(#tip)"/><text x="355" y="214" class="micro" text-anchor="middle">slot 2 ×1</text></svg><p>Reading the first snapshot returns 4, 4, 5 again.</p></div></div></div></div>
+    <figcaption><span class="voice-evidence">FIG. 03 &nbsp; / &nbsp; KNOTRAIL 0.2</span>
+    <p class="voice-editorial">An edit you can undo</p><p class="voice-system">Repointing produces a child snapshot. Restoring the original root recovers the earlier bytes.</p></figcaption></figure>
+<p>Use <code>cargo build --locked -p knotrail-cli</code> from the repository root. In a fresh scratch directory the following POSIX shell walkthrough uses Python only to extract the root strings printed by the CLI.</p>
+<pre><code class="language-sh">tool=$PWD/target/debug/knotrail
+work=$(mktemp -d)
+cd &quot;$work&quot;
+root() { python3 -c 'import json,sys; print(json.load(sys.stdin)[&quot;root&quot;])'; }
+base=$(&quot;$tool&quot; demo grid.ktr | root)
+&quot;$tool&quot; verify grid.ktr &quot;$base&quot;
+&quot;$tool&quot; publish grid.db grid.ktr genesis
+query='MATCH (s {id:1})-[:FEEDS]-&gt;(t) RETURN t.id'
+&quot;$tool&quot; query grid.ktr 4 &quot;$query&quot;
+child=$(&quot;$tool&quot; repoint grid.ktr &quot;$base&quot; 1 1 5 edited.ktr | root)
+&quot;$tool&quot; query edited.ktr 4 &quot;$query&quot;
+&quot;$tool&quot; publish grid.db edited.ktr &quot;$base&quot;
+&quot;$tool&quot; audit grid.db &quot;$child&quot; 2
+&quot;$tool&quot; restore grid.db &quot;$base&quot; original.ktr
+cmp grid.ktr original.ktr
+&quot;$tool&quot; view edited.ktr edited.html
+</code></pre>
+<p>Generator 1 has three uses. Repointing zero-based slot 1 changes the ordered result from 4, 4, 5 to 4, 5, 5. The other two slots keep their targets. The child names its parent and has a different root. A second attempt to publish with the old parent fails. Compare the original bytes after restoration even when both queries happen to yield the same aggregate count.</p>
+<h2 id="reference">Reference</h2>
+<div class="scroll-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>demo FILE</code></td>
+<td>Create a deterministic fixture with 12 nodes and 16 uses</td>
+</tr>
+<tr>
+<td><code>inspect FILE</code></td>
+<td>Check structure and compute its root</td>
+</tr>
+<tr>
+<td><code>verify FILE ROOT</code></td>
+<td>Also require the expected SHA-256 from a trusted source</td>
+</tr>
+<tr>
+<td><code>query FILE VISITS PATTERN</code></td>
+<td>Inspect one <a href="query-planning.html">bounded pattern</a>, with the observed root and visit count</td>
+</tr>
+<tr>
+<td><code>view FILE OUTPUT.html</code></td>
+<td>Write an interactive copy of the data for local viewing</td>
+</tr>
+<tr>
+<td><code>repoint FILE ROOT SOURCE SLOT TARGET NEW_FILE</code></td>
+<td>Produce a new complete graph with one target changed</td>
+</tr>
+<tr>
+<td><code>publish DATABASE FILE PARENT</code></td>
+<td>Compare the expected head and append a snapshot. Use genesis only on an empty journal</td>
+</tr>
+<tr>
+<td><code>audit DATABASE HEAD STEPS</code></td>
+<td>Verify the pinned head and the entire chain within the revision limit</td>
+</tr>
+<tr>
+<td><code>restore DATABASE ROOT NEW_FILE</code></td>
+<td>Verify and copy a single immutable revision</td>
+</tr>
+</tbody>
+</table></div>
+<p>Results are JSON on stdout. IDs and node values use decimal strings to preserve 64-bit precision in JavaScript. Errors use stderr and exit code 1. Only publish opens a writable SQLite connection. Use a private dedicated journal. Other output paths must be new. Discard incomplete files after failed writes. A computed root describes observed bytes. Verify independently pinned roots before relying on content and compare the returned root on each use.</p>
+<p>The CLI caps snapshots at 64 MiB and queries at 100,000 visits. The HTML viewer accepts 1–512 nodes and at most 4,096 uses. It embeds all displayed data in one file, so keep that file as private as the input. There is no network service. The visual overview may group parallel connections. Inspect the slots for their separate identities.</p>
+<h2 id="output-and-failures">Output and failures</h2>
+<p>Use <code>knotrail --help</code> for syntax and <code>knotrail --version</code> for the build version. The binary name is <code>knotrail</code> and the Cargo package name is <code>knotrail-cli</code>. See <a href="getting-started.html">installation</a>.</p>
+<div class="scroll-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>JSON fields on success</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Snapshot creation, inspection, verification, edit, publication, HTML export and restore</td>
+<td><code>root</code>, <code>parent</code>, <code>nodes</code>, <code>edges</code>, <code>profile</code></td>
+</tr>
+<tr>
+<td>Query</td>
+<td><code>root</code>, <code>query</code>, <code>visits</code>, <code>result</code> (IDs, node objects or a numeric count)</td>
+</tr>
+<tr>
+<td>Audit</td>
+<td><code>root</code>, <code>revisions</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Roots use 64 hexadecimal digits. Use the literal <code>genesis</code> only as the first publication's expected parent. An audit limit counts revisions including the tip and genesis. Restore writes a new snapshot file and leaves the journal head unchanged.</p>
+<ul>
+<li>If a query reports <code>Limit</code>, count the starting lookup and all inspected slots. Retry with a larger bounded budget or narrow the pattern.</li>
+<li>On a stale parent, compare the expected tip with a trusted receipt before publishing again. An audit needs the actual expected tip.</li>
+<li>For an existing output path, choose a fresh filename. Keep the original and its receipt until the new snapshot verifies.</li>
+<li>An unsupported pattern must be rewritten within the <a href="query-planning.html">query subset</a>. The CLI accepts a single quoted pattern argument.</li>
+</ul>
+<div class="source"><a href="https://github.com/chrishayuk/knotrail/blob/99a9433474bc716bdb3b95763c3167fd2a92aac4/docs/cli.md">Source on GitHub ↗</a><a href="workbench.html">Workbench →</a></div>
+</article></main><footer><div class="wrap bar"><a class="brand" href="../index.html"><img src="../icon.svg" width="29" height="29" alt="">Knotrail</a><span class="mono voice-evidence exhibition-label">Apache 2.0</span><a href="https://github.com/chrishayuk/knotrail">GitHub ↗</a><a href="https://crates.io/crates/knotrail">crates.io ↗</a></div></footer>
+</body></html>

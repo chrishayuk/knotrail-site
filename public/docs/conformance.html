@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conformance — Knotrail docs</title>
+<meta name="description" content="Knotrail v0.2.1 documentation — Conformance">
+<link rel="canonical" href="https://knotrail.org/docs/conformance.html">
+<link rel="icon" href="../icon.svg">
+<script src="../mode.js"></script>
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../fonts/Fraunces.woff2">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../exhibition.css">
+<link rel="stylesheet" href="../site.css">
+<script defer src="../site.js"></script>
+<link rel="stylesheet" href="../exhibition-media.css">
+<link rel="stylesheet" href="../manual.css">
+<script defer src="../manual.js"></script>
+</head>
+<body class="voice-system">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0a12 12 0 0 0-3.79 23.38c.6.11.82-.26.82-.58v-2.24c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.54 11.54 0 0 1 6 0c2.3-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18a4.64 4.64 0 0 1 1.23 3.22c0 4.61-2.81 5.62-5.49 5.92.43.37.82 1.1.82 2.22v3.31c0 .32.22.7.83.58A12 12 0 0 0 12 0Z"/></symbol>
+<defs>
+<marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="var(--dim)"/></marker>
+<marker id="hot-tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="var(--accent)"/></marker>
+</defs></svg>
+<header><div class="wrap bar">
+<a class="brand" href="../index.html"><img src="../icon.svg" alt="" width="36" height="36">Knotrail</a>
+<nav id="nav"><a href="../index.html#engine">Engine</a><a href="../index.html#workbench">Workbench</a><a href="../index.html#tour">Grid tour</a><a href="../docs/index.html">Docs</a><a href="../docs/roadmap.html">Roadmap</a></nav>
+<a class="git" href="https://github.com/chrishayuk/knotrail"><svg><use href="#github"/></svg> GitHub</a>
+<button id="mode" aria-label="Switch to light mode">
+<svg viewBox="0 0 17 17" fill="none" stroke="currentColor" aria-hidden="true">
+<path d="M8.5 3.2a3.9 3.9 0 0 1 2.2 7.1c-.5.4-.7.9-.7 1.4h-3c0-.5-.2-1-.7-1.4A3.9 3.9 0 0 1 8.5 3.2z" stroke-linejoin="round"/>
+<path d="M7.2 13.4h2.6M7.7 14.9h1.6" stroke-linecap="round"/>
+<path class="rays" d="M8.5.9v1M3.4 3.1l.8.7M13.6 3.1l-.8.7M1.6 8h1M13.9 8h1.5" stroke-linecap="round"/>
+</svg></button>
+<button class="menu" aria-controls="nav" aria-expanded="false">Menu</button>
+</div></header>
+<main class="wrap manual hause-grid hause-bleed">
+<aside><div class="book"><div class="mono">Knotrail / v0.2.1</div>
+<nav aria-label="Documentation"><span class="exhibition-label voice-evidence">Explore</span><a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="cli.html">CLI &amp; revisions</a>
+<a href="workbench.html">Workbench</a>
+<span class="exhibition-label voice-evidence">Understand</span><a href="architecture.html">Graph model</a>
+<a href="query-planning.html">Cypher queries</a>
+<span class="exhibition-label voice-evidence">Persist & run</span><a href="storage-format.html">File formats</a>
+<a href="transactions-and-revisions.html">Journal &amp; recovery</a>
+<a href="ordered2.html">Experimental storage</a>
+<a href="compute.html">Incremental execution</a>
+<span class="exhibition-label voice-evidence">Qualify</span><a href="performance.html">Benchmarks</a>
+<a href="conformance.html" aria-current="page">Conformance</a>
+<a href="roadmap.html">Roadmap</a>
+<span class="exhibition-label voice-evidence">Practise</span><a href="operations.html">Fundamental operations</a>
+<a href="cookbook.html">Cookbook</a>
+<a href="https://docs.rs/knotrail/0.2.0/knotrail/">Rust API ↗</a></nav></div></aside>
+<article><h1 class="voice-editorial" id="compatibility-and-conformance">Compatibility and conformance</h1><figure class="hause-visual-plate">
+    <div class="hause-visual-plate-media"><svg class="schematic" viewBox="0 0 620 162" role="img" aria-label="Write grid → Check root → Read 4, 4, 5">
+    <text x="107" y="46" class="micro" text-anchor="middle">01</text><rect x="26.0" y="75" width="162" height="46" rx="5" class="node "/><text x="107" y="104" class="" text-anchor="middle">Write grid</text><text x="310" y="46" class="micro" text-anchor="middle">02</text><rect x="229.0" y="75" width="162" height="46" rx="5" class="node "/><text x="310" y="104" class="" text-anchor="middle">Check root</text><path d="M188 98h34" class="wire live" marker-end="url(#hot-tip)"/><text x="513" y="46" class="micro" text-anchor="middle">03</text><rect x="432.0" y="75" width="162" height="46" rx="5" class="node lit"/><text x="513" y="104" class="" text-anchor="middle">Read 4, 4, 5</text><path d="M391 98h34" class="wire live" marker-end="url(#hot-tip)"/></svg></div>
+    <figcaption><span class="voice-evidence">FIG. 12 &nbsp; / &nbsp; KNOTRAIL 0.2</span>
+    <p class="voice-editorial">What survives a round trip?</p><p class="voice-system">Compare the expected root, then check that two separate connections to Switch 4 survive in their original order.</p></figcaption></figure>
+<p>The package version identifies the Rust API. The byte profile uses the pair <code>QLMCSR01</code> and <code>ordered1</code> inherited from the original graph experiments. Keep both identifiers for compatible storage. An incompatible representation needs explicit negotiation. Reject unknown mandatory semantics before execution. Never infer application support from a successful structural check.</p>
+<p>The deterministic grid snapshot contains 12 nodes and 16 uses. Its byte length is 1,916. The expected SHA-256 is <code>7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77</code>. Generate it with the <a href="cli.html">CLI</a>. A compatible reader must retain both slots from node 1 to node 4 and the third slot to node 5.</p>
+<div class="scroll-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Obligation</th>
+<th>Executable control</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exact order, duplicates, early error, arithmetic order</td>
+<td><a href="https://github.com/chrishayuk/knotrail/blob/99a9433474bc716bdb3b95763c3167fd2a92aac4/tests/order.rs">Exhaustive small wirings</a></td>
+</tr>
+<tr>
+<td>Pinned bytes, truncated files, resealed invalid indexes, signed zero</td>
+<td><a href="https://github.com/chrishayuk/knotrail/blob/99a9433474bc716bdb3b95763c3167fd2a92aac4/tests/storage.rs">Storage controls</a></td>
+</tr>
+<tr>
+<td>Acknowledged publication, stale writes, interruption, damaged history</td>
+<td><a href="https://github.com/chrishayuk/knotrail/blob/99a9433474bc716bdb3b95763c3167fd2a92aac4/tests/storage.rs">Journal controls</a></td>
+</tr>
+<tr>
+<td>Bounded paths, parallel slots, reverse traversal, retry</td>
+<td><a href="https://github.com/chrishayuk/knotrail/blob/99a9433474bc716bdb3b95763c3167fd2a92aac4/tests/query.rs">Plan parity</a> and <a href="https://github.com/chrishayuk/knotrail/blob/99a9433474bc716bdb3b95763c3167fd2a92aac4/src/cypher.rs">syntax</a></td>
+</tr>
+<tr>
+<td>Causal edit, immutable history, root verification, browser export</td>
+<td><a href="https://github.com/chrishayuk/knotrail/blob/99a9433474bc716bdb3b95763c3167fd2a92aac4/cli/tests/lifecycle.rs">Fresh CLI processes</a></td>
+</tr>
+<tr>
+<td>Experimental: ordered2 commits, branches, merges, damage</td>
+<td><a href="https://github.com/chrishayuk/knotrail/blob/99a9433474bc716bdb3b95763c3167fd2a92aac4/tests/ordered2.rs">ordered2 controls</a> and the <a href="https://github.com/chrishayuk/knotrail/blob/99a9433474bc716bdb3b95763c3167fd2a92aac4/examples/branches.rs">branching example</a></td>
+</tr>
+<tr>
+<td>Experimental: warm results equal cold ones, choices, restarts, eviction</td>
+<td><a href="https://github.com/chrishayuk/knotrail/blob/99a9433474bc716bdb3b95763c3167fd2a92aac4/tests/compute.rs">Execution controls</a> and the <a href="https://github.com/chrishayuk/knotrail/blob/99a9433474bc716bdb3b95763c3167fd2a92aac4/examples/incremental.rs">grid example</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Run <code>scripts/check.sh</code> for the feature matrix, doctests, standalone examples, API docs, formatting, lint and embedded script checks and <a href="https://github.com/chrishayuk/knotrail/blob/99a9433474bc716bdb3b95763c3167fd2a92aac4/scripts/check-docs.py">offline documentation examples</a>. The <a href="storage-format.html">format</a> permits exact integer payloads and finite binary64 weights. Signed zeros must survive even though conventional floating equality treats them as equal. A structurally valid graph may still refer to an absent external resource or invalid domain operation. Validate those obligations independently.</p>
+<p>The consumer must qualify migration relative to its supported future operations. Compare all declared results, ordered witnesses, pending dependencies, refusal and retry effects under the same limits. Test a targeted edit with unaffected siblings and a historical restore. An identical current result cannot establish that the next allowed edit is safe.</p>
+<div class="source"><a href="https://github.com/chrishayuk/knotrail/blob/99a9433474bc716bdb3b95763c3167fd2a92aac4/docs/conformance.md">Source on GitHub ↗</a><a href="roadmap.html">Roadmap →</a></div>
+</article></main><footer><div class="wrap bar"><a class="brand" href="../index.html"><img src="../icon.svg" width="29" height="29" alt="">Knotrail</a><span class="mono voice-evidence exhibition-label">Apache 2.0</span><a href="https://github.com/chrishayuk/knotrail">GitHub ↗</a><a href="https://crates.io/crates/knotrail">crates.io ↗</a></div></footer>
+</body></html>

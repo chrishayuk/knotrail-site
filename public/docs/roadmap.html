@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmap — Knotrail docs</title>
+<meta name="description" content="Knotrail v0.2.1 documentation — Roadmap">
+<link rel="canonical" href="https://knotrail.org/docs/roadmap.html">
+<link rel="icon" href="../icon.svg">
+<script src="../mode.js"></script>
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../fonts/Fraunces.woff2">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../exhibition.css">
+<link rel="stylesheet" href="../site.css">
+<script defer src="../site.js"></script>
+<link rel="stylesheet" href="../exhibition-media.css">
+<link rel="stylesheet" href="../manual.css">
+<script defer src="../manual.js"></script>
+</head>
+<body class="voice-system">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0a12 12 0 0 0-3.79 23.38c.6.11.82-.26.82-.58v-2.24c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.54 11.54 0 0 1 6 0c2.3-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18a4.64 4.64 0 0 1 1.23 3.22c0 4.61-2.81 5.62-5.49 5.92.43.37.82 1.1.82 2.22v3.31c0 .32.22.7.83.58A12 12 0 0 0 12 0Z"/></symbol>
+<defs>
+<marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="var(--dim)"/></marker>
+<marker id="hot-tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="var(--accent)"/></marker>
+</defs></svg>
+<header><div class="wrap bar">
+<a class="brand" href="../index.html"><img src="../icon.svg" alt="" width="36" height="36">Knotrail</a>
+<nav id="nav"><a href="../index.html#engine">Engine</a><a href="../index.html#workbench">Workbench</a><a href="../index.html#tour">Grid tour</a><a href="../docs/index.html">Docs</a><a href="../docs/roadmap.html">Roadmap</a></nav>
+<a class="git" href="https://github.com/chrishayuk/knotrail"><svg><use href="#github"/></svg> GitHub</a>
+<button id="mode" aria-label="Switch to light mode">
+<svg viewBox="0 0 17 17" fill="none" stroke="currentColor" aria-hidden="true">
+<path d="M8.5 3.2a3.9 3.9 0 0 1 2.2 7.1c-.5.4-.7.9-.7 1.4h-3c0-.5-.2-1-.7-1.4A3.9 3.9 0 0 1 8.5 3.2z" stroke-linejoin="round"/>
+<path d="M7.2 13.4h2.6M7.7 14.9h1.6" stroke-linecap="round"/>
+<path class="rays" d="M8.5.9v1M3.4 3.1l.8.7M13.6 3.1l-.8.7M1.6 8h1M13.9 8h1.5" stroke-linecap="round"/>
+</svg></button>
+<button class="menu" aria-controls="nav" aria-expanded="false">Menu</button>
+</div></header>
+<main class="wrap manual hause-grid hause-bleed">
+<aside><div class="book"><div class="mono">Knotrail / v0.2.1</div>
+<nav aria-label="Documentation"><span class="exhibition-label voice-evidence">Explore</span><a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="cli.html">CLI &amp; revisions</a>
+<a href="workbench.html">Workbench</a>
+<span class="exhibition-label voice-evidence">Understand</span><a href="architecture.html">Graph model</a>
+<a href="query-planning.html">Cypher queries</a>
+<span class="exhibition-label voice-evidence">Persist & run</span><a href="storage-format.html">File formats</a>
+<a href="transactions-and-revisions.html">Journal &amp; recovery</a>
+<a href="ordered2.html">Experimental storage</a>
+<a href="compute.html">Incremental execution</a>
+<span class="exhibition-label voice-evidence">Qualify</span><a href="performance.html">Benchmarks</a>
+<a href="conformance.html">Conformance</a>
+<a href="roadmap.html" aria-current="page">Roadmap</a>
+<span class="exhibition-label voice-evidence">Practise</span><a href="operations.html">Fundamental operations</a>
+<a href="cookbook.html">Cookbook</a>
+<a href="https://docs.rs/knotrail/0.2.0/knotrail/">Rust API ↗</a></nav></div></aside>
+<article><h1 class="voice-editorial" id="knotrail-roadmap">Knotrail roadmap</h1><figure class="hause-visual-plate">
+    <div class="hause-visual-plate-media"><svg class="schematic" viewBox="0 0 620 162" role="img" aria-label="0.3 · Evolve → 0.4 · Execute → 0.5 · Replace">
+    <text x="107" y="46" class="micro" text-anchor="middle">01</text><rect x="26.0" y="75" width="162" height="46" rx="5" class="node "/><text x="107" y="104" class="" text-anchor="middle">0.3 · Evolve</text><text x="310" y="46" class="micro" text-anchor="middle">02</text><rect x="229.0" y="75" width="162" height="46" rx="5" class="node lit"/><text x="310" y="104" class="" text-anchor="middle">0.4 · Execute</text><path d="M188 98h34" class="wire live" marker-end="url(#hot-tip)"/><text x="513" y="46" class="micro" text-anchor="middle">03</text><rect x="432.0" y="75" width="162" height="46" rx="5" class="node "/><text x="513" y="104" class="" text-anchor="middle">0.5 · Replace</text><path d="M391 98h34" class="wire " marker-end="url(#tip)"/></svg></div>
+    <figcaption><span class="voice-evidence">FIG. 13 &nbsp; / &nbsp; KNOTRAIL 0.2</span>
+    <p class="voice-editorial">From storage to substitution</p><p class="voice-system">These milestones describe acceptance goals. Experimental implementations can appear before a release qualifies.</p></figcaption></figure>
+<p><strong>A persistent, versioned computational graph engine.</strong> It is embedded, works offline and knows nothing about any particular model. These are engineering priorities without promised dates.</p>
+<h2 id="who-owns-what">Who owns what</h2>
+<p>Knotrail runs the graph. Consumers say what it means.</p>
+<div class="scroll-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Knotrail</th>
+<th>Consumers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Graph representation</td>
+<td>Domain semantics</td>
+</tr>
+<tr>
+<td>Persistent storage</td>
+<td>Model architecture</td>
+</tr>
+<tr>
+<td>Execution scheduling</td>
+<td>Operation implementations</td>
+</tr>
+<tr>
+<td>Dependency tracking</td>
+<td>Mathematical operators</td>
+</tr>
+<tr>
+<td>Cache management</td>
+<td>Cache validity requirements</td>
+</tr>
+<tr>
+<td>Invalidation propagation</td>
+<td>Domain-specific dependencies</td>
+</tr>
+<tr>
+<td>Revision management</td>
+<td>Learning and acquisition</td>
+</tr>
+<tr>
+<td>Execution tracing</td>
+<td>Interpretation of results</td>
+</tr>
+</tbody>
+</table></div>
+<p>An operation is supplied by the consumer and called by Knotrail. The library never contains a tensor kernel, a model format or a learning rule. QLM, Glimmer and unrelated applications use the same infrastructure.</p>
+<p><strong>Equal current outputs never imply equivalent future computation.</strong> Every release must hold to this. Knotrail reuses a result only when the consumer's validity requirements are met.</p>
+<h2 id="releases">Releases</h2>
+<div class="scroll-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Release</th>
+<th>Focus</th>
+<th>Done when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>v0.1</strong></td>
+<td>Embedded foundation</td>
+<td>Released as a source preview</td>
+</tr>
+<tr>
+<td><strong>v0.2</strong></td>
+<td>Faster hashing, native Workbench, experimental ordered2 storage and computation</td>
+<td>Both crates are on crates.io</td>
+</tr>
+<tr>
+<td><strong>v0.3</strong></td>
+<td>Storage qualification and graph evolution</td>
+<td>ordered2 passes its <a href="ordered2.html#before-this-can-replace-ordered1">qualification list</a>. ordered1 files still open</td>
+</tr>
+<tr>
+<td><strong>v0.4</strong></td>
+<td>Production-quality incremental runtime</td>
+<td>The <a href="#v04-acceptance-test">acceptance test</a> passes under independent review, for more than one consumer on the same engine</td>
+</tr>
+<tr>
+<td><strong>v0.5</strong></td>
+<td>Computational substitution</td>
+<td>A replaced region is accepted only with evidence that covers later edits and observations</td>
+</tr>
+<tr>
+<td><strong>v0.6</strong></td>
+<td>Wider queries and graph algorithms</td>
+<td>A consumer uses each one that is added</td>
+</tr>
+<tr>
+<td><strong>v0.7</strong></td>
+<td>Language bindings</td>
+<td>A consumer outside Rust runs the conformance fixture</td>
+</tr>
+</tbody>
+</table></div>
+<p>QLM integration proceeds alongside these releases.</p>
+<h3 id="where-it-stands">Where it stands</h3>
+<div class="scroll-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Release</th>
+<th>Available as an experimental feature</th>
+<th>Still open</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>v0.3</strong></td>
+<td>Everything listed below, with compaction run on request. The acceptance test passes at a million nodes</td>
+<td>Power-loss tests, an independent reader and slower reads on some real graphs</td>
+</tr>
+<tr>
+<td><strong>v0.4</strong></td>
+<td>Every capability listed below. The acceptance sequence passes on a trained QLM model</td>
+<td>Independent review, a stable API, graph changes made by running operations, qualified caches, resource accounting and a second consumer</td>
+</tr>
+<tr>
+<td><strong>v0.5</strong></td>
+<td>Nothing in this release</td>
+<td>Design and qualification</td>
+</tr>
+</tbody>
+</table></div>
+<p>Experimental means opt-in, with an API and bytes that will change. A release is done only when its own condition is met.</p>
+<h3 id="v03-graph-evolution">v0.3 — Graph evolution</h3>
+<p>Typed node and edge properties, stable edge identities, incremental transactions, branching and merging, structural diffs, reads of any past revision, background compaction, historical provenance, and backup and recovery.</p>
+<p><strong>Acceptance test.</strong> Create a million-node graph and branch it. Change each branch independently, compare them and merge the compatible changes. Reproduce every historical state exactly. Overlapping changes must be refused, and compaction must change no identity.</p>
+<h3 id="v04-incremental-runtime">v0.4 — Incremental runtime</h3>
+<div class="scroll-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Capability</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Executable operations</td>
+<td>Run computation supplied by the consumer</td>
+</tr>
+<tr>
+<td>Dependency tracking</td>
+<td>Know what depends on what</td>
+</tr>
+<tr>
+<td>Invalidation</td>
+<td>Identify affected results</td>
+</tr>
+<tr>
+<td>Incremental execution</td>
+<td>Recompute only affected operations</td>
+</tr>
+<tr>
+<td>Memoisation</td>
+<td>Reuse valid results</td>
+</tr>
+<tr>
+<td>Lazy evaluation</td>
+<td>Compute on demand</td>
+</tr>
+<tr>
+<td>Scheduling</td>
+<td>Run independent work concurrently</td>
+</tr>
+<tr>
+<td>Deterministic replay</td>
+<td>Reproduce previous calculations</td>
+</tr>
+<tr>
+<td>Execution tracing</td>
+<td>Explain how results were produced</td>
+</tr>
+<tr>
+<td>Intervention</td>
+<td>Modify intermediate computation</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <a href="#v04-acceptance-test">acceptance test</a> uses a real QLM graph. QLM and Glimmer supply the operations.</p>
+<h2 id="throughout">Throughout</h2>
+<p>Two obligations apply throughout. Backup and restore from a pinned head must detect an incomplete chain after interruption or damage. An independent reader must reproduce the fixtures before any layout is called stable.</p>
+<h2 id="v04-acceptance-test">v0.4 acceptance test</h2>
+<p>Use a real QLM graph and QLM's own operations.</p>
+<ol>
+<li><strong>Run</strong> the graph and retain its results, dependencies and trace.</li>
+<li><strong>Intervene.</strong> Change one weight in a new revision.</li>
+<li><strong>Recompute</strong> only what depends on the change. The trace must name each operation that ran, each that was reused and why reuse was valid.</li>
+<li><strong>Compare</strong> with a cold reconstruction from storage in a fresh process. Every declared result must match bit for bit.</li>
+<li><strong>Continue.</strong> Apply further edits and new observations to both. They must still match bit for bit after every step, including results, pending work and refusals.</li>
+<li><strong>Return</strong> to the original revision and reproduce its original results.</li>
+</ol>
+<p>Step 5 decides the test. A warm engine can match once while holding stale state that only shows on the next input. The sequence must therefore include:</p>
+<ul>
+<li>an edit that leaves the current output unchanged and alters a later one</li>
+<li>an edit to one of two identical connections</li>
+<li>an observation that makes a previously ineligible use eligible</li>
+<li>a failed or cancelled run, followed by a successful one</li>
+</ul>
+<p>Also report operations, bytes read and time against the cold run. Reuse that costs more than recomputing is a valid finding and must be shown.</p>
+<h2 id="deferred">Deferred</h2>
+<p>Distributed execution, replication and vector indexing are not planned for these releases. More import formats wait for a consumer that needs them. Any future server would be an optional consumer of the same embedded API.</p>
+<div class="source"><a href="https://github.com/chrishayuk/knotrail/blob/99a9433474bc716bdb3b95763c3167fd2a92aac4/roadmap.md">Source on GitHub ↗</a><a href="operations.html">Fundamental operations →</a></div>
+</article></main><footer><div class="wrap bar"><a class="brand" href="../index.html"><img src="../icon.svg" width="29" height="29" alt="">Knotrail</a><span class="mono voice-evidence exhibition-label">Apache 2.0</span><a href="https://github.com/chrishayuk/knotrail">GitHub ↗</a><a href="https://crates.io/crates/knotrail">crates.io ↗</a></div></footer>
+</body></html>
