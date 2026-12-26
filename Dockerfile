@@ -15,7 +15,7 @@ COPY . .
 ARG GIT_COMMIT=""
 ARG BUILD_DATE=""
 ENV NEXT_TELEMETRY_DISABLED=1 NEXT_PUBLIC_COMMIT=$GIT_COMMIT NEXT_PUBLIC_BUILT=$BUILD_DATE
-RUN npm run build
+RUN npm run check:release && npm run build
 
 FROM node:22-alpine AS run
 WORKDIR /app

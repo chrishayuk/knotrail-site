@@ -20,7 +20,7 @@ export default function Page() {
 					</section>
 				))}
 				<section className="hause-grid gap-y-4 py-8 border-t" style={{ borderColor: "var(--color-mist)" }}>
-					<div className="col-span-12 lg:col-span-5"><h2 className="voice-editorial text-3xl">live</h2><p className="voice-system text-lg opacity-85 mt-2">An experiment, new in 0.3. Run a graph that waits for what is missing.</p></div>
+					<div className="col-span-12 lg:col-span-5"><h2 className="voice-editorial text-3xl">live</h2><p className="voice-system text-lg opacity-85 mt-2">An experiment. Run a graph that waits for what is missing, and limit how much work it may do.</p></div>
 					<div className="col-span-12 lg:col-span-7 min-w-0"><pre className="voice-evidence text-sm border p-4 whitespace-pre-wrap break-words" style={{ borderColor: "var(--color-mist)", background: "var(--color-ink)", color: "var(--color-white)" }}>knotrail live demo shop</pre><p className="voice-system text-base opacity-75 mt-3"><Link href="/live" className="underline underline-offset-4">See what it does</Link>. It has a few commands of its own.</p></div>
 				</section>
 			</div>

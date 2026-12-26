@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { VERSION } from "@/data/version";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@chrishayuk/hause/components/JsonLd";
@@ -45,7 +46,7 @@ export default async function Page({ params }: Props) {
 				</div>
 			</section>
 			<section className="hause-grid pb-20">
-				{availability(o) !== "Research, not released" && <p className="col-span-12 md:col-span-8 voice-system text-base opacity-75 leading-relaxed">To follow along, get <a href={`${REPO}/tree/v0.3.1`} className="underline underline-offset-4">Knotrail v0.3.1 from GitHub</a>. The guide calls this the tutorial checkout.</p>}
+				{availability(o) !== "Research, not released" && <p className="col-span-12 md:col-span-8 voice-system text-base opacity-75 leading-relaxed">To follow along, get <a href={`${REPO}/tree/v${VERSION}`} className="underline underline-offset-4">Knotrail v{VERSION} from GitHub</a>. The guide calls this the tutorial checkout.</p>}
 				<article className="guide voice-system col-span-12 lg:col-span-9 min-w-0" dangerouslySetInnerHTML={{ __html: toHtml({ ...o, title: o.name }, o.markdown, operationSource) }} />
 				<div className="col-span-12 border-t mt-14 pt-6 flex flex-wrap justify-between gap-6 voice-system text-base" style={{ borderColor: "var(--color-mist)" }}>
 					<a href={operationSource(o.path)} className="underline underline-offset-4">This guide on GitHub</a>

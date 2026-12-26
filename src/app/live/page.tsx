@@ -1,19 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Connection } from "@chrishayuk/hause/components/forms/Connection";
+import { LimitPicture } from "@/components/LimitPicture";
 import { LivePicture } from "@/components/LivePicture";
 import { Step, Terms } from "@/components/Plain";
 import { Video } from "@/components/Video";
-import { LIVE } from "@/data/runs";
+import { LIMIT, LIVE } from "@/data/runs";
 
-export const metadata: Metadata = { title: "Graphs That Wait and Change Themselves", description: "New in Knotrail 0.3: a step can wait for what is missing, finish on its own when it arrives, and even add a connection to the graph.", alternates: { canonical: "/live" } };
+export const metadata: Metadata = { title: "Graphs That Wait and Change Themselves", description: "A step can wait for what is missing and finish on its own when it arrives. You can also limit how much work a change may do.", alternates: { canonical: "/live" } };
 const LINE = { borderColor: "var(--color-mist)" };
 
 export default function Page() {
 	return (
 		<main>
 			<header className="hause-grid pt-8 sm:pt-14 pb-10">
-				<p className="col-span-12 voice-evidence text-sm" style={{ color: "var(--color-accent)" }}>NEW IN 0.3 · EXPERIMENTAL</p>
+				<p className="col-span-12 voice-evidence text-sm" style={{ color: "var(--color-accent)" }}>EXPERIMENTAL</p>
 				<h1 className="col-span-12 voice-editorial text-5xl sm:text-7xl leading-none">Some answers have to wait.</h1>
 				<p className="col-span-12 md:col-span-8 voice-system text-lg sm:text-xl opacity-85">You can&apos;t pay an order before someone approves it. Knotrail can hold a step until what it needs arrives, then finish it. Press the button to watch one small shop.</p>
 			</header>
@@ -26,6 +27,10 @@ export default function Page() {
 					["It changes", "A step can add a connection to the graph. The change starts from the next round, so the past stays as it was."],
 					["It corrects", "Fix an old value and the later rounds are worked out again, including any connection that should not have been added."],
 				]} /></div>
+			</section>
+			<section className="hause-grid gap-y-10 py-20 border-t" style={LINE}>
+				<div className="col-span-12 lg:col-span-4"><p className="voice-evidence text-sm" style={{ color: "var(--color-accent)" }}>NEW IN 0.4</p><h2 className="voice-editorial text-4xl sm:text-5xl leading-none mt-4">Set a limit.</h2><p className="voice-system text-lg leading-relaxed opacity-85 mt-6">One small change can wake up a lot of work. Say how much you will allow. If it needs more, Knotrail says no and changes nothing.</p></div>
+				<div className="col-span-12 lg:col-start-6 lg:col-span-7 min-w-0"><LimitPicture limit={LIMIT} /></div>
 			</section>
 			<Step n={1} title="Start the shop" why="This makes a folder called shop with the example inside." code="knotrail live demo shop" />
 			<Step n={2} title="Tell it what you know" why="Ada approves, and the price is 2.5." code="knotrail live observe shop ada=1 price=2.5" result="The payment lists grace and edsger under waits_for." />

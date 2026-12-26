@@ -46,3 +46,11 @@ test("the words beside the live session match what it recorded", () => {
 	assert.deepEqual([5, 6, 7].map((i) => at(i, "stock").value), [3, 7, 12]);
 	assert.deepEqual([5, 6, 7].map((i) => at(i, "stock").reads.length), [1, 2, 1]);
 });
+
+test("the limit picture shows one change that was refused and then allowed", () => {
+	const { refused, allowed } = runs.limit;
+	assert.ok(refused.most < allowed.needs && allowed.needs <= allowed.most);
+	assert.equal(refused.payment, null);
+	assert.equal(allowed.payment, 30);
+	assert.match(refused.says, /Budget/);
+});

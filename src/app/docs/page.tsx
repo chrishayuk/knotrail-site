@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { VERSION } from "@/data/version";
 import Link from "next/link";
 import { Connection } from "@chrishayuk/hause/components/forms/Connection";
 import { Hero } from "@chrishayuk/hause/components/forms/Hero";
@@ -21,7 +22,7 @@ export default function Page() {
 					<p className="voice-evidence text-xs opacity-60 mt-12">Read from <a className="underline underline-offset-4" href={`${REPO}/commit/${PIN}`}>commit {PIN.slice(0, 12)}</a>.</p>
 				</div>
 			</section>
-			<Connection text="Looking for a type or a function?" links={[{ href: "/how-it-works", label: "HOW IT WORKS" }, { href: "/ask", label: "QUESTIONS" }, { href: "https://docs.rs/knotrail/0.3.1/knotrail/", label: "THE RUST API ON DOCS.RS" }]} />
+			<Connection text="Looking for a type or a function?" links={[{ href: "/how-it-works", label: "HOW IT WORKS" }, { href: "/ask", label: "QUESTIONS" }, { href: `https://docs.rs/knotrail/${VERSION}/knotrail/`, label: "THE RUST API ON DOCS.RS" }]} />
 		</main>
 	);
 }

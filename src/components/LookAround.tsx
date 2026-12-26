@@ -8,7 +8,7 @@ const PLACES: { href: string; title: string; text: string; art: keyof typeof PLA
 	{ href: "/explorer", title: "Try it", text: "One button. Nothing to install.", art: "commands" },
 	{ href: "/tutorials", title: "Tutorials", text: "Four short videos.", art: "watch" },
 	{ href: "/workbench", title: "Mac app", text: "The same graph, with a mouse.", art: "mac" },
-	{ href: "/live", title: "Graphs that wait", text: "New in 0.3. An experiment.", art: "wait" },
+	{ href: "/live", title: "Graphs that wait", text: "They finish on their own. An experiment.", art: "wait" },
 	{ href: "/commands", title: "Commands", text: "All nine, in plain words.", art: "list" },
 	{ href: "/file-format", title: "File format", text: "What is inside a Knotrail file.", art: "file" },
 	{ href: "/vindex3", title: "From VINDEX3", text: "Map an AI model. An experiment.", art: "model" },

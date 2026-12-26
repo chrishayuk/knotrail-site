@@ -1,6 +1,6 @@
 {
-	"commit": "2a9d7c1f38e5241c380975fb371ef3c6321154b9",
-	"version": "knotrail 0.3.1",
+	"commit": "a4bb1dd247620141eb3962d4a58d992f9fdfb0d0",
+	"version": "knotrail 0.4.0-dev",
 	"recorded": "2026-12-26",
 	"base": "7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77",
 	"child": "96d91f2c397c56d1b40909d0fb4a28172ae4304de14ae735dd75e1a9fd2e92c6",
@@ -243,6 +243,18 @@
 				}
 			],
 			"root": "2df2f9192fdb491ba47812351630825cbb6fdac62bc78662cc7cd36e9d8c6c38",
+			"spent": {
+				"logical": {
+					"edits": 0,
+					"operations": 11,
+					"reads": 15
+				},
+				"physical": {
+					"edits": 0,
+					"operations": 5,
+					"reads": 53
+				}
+			},
 			"tick": 0,
 			"ticks": 1
 		},
@@ -392,6 +404,18 @@
 				}
 			],
 			"root": "2df2f9192fdb491ba47812351630825cbb6fdac62bc78662cc7cd36e9d8c6c38",
+			"spent": {
+				"logical": {
+					"edits": 0,
+					"operations": 11,
+					"reads": 15
+				},
+				"physical": {
+					"edits": 0,
+					"operations": 6,
+					"reads": 53
+				}
+			},
 			"tick": 1,
 			"ticks": 2
 		},
@@ -505,6 +529,18 @@
 				}
 			],
 			"root": "2df2f9192fdb491ba47812351630825cbb6fdac62bc78662cc7cd36e9d8c6c38",
+			"spent": {
+				"logical": {
+					"edits": 0,
+					"operations": 11,
+					"reads": 15
+				},
+				"physical": {
+					"edits": 0,
+					"operations": 4,
+					"reads": 53
+				}
+			},
 			"tick": 2,
 			"ticks": 3
 		},
@@ -629,6 +665,18 @@
 			],
 			"ran": [],
 			"root": "2df2f9192fdb491ba47812351630825cbb6fdac62bc78662cc7cd36e9d8c6c38",
+			"spent": {
+				"logical": {
+					"edits": 0,
+					"operations": 3,
+					"reads": 6
+				},
+				"physical": {
+					"edits": 0,
+					"operations": 0,
+					"reads": 20
+				}
+			},
 			"tick": 2,
 			"ticks": 3
 		},
@@ -734,6 +782,18 @@
 				}
 			],
 			"root": "2df2f9192fdb491ba47812351630825cbb6fdac62bc78662cc7cd36e9d8c6c38",
+			"spent": {
+				"logical": {
+					"edits": 0,
+					"operations": 11,
+					"reads": 15
+				},
+				"physical": {
+					"edits": 0,
+					"operations": 2,
+					"reads": 53
+				}
+			},
 			"tick": 3,
 			"ticks": 4
 		},
@@ -847,6 +907,18 @@
 				}
 			],
 			"root": "2df2f9192fdb491ba47812351630825cbb6fdac62bc78662cc7cd36e9d8c6c38",
+			"spent": {
+				"logical": {
+					"edits": 1,
+					"operations": 11,
+					"reads": 15
+				},
+				"physical": {
+					"edits": 1,
+					"operations": 4,
+					"reads": 53
+				}
+			},
 			"tick": 4,
 			"ticks": 5
 		},
@@ -957,6 +1029,18 @@
 				}
 			],
 			"root": "991c4f88789d5fe7d4ac05acfe9bea5144d7996f8446e8c7528f2f0e667e7c28",
+			"spent": {
+				"logical": {
+					"edits": 0,
+					"operations": 11,
+					"reads": 16
+				},
+				"physical": {
+					"edits": 0,
+					"operations": 3,
+					"reads": 58
+				}
+			},
 			"tick": 5,
 			"ticks": 6
 		},
@@ -1066,10 +1150,36 @@
 				}
 			],
 			"root": "2df2f9192fdb491ba47812351630825cbb6fdac62bc78662cc7cd36e9d8c6c38",
+			"spent": {
+				"logical": {
+					"edits": 0,
+					"operations": 6,
+					"reads": 7
+				},
+				"physical": {
+					"edits": 0,
+					"operations": 3,
+					"reads": 28
+				}
+			},
 			"tick": 5,
 			"ticks": 6
 		}
 	],
+	"limit": {
+		"change": "knotrail live observe order price=2.5",
+		"refused": {
+			"most": 5,
+			"says": "knotrail: Budget(Logical, Operations)",
+			"payment": null
+		},
+		"allowed": {
+			"most": 20,
+			"needs": 11,
+			"ran": 5,
+			"payment": 30
+		}
+	},
 	"cli": [
 		{
 			"args": [

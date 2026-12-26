@@ -13,6 +13,7 @@
     "check:docs": "tsx scripts/ingest-docs.ts --check",
     "sync:operations": "tsx scripts/ingest-operations.ts",
     "check:operations": "tsx scripts/ingest-operations.ts --check",
+    "check:release": "tsx scripts/check-release.ts",
     "record": "node scripts/record-runs.mjs"
   },
   "dependencies": {

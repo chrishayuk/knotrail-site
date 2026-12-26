@@ -24,6 +24,9 @@ export function refusal(...args: string[]): string {
 	return hit.out;
 }
 
+/** One change under two limits, refused and then accepted. */
+export const LIMIT = runs.limit;
+
 /** The recorded live session, one CLI process per step. */
 export type Live = { command: string; operations: { id: string; name: string; reads: string[]; value?: number; waits_for?: { name: string }[] }[]; ran?: { id: string }[] };
 export const LIVE = runs.live as Live[];

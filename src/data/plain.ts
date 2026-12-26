@@ -9,7 +9,7 @@ export const PLAIN: Record<string, { text: string; easier?: [href: string, label
 	"storage-format": { text: "What is in a Knotrail file, byte by byte. For people writing their own reader.", easier: ["/file-format", "The file format in pictures"] },
 	"transactions-and-revisions": { text: "How versions are saved safely, and what is checked when you read one back.", easier: ["/revisions", "How versions are kept"] },
 	"ordered2": { text: "A new file format being tried out. It saves only what changed. Don't rely on it yet.", easier: ["/branches", "Branches and merges"] },
-	"compute": { text: "The experimental part: redo only what a change affects, wait for what is missing, and let the graph change itself.", easier: ["/execution", "How it knows what to redo"] },
+	"compute": { text: "The experimental part: redo only what a change affects, wait for what is missing, limit the work, and let the graph change itself.", easier: ["/execution", "How it knows what to redo"] },
 	"performance": { text: "How long things take, from a thousand parts to a million, and how that was measured.", easier: ["/measurements", "How fast is it?"] },
 	"conformance": { text: "The tests that check Knotrail keeps its promises, and where to find each one." },
 	"roadmap": { text: "What is planned, what works already, and what is still open. There are no dates.", easier: ["/record", "What works today"] },

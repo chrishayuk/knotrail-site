@@ -3,10 +3,10 @@ import type { ProvenanceEvent } from "@chrishayuk/hause/components/forms/Provena
 import { buildIdentifiers } from "./build";
 import { chapter } from "./chapters";
 import { PIN, REPO } from "./docs";
+import { VERSION } from "./version";
 
 /** Publication records. No DOI is listed because none is registered. */
 export const SITE = "https://knotrail.org";
-export const VERSION = "0.3.1";
 const AUTHORS = ["Chris Hay"];
 /** First published at these URLs. A later change sets a revision date instead. */
 const PUBLISHED = "2026-12-25";
