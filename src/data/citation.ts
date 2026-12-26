@@ -30,6 +30,7 @@ export const SOFTWARE: CitationRecord = {
 };
 
 export const HISTORY: ProvenanceEvent[] = [
+	{ date: "2026-12-26", text: "v0.7.6. If a changed step still gives the same answer, Knotrail can stop there and leave everything after it alone. You choose when to use this. Experimental. The supported files and API are unchanged." },
 	{ date: "2026-12-26", text: "v0.7.5. Limits can now cover the start too: setting up a running graph, or picking up a saved one. Experimental. The supported files and API are unchanged." },
 	{ date: "2026-12-26", text: "v0.7.4. A program can stop a run that uses too much memory, with everything undone. Keeping track of many answers that rest on something missing takes far less memory. Experimental. The supported files and API are unchanged." },
 	{ date: "2026-12-26", text: "v0.7.3. See how much a save of a running graph wrote, and set a limit on it. A save that would go over is refused, and the file stays as it was. Experimental. The supported files and API are unchanged." },
