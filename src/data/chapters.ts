@@ -94,13 +94,13 @@ export const CHAPTERS: Chapter[] = [
 		sources: ["docs/compute.md: causes, time and evidence", "examples/incremental.rs: the power grid", "tests/compute.rs: warm results equal cold ones"],
 	},
 	{
-		slug: "/equivalence", plain: "Two sums can give the same answer today and different answers tomorrow. So Knotrail does not swap one for the other just because they match once.", act: "II", name: "Equivalence", hook: "Why the same answer isn't always enough.",
-		kicker: "II · THE CHANGE · RESEARCH · NOT RELEASED", title: "EQUAL IS NOT THE SAME",
+		slug: "/equivalence", plain: "Two sums can give the same answer today and different answers tomorrow. So Knotrail does not trust a swap just because they match once. It keeps the test, and you can take the swap back.", act: "II", name: "Equivalence", hook: "Why the same answer isn't always enough.",
+		kicker: "II · THE CHANGE · EXPERIMENTAL · SUBSTITUTION", title: "EQUAL IS NOT THE SAME",
 		dek: "Two formulas can agree today and part company on the next edit. The rule that runs through Knotrail is that one matching answer proves very little.",
 		metaTitle: "Equal Outputs Are Not Equivalent Computation", description: "Why matching results do not make two computations interchangeable, shown with a one-cell spreadsheet and two candidate formulas.",
 		question: "If two computations give the same answer, can one replace the other?",
 		answer: "Not on that evidence alone. A1 + A1 and A1 agree when A1 is zero, and disagree for every other number. The same is true of larger graphs: runs with equal outputs can differ on the next input, because they hold different state. So Knotrail never treats equal values as permission to reuse a result. The application has to say when values are safe to compare by content.",
-		sources: ["roadmap.md: v0.5, computational substitution", "docs/compute.md: causes", "The formula experiment is unreleased research"],
+		sources: ["docs/substitution.md: replacing part of a graph", "examples/substitute.rs: a swap that is taken back", "docs/compute.md: causes"],
 	},
 	{
 		slug: "/measurements", plain: "How long things take, measured on a real computer. Small graphs are quick. Saving a new version of a very large one takes longer, and the tables show by how much.", act: "III", name: "Measurements", hook: "How fast it is.",

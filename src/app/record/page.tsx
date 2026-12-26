@@ -22,6 +22,7 @@ export default function Page() {
 				{ label: "Graphs that wait and change themselves", status: "ONGOING", detail: "Experimental, new in v0.3.0. Try it with knotrail live, or in the Mac app since v0.4.2. The folder it writes will change." },
 				{ label: "Limits on how much a run may do", status: "ONGOING", detail: "Experimental, new in v0.4.0. A refused call changes no result, and the limit gives the same answer whatever is remembered." },
 				{ label: "Keeping a result when only its reason changed", status: "ONGOING", detail: "Experimental, new in v0.4.0. Your program says which steps need only the value. knotrail live check compares every result with a run from nothing." },
+				{ label: "Swapping part of a graph", status: "ONGOING", detail: "Experimental, new in v0.5.0. Try a replacement, keep the evidence, test it again and take it back. It covers only what was tested. No program or smaller model has replaced a neural part yet." },
 				{ label: "Pieces for programs that keep their own graph", status: "ONGOING", detail: "Experimental, more in v0.4.1 and v0.4.2. Take back a set of edits, put linked things in order, keep part of a graph, and find what rests on something missing. The guide says what each one replaces." },
 				{ label: "ordered2 walks within 25% of ordered1", status: "REFUTED", detail: "Met on a synthetic graph and missed on git's own history, where walks were 1.8 times slower." },
 			]} />
@@ -30,9 +31,12 @@ export default function Page() {
 				{ id: "v0.2", question: "Faster hashing, Workbench, experimental storage and computation", status: "PASSED", gate: "Both crates are on crates.io." },
 				{ id: "v0.3", question: "Storage that qualifies, and graphs that evolve", status: "BUILDING", gate: "ordered2 passes its qualification list. ordered1 files still open.", detail: "v0.3.0 is out, but the storage goal is not met yet. Open: power-loss tests, an independent reader and slower reads on some real graphs." },
 				{ id: "v0.4", question: "An incremental runtime fit for production", status: "BUILDING", gate: "The acceptance test passes under independent review, for more than one consumer on the same engine.", detail: "Waiting and self-changing graphs arrived in v0.3.0, and limits on work in v0.4.0 as a prototype. v0.4.0 does not finish this goal. Open: independent review, a stable API, learning on a trained model, stopping early when only a reason changes, qualified caches and a second consumer." },
-				{ id: "v0.5", question: "Replacing part of a computation", status: "OPEN", gate: "A replaced region is accepted only with evidence that covers later edits and observations." },
+				{ id: "v0.5", question: "Replacing part of a computation", status: "BUILDING", gate: "A replaced region is accepted only with evidence that covers later edits and observations.", detail: "v0.5.0 is out with a first experimental version. Open: a program or smaller model in place of a neural part, tests that continue a live run, finding parts by what they do, and views in the CLI and the Mac app." },
 				{ id: "v0.6", question: "Wider queries and graph algorithms", status: "OPEN", gate: "A consumer uses each one that is added." },
 				{ id: "v0.7", question: "Language bindings", status: "OPEN", gate: "A consumer outside Rust runs the conformance fixture." },
+				{ id: "v0.8", question: "Performance and hardware acceleration", status: "OPEN", gate: "Complete costs and numerical contracts are reported at 1, 10 and 100 million nodes." },
+				{ id: "v0.9", question: "Hardening and compatibility", status: "OPEN", gate: "Upgrades, injected faults and independent readers have been exercised." },
+				{ id: "v1.0", question: "A stable engine and storage specification", status: "OPEN", gate: "Compatibility commitments are published, backed by conformance fixtures." },
 			]} caption="Priorities, not promised dates. A release is done only when its own gate is met." />
 			<Clause quotes={[["ordered2", "Before this can replace ordered1"], ["ordered2", "Open questions"], ["compute", "Not done yet"]]} />
 			<Question status="ONGOING" text="Does it hold when the power goes?" detail="Twenty-five killed processes recovered a complete history. Nobody has yet cut the power to a real device in the middle of a write. Until someone does, this stays open for both storages." />

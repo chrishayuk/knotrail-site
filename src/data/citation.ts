@@ -30,6 +30,7 @@ export const SOFTWARE: CitationRecord = {
 };
 
 export const HISTORY: ProvenanceEvent[] = [
+	{ date: "2026-12-26", text: "v0.5.0. Swap part of a graph for something simpler, keep the evidence and take it back later without losing newer work. All experimental. The supported files and API are unchanged." },
 	{ date: "2026-12-26", text: "v0.4.2. The Mac app can run live graphs, and saving a long run no longer slows down as it grows. Saved runs move to a new layout that earlier versions cannot open. All experimental. The supported files and API are unchanged." },
 	{ date: "2026-12-26", text: "v0.4.1. Four more pieces for programs that keep their own graph, and a guide to using them. All experimental. Nothing that was there before changes." },
 	{ date: "2026-12-26", text: "v0.4.0. Limits on how much work a change may do, results kept when only the reason behind them changed, and faster ways to look up connections. All experimental. The supported files and API are unchanged." },

@@ -6,7 +6,7 @@ const PLACES: { href: string; title: string; text: string; art: keyof typeof PLA
 	{ href: "/how-it-works", title: "How it works", text: "One idea at a time.", art: "how" },
 	{ href: "/what-it-can-do", title: "What it can do", text: "Every operation, with a picture.", art: "can" },
 	{ href: "/explorer", title: "Try it", text: "One button. Nothing to install.", art: "commands" },
-	{ href: "/demos", title: "Demos", text: "Seven things to press.", art: "wait" },
+	{ href: "/demos", title: "Demos", text: "Eight things to press.", art: "wait" },
 	{ href: "/tutorials", title: "Tutorials", text: "Six short videos.", art: "watch" },
 	{ href: "/workbench", title: "Mac app", text: "The same graph, with a mouse.", art: "mac" },
 	{ href: "/commands", title: "Commands", text: "All nine, in plain words.", art: "list" },

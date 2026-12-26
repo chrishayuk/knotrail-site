@@ -73,3 +73,9 @@ test("a new reason runs the audit and leaves the bill alone", () => {
 	assert.notEqual(value(0, "audit"), value(1, "audit"));
 	assert.equal(value(0, "audit"), value(2, "audit"));
 });
+
+test("the swap that is taken back is the one in Knotrail's example", () => {
+	assert.ok(runs.swap.includes("one cell: {4} for {3, 4}, accepted"));
+	assert.match(runs.swap, /one cell, tried again: .* rejected/);
+	assert.ok(runs.swap.includes("cell 4 is Sum again, cell 6 stays Twice"));
+});

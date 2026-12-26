@@ -8,9 +8,10 @@ import { LivePicture } from "@/components/LivePicture";
 import { BackPicture, ChangePicture, FollowPicture } from "@/components/Pictures";
 import { ReasonPicture } from "@/components/ReasonPicture";
 import { RoundPicture } from "@/components/RoundPicture";
+import { SwapPicture } from "@/components/SwapPicture";
 import { LIMIT, LIVE, REASON, STEPS } from "@/data/runs";
 
-export const metadata: Metadata = { title: "Knotrail Demos", description: "Seven small demos to press: change a power grid, follow a connection, go back, run a shop that waits, set a limit, swap a sum and plan a delivery round.", alternates: { canonical: "/demos" } };
+export const metadata: Metadata = { title: "Knotrail Demos", description: "Eight small demos to press: change a power grid, follow a connection, go back, run a shop that waits, set a limit, swap a sum, plan a delivery round and replace a part.", alternates: { canonical: "/demos" } };
 const LINE = { borderColor: "var(--color-mist)" };
 const LINK = "voice-system text-base inline-block border-b pb-1 mt-6";
 
@@ -31,7 +32,7 @@ function Demo({ id, n, title, text, more, children }: { id: string; n: number; t
 export default function Page() {
 	return (
 		<main>
-			<Hero kicker="DEMOS" title="PRESS SOMETHING" dek="Seven small demos. Nothing to install, nothing to break." />
+			<Hero kicker="DEMOS" title="PRESS SOMETHING" dek="Eight small demos. Nothing to install, nothing to break." />
 			<Demo id="change" n={1} title="Change a power grid." text="Improve a line, then break a plant. The parts that light up are the only ones worked out again." more={["/execution", "How it knows"]}><ChangePicture steps={STEPS} /></Demo>
 			<Demo id="follow" n={2} title="Follow the power." text="Press a place to see everything that depends on it." more={["/graph", "How connections are stored"]}><FollowPicture /></Demo>
 			<Demo id="back" n={3} title="Change your mind." text="Move a wire, then go back. Both versions are kept." more={["/revisions", "How versions are kept"]}><BackPicture /></Demo>
@@ -42,7 +43,8 @@ export default function Page() {
 			<Demo id="limit" n={5} title="Set a limit." text="Say how much work a change may do. If it needs more, nothing happens." more={["/docs/compute#what-a-call-may-spend", "The full guide"]}><LimitPicture limit={LIMIT} /></Demo>
 			<Demo id="reason" n={6} title="Same answer, different reason." text="New in 0.4. Swap two numbers and the total stays the same. Only the part that cares why runs again." more={["/docs/compute#values-and-evidence", "The full guide"]}><ReasonPicture steps={REASON} /></Demo>
 			<Demo id="round" n={7} title="Plan a delivery round." text="New in 0.4. Pick out one kind of connection without looking through the rest." more={["/docs/architecture#outgoing-uses-by-relationship", "The full guide"]}><RoundPicture /></Demo>
-			<section className="hause-grid py-16 border-t" style={LINE}><p className="col-span-12 md:col-span-8 voice-system text-base leading-relaxed opacity-75">The results in demos 1, 4, 5 and 6 were recorded from real Knotrail runs. Demo 7 follows Knotrail&apos;s own example. Demos 2 and 3 are drawings of the idea. Demos 1, 4, 5, 6 and 7 use experimental features.</p></section>
+			<Demo id="swap" n={8} title="Swap a part. Swap it back." text="New in 0.5. Use something simpler in place of part of a graph. If it turns out wrong, undo only that." more={["/docs/substitution", "The full guide"]}><SwapPicture /></Demo>
+			<section className="hause-grid py-16 border-t" style={LINE}><p className="col-span-12 md:col-span-8 voice-system text-base leading-relaxed opacity-75">The results in demos 1, 4, 5 and 6 were recorded from real Knotrail runs. Demos 7 and 8 follow Knotrail&apos;s own examples. Demos 2 and 3 are drawings of the idea. Demos 1, 4, 5, 6, 7 and 8 use experimental features.</p></section>
 			<Connection text="Now do it for real." links={[{ href: "/explorer", label: "TRY THE COMMANDS" }, { href: "/tutorials", label: "WATCH THE VIDEOS" }, { href: "/get-started", label: "GET STARTED" }]} />
 		</main>
 	);

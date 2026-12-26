@@ -1,5 +1,5 @@
 {
-	"commit": "496da8f7cc5cb66bec78af5df88c84b04e942e63",
+	"commit": "14338201345bddfafd4ff1f7992047a2138a3d5d",
 	"operations": [
 		{
 			"slug": "node",
@@ -412,45 +412,45 @@
 			"slug": "select",
 			"name": "Select",
 			"group": "Substitute",
-			"summary": "Define which occurrences a candidate may replace.",
-			"status": "Experimental branch · engine/substitution at 99aeb5f",
-			"before": "Sheet graph",
-			"after": "Region contains 2",
+			"summary": "Find the occurrences that a replacement may change.",
+			"status": "Experimental · ordered2 and compute",
+			"before": "Results and inputs known",
+			"after": "Cells 3 and 4 lie between them",
 			"path": "docs/operations/select.md",
-			"markdown": "## Follow the Rust call\n\nIn a separate checkout of that commit, run `cargo run --example substitute --all-features`. This excerpt comes from `examples/substitute.rs`. The branch is outside the grid checks.\n\n```rust\nlet region = BTreeSet::from([2]);\n```\n\n## In Workbench\n\nWorkbench has no substitution command. Compare the spreadsheet outputs by hand. For inputs 0, 7 and −4 the reference doubles each input. A pass-through formula agrees only at zero.\n\n## Cost and limits\n\nInspect every crossing dependency. Omitting an external reader makes a local comparison insufficient."
+			"markdown": "## Follow the Rust call\n\nFrom the tutorial checkout run `cargo run --locked -p knotrail --example substitute --all-features`. Find this excerpt in [the full Rust example](../../examples/substitute.rs).\n\n```rust\nlet region = between(&graph, [REDUCED], &[AMOUNT, DISCOUNT].into()).map_err(text)?;\n```\n\n## In Workbench\n\nWorkbench has no view for this yet. The example prints the verdict of each trial and the first tick at which two versions differ. See [replacing part of a graph](../substitution.md).\n\n## Cost and limits\n\nThe walk opens every row of the region. A dependency kept in application code does not show up in it."
 		},
 		{
 			"slug": "replace",
 			"name": "Replace",
 			"group": "Substitute",
-			"summary": "Try an alternative formula in a candidate revision.",
-			"status": "Experimental branch · engine/substitution at 99aeb5f",
-			"before": "Old formula",
-			"after": "Candidate staged",
+			"summary": "Put one cell in the place of two, but only with evidence.",
+			"status": "Experimental · ordered2 and compute",
+			"before": "Two cells",
+			"after": "One cell and a receipt",
 			"path": "docs/operations/replace.md",
-			"markdown": "## Follow the Rust call\n\nIn a separate checkout of that commit, run `cargo run --example substitute --all-features`. This excerpt comes from `examples/substitute.rs`. The branch is outside the grid checks.\n\n```rust\n&[node(2, \"Twice\")],\n```\n\n## In Workbench\n\nWorkbench has no substitution command. Compare the spreadsheet outputs by hand. For inputs 0, 7 and −4 the reference doubles each input. A pass-through formula agrees only at zero.\n\n## Cost and limits\n\nBuilding the candidate adds work. Failure must leave the published formula usable."
+			"markdown": "## Follow the Rust call\n\nFrom the tutorial checkout run `cargo run --locked -p knotrail --example substitute --all-features`. Find this excerpt in [the full Rust example](../../examples/substitute.rs).\n\n```rust\nlet good = substitute(repository, MAIN, proposal(&shorter), &few).map_err(text)?;\n```\n\n## In Workbench\n\nWorkbench has no view for this yet. The example prints the verdict of each trial and the first tick at which two versions differ. See [replacing part of a graph](../substitution.md).\n\n## Cost and limits\n\nBoth versions run on the same observations. A rejected one leaves the branch as it was."
 		},
 		{
 			"slug": "qualify",
 			"name": "Qualify",
 			"group": "Substitute",
-			"summary": "Check both formulas under the consumer’s acceptance rule.",
-			"status": "Experimental branch · engine/substitution at 99aeb5f",
-			"before": "Agreement at zero",
-			"after": "Try another input",
+			"summary": "Repeat a recorded trial when something new turns up.",
+			"status": "Experimental · ordered2 and compute",
+			"before": "Accepted without a discount",
+			"after": "Rejected with one",
 			"path": "docs/operations/qualify.md",
-			"markdown": "## Follow the Rust call\n\nIn a separate checkout of that commit, run `cargo run --example substitute --all-features`. This excerpt comes from `examples/substitute.rs`. The branch is outside the grid checks.\n\n```rust\nassert_eq!(bad.after.values, [0, 7, -4]);\n```\n\n## In Workbench\n\nWorkbench has no substitution command. Compare the spreadsheet outputs by hand. For inputs 0, 7 and −4 the reference doubles each input. A pass-through formula agrees only at zero.\n\n## Cost and limits\n\nTesting n inputs requires evaluating both alternatives. Agreement on a finite panel leaves later divergence possible."
+			"markdown": "## Follow the Rust call\n\nFrom the tutorial checkout run `cargo run --locked -p knotrail --example substitute --all-features`. Find this excerpt in [the full Rust example](../../examples/substitute.rs).\n\n```rust\nlet again = requalify(&mut store, receipt, &more).map_err(text)?;\n```\n\n## In Workbench\n\nWorkbench has no view for this yet. The example prints the verdict of each trial and the first tick at which two versions differ. See [replacing part of a graph](../substitution.md).\n\n## Cost and limits\n\nAgreement covers the observations that were tried. Repeating the trial runs both versions again."
 		},
 		{
 			"slug": "rollback",
 			"name": "Rollback",
 			"group": "Substitute",
-			"summary": "Restore a prior choice only if the expected head still matches.",
-			"status": "Experimental branch · engine/substitution at 99aeb5f",
-			"before": "Concurrent edit",
-			"after": "Stale undo refused",
+			"summary": "Take a replacement back and keep the work done since.",
+			"status": "Experimental · ordered2 and compute",
+			"before": "Replacement and a later change",
+			"after": "Old cells and the later change",
 			"path": "docs/operations/rollback.md",
-			"markdown": "## Follow the Rust call\n\nIn a separate checkout of that commit, run `cargo run --example substitute --all-features`. This excerpt comes from `examples/substitute.rs`. The branch is outside the grid checks.\n\n```rust\nassert!(rollback(&mut repo, \"main\", root, next.pin()).is_err());\n```\n\n## In Workbench\n\nWorkbench has no substitution command. Compare the spreadsheet outputs by hand. For inputs 0, 7 and −4 the reference doubles each input. A pass-through formula agrees only at zero.\n\n## Cost and limits\n\nCheck the head before changing it. A blind undo could destroy another writer’s accepted edit."
+			"markdown": "## Follow the Rust call\n\nFrom the tutorial checkout run `cargo run --locked -p knotrail --example substitute --all-features`. Find this excerpt in [the full Rust example](../../examples/substitute.rs).\n\n```rust\nlet Merged::Clean(back) = revert(&store, tip, accepted, HISTORY).map_err(text)? else {\n```\n\n## In Workbench\n\nWorkbench has no view for this yet. The example prints the verdict of each trial and the first tick at which two versions differ. See [replacing part of a graph](../substitution.md).\n\n## Cost and limits\n\nA later change to the same row is a conflict and is never overwritten. The history keeps every commit."
 		},
 		{
 			"slug": "audit",
