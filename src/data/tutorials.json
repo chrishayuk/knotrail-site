@@ -60,5 +60,17 @@
 			"The buyer connects a backup supplier. Stock is now 7.",
 			"The delivery was really 12. Correct it, and the extra link goes."
 		]
+	},
+	{
+		"slug": "reason",
+		"title": "Same answer, different reason",
+		"where": "In the Mac app",
+		"text": "A bill only needs the total. An audit also cares how you got there.",
+		"steps": [
+			"3 and 4 make 7. The bill and the audit both read that total.",
+			"Swap them: 4 and 3. Still 7, so only the audit runs again.",
+			"Swap them back. Nothing runs. It has seen this before.",
+			"Change 3 to 5. The total is new, so the bill runs too."
+		]
 	}
 ]

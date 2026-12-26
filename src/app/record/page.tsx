@@ -21,13 +21,14 @@ export default function Page() {
 				{ label: "Incremental execution", status: "ONGOING", detail: "Experimental. Warm results equal cold ones in random histories and on one trained model. Its API will change." },
 				{ label: "Graphs that wait and change themselves", status: "ONGOING", detail: "Experimental, new in v0.3.0. Try it with knotrail live. The folder it writes will change." },
 				{ label: "Limits on how much a run may do", status: "ONGOING", detail: "Experimental, new in v0.4.0. A refused call changes no result, and the limit gives the same answer whatever is remembered." },
+				{ label: "Keeping a result when only its reason changed", status: "ONGOING", detail: "Experimental, new in v0.4.0. Your program says which steps need only the value. knotrail live check compares every result with a run from nothing." },
 				{ label: "ordered2 walks within 25% of ordered1", status: "REFUTED", detail: "Met on a synthetic graph and missed on git's own history, where walks were 1.8 times slower." },
 			]} />
 			<Ladder kicker="THE RELEASES, AND WHAT CLOSES EACH ONE" rungs={[
 				{ id: "v0.1", question: "An embedded foundation", status: "PASSED", gate: "Released as a source preview." },
 				{ id: "v0.2", question: "Faster hashing, Workbench, experimental storage and computation", status: "PASSED", gate: "Both crates are on crates.io." },
 				{ id: "v0.3", question: "Storage that qualifies, and graphs that evolve", status: "BUILDING", gate: "ordered2 passes its qualification list. ordered1 files still open.", detail: "v0.3.0 is out, but the storage goal is not met yet. Open: power-loss tests, an independent reader and slower reads on some real graphs." },
-				{ id: "v0.4", question: "An incremental runtime fit for production", status: "BUILDING", gate: "The acceptance test passes under independent review, for more than one consumer on the same engine.", detail: "Waiting and self-changing graphs arrived in v0.3.0, and limits on work in v0.4.0 as a prototype. v0.4.0 does not finish this goal. Open: independent review, a stable API, learning on a trained model, qualified caches and a second consumer." },
+				{ id: "v0.4", question: "An incremental runtime fit for production", status: "BUILDING", gate: "The acceptance test passes under independent review, for more than one consumer on the same engine.", detail: "Waiting and self-changing graphs arrived in v0.3.0, and limits on work in v0.4.0 as a prototype. v0.4.0 does not finish this goal. Open: independent review, a stable API, learning on a trained model, stopping early when only a reason changes, qualified caches and a second consumer." },
 				{ id: "v0.5", question: "Replacing part of a computation", status: "OPEN", gate: "A replaced region is accepted only with evidence that covers later edits and observations." },
 				{ id: "v0.6", question: "Wider queries and graph algorithms", status: "OPEN", gate: "A consumer uses each one that is added." },
 				{ id: "v0.7", question: "Language bindings", status: "OPEN", gate: "A consumer outside Rust runs the conformance fixture." },

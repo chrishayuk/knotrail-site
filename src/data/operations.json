@@ -1,5 +1,5 @@
 {
-	"commit": "a4bb1dd247620141eb3962d4a58d992f9fdfb0d0",
+	"commit": "a65ee077d620563173bec8b3a04470c5913c9216",
 	"operations": [
 		{
 			"slug": "node",
@@ -451,6 +451,17 @@
 			"after": "Stale undo refused",
 			"path": "docs/operations/rollback.md",
 			"markdown": "## Follow the Rust call\n\nIn a separate checkout of that commit, run `cargo run --example substitute --all-features`. This excerpt comes from `examples/substitute.rs`. The branch is outside the grid checks.\n\n```rust\nassert!(rollback(&mut repo, \"main\", root, next.pin()).is_err());\n```\n\n## In Workbench\n\nWorkbench has no substitution command. Compare the spreadsheet outputs by hand. For inputs 0, 7 and −4 the reference doubles each input. A pass-through formula agrees only at zero.\n\n## Cost and limits\n\nCheck the head before changing it. A blind undo could destroy another writer’s accepted edit."
+		},
+		{
+			"slug": "audit",
+			"name": "Audit",
+			"group": "Inspect",
+			"summary": "Tell a reader that needs an answer from one that needs the reason for it.",
+			"status": "Experimental · ordered2 and compute",
+			"before": "3 + 4 = 7",
+			"after": "4 + 3 = 7, and only the audit runs",
+			"path": "docs/operations/audit.md",
+			"markdown": "## Follow the Rust call\n\nFrom the tutorial checkout run `cargo run --locked -p knotrail --example audit --all-features`. Find this excerpt in [the full Rust example](../../examples/audit.rs).\n\n```rust\nREADS => Dependence::Value,\n```\n\n## Try the CLI\n\n```bash\nknotrail live start sales cli/plans/audit.json\nknotrail live observe sales left=3 right=4\nknotrail live revise sales cli/plans/audit-swapped.json\n```\n\nThe [walkthrough](../cli.md#change-the-computation-and-not-the-answer) says what to look for after each step.\n\n## In Workbench\n\nChoose **Learn → Same answer, different reason → Swap the operands** (step 2). Select an operation to see what it reads and what it waits for. This replays the CLI session without editing your open file.\n\n## Cost and limits\n\nEvery operation behind the change is still looked at. The rule that a value alone is enough comes from the consumer, and the engine cannot check it."
 		},
 		{
 			"slug": "trace",

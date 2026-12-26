@@ -38,3 +38,9 @@ a.row:hover { color: var(--color-accent); }
 
 /* Hashes and one-line JSON replies have no spaces to break at. */
 main p { overflow-wrap: anywhere; }
+
+/* HAUSE draws this row 500px wide. Fit it on a phone and keep its labels readable. */
+@media (max-width: 639px) {
+	.wires-row .relative[aria-hidden="true"] { zoom: 0.62; }
+	.wires-row .relative[aria-hidden="true"] p { font-size: 16px; }
+}

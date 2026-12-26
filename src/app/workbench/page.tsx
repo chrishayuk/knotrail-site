@@ -23,8 +23,12 @@ export default function Page() {
 				<div className="col-span-12 lg:col-span-8 min-w-0"><Video slug="power-grid" /></div>
 			</section>
 			<section className="hause-grid gap-y-10 py-20 border-t" style={{ borderColor: "var(--color-mist)" }}>
-				<div className="col-span-12 lg:col-span-4"><h2 className="voice-editorial text-4xl sm:text-5xl leading-none">See a graph wait.</h2><p className="voice-system text-lg opacity-85 mt-4">New in 0.3. Choose Learn, then Waiting and changing. It replays a small shop. The app can&apos;t run a graph like this itself yet.</p></div>
+				<div className="col-span-12 lg:col-span-4"><h2 className="voice-editorial text-4xl sm:text-5xl leading-none">See a graph wait.</h2><p className="voice-system text-lg opacity-85 mt-4">Choose Learn, then Waiting and changing. It replays a small shop. The app can&apos;t run a graph like this itself yet.</p></div>
 				<div className="col-span-12 lg:col-span-8 min-w-0"><Video slug="waiting" /></div>
+			</section>
+			<section className="hause-grid gap-y-10 py-20 border-t" style={{ borderColor: "var(--color-mist)" }}>
+				<div className="col-span-12 lg:col-span-4"><h2 className="voice-editorial text-4xl sm:text-5xl leading-none">Same answer, different reason.</h2><p className="voice-system text-lg opacity-85 mt-4">New in 0.4. Choose Learn, then the lesson with this name. Swap two numbers and see what runs again.</p></div>
+				<div className="col-span-12 lg:col-span-8 min-w-0"><Video slug="reason" /></div>
 			</section>
 			<Snippet label="BUILD IT" code={`git clone --branch v${VERSION} https://github.com/chrishayuk/knotrail.git\ncd knotrail\nworkbench/build.sh\nopen "target/Knotrail Workbench.app"`} aside="There is no download yet, so you build it yourself. Needs macOS 14 or later with Xcode, Rust and a C compiler. It works offline and is an early version for small graphs." />
 			<Connection text="No Mac? Make the same change in your browser." links={[{ href: "/explorer", label: "TRY IT" }, { href: "/docs/workbench", label: "THE FULL GUIDE" }]} />

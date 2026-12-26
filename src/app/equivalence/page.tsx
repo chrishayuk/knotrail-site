@@ -17,7 +17,7 @@ export default function Page() {
 			<Refusal kicker="THE RULE, APPLIED" title="NOT ON ONE ANSWER" lines={["a result is not reused because its value matches", "a replacement is not accepted because one output matches", "three matching edits are evidence for three edits"]} principle="Ask what else could still tell them apart." />
 			<Clause quotes={[["compute", "Causes"], ["roadmap", "v0.4 acceptance test"]]} />
 			<Question status="ONGOING" text="What evidence would make a replacement safe?" detail="This is the subject of the planned v0.5: accept a replaced region only with evidence that covers later edits and observations. Nothing released does it. The experiment above is an illustration in this page and does not run Knotrail." />
-			<Connection text="A rule this strict has to be paid for. The next act is about the bill." links={[{"href":"/measurements","label":"MEASUREMENTS: WHAT IT COSTS"},{"href":"/record","label":"THE RECORD: WHAT IS STILL OPEN"}]} />
+			<Connection text="A rule this strict has to be paid for. The next act is about the bill." links={[{"href":"/demos#reason","label":"DEMO: SAME ANSWER, DIFFERENT REASON"},{"href":"/measurements","label":"MEASUREMENTS: WHAT IT COSTS"},{"href":"/record","label":"THE RECORD: WHAT IS STILL OPEN"}]} />
 		</Chapter>
 	);
 }

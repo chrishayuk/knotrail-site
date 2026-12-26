@@ -16,7 +16,7 @@ const check = process.argv.includes("--check");
 const repo = resolve(args[0] ?? "../../knotrail");
 const pinned = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")).commit : undefined;
 const git = (...a: string[]) => execFileSync("git", ["-C", repo, ...a], { encoding: "utf8" });
-const commit = check ? pinned : git("rev-parse", args[1] ?? "HEAD").trim();
+const commit = check ? pinned : git("rev-parse", `${args[1] ?? "HEAD"}^{commit}`).trim();
 
 const DOCS: [slug: string, path: string][] = [
 	["overview", "docs/README.md"], ["getting-started", "docs/getting-started.md"], ["cli", "docs/cli.md"], ["workbench", "workbench/README.md"],

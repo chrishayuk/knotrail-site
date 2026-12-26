@@ -72,6 +72,13 @@ if (!no.status || JSON.stringify(must("status order")) !== before) throw new Err
 const yes = must("--most 20 " + change);
 const paid = (state) => state.operations.find((o) => o.name === "payment").value ?? null;
 const limit = { change: "knotrail live " + change, refused: { most: 5, says: no.stderr.trim(), payment: paid(JSON.parse(before)) }, allowed: { most: 20, needs: yes.spent.logical.operations, ran: yes.ran.length, payment: paid(yes) } };
+// Change how a total is worked out, and not the total. Only the audit should notice.
+const plan = (name) => join(repo, "cli/plans", name);
+must("start sales " + plan("audit.json"));
+const reason = ["observe sales left=3 right=4", "revise sales audit-swapped.json", "revise sales audit.json"].map((line) => {
+	const { operations, ran, kept_with_new_provenance: kept } = must(line.replace(/audit\S*\.json/, plan));
+	return { command: "knotrail live " + line.replace("sales audit", "sales cli/plans/audit"), operations, ran, kept };
+});
 const round = cargo("run", "--locked", "-q", "-p", "knotrail", "--example", "round").trimEnd();
 const incremental = cargo("run", "--locked", "-q", "-p", "knotrail", "--example", "incremental", "--all-features").trimEnd();
 // Timings of a debug build are noise. Keep only what the example establishes.
@@ -79,6 +86,6 @@ const branches = cargo("run", "--locked", "-q", "-p", "knotrail", "--example", "
 	.split("\n").filter((line) => line && !/_ms=/.test(line)).join("\n");
 const grid = readFileSync(join(work, "grid.ktr"));
 if (!grid.equals(readFileSync(join(work, "original.ktr")))) throw new Error("Restore did not return the original bytes.");
-const record = { commit, version: execFileSync(tool, ["--version"], { encoding: "utf8" }).trim(), recorded: new Date().toISOString().slice(0, 10), base: BASE, child: CHILD, grid: grid.toString("base64"), incremental, branches, live, limit, round, cli };
+const record = { commit, version: execFileSync(tool, ["--version"], { encoding: "utf8" }).trim(), recorded: new Date().toISOString().slice(0, 10), base: BASE, child: CHILD, grid: grid.toString("base64"), incremental, branches, live, limit, reason, round, cli };
 writeFileSync("src/data/runs.json", JSON.stringify(record, null, "\t") + "\n");
 console.log(cli.length + " commands and 2 examples recorded at " + commit.slice(0, 7));

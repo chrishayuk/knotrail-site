@@ -1,6 +1,6 @@
 {
-	"commit": "a4bb1dd247620141eb3962d4a58d992f9fdfb0d0",
-	"version": "knotrail 0.4.0-dev",
+	"commit": "a65ee077d620563173bec8b3a04470c5913c9216",
+	"version": "knotrail 0.4.0",
 	"recorded": "2026-12-26",
 	"base": "7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77",
 	"child": "96d91f2c397c56d1b40909d0fb4a28172ae4304de14ae735dd75e1a9fd2e92c6",
@@ -80,7 +80,7 @@
 					]
 				}
 			],
-			"root": "2df2f9192fdb491ba47812351630825cbb6fdac62bc78662cc7cd36e9d8c6c38",
+			"root": "eaded89d28cdcba36e652f1e13c433a7438269267685fd864669e9217e8081fb",
 			"tick": null,
 			"ticks": 0
 		},
@@ -88,6 +88,7 @@
 			"command": "knotrail live observe shop ada=1 delivery=10 backup=4",
 			"changed_tick": 0,
 			"graphs_derived": 0,
+			"kept_with_new_provenance": [],
 			"operations": [
 				{
 					"id": "1",
@@ -242,8 +243,9 @@
 					"tick": 0
 				}
 			],
-			"root": "2df2f9192fdb491ba47812351630825cbb6fdac62bc78662cc7cd36e9d8c6c38",
+			"root": "eaded89d28cdcba36e652f1e13c433a7438269267685fd864669e9217e8081fb",
 			"spent": {
+				"invalidated": 11,
 				"logical": {
 					"edits": 0,
 					"operations": 11,
@@ -262,6 +264,16 @@
 			"command": "knotrail live observe shop price=2.5",
 			"changed_tick": 1,
 			"graphs_derived": 0,
+			"kept_with_new_provenance": [
+				{
+					"id": "5",
+					"tick": 1
+				},
+				{
+					"id": "10",
+					"tick": 1
+				}
+			],
 			"operations": [
 				{
 					"id": "1",
@@ -403,8 +415,9 @@
 					"tick": 1
 				}
 			],
-			"root": "2df2f9192fdb491ba47812351630825cbb6fdac62bc78662cc7cd36e9d8c6c38",
+			"root": "eaded89d28cdcba36e652f1e13c433a7438269267685fd864669e9217e8081fb",
 			"spent": {
+				"invalidated": 11,
 				"logical": {
 					"edits": 0,
 					"operations": 11,
@@ -423,6 +436,36 @@
 			"command": "knotrail live observe shop grace=1",
 			"changed_tick": 2,
 			"graphs_derived": 0,
+			"kept_with_new_provenance": [
+				{
+					"id": "2",
+					"tick": 2
+				},
+				{
+					"id": "4",
+					"tick": 2
+				},
+				{
+					"id": "6",
+					"tick": 2
+				},
+				{
+					"id": "8",
+					"tick": 2
+				},
+				{
+					"id": "9",
+					"tick": 2
+				},
+				{
+					"id": "10",
+					"tick": 2
+				},
+				{
+					"id": "11",
+					"tick": 2
+				}
+			],
 			"operations": [
 				{
 					"id": "1",
@@ -528,8 +571,9 @@
 					"tick": 2
 				}
 			],
-			"root": "2df2f9192fdb491ba47812351630825cbb6fdac62bc78662cc7cd36e9d8c6c38",
+			"root": "eaded89d28cdcba36e652f1e13c433a7438269267685fd864669e9217e8081fb",
 			"spent": {
+				"invalidated": 11,
 				"logical": {
 					"edits": 0,
 					"operations": 11,
@@ -548,6 +592,7 @@
 			"command": "knotrail live withdraw shop 2 grace",
 			"changed_tick": 2,
 			"graphs_derived": 0,
+			"kept_with_new_provenance": [],
 			"operations": [
 				{
 					"id": "1",
@@ -664,8 +709,9 @@
 				}
 			],
 			"ran": [],
-			"root": "2df2f9192fdb491ba47812351630825cbb6fdac62bc78662cc7cd36e9d8c6c38",
+			"root": "eaded89d28cdcba36e652f1e13c433a7438269267685fd864669e9217e8081fb",
 			"spent": {
+				"invalidated": 3,
 				"logical": {
 					"edits": 0,
 					"operations": 3,
@@ -684,6 +730,40 @@
 			"command": "knotrail live observe shop edsger=1",
 			"changed_tick": 3,
 			"graphs_derived": 0,
+			"kept_with_new_provenance": [
+				{
+					"id": "1",
+					"tick": 3
+				},
+				{
+					"id": "2",
+					"tick": 3
+				},
+				{
+					"id": "3",
+					"tick": 3
+				},
+				{
+					"id": "6",
+					"tick": 3
+				},
+				{
+					"id": "8",
+					"tick": 3
+				},
+				{
+					"id": "9",
+					"tick": 3
+				},
+				{
+					"id": "10",
+					"tick": 3
+				},
+				{
+					"id": "11",
+					"tick": 3
+				}
+			],
 			"operations": [
 				{
 					"id": "1",
@@ -781,8 +861,9 @@
 					"tick": 3
 				}
 			],
-			"root": "2df2f9192fdb491ba47812351630825cbb6fdac62bc78662cc7cd36e9d8c6c38",
+			"root": "eaded89d28cdcba36e652f1e13c433a7438269267685fd864669e9217e8081fb",
 			"spent": {
+				"invalidated": 11,
 				"logical": {
 					"edits": 0,
 					"operations": 11,
@@ -801,6 +882,36 @@
 			"command": "knotrail live observe shop delivery=3",
 			"changed_tick": 4,
 			"graphs_derived": 1,
+			"kept_with_new_provenance": [
+				{
+					"id": "1",
+					"tick": 4
+				},
+				{
+					"id": "2",
+					"tick": 4
+				},
+				{
+					"id": "3",
+					"tick": 4
+				},
+				{
+					"id": "5",
+					"tick": 4
+				},
+				{
+					"id": "6",
+					"tick": 4
+				},
+				{
+					"id": "7",
+					"tick": 4
+				},
+				{
+					"id": "9",
+					"tick": 4
+				}
+			],
 			"operations": [
 				{
 					"id": "1",
@@ -906,8 +1017,9 @@
 					"tick": 4
 				}
 			],
-			"root": "2df2f9192fdb491ba47812351630825cbb6fdac62bc78662cc7cd36e9d8c6c38",
+			"root": "eaded89d28cdcba36e652f1e13c433a7438269267685fd864669e9217e8081fb",
 			"spent": {
+				"invalidated": 11,
 				"logical": {
 					"edits": 1,
 					"operations": 11,
@@ -926,6 +1038,40 @@
 			"command": "knotrail live observe shop",
 			"changed_tick": 5,
 			"graphs_derived": 0,
+			"kept_with_new_provenance": [
+				{
+					"id": "1",
+					"tick": 5
+				},
+				{
+					"id": "2",
+					"tick": 5
+				},
+				{
+					"id": "3",
+					"tick": 5
+				},
+				{
+					"id": "4",
+					"tick": 5
+				},
+				{
+					"id": "5",
+					"tick": 5
+				},
+				{
+					"id": "6",
+					"tick": 5
+				},
+				{
+					"id": "7",
+					"tick": 5
+				},
+				{
+					"id": "9",
+					"tick": 5
+				}
+			],
 			"operations": [
 				{
 					"id": "1",
@@ -1028,8 +1174,9 @@
 					"tick": 5
 				}
 			],
-			"root": "991c4f88789d5fe7d4ac05acfe9bea5144d7996f8446e8c7528f2f0e667e7c28",
+			"root": "dc6f213684798dff724016984849b5506b33174212f4b5ff2b82ecf01abbb517",
 			"spent": {
+				"invalidated": 11,
 				"logical": {
 					"edits": 0,
 					"operations": 11,
@@ -1048,6 +1195,7 @@
 			"command": "knotrail live correct shop 4 delivery 12",
 			"changed_tick": 4,
 			"graphs_derived": 0,
+			"kept_with_new_provenance": [],
 			"operations": [
 				{
 					"id": "1",
@@ -1149,8 +1297,9 @@
 					"tick": 5
 				}
 			],
-			"root": "2df2f9192fdb491ba47812351630825cbb6fdac62bc78662cc7cd36e9d8c6c38",
+			"root": "eaded89d28cdcba36e652f1e13c433a7438269267685fd864669e9217e8081fb",
 			"spent": {
+				"invalidated": 6,
 				"logical": {
 					"edits": 0,
 					"operations": 6,
@@ -1180,6 +1329,180 @@
 			"payment": 30
 		}
 	},
+	"reason": [
+		{
+			"command": "knotrail live observe sales left=3 right=4",
+			"operations": [
+				{
+					"id": "1",
+					"name": "left",
+					"reads": [],
+					"value": 3
+				},
+				{
+					"id": "2",
+					"name": "right",
+					"reads": [],
+					"value": 4
+				},
+				{
+					"id": "3",
+					"name": "total",
+					"reads": [
+						"1",
+						"2"
+					],
+					"value": 7
+				},
+				{
+					"id": "4",
+					"name": "bill",
+					"reads": [
+						"3"
+					],
+					"value": 70
+				},
+				{
+					"id": "5",
+					"name": "audit",
+					"reads": [
+						"3"
+					],
+					"value": 3633420110
+				}
+			],
+			"ran": [
+				{
+					"id": "1",
+					"tick": 0
+				},
+				{
+					"id": "2",
+					"tick": 0
+				},
+				{
+					"id": "3",
+					"tick": 0
+				},
+				{
+					"id": "4",
+					"tick": 0
+				},
+				{
+					"id": "5",
+					"tick": 0
+				}
+			],
+			"kept": []
+		},
+		{
+			"command": "knotrail live revise sales cli/plans/audit-swapped.json",
+			"operations": [
+				{
+					"id": "1",
+					"name": "left",
+					"reads": [],
+					"value": 3
+				},
+				{
+					"id": "2",
+					"name": "right",
+					"reads": [],
+					"value": 4
+				},
+				{
+					"id": "3",
+					"name": "total",
+					"reads": [
+						"2",
+						"1"
+					],
+					"value": 7
+				},
+				{
+					"id": "4",
+					"name": "bill",
+					"reads": [
+						"3"
+					],
+					"value": 70
+				},
+				{
+					"id": "5",
+					"name": "audit",
+					"reads": [
+						"3"
+					],
+					"value": 3028176765
+				}
+			],
+			"ran": [
+				{
+					"id": "3",
+					"tick": 0
+				},
+				{
+					"id": "5",
+					"tick": 0
+				}
+			],
+			"kept": [
+				{
+					"id": "4",
+					"tick": 0
+				}
+			]
+		},
+		{
+			"command": "knotrail live revise sales cli/plans/audit.json",
+			"operations": [
+				{
+					"id": "1",
+					"name": "left",
+					"reads": [],
+					"value": 3
+				},
+				{
+					"id": "2",
+					"name": "right",
+					"reads": [],
+					"value": 4
+				},
+				{
+					"id": "3",
+					"name": "total",
+					"reads": [
+						"1",
+						"2"
+					],
+					"value": 7
+				},
+				{
+					"id": "4",
+					"name": "bill",
+					"reads": [
+						"3"
+					],
+					"value": 70
+				},
+				{
+					"id": "5",
+					"name": "audit",
+					"reads": [
+						"3"
+					],
+					"value": 3633420110
+				}
+			],
+			"ran": [],
+			"kept": [
+				{
+					"id": "4",
+					"tick": 0
+				}
+			]
+		}
+	],
 	"round": "letters go to [9, 9, 2]\n3 stops to pass, parcels at [7]\nwithout letters: [4, 7]\nletters are back: [9, 4, 9, 7, 2]",
 	"cli": [
 		{
