@@ -11,6 +11,7 @@ const LINKS: NavLink[] = [
 	{ href: "/workbench", label: "Mac app", hide: "md", group: "EXPLORE" },
 	{ href: "/docs", label: "Docs", group: "EXPLORE" },
 	{ href: "/get-started", label: "Get started", boxed: true, group: "EXPLORE" },
+	{ href: "/demos", label: "Demos", panelOnly: true, group: "EXPLORE" },
 	{ href: "/tutorials", label: "Tutorials", panelOnly: true, group: "EXPLORE" },
 	{ href: "/commands", label: "Commands", panelOnly: true, group: "EXPLORE" },
 	{ href: "/live", label: "Graphs that wait", panelOnly: true, group: "EXPLORE" },

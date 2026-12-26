@@ -9,6 +9,7 @@ The Knotrail website, built with HAUSE on the same stack as vindex3.org.
 - **The main sections** are in the top bar and drawn on the home page. The menu lists every page except the individual answers and guides.
 - **The eleven chapters** explain one idea each, in three acts: the graph, the change, the evidence. They live in `src/data/chapters.ts`.
 - **Questions** give one short answer each, with the passage it rests on.
+- **Demos** puts every picture you can press on one page. New demos go there first. It says which ones are recorded and which are drawings.
 - **Graphs that wait** replays the recorded `knotrail live` session. The words are in `src/data/live.ts`, the values in `runs.json`.
 - **From VINDEX3** describes the unreleased `v3k` adapter. Its sizes were recorded on real containers in `src/data/vindex3.json`. Update the page when the adapter ships.
 - **File format** draws the real example file and explains its parts. The layout comes from `src/lib/snapshot.ts`, not from the page.

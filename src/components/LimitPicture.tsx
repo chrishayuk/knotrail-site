@@ -19,7 +19,7 @@ export function LimitPicture({ limit }: { limit: Limit }) {
 				{[false, true].map((w) => <button key={String(w)} aria-pressed={w === wide} onClick={() => { setWide(w); tick(); }} className="voice-system text-base min-h-11 px-5 border" style={{ borderColor: w === wide ? ACCENT : QUIET, background: w === wide ? ACCENT : "transparent", color: w === wide ? "var(--color-ink)" : "inherit" }}>Limit: {w ? limit.allowed.most : limit.refused.most} steps</button>)}
 			</div>
 			<svg viewBox="0 0 600 96" className="w-full h-auto" role="img" aria-label={`The change needs ${needs} steps. The limit is ${most}.`} fill="none">
-				{Array.from({ length: needs }, (_, n) => <rect key={n} x={at(n)} y={36} width={23} height={40} stroke={wide ? ACCENT : QUIET} strokeWidth={wide ? 3 : 1.5} strokeDasharray={!wide && n >= most ? "5 4" : undefined} />)}
+				{Array.from({ length: needs }, (_, n) => <g key={n}><rect x={at(n)} y={36} width={23} height={40} fill={ACCENT} style={{ opacity: wide ? 1 : 0, transition: `opacity 160ms linear ${wide ? n * 70 : 0}ms` }} /><rect x={at(n)} y={36} width={23} height={40} stroke={wide ? ACCENT : QUIET} strokeWidth={wide ? 3 : 1.5} strokeDasharray={!wide && n >= most ? "5 4" : undefined} /></g>)}
 				<path d={`M${at(most) - 3} 24V88`} stroke={ACCENT} strokeWidth={4} />
 				<text x={Math.min(at(most) - 3, 580)} y={16} textAnchor={wide ? "end" : "middle"} fill="var(--fg)" fontSize={18} style={{ fontFamily: "var(--font-system)" }}>limit</text>
 			</svg>

@@ -1,0 +1,47 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { Connection } from "@chrishayuk/hause/components/forms/Connection";
+import { Hero } from "@chrishayuk/hause/components/forms/Hero";
+import { LimitPicture } from "@/components/LimitPicture";
+import { LivePicture } from "@/components/LivePicture";
+import { BackPicture, ChangePicture, FollowPicture } from "@/components/Pictures";
+import { RoundPicture } from "@/components/RoundPicture";
+import { LIMIT, LIVE, STEPS } from "@/data/runs";
+
+export const metadata: Metadata = { title: "Knotrail Demos", description: "Six small demos to press: change a power grid, follow a connection, go back, run a shop that waits, set a limit and plan a delivery round.", alternates: { canonical: "/demos" } };
+const LINE = { borderColor: "var(--color-mist)" };
+const LINK = "voice-system text-base inline-block border-b pb-1 mt-6";
+
+function Demo({ id, n, title, text, more, children }: { id: string; n: number; title: string; text: string; more: [href: string, label: string]; children: ReactNode }) {
+	return (
+		<section id={id} className="hause-grid items-center gap-y-10 py-20 sm:py-24 border-t" style={LINE}>
+			<div className="col-span-12 lg:col-span-4">
+				<p className="voice-editorial text-3xl" style={{ color: "var(--color-accent)" }}>{n}</p>
+				<h2 className="voice-editorial text-4xl sm:text-5xl leading-none mt-3">{title}</h2>
+				<p className="voice-system text-lg leading-relaxed opacity-85 mt-5">{text}</p>
+				<Link href={more[0]} className={LINK} style={{ borderColor: "var(--color-accent)" }}>{more[1]} →</Link>
+			</div>
+			<div className="col-span-12 lg:col-start-6 lg:col-span-7 min-w-0">{children}</div>
+		</section>
+	);
+}
+
+export default function Page() {
+	return (
+		<main>
+			<Hero kicker="DEMOS" title="PRESS SOMETHING" dek="Six small demos. Nothing to install, nothing to break." />
+			<Demo id="change" n={1} title="Change a power grid." text="Improve a line, then break a plant. The parts that light up are the only ones worked out again." more={["/execution", "How it knows"]}><ChangePicture steps={STEPS} /></Demo>
+			<Demo id="follow" n={2} title="Follow the power." text="Press a place to see everything that depends on it." more={["/graph", "How connections are stored"]}><FollowPicture /></Demo>
+			<Demo id="back" n={3} title="Change your mind." text="Move a wire, then go back. Both versions are kept." more={["/revisions", "How versions are kept"]}><BackPicture /></Demo>
+			<div id="shop" className="pt-20 sm:pt-24 border-t" style={LINE}>
+				<div className="hause-grid pb-10"><div className="col-span-12 md:col-span-7"><p className="voice-editorial text-3xl" style={{ color: "var(--color-accent)" }}>4</p><h2 className="voice-editorial text-4xl sm:text-5xl leading-none mt-3">Run a small shop.</h2><p className="voice-system text-lg leading-relaxed opacity-85 mt-5">A payment waits for a price and two approvals. Later, a delivery falls short.</p><Link href="/live" className={LINK} style={{ borderColor: "var(--color-accent)" }}>Graphs that wait →</Link></div></div>
+				<LivePicture steps={LIVE.slice(1)} />
+			</div>
+			<Demo id="limit" n={5} title="Set a limit." text="Say how much work a change may do. If it needs more, nothing happens." more={["/docs/compute#what-a-call-may-spend", "The full guide"]}><LimitPicture limit={LIMIT} /></Demo>
+			<Demo id="round" n={6} title="Plan a delivery round." text="New in 0.4. Pick out one kind of connection without looking through the rest." more={["/docs/architecture#outgoing-uses-by-relationship", "The full guide"]}><RoundPicture /></Demo>
+			<section className="hause-grid py-16 border-t" style={LINE}><p className="col-span-12 md:col-span-8 voice-system text-base leading-relaxed opacity-75">The results in demos 1, 4 and 5 were recorded from real Knotrail runs. Demo 6 follows Knotrail&apos;s own example. Demos 2 and 3 are drawings of the idea. Demos 1, 4, 5 and 6 use experimental features.</p></section>
+			<Connection text="Now do it for real." links={[{ href: "/explorer", label: "TRY THE COMMANDS" }, { href: "/tutorials", label: "WATCH THE VIDEOS" }, { href: "/get-started", label: "GET STARTED" }]} />
+		</main>
+	);
+}

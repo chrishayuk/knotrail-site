@@ -3,6 +3,7 @@ import test from "node:test";
 import runs from "../src/data/runs.json";
 import { Shell, split } from "../src/lib/shell";
 import { LIVE_STEPS } from "../src/data/live";
+import { STOPS } from "../src/data/round";
 import { GUIDE } from "../src/data/walkthrough";
 
 test("the page answers every recorded command exactly as the released CLI did", async () => {
@@ -53,4 +54,12 @@ test("the limit picture shows one change that was refused and then allowed", () 
 	assert.equal(refused.payment, null);
 	assert.equal(allowed.payment, 30);
 	assert.match(refused.says, /Budget/);
+});
+
+test("the delivery round is the one in Knotrail's example", () => {
+	const houses = (stops: typeof STOPS) => JSON.stringify(stops.map((s) => s.house)).replaceAll(",", ", ");
+	const letters = STOPS.filter((s) => s.load === "letter"), parcels = STOPS.filter((s) => s.load === "parcel");
+	assert.ok(runs.round.includes("letters go to " + houses(letters)));
+	assert.ok(runs.round.includes("without letters: " + houses(parcels)));
+	assert.ok(runs.round.includes("letters are back: " + houses(STOPS)));
 });

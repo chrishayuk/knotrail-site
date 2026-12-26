@@ -30,7 +30,7 @@ export default function Home() {
 			<Idea first title="Change one thing. See what it affects." text="Knotrail is a free tool for programmers. It keeps track of computational graphs: calculations where one step feeds the next." more={["/execution", "How it knows what to redo"]}><ChangePicture steps={STEPS} /></Idea>
 			<Idea title="The problem it solves." text="Spreadsheets, software builds and AI models are all computational graphs. Change one step and you need to know three things. What is out of date? What is still good? What was it before? Knotrail is built to answer them." more={["/how-it-works", "How it works"]}><ProblemPicture /></Idea>
 			<Idea title="Follow any connection." text="Press a place to see everything that depends on it." more={["/graph", "How connections are stored"]}><FollowPicture /></Idea>
-			<Idea title="Go back any time." text="Every change is a new version. The old one is never lost." more={["/revisions", "How versions are kept"]}><BackPicture /></Idea>
+			<Idea title="Go back any time." text="Every change is a new version. The old one is never lost." more={["/demos", "More demos to press"]}><BackPicture /></Idea>
 			<Idea title="Prefer to click?" text="Knotrail Workbench is a Mac app. See the graph, move a wire and compare versions." more={["/workbench", "See the Mac app"]}>
 				<Video slug="move-a-wire" steps={false} />
 			</Idea>

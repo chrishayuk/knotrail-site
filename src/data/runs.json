@@ -1180,6 +1180,7 @@
 			"payment": 30
 		}
 	},
+	"round": "letters go to [9, 9, 2]\n3 stops to pass, parcels at [7]\nwithout letters: [4, 7]\nletters are back: [9, 4, 9, 7, 2]",
 	"cli": [
 		{
 			"args": [
