@@ -1,6 +1,6 @@
 {
-	"commit": "67f1551ae412d2a85ef9a8062569ddcc93c18fbe",
-	"version": "knotrail 0.4.1",
+	"commit": "496da8f7cc5cb66bec78af5df88c84b04e942e63",
+	"version": "knotrail 0.4.2",
 	"recorded": "2026-12-26",
 	"base": "7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77",
 	"child": "96d91f2c397c56d1b40909d0fb4a28172ae4304de14ae735dd75e1a9fd2e92c6",
@@ -13,21 +13,25 @@
 			"operations": [
 				{
 					"id": "1",
+					"is_input": true,
 					"name": "price",
 					"reads": []
 				},
 				{
 					"id": "2",
+					"is_input": true,
 					"name": "ada",
 					"reads": []
 				},
 				{
 					"id": "3",
+					"is_input": true,
 					"name": "grace",
 					"reads": []
 				},
 				{
 					"id": "4",
+					"is_input": true,
 					"name": "edsger",
 					"reads": []
 				},
@@ -57,11 +61,13 @@
 				},
 				{
 					"id": "8",
+					"is_input": true,
 					"name": "delivery",
 					"reads": []
 				},
 				{
 					"id": "9",
+					"is_input": true,
 					"name": "backup",
 					"reads": []
 				},
@@ -92,6 +98,7 @@
 			"operations": [
 				{
 					"id": "1",
+					"is_input": true,
 					"name": "price",
 					"reads": [],
 					"waits_for": [
@@ -104,12 +111,14 @@
 				},
 				{
 					"id": "2",
+					"is_input": true,
 					"name": "ada",
 					"reads": [],
 					"value": 1
 				},
 				{
 					"id": "3",
+					"is_input": true,
 					"name": "grace",
 					"reads": [],
 					"waits_for": [
@@ -122,6 +131,7 @@
 				},
 				{
 					"id": "4",
+					"is_input": true,
 					"name": "edsger",
 					"reads": [],
 					"waits_for": [
@@ -194,12 +204,14 @@
 				},
 				{
 					"id": "8",
+					"is_input": true,
 					"name": "delivery",
 					"reads": [],
 					"value": 10
 				},
 				{
 					"id": "9",
+					"is_input": true,
 					"name": "backup",
 					"reads": [],
 					"value": 4
@@ -277,18 +289,21 @@
 			"operations": [
 				{
 					"id": "1",
+					"is_input": true,
 					"name": "price",
 					"reads": [],
 					"value": 2.5
 				},
 				{
 					"id": "2",
+					"is_input": true,
 					"name": "ada",
 					"reads": [],
 					"value": 1
 				},
 				{
 					"id": "3",
+					"is_input": true,
 					"name": "grace",
 					"reads": [],
 					"waits_for": [
@@ -301,6 +316,7 @@
 				},
 				{
 					"id": "4",
+					"is_input": true,
 					"name": "edsger",
 					"reads": [],
 					"waits_for": [
@@ -362,12 +378,14 @@
 				},
 				{
 					"id": "8",
+					"is_input": true,
 					"name": "delivery",
 					"reads": [],
 					"value": 10
 				},
 				{
 					"id": "9",
+					"is_input": true,
 					"name": "backup",
 					"reads": [],
 					"value": 4
@@ -469,24 +487,28 @@
 			"operations": [
 				{
 					"id": "1",
+					"is_input": true,
 					"name": "price",
 					"reads": [],
 					"value": 2.5
 				},
 				{
 					"id": "2",
+					"is_input": true,
 					"name": "ada",
 					"reads": [],
 					"value": 1
 				},
 				{
 					"id": "3",
+					"is_input": true,
 					"name": "grace",
 					"reads": [],
 					"value": 1
 				},
 				{
 					"id": "4",
+					"is_input": true,
 					"name": "edsger",
 					"reads": [],
 					"waits_for": [
@@ -526,12 +548,14 @@
 				},
 				{
 					"id": "8",
+					"is_input": true,
 					"name": "delivery",
 					"reads": [],
 					"value": 10
 				},
 				{
 					"id": "9",
+					"is_input": true,
 					"name": "backup",
 					"reads": [],
 					"value": 4
@@ -596,18 +620,21 @@
 			"operations": [
 				{
 					"id": "1",
+					"is_input": true,
 					"name": "price",
 					"reads": [],
 					"value": 2.5
 				},
 				{
 					"id": "2",
+					"is_input": true,
 					"name": "ada",
 					"reads": [],
 					"value": 1
 				},
 				{
 					"id": "3",
+					"is_input": true,
 					"name": "grace",
 					"reads": [],
 					"waits_for": [
@@ -620,6 +647,7 @@
 				},
 				{
 					"id": "4",
+					"is_input": true,
 					"name": "edsger",
 					"reads": [],
 					"waits_for": [
@@ -681,12 +709,14 @@
 				},
 				{
 					"id": "8",
+					"is_input": true,
 					"name": "delivery",
 					"reads": [],
 					"value": 10
 				},
 				{
 					"id": "9",
+					"is_input": true,
 					"name": "backup",
 					"reads": [],
 					"value": 4
@@ -767,18 +797,21 @@
 			"operations": [
 				{
 					"id": "1",
+					"is_input": true,
 					"name": "price",
 					"reads": [],
 					"value": 2.5
 				},
 				{
 					"id": "2",
+					"is_input": true,
 					"name": "ada",
 					"reads": [],
 					"value": 1
 				},
 				{
 					"id": "3",
+					"is_input": true,
 					"name": "grace",
 					"reads": [],
 					"waits_for": [
@@ -791,6 +824,7 @@
 				},
 				{
 					"id": "4",
+					"is_input": true,
 					"name": "edsger",
 					"reads": [],
 					"value": 1
@@ -824,12 +858,14 @@
 				},
 				{
 					"id": "8",
+					"is_input": true,
 					"name": "delivery",
 					"reads": [],
 					"value": 10
 				},
 				{
 					"id": "9",
+					"is_input": true,
 					"name": "backup",
 					"reads": [],
 					"value": 4
@@ -915,18 +951,21 @@
 			"operations": [
 				{
 					"id": "1",
+					"is_input": true,
 					"name": "price",
 					"reads": [],
 					"value": 2.5
 				},
 				{
 					"id": "2",
+					"is_input": true,
 					"name": "ada",
 					"reads": [],
 					"value": 1
 				},
 				{
 					"id": "3",
+					"is_input": true,
 					"name": "grace",
 					"reads": [],
 					"waits_for": [
@@ -939,6 +978,7 @@
 				},
 				{
 					"id": "4",
+					"is_input": true,
 					"name": "edsger",
 					"reads": [],
 					"value": 1
@@ -972,12 +1012,14 @@
 				},
 				{
 					"id": "8",
+					"is_input": true,
 					"name": "delivery",
 					"reads": [],
 					"value": 3
 				},
 				{
 					"id": "9",
+					"is_input": true,
 					"name": "backup",
 					"reads": [],
 					"value": 4
@@ -1075,18 +1117,21 @@
 			"operations": [
 				{
 					"id": "1",
+					"is_input": true,
 					"name": "price",
 					"reads": [],
 					"value": 2.5
 				},
 				{
 					"id": "2",
+					"is_input": true,
 					"name": "ada",
 					"reads": [],
 					"value": 1
 				},
 				{
 					"id": "3",
+					"is_input": true,
 					"name": "grace",
 					"reads": [],
 					"waits_for": [
@@ -1099,6 +1144,7 @@
 				},
 				{
 					"id": "4",
+					"is_input": true,
 					"name": "edsger",
 					"reads": [],
 					"value": 1
@@ -1132,12 +1178,14 @@
 				},
 				{
 					"id": "8",
+					"is_input": true,
 					"name": "delivery",
 					"reads": [],
 					"value": 3
 				},
 				{
 					"id": "9",
+					"is_input": true,
 					"name": "backup",
 					"reads": [],
 					"value": 4
@@ -1199,18 +1247,21 @@
 			"operations": [
 				{
 					"id": "1",
+					"is_input": true,
 					"name": "price",
 					"reads": [],
 					"value": 2.5
 				},
 				{
 					"id": "2",
+					"is_input": true,
 					"name": "ada",
 					"reads": [],
 					"value": 1
 				},
 				{
 					"id": "3",
+					"is_input": true,
 					"name": "grace",
 					"reads": [],
 					"waits_for": [
@@ -1223,6 +1274,7 @@
 				},
 				{
 					"id": "4",
+					"is_input": true,
 					"name": "edsger",
 					"reads": [],
 					"value": 1
@@ -1256,12 +1308,14 @@
 				},
 				{
 					"id": "8",
+					"is_input": true,
 					"name": "delivery",
 					"reads": [],
 					"value": 12
 				},
 				{
 					"id": "9",
+					"is_input": true,
 					"name": "backup",
 					"reads": [],
 					"value": 4
@@ -1335,12 +1389,14 @@
 			"operations": [
 				{
 					"id": "1",
+					"is_input": true,
 					"name": "left",
 					"reads": [],
 					"value": 3
 				},
 				{
 					"id": "2",
+					"is_input": true,
 					"name": "right",
 					"reads": [],
 					"value": 4
@@ -1400,12 +1456,14 @@
 			"operations": [
 				{
 					"id": "1",
+					"is_input": true,
 					"name": "left",
 					"reads": [],
 					"value": 3
 				},
 				{
 					"id": "2",
+					"is_input": true,
 					"name": "right",
 					"reads": [],
 					"value": 4
@@ -1458,12 +1516,14 @@
 			"operations": [
 				{
 					"id": "1",
+					"is_input": true,
 					"name": "left",
 					"reads": [],
 					"value": 3
 				},
 				{
 					"id": "2",
+					"is_input": true,
 					"name": "right",
 					"reads": [],
 					"value": 4

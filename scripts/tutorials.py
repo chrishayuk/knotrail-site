@@ -3,7 +3,7 @@
   python3 scripts/tutorials.py KNOTRAIL_BINARY [slug ...]
 
 Needs Pillow, fontTools, Brotli and FFmpeg. Captions come from src/data/tutorials.json.
-The Mac screens in public/app were drawn by Workbench v0.4.0 itself. The terminal
+The Mac screens in public/app were drawn by Workbench v0.4.2 itself. The terminal
 replies come from running the given binary now. Nothing on screen is mocked up.
 """
 import io, json, subprocess, sys, tempfile
@@ -130,7 +130,8 @@ JOBS = {
     "power-grid": lambda: screens("power-grid", [("tour-%02d" % (i + 1), FULL if i == 0 else GRID, None) for i in range(10)], 4),
     "waiting": lambda: screens("waiting", [("shop-%02d" % (i + 1), (0.27, 0.25, 1, 0.8), None) for i in range(8)], 4),
     "reason": lambda: screens("reason", [("reason-%02d" % (i + 1), (0.27, 0.32, 1, 0.74), None) for i in range(4)], 5),
+    "run-it": lambda: screens("run-it", [("live-01", FULL, (0.779, 0.436)), ("live-02", FULL, None), ("live-03", FULL, None), ("live-04", FULL, None), ("live-05", FULL, None), ("live-06", FULL, None)], 5),
 }
 binary, *only = sys.argv[1:]
 for slug in only or TUTORIALS:
-    write(slug, terminal(str(Path(binary).resolve())) if slug == "first-graph" else JOBS[slug](), {"first-graph": 420, "move-a-wire": 60, "power-grid": 420, "waiting": 320, "reason": 220}[slug])
+    write(slug, terminal(str(Path(binary).resolve())) if slug == "first-graph" else JOBS[slug](), {"first-graph": 420, "move-a-wire": 60, "power-grid": 420, "waiting": 320, "reason": 220, "run-it": 400}[slug])

@@ -33,7 +33,7 @@ npm run build
 | `src/data/operations.json` | The 46 operation guides, at their own commit | `npm run sync:operations -- ../../knotrail` |
 | `src/data/runs.json` | Output of the released CLI and examples | `npm run record -- ../../knotrail` |
 | `src/fonts` | Fraunces, Inter and Geist Mono, Latin only, with their licence | Copied from the first Knotrail site |
-| `public/app` | Workbench v0.4.0, drawing its own windows | Replace by hand when the app changes |
+| `public/app` | Workbench v0.4.2, drawing its own windows | Replace by hand when the app changes |
 | `public/tutorials` | The app screens and live CLI replies, captioned from `src/data/tutorials.json` | `python3 scripts/tutorials.py path/to/knotrail` |
 | `hause.lock.json` | HAUSE at one commit | See HAUSE's SYNC.md |
 
@@ -46,7 +46,7 @@ The Docker build runs `npm run check:release`, so a site recorded from an unrele
 3. Read the changelog again. Pages that say "new in" should name the right version.
 4. Run `npm run check:release`, the tests and the build. Then deploy.
 
-The app screens are from v0.4.0. Take new ones if the app changes.
+The app screens are from v0.4.2. Take new ones if the app changes.
 
 Benchmark tables and quoted passages are read from `docs.json`. If a guide's heading changes, the build fails until the page that quotes it is updated.
 

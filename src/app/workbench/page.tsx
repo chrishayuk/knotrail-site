@@ -18,12 +18,16 @@ export default function Page() {
 				<Screen file="move-3" title="Move a wire." text="Press Repoint, type where it should go, then Apply." alt="The second of Generator 1's wires being changed, with 5 typed in the box beside an Apply button" />
 				<Screen file="move-6" title="Compare versions." text="Only what changed is listed." alt="A comparison of two versions listing one changed wire, from 4 to 5" />
 			</section>
+			<section id="run" className="hause-grid gap-y-10 py-20 border-t" style={{ borderColor: "var(--color-mist)" }}>
+				<div className="col-span-12 lg:col-span-4"><p className="voice-evidence text-sm" style={{ color: "var(--color-accent)" }}>NEW IN 0.4.2 · EXPERIMENTAL</p><h2 className="voice-editorial text-4xl sm:text-5xl leading-none mt-4">Run one yourself.</h2><p className="voice-system text-lg opacity-85 mt-4">Choose Run, then Live Graph. Type what you know and press Run. The graph waits for the rest, and you can go back and fix a mistake.</p></div>
+				<div className="col-span-12 lg:col-span-8 min-w-0"><Video slug="run-it" /></div>
+			</section>
 			<section className="hause-grid gap-y-10 py-20 border-t" style={{ borderColor: "var(--color-mist)" }}>
 				<div className="col-span-12 lg:col-span-4"><h2 className="voice-editorial text-4xl sm:text-5xl leading-none">Take the tour.</h2><p className="voice-system text-lg opacity-85 mt-4">Choose Learn, then Grid operations. Ten steps show what one change does. Your own graph is left alone.</p></div>
 				<div className="col-span-12 lg:col-span-8 min-w-0"><Video slug="power-grid" /></div>
 			</section>
 			<section className="hause-grid gap-y-10 py-20 border-t" style={{ borderColor: "var(--color-mist)" }}>
-				<div className="col-span-12 lg:col-span-4"><h2 className="voice-editorial text-4xl sm:text-5xl leading-none">See a graph wait.</h2><p className="voice-system text-lg opacity-85 mt-4">Choose Learn, then Waiting and changing. It replays a small shop. The app can&apos;t run a graph like this itself yet.</p></div>
+				<div className="col-span-12 lg:col-span-4"><h2 className="voice-editorial text-4xl sm:text-5xl leading-none">See a graph wait.</h2><p className="voice-system text-lg opacity-85 mt-4">Choose Learn, then Waiting and changing. It replays a small shop.</p></div>
 				<div className="col-span-12 lg:col-span-8 min-w-0"><Video slug="waiting" /></div>
 			</section>
 			<section className="hause-grid gap-y-10 py-20 border-t" style={{ borderColor: "var(--color-mist)" }}>

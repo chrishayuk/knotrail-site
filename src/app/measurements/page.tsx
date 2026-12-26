@@ -19,6 +19,7 @@ export default function Page() {
 			<Observation label="WARM AGAINST COLD" text="For the compute engine the question is how much of a computation a change disturbs. A warm run keeps what it can. A cold one rebuilds from storage in a new process. In this sequence, run by hand on a trained QLM model, every distribution matched bit for bit." />
 			<Measured doc="compute" heading="Evidence" caption="One block of a trained model, step by step" note="Single runs on a busy machine, excluding loading." />
 			<Measured doc="compute" heading="Evidence" nth={1} caption="The whole model" note="Uses QLM's sparse rule on the trained weights, because the checkpoint was fitted to read every earlier token and would never block one." />
+			<Measured doc="performance" heading="Saving a session" caption="Saving a running graph" note="Milliseconds, medians of three processes on a shared machine. New in v0.4.2, which saves only what is new. With 1,000 occurrences and 10,000 ticks, one run of v0.4.0 took 9,197 ms for each later save." />
 			<Connection text="Speed is only interesting if the answer is right. What would it take to believe that?" links={[{"href":"/conformance","label":"CONFORMANCE: KNOWN BY ITS REFUSALS"},{"href":"/docs/performance","label":"THE GUIDE: RUN THE BENCHMARK YOURSELF"}]} />
 		</Chapter>
 	);

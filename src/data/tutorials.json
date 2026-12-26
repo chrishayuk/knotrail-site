@@ -72,5 +72,19 @@
 			"Swap them back. Nothing runs. It has seen this before.",
 			"Change 3 to 5. The total is new, so the bill runs too."
 		]
+	},
+	{
+		"slug": "run-it",
+		"title": "Run a shop yourself",
+		"where": "In the Mac app",
+		"text": "Type what you know. The graph waits for the rest, and fixes itself when you were wrong.",
+		"steps": [
+			"Type what you know. Ada says yes. 3 arrived. 4 in the backup.",
+			"Payment waits. Click it to see why: no price, and one yes.",
+			"3 is too little stock, so the shop adds the backup itself: 7.",
+			"That 3 was a mistake. It was 12. The extra line goes away.",
+			"Grace says yes. Two is enough. Payment now needs a price.",
+			"One button checks every answer against starting from nothing."
+		]
 	}
 ]

@@ -19,10 +19,10 @@ export default function Page() {
 				{ label: "The linear SQLite journal", status: "SUPPORTED", detail: "Stale writers, interruption and damaged history are tested. Power loss is not." },
 				{ label: "ordered2 storage", status: "ONGOING", detail: "Experimental. Branches, merges, diffs, packs and backup work in the tests. Its bytes will change." },
 				{ label: "Incremental execution", status: "ONGOING", detail: "Experimental. Warm results equal cold ones in random histories and on one trained model. Its API will change." },
-				{ label: "Graphs that wait and change themselves", status: "ONGOING", detail: "Experimental, new in v0.3.0. Try it with knotrail live. The folder it writes will change." },
+				{ label: "Graphs that wait and change themselves", status: "ONGOING", detail: "Experimental, new in v0.3.0. Try it with knotrail live, or in the Mac app since v0.4.2. The folder it writes will change." },
 				{ label: "Limits on how much a run may do", status: "ONGOING", detail: "Experimental, new in v0.4.0. A refused call changes no result, and the limit gives the same answer whatever is remembered." },
 				{ label: "Keeping a result when only its reason changed", status: "ONGOING", detail: "Experimental, new in v0.4.0. Your program says which steps need only the value. knotrail live check compares every result with a run from nothing." },
-				{ label: "Pieces for programs that keep their own graph", status: "ONGOING", detail: "Experimental, more in v0.4.1. Take back a set of edits, put linked things in order, keep part of a graph, and find what rests on something missing. The guide says what each one replaces." },
+				{ label: "Pieces for programs that keep their own graph", status: "ONGOING", detail: "Experimental, more in v0.4.1 and v0.4.2. Take back a set of edits, put linked things in order, keep part of a graph, and find what rests on something missing. The guide says what each one replaces." },
 				{ label: "ordered2 walks within 25% of ordered1", status: "REFUTED", detail: "Met on a synthetic graph and missed on git's own history, where walks were 1.8 times slower." },
 			]} />
 			<Ladder kicker="THE RELEASES, AND WHAT CLOSES EACH ONE" rungs={[
