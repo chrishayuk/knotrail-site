@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { REPO } from "@/data/docs";
 import { VERSION } from "@/data/version";
 import { Connection } from "@chrishayuk/hause/components/forms/Connection";
 import { Hero } from "@chrishayuk/hause/components/forms/Hero";
@@ -7,12 +8,31 @@ import { Snippet } from "@chrishayuk/hause/components/forms/Snippet";
 import { Screen } from "@/components/Screen";
 import { Video } from "@/components/Video";
 
-export const metadata: Metadata = { title: "Knotrail Workbench: A Native Mac Graph Explorer", description: "A Mac app for looking at a graph: see what is connected, move one connection, compare versions and go back. Screenshots, videos and how to build it.", alternates: { canonical: "/workbench" } };
+const RELEASE = `${REPO}/releases/tag/v${VERSION}`;
+const DOWNLOAD = `${REPO}/releases/download/v${VERSION}/Knotrail-Workbench-${VERSION}-macos.zip`;
+
+export const metadata: Metadata = { title: "Knotrail Workbench: A Native Mac Graph Explorer", description: "A Mac app for looking at a graph: see what is connected, move one connection, compare versions and go back. Download it, or watch the videos.", alternates: { canonical: "/workbench" } };
 export default function Page() {
 	return (
 		<main>
 			<Hero kicker="THE MAC APP" title="SEE THE WIRE MOVE" dek="Click a thing to see what it feeds. Move a wire. Compare before and after." />
-			<section className="hause-grid pb-12"><div className="col-span-12 lg:col-start-2 lg:col-span-10 border-l-2 pl-5" style={{ borderColor: "var(--color-accent)" }}><p className="voice-system text-lg leading-relaxed">There is no download yet. To use the app you have to build it, with Xcode and Rust. Watch it below, or <Link href="/playground" className="border-b">try Knotrail in your browser</Link> now.</p><p className="voice-system text-lg mt-3"><a href="#build" className="border-b">How to build it</a></p></div></section>
+			<section id="download" className="hause-grid gap-y-8 pb-16 scroll-mt-8">
+				<div className="col-span-12 lg:col-start-2 lg:col-span-4">
+					<a href={DOWNLOAD} className="inline-block px-7 py-4 voice-system text-lg" style={{ background: "var(--color-accent)", color: "#111" }}>Download for Mac</a>
+					<p className="voice-system text-base opacity-85 mt-4">Version {VERSION}, 4 MB, free. For macOS 14 or later, on any Mac.</p>
+					<p className="voice-system text-base mt-4"><Link href="/playground" className="border-b">No Mac? Try it in your browser</Link></p>
+				</div>
+				<div className="col-span-12 lg:col-start-7 lg:col-span-5 border-l-2 pl-5" style={{ borderColor: "var(--color-accent)" }}>
+					<h2 className="voice-editorial text-2xl sm:text-3xl">Your Mac will stop it the first time.</h2>
+					<p className="voice-system text-base leading-relaxed opacity-85 mt-3">The app is not signed with an Apple developer account, so Apple has not checked it. If you trust it:</p>
+					<ol className="voice-system text-base leading-relaxed list-decimal pl-5 mt-3 space-y-2">
+						<li>Unpack the download and move Knotrail Workbench to Applications.</li>
+						<li>Open it. Your Mac refuses.</li>
+						<li>Go to System Settings, then Privacy &amp; Security, and choose Open Anyway. You do this once.</li>
+					</ol>
+					<p className="voice-system text-base mt-4"><a href={RELEASE} className="border-b">Release notes and checksum</a> · <a href="#build" className="border-b">Build it yourself instead</a></p>
+				</div>
+			</section>
 			<section className="hause-grid pb-20"><div className="col-span-12 lg:col-start-2 lg:col-span-10"><Video slug="move-a-wire" /></div></section>
 			<section className="hause-grid gap-y-14 py-20 border-t" style={{ borderColor: "var(--color-mist)" }}>
 				<h2 className="col-span-12 voice-editorial text-4xl sm:text-6xl leading-none">What it looks like.</h2>
@@ -41,7 +61,7 @@ export default function Page() {
 				<div className="col-span-12 lg:col-span-8 min-w-0"><Video slug="reason" /></div>
 			</section>
 			<div id="build" className="scroll-mt-8" />
-			<Snippet label="BUILD IT" kind="shell" code={`git clone --branch v${VERSION} https://github.com/chrishayuk/knotrail.git\ncd knotrail\nworkbench/build.sh\nopen "target/Knotrail Workbench.app"`} aside="There is no download yet, so you build it yourself. Needs macOS 14 or later with Xcode, Rust and a C compiler. It works offline and is an early version for small graphs." />
+			<Snippet label="OR BUILD IT YOURSELF" kind="shell" code={`git clone --branch v${VERSION} https://github.com/chrishayuk/knotrail.git\ncd knotrail\nworkbench/build.sh\nopen "target/Knotrail Workbench.app"`} aside="Needs macOS 14 or later with Xcode, Rust and a C compiler. The app works offline and is an early version for small graphs." />
 			<Connection text="No Mac? Make the same change in your browser." links={[{ href: "/playground", label: "THE PLAYGROUND" }, { href: "/docs/workbench", label: "THE FULL GUIDE" }]} />
 		</main>
 	);
