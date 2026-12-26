@@ -29,14 +29,14 @@ npm run build
 | File | Source | Refresh |
 |---|---|---|
 | `src/data/docs.json` | The guides at one Knotrail commit | `npm run sync:docs -- ../../knotrail` |
-| `src/data/operations.json` | The 45 operation guides, at their own commit | `npm run sync:operations -- ../../knotrail v0.3.0` |
+| `src/data/operations.json` | The 45 operation guides, at their own commit | `npm run sync:operations -- ../../knotrail v0.3.1` |
 | `src/data/runs.json` | Output of the released CLI and examples | `npm run record -- ../../knotrail` |
 | `src/fonts` | Fraunces, Inter and Geist Mono, Latin only, with their licence | Copied from the first Knotrail site |
 | `public/app` | Workbench v0.3.0, drawing its own windows | Replace by hand when the app changes |
 | `public/tutorials` | The app screens and live CLI replies, captioned from `src/data/tutorials.json` | `python3 scripts/tutorials.py path/to/knotrail` |
 | `hause.lock.json` | HAUSE at one commit | See HAUSE's SYNC.md |
 
-Everything describes v0.3.0. For a new release, run the three refresh commands from a clean checkout of its tag, then search `src` for the old version number. Wait until the crates are on crates.io, because the install guide names the version a reader will get.
+Everything describes v0.3.1. The app screens are from v0.3.0, and the app did not change. For a new release, run the three refresh commands from a clean checkout of its tag, then search `src` for the old version number. Wait until the crates are on crates.io, because the install guide names the version a reader will get.
 
 Benchmark tables and quoted passages are read from `docs.json`. If a guide's heading changes, the build fails until the page that quotes it is updated.
 

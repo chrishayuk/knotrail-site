@@ -124,9 +124,9 @@ export const CHAPTERS: Chapter[] = [
 		slug: "/record", plain: "An honest list of what you can use today, what is still an experiment and what has not been tested.", act: "III", name: "The Record", hook: "What works today, and what doesn't yet.",
 		kicker: "III · THE EVIDENCE · STATUS", title: "THE RECORD",
 		dek: "Knotrail 0.3 is an engineering preview. This page separates what is supported, what is experimental and what nobody has shown yet.",
-		metaTitle: "Knotrail Status, Roadmap and Open Questions", description: "What Knotrail v0.3.0 supports, which features are experimental, the gate each release must pass and the questions still open.",
+		metaTitle: "Knotrail Status, Roadmap and Open Questions", description: "What Knotrail v0.3.1 supports, which features are experimental, the gate each release must pass and the questions still open.",
 		question: "Is Knotrail ready for production?",
-		answer: "Not yet. Version 0.3.0 is an engineering preview, and its API and stored bytes can change. Ordered traversal, ordered1 snapshots and the linear journal are the supported part. Branching storage, incremental execution and graphs that wait are experimental and off by default. Recovery after a stopped process is tested. Power loss is not. There is no server, no distributed execution and no protection against an untrusted SQLite file.",
+		answer: "Not yet. Version 0.3.1 is an engineering preview, and its API and stored bytes can change. Ordered traversal, ordered1 snapshots and the linear journal are the supported part. Branching storage, incremental execution and graphs that wait are experimental and off by default. Recovery after a stopped process is tested. Power loss is not. There is no server, no distributed execution and no protection against an untrusted SQLite file.",
 		sources: ["roadmap.md: releases and acceptance tests", "docs/ordered2.md: before this can replace ordered1", "CHANGELOG.md: release history"],
 	},
 ];
