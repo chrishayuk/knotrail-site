@@ -7,6 +7,8 @@ import { GROUPS, OPERATIONS } from "../src/data/operations";
 import { refusal } from "../src/data/runs";
 import { existsSync, readFileSync } from "node:fs";
 import { load } from "../src/lib/sudoku";
+import { load as loadGames } from "../src/lib/games";
+import { BLOCK, CLOSE, MAZE, wall, wayOut } from "../src/data/games";
 import { put, PUZZLE, RIGHT, SPOT, WRONG } from "../src/data/sudoku";
 import { VERSION } from "../src/data/version";
 import { affected, BLOCKS, GLIMMER, LAYERS, RUN, WIRES } from "../src/data/glimmer";
@@ -82,4 +84,16 @@ test("every picture in a guide follows a heading that is there", () => {
 		seen++;
 	}
 	assert(seen >= 35, String(seen));
+});
+
+test("the playground's stories are what the engine really does", async () => {
+	assert.match(readFileSync("playground/games/Cargo.toml", "utf8"), new RegExp(`version = "=${VERSION}"`));
+	const { add, maze } = await loadGames(readFileSync("public/games.wasm"));
+	add(7, 0);
+	assert.equal(add(7, 1).ran.length, 10);
+	assert.deepEqual(add(7, 0).ran, []);
+	const out = (walls: string) => wayOut(maze(walls).steps).length - 1;
+	const once = wall(MAZE, BLOCK, true);
+	assert.deepEqual([out(MAZE), out(once), out(wall(once, CLOSE, true))], [16, 26, -1]);
+	assert.equal(maze(MAZE).ran, 0);
 });

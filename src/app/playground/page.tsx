@@ -1,0 +1,46 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { Connection } from "@chrishayuk/hause/components/forms/Connection";
+import { AdderPicture } from "@/components/AdderPicture";
+import { MazePicture } from "@/components/MazePicture";
+import { VERSION } from "@/data/version";
+
+export const metadata: Metadata = { title: "Knotrail Playground: Real Knotrail in Your Browser", description: "Three things to play with: a Sudoku, an adder made of logic gates and a maze. Each one runs Knotrail in your browser. Nothing to install.", alternates: { canonical: "/playground" } };
+const LINE = { borderColor: "var(--color-mist)" };
+
+function Game({ id, n, title, text, children }: { id: string; n: number; title: string; text: string; children?: ReactNode }) {
+	return (
+		<section id={id} className="hause-grid gap-y-10 py-20 border-t" style={LINE}>
+			<div className="col-span-12 lg:col-span-4">
+				<p className="voice-editorial text-3xl" style={{ color: "var(--color-accent)" }}>{n}</p>
+				<h2 className="voice-editorial text-4xl sm:text-5xl leading-none mt-3">{title}</h2>
+				<p className="voice-system text-lg leading-relaxed opacity-85 mt-5">{text}</p>
+				{id === "sudoku" && <Link href="/sudoku" className="voice-system text-lg inline-block border-b pb-1 mt-6" style={{ borderColor: "var(--color-accent)" }}>Play the Sudoku →</Link>}
+			</div>
+			{children && <div className="col-span-12 lg:col-start-6 lg:col-span-7 min-w-0">{children}</div>}
+		</section>
+	);
+}
+
+export default function Page() {
+	return (
+		<main>
+			<header className="hause-grid pt-10 pb-16 sm:pt-16">
+				<div className="col-span-12 lg:col-span-9">
+					<p className="voice-evidence text-sm" style={{ color: "var(--color-accent)" }}>PLAYGROUND · EXPERIMENT</p>
+					<h1 className="voice-editorial text-5xl sm:text-7xl leading-none mt-5">Change something. See what follows.</h1>
+					<p className="voice-system text-xl leading-relaxed opacity-85 mt-6 max-w-3xl">Knotrail is a free tool for programmers. When one thing changes, it finds what else has to change. Here it is, running in your browser.</p>
+				</div>
+			</header>
+			<Game id="gates" n={1} title="Add with switches." text="Computers add numbers with tiny parts called gates. Each gate reads two things and is on or off. Here are 17 of them. Add 1 to 7, and only some of them have to run."><AdderPicture /></Game>
+			<Game id="maze" n={2} title="Get out of a maze." text="Every square asks its neighbours how far they are from the way out, and adds one. Put a wall in the way and the answers change."><MazePicture /></Game>
+			<Game id="sudoku" n={3} title="Finish a Sudoku." text="Add one number and watch the rest follow. Then press any number to see why it has to be there." />
+			<section className="hause-grid py-16 border-t" style={LINE}>
+				<h2 className="col-span-12 voice-editorial text-3xl sm:text-4xl">What is real here?</h2>
+				<p className="col-span-12 md:col-span-9 voice-system text-base leading-relaxed opacity-80 mt-4">All of it. This is Knotrail {VERSION} running in your browser, and nothing you do is sent anywhere. The rules for gates and mazes are small programs written for this page. Knotrail decides what to run again. For something this small, working it all out from nothing would be just as quick. The part used here is still an experiment.</p>
+			</section>
+			<Connection text="Want to see how it does that?" links={[{ href: "/how-it-works", label: "HOW IT WORKS" }, { href: "/demos", label: "MORE DEMOS" }, { href: "/get-started", label: "GET STARTED" }]} />
+		</main>
+	);
+}

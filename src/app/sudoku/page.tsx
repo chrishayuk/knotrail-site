@@ -31,7 +31,7 @@ export default function Page() {
 				<h2 className="col-span-12 voice-editorial text-3xl sm:text-4xl">What is real here?</h2>
 				<p className="col-span-12 md:col-span-9 voice-system text-base leading-relaxed opacity-80 mt-4">All of it. This is Knotrail {VERSION} running in your browser, and nothing you do is sent anywhere. The Sudoku rules are a small program written for this page. They only fill in what must be true and never guess, so some hard puzzles stay stuck. Knotrail isn&apos;t a puzzle solver by itself, and the part used here is still an experiment.</p>
 			</section>
-			<Connection text="See it on something bigger." links={[{ href: "/demos", label: "MORE DEMOS" }, { href: "/how-it-works", label: "HOW IT WORKS" }, { href: "/get-started", label: "GET STARTED" }]} />
+			<Connection text="See it on something bigger." links={[{ href: "/playground", label: "THE PLAYGROUND" }, { href: "/how-it-works", label: "HOW IT WORKS" }, { href: "/get-started", label: "GET STARTED" }]} />
 		</main>
 	);
 }
