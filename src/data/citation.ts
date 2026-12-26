@@ -6,7 +6,7 @@ import { PIN, REPO } from "./docs";
 
 /** Publication records. No DOI is listed because none is registered. */
 export const SITE = "https://knotrail.org";
-export const VERSION = "0.2.0";
+export const VERSION = "0.3.0";
 const AUTHORS = ["Chris Hay"];
 /** First published at these URLs. A later change sets a revision date instead. */
 const PUBLISHED = "2026-12-25";
@@ -14,7 +14,7 @@ const PUBLISHED = "2026-12-25";
 export const SOFTWARE: CitationRecord = {
 	title: "Knotrail",
 	authors: AUTHORS,
-	published: "2026-12-25",
+	published: "2026-12-26",
 	version: VERSION,
 	url: `${REPO}/releases/tag/v${VERSION}`,
 	publisher: "Knotrail",
@@ -30,6 +30,7 @@ export const SOFTWARE: CitationRecord = {
 };
 
 export const HISTORY: ProvenanceEvent[] = [
+	{ date: "2026-12-26", text: "v0.3.0. Experimental graphs that wait for what is missing and change themselves, with knotrail live to try them. The supported files and API are unchanged." },
 	{ date: "2026-12-25", text: "v0.2.1. Forty-one operation guides and a guided tour in Workbench. The Rust API and file formats are unchanged. Released on GitHub." },
 	{ date: "2026-12-25", text: "v0.2.0. First version on crates.io, with faster hashing and experimental ordered2 storage and incremental execution." },
 	{ date: "2026-12-25", text: "v0.1.0. First public engineering preview: ordered traversal, snapshots, the journal, the CLI and Workbench." },

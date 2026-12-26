@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import runs from "../src/data/runs.json";
 import { Shell, split } from "../src/lib/shell";
+import { LIVE_STEPS } from "../src/data/live";
 import { GUIDE } from "../src/data/walkthrough";
 
 test("the page answers every recorded command exactly as the released CLI did", async () => {
@@ -34,4 +35,14 @@ test("the Try it page says what the commands answer, and its commands are ones t
 		assert.equal(answer, step.answer, step.button);
 	}
 	assert.deepEqual(shell.files.get("original.ktr"), shell.files.get("grid.ktr"));
+});
+
+test("the words beside the live session match what it recorded", () => {
+	const at = (i: number, name: string) => runs.live[i + 1].operations.find((o) => o.name === name) as { value?: number; reads: string[]; waits_for?: object[] };
+	assert.equal(LIVE_STEPS.length, runs.live.length - 1);
+	LIVE_STEPS.forEach((s, i) => { if (s.part === "payment") assert.equal(Boolean(at(i, "payment").waits_for), s.title.toLowerCase().includes("waiting"), s.title); });
+	assert.equal(at(2, "payment").value, 30);
+	assert.equal(at(4, "payment").value, 30);
+	assert.deepEqual([5, 6, 7].map((i) => at(i, "stock").value), [3, 7, 12]);
+	assert.deepEqual([5, 6, 7].map((i) => at(i, "stock").reads.length), [1, 2, 1]);
 });

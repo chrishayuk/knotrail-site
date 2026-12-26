@@ -1,5 +1,5 @@
 {
-	"commit": "a5975b793a45f2e135b5bb3e75fdb2acf8b9ab55",
+	"commit": "425c80aa6e76cff573b3e206a64563de882580fc",
 	"operations": [
 		{
 			"slug": "node",
@@ -50,7 +50,7 @@
 			"name": "Traverse",
 			"group": "Navigate",
 			"summary": "Follow supply from North through East to Town.",
-			"status": "0.2 preview · bounded inspection",
+			"status": "Preview · bounded inspection",
 			"before": "Start at 1",
 			"after": "Two hops reach 6",
 			"path": "docs/operations/traverse.md",
@@ -61,7 +61,7 @@
 			"name": "Expand",
 			"group": "Navigate",
 			"summary": "Open one outgoing row and stop after the first hop.",
-			"status": "0.2 preview · bounded inspection",
+			"status": "Preview · bounded inspection",
 			"before": "North selected",
 			"after": "East is 4",
 			"path": "docs/operations/expand.md",
@@ -72,7 +72,7 @@
 			"name": "Reverse",
 			"group": "Navigate",
 			"summary": "Find suppliers by starting at the consumer.",
-			"status": "0.2 preview · bounded inspection",
+			"status": "Preview · bounded inspection",
 			"before": "Town selected",
 			"after": "East and West",
 			"path": "docs/operations/reverse.md",
@@ -83,7 +83,7 @@
 			"name": "Filter",
 			"group": "Navigate",
 			"summary": "Test the endpoint without pruning intermediate stations.",
-			"status": "0.2 preview · bounded inspection",
+			"status": "Preview · bounded inspection",
 			"before": "Two paths to Town",
 			"after": "Only East matches",
 			"path": "docs/operations/filter.md",
@@ -94,7 +94,7 @@
 			"name": "Match",
 			"group": "Query",
 			"summary": "Ask for a typed connection rather than every neighbour.",
-			"status": "0.2 preview · bounded inspection",
+			"status": "Preview · bounded inspection",
 			"before": "Reserve selected",
 			"after": "No FEEDS match",
 			"path": "docs/operations/match.md",
@@ -105,7 +105,7 @@
 			"name": "Project",
 			"group": "Query",
 			"summary": "Return just the number of incoming FEEDS paths.",
-			"status": "0.2 preview · bounded inspection",
+			"status": "Preview · bounded inspection",
 			"before": "East and West",
 			"after": "Count 2",
 			"path": "docs/operations/project.md",
@@ -116,7 +116,7 @@
 			"name": "Inspect",
 			"group": "Query",
 			"summary": "Check which graph supplied the result.",
-			"status": "0.2 preview · bounded inspection",
+			"status": "Preview · bounded inspection",
 			"before": "Local file",
 			"after": "Root and visit count",
 			"path": "docs/operations/inspect.md",
@@ -127,7 +127,7 @@
 			"name": "Insert",
 			"group": "Mutate",
 			"summary": "Add a new target so a rerouted build can finish.",
-			"status": "0.2 visitor · application-owned edit",
+			"status": "Preview · application-owned edit",
 			"before": "Missing tool 4",
 			"after": "Two valid targets",
 			"path": "docs/operations/insert.md",
@@ -160,7 +160,7 @@
 			"name": "Repoint",
 			"group": "Mutate",
 			"summary": "Redirect one link while retaining its occurrence ID.",
-			"status": "0.2 visitor · application-owned edit",
+			"status": "Preview · application-owned edit",
 			"before": "Object 2 feeds 3",
 			"after": "Object 2 feeds 4",
 			"path": "docs/operations/repoint.md",
@@ -340,7 +340,7 @@
 			"before": "Reserve declared",
 			"after": "Existing use selected",
 			"path": "docs/operations/propose.md",
-			"markdown": "## Follow the Rust call\n\nFrom the tutorial checkout run `cargo run --locked -p knotrail --example incremental --all-features`. Find this excerpt in [the full Rust example](../../examples/incremental.rs).\n\n```rust\nlet is_short = Self::supply(call) < DEMAND;\n```\n\nThe separate `engine/graph-edits` prototype at `fd1e45a` demonstrates structural proposals in `examples/learning.rs`. The grid tests selection only.\n\n## In Workbench\n\nChoose **Learn → Grid operations → Demand Town** (step 4). Select a node to inspect its declared inputs and outcome. This replays the example without editing your open file.\n\n## Cost and limits\n\nSelection scans candidate inputs. It cannot invent a new wire. General structural proposals require the separate learning experiment."
+			"markdown": "## Follow the Rust call\n\nFrom the tutorial checkout run `cargo run --locked -p knotrail --example incremental --all-features`. Find this excerpt in [the full Rust example](../../examples/incremental.rs).\n\n```rust\nlet is_short = Self::supply(call) < DEMAND;\n```\n\nTo propose a new connection instead of choosing a declared one, see [learn](learn.md). The grid tests selection only.\n\n## In Workbench\n\nChoose **Learn → Grid operations → Demand Town** (step 4). Select a node to inspect its declared inputs and outcome. This replays the example without editing your open file.\n\n## Cost and limits\n\nSelection scans candidate inputs. It cannot invent a new wire. To add one, see learn."
 		},
 		{
 			"slug": "apply",
@@ -351,7 +351,7 @@
 			"before": "Upgrade at base",
 			"after": "Upgrade at child",
 			"path": "docs/operations/apply.md",
-			"markdown": "## Follow the Rust call\n\nFrom the tutorial checkout run `cargo run --locked -p knotrail --example incremental --all-features`. Find this excerpt in [the full Rust example](../../examples/incremental.rs).\n\n```rust\nrepo.publish(\"upgrade\", &second)?;\n```\n\n## In Workbench\n\nChoose **Learn → Grid operations → Change a weight** (step 2). Select a node to inspect its declared inputs and outcome. This replays the example without editing your open file.\n\n## Cost and limits\n\nCheck the expected parent before publication. A session must still revise to the new graph. Automatic proposal application remains experimental."
+			"markdown": "## Follow the Rust call\n\nFrom the tutorial checkout run `cargo run --locked -p knotrail --example incremental --all-features`. Find this excerpt in [the full Rust example](../../examples/incremental.rs).\n\n```rust\nrepo.publish(\"upgrade\", &second)?;\n```\n\n## In Workbench\n\nChoose **Learn → Grid operations → Change a weight** (step 2). Select a node to inspect its declared inputs and outcome. This replays the example without editing your open file.\n\n## Cost and limits\n\nCheck the expected parent before publication. A session must still revise to the new graph. An evolution applies proposals by itself."
 		},
 		{
 			"slug": "replay",
@@ -363,6 +363,50 @@
 			"after": "Town 99.9",
 			"path": "docs/operations/replay.md",
 			"markdown": "## Follow the Rust call\n\nFrom the tutorial checkout run `cargo run --locked -p knotrail --example incremental --all-features`. Find this excerpt in [the full Rust example](../../examples/incremental.rs).\n\n```rust\nlet trace = session.intervene(&new, 0, SOUTH, Some(90.0))?;\n```\n\n## In Workbench\n\nChoose **Learn → Grid operations → Correct the past** (step 6). Select a node to inspect its declared inputs and outcome. This replays the example without editing your open file.\n\n## Cost and limits\n\nTwo runs at tick 0 and three at tick 1. Looking only at the last tick would undercount the correction."
+		},
+		{
+			"slug": "learn",
+			"name": "Learn",
+			"group": "Evolve",
+			"summary": "Let an operation add a connection that nobody typed in.",
+			"status": "Experimental · ordered2 and compute",
+			"before": "Stock reads delivery",
+			"after": "Stock also reads backup",
+			"path": "docs/operations/learn.md",
+			"markdown": "## Follow the Rust call\n\nFrom the tutorial checkout run `cargo run --locked -p knotrail --example supply_chain --all-features`. Find this excerpt in [the full Rust example](../../examples/supply_chain.rs).\n\n```rust\nlet insert = |edge| Edit::InsertEdge(at(product, STOCK), 0, edge);\n```\n\n## Try the CLI\n\n```bash\nknotrail live demo shop\nknotrail live observe shop ada=1 delivery=10 backup=4\nknotrail live observe shop price=2.5\nknotrail live observe shop grace=1\nknotrail live withdraw shop 2 grace\nknotrail live observe shop edsger=1\nknotrail live observe shop delivery=3\nknotrail live observe shop\n```\n\nThe [walkthrough](../cli.md#run-a-graph-that-waits-and-changes) says what to look for after each step.\n\n## In Workbench\n\nChoose **Learn → Waiting and changing → The graph has changed** (step 7). Select an operation to see what it reads and what it waits for. This replays the CLI session without editing your open file.\n\n## Cost and limits\n\nAn edit applies from the next tick, so the tick that proposed it never changes. A proposal that does not fit refuses the whole step."
+		},
+		{
+			"slug": "wait",
+			"name": "Wait",
+			"group": "Wait",
+			"summary": "Keep an operation open until what it needs arrives.",
+			"status": "Experimental · ordered2 and compute",
+			"before": "Payment has no price",
+			"after": "Payment names what is missing",
+			"path": "docs/operations/wait.md",
+			"markdown": "## Follow the Rust call\n\nFrom the tutorial checkout run `cargo run --locked -p knotrail --example approvals --all-features`. Find this excerpt in [the full Rust example](../../examples/approvals.rs).\n\n```rust\nFACT if call.observed.is_none() && arrived == 0 => vec![Wait::Observation],\n```\n\n## Try the CLI\n\n```bash\nknotrail live demo shop\nknotrail live observe shop ada=1 delivery=10 backup=4\n```\n\nThe [walkthrough](../cli.md#run-a-graph-that-waits-and-changes) says what to look for after each step.\n\n## In Workbench\n\nChoose **Learn → Waiting and changing → Ada approves** (step 1). Select an operation to see what it reads and what it waits for. This replays the CLI session without editing your open file.\n\n## Cost and limits\n\nWaiting is a result with a cause, not an error and not zero. A tick without news examines nothing that waits."
+		},
+		{
+			"slug": "wake",
+			"name": "Wake",
+			"group": "Wait",
+			"summary": "Complete everything that waited for one arrival.",
+			"status": "Experimental · ordered2 and compute",
+			"before": "Two operations wait",
+			"after": "Approval 1 and payment 30",
+			"path": "docs/operations/wake.md",
+			"markdown": "## Follow the Rust call\n\nFrom the tutorial checkout run `cargo run --locked -p knotrail --example approvals --all-features`. Find this excerpt in [the full Rust example](../../examples/approvals.rs).\n\n```rust\norder.observe(&graph, [(grace, YES)])?;\n```\n\n## Try the CLI\n\n```bash\nknotrail live demo shop\nknotrail live observe shop ada=1 delivery=10 backup=4\nknotrail live observe shop price=2.5\nknotrail live observe shop grace=1\n```\n\nThe [walkthrough](../cli.md#run-a-graph-that-waits-and-changes) says what to look for after each step.\n\n## In Workbench\n\nChoose **Learn → Waiting and changing → Grace approves** (step 3). Select an operation to see what it reads and what it waits for. This replays the CLI session without editing your open file.\n\n## Cost and limits\n\nCost follows the chain that wakes. Nobody asks again and there is no list of sleepers to keep correct."
+		},
+		{
+			"slug": "withdraw",
+			"name": "Withdraw",
+			"group": "Wait",
+			"summary": "Let an observation stop counting without erasing it.",
+			"status": "Experimental · ordered2 and compute",
+			"before": "Payment 30",
+			"after": "Payment waits again",
+			"path": "docs/operations/withdraw.md",
+			"markdown": "## Follow the Rust call\n\nFrom the tutorial checkout run `cargo run --locked -p knotrail --example approvals --all-features`. Find this excerpt in [the full Rust example](../../examples/approvals.rs).\n\n```rust\norder.withdraw(&graph, agreed, grace)?;\n```\n\n## Try the CLI\n\n```bash\nknotrail live demo shop\nknotrail live observe shop ada=1 delivery=10 backup=4\nknotrail live observe shop price=2.5\nknotrail live observe shop grace=1\nknotrail live withdraw shop 2 grace\n```\n\nThe [walkthrough](../cli.md#run-a-graph-that-waits-and-changes) says what to look for after each step.\n\n## In Workbench\n\nChoose **Learn → Waiting and changing → Grace withdraws** (step 4). Select an operation to see what it reads and what it waits for. This replays the CLI session without editing your open file.\n\n## Cost and limits\n\nWithdrawal reaches later ticks that relied on the value. The record stays and can be reinstated."
 		},
 		{
 			"slug": "select",

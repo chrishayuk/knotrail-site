@@ -14,6 +14,8 @@ export const PLACE_ART = {
 	how: <><path d="M35 40H105" /><path d="M35 40C60 40 60 65 105 65" {...HOT} /><path d="M35 40C60 40 60 15 105 15" />{box(12, 31)}{box(102, 6)}{box(102, 31)}{box(102, 56, true)}</>,
 	can: <>{[0, 1, 2, 3, 4, 5].map((i) => box(12 + (i % 3) * 42, 10 + Math.floor(i / 3) * 36, i === 4, 32, 26))}</>,
 	commands: <><rect x={12} y={8} width={116} height={64} /><path d="M26 28l10 8-10 8" {...HOT} /><path d="M46 45H84" /></>,
+	wait: <><path d="M38 21H60C76 21 76 42 92 42M38 63H60C76 63 76 42 92 42" />{box(12, 12)}<rect x={12} y={54} width={26} height={18} strokeDasharray="4 4" fill="var(--bg)" /><rect x={92} y={28} width={34} height={28} {...HOT} strokeDasharray="6 5" fill="var(--bg)" /></>,
+	list: <><path d="M12 14l8 6-8 6M12 36l8 6-8 6M12 58l8 6-8 6" {...HOT} /><path d="M34 20H122M34 42H96M34 64H110" /></>,
 	model: <><path d="M12 8H70V76H12ZM12 30H70M12 53H70M76 42H94" /><path d="M88 36l7 6-7 6" /><rect x={102} y={30} width={26} height={24} {...HOT} /></>,
 	file: <><path d="M40 6H84L102 24V78H40Z" /><path d="M84 6V24H102M40 34H102M40 46H102" /><path d="M41.500 47.500H100.500V76.500H41.500Z" {...HOT} /></>,
 	watch: <><rect x={12} y={8} width={116} height={64} /><path d="M58 26L86 40L58 54Z" {...HOT} /></>,
@@ -34,6 +36,7 @@ export const GROUP_ART: Record<Group, ReactNode> = {
 	Execute: <><path d="M38 19C62 19 66 42 92 42M38 65C62 65 66 42 92 42" />{box(12, 10)}{box(12, 56)}{box(92, 28, true, 34, 28)}<path d="M102 38H116M102 46H116" {...HOT} /></>,
 	Optimise: <><path d="M38 17H57M83 17H102M38 65H57M83 65H102" />{box(12, 8)}{box(57, 8)}{box(102, 8)}{box(12, 56)}{box(57, 56)}{box(102, 56, true)}</>,
 	Evolve: <><path d="M12 70H128" /><path d="M16 56L44 44L70 50" /><path d="M70 50L96 24L122 14" {...HOT} /><path d="M70 10V70" strokeDasharray="4 5" /></>,
+	Wait: <><path d="M38 21H60C76 21 76 42 92 42M38 63H60C76 63 76 42 92 42" />{box(12, 12)}<rect x={12} y={54} width={26} height={18} strokeDasharray="4 4" fill="var(--bg)" /><rect x={92} y={28} width={34} height={28} {...HOT} strokeDasharray="6 5" fill="var(--bg)" /></>,
 	Substitute: <>{box(12, 28, false, 40, 28)}{box(88, 28, true, 40, 28)}<path d="M50 18C62 6 78 6 90 18M84 17l7 2 1-8" /><path d="M90 66C78 78 62 78 50 66M56 67l-7-2-1 8" /></>,
 	Inspect: <><path d="M20 12V72" />{[12, 32, 52, 72].map((y, i) => <g key={y}><circle cx={20} cy={y} r={5} fill="var(--bg)" {...(i === 2 ? HOT : {})} /><path d={`M36 ${y}H${[104, 84, 122, 92][i]}`} {...(i === 2 ? HOT : {})} /></g>)}</>,
 };

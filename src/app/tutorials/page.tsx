@@ -3,11 +3,11 @@ import { Connection } from "@chrishayuk/hause/components/forms/Connection";
 import { Hero } from "@chrishayuk/hause/components/forms/Hero";
 import { TUTORIALS, Video } from "@/components/Video";
 
-export const metadata: Metadata = { title: "Knotrail Video Tutorials", description: "Three short, silent videos with captions: your first graph, moving a wire in the Mac app, and what one change does to a power grid.", alternates: { canonical: "/tutorials" } };
+export const metadata: Metadata = { title: "Knotrail Video Tutorials", description: "Four short, silent videos with captions: your first graph, moving a wire, what one change does to a power grid, and a graph that waits.", alternates: { canonical: "/tutorials" } };
 export default function Page() {
 	return (
 		<main>
-			<Hero kicker="TUTORIALS" title="WATCH IT WORK" dek="Three short videos. No sound, just captions." />
+			<Hero kicker="TUTORIALS" title="WATCH IT WORK" dek="Four short videos. No sound, just captions." />
 			{TUTORIALS.map((t) => (
 				<section key={t.slug} id={t.slug} className="hause-grid items-start gap-y-8 py-16 border-t" style={{ borderColor: "var(--color-mist)" }}>
 					<div className="col-span-12 lg:col-span-4">

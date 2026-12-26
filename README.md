@@ -9,6 +9,7 @@ The Knotrail website, built with HAUSE on the same stack as vindex3.org.
 - **The main sections** are in the top bar and drawn on the home page. The menu lists every page except the individual answers and guides.
 - **The eleven chapters** explain one idea each, in three acts: the graph, the change, the evidence. They live in `src/data/chapters.ts`.
 - **Questions** give one short answer each, with the passage it rests on.
+- **Graphs that wait** replays the recorded `knotrail live` session. The words are in `src/data/live.ts`, the values in `runs.json`.
 - **From VINDEX3** describes the unreleased `v3k` adapter. Its sizes were recorded on real containers in `src/data/vindex3.json`. Update the page when the adapter ships.
 - **File format** draws the real example file and explains its parts. The layout comes from `src/lib/snapshot.ts`, not from the page.
 - **Try it, Tutorials and Commands** show the same small change three ways: press a button, watch it, type it.
@@ -28,14 +29,14 @@ npm run build
 | File | Source | Refresh |
 |---|---|---|
 | `src/data/docs.json` | The guides at one Knotrail commit | `npm run sync:docs -- ../../knotrail` |
-| `src/data/operations.json` | The 41 operation guides, at their own commit | `npm run sync:operations -- ../../knotrail v0.2.1` |
+| `src/data/operations.json` | The 45 operation guides, at their own commit | `npm run sync:operations -- ../../knotrail v0.3.0` |
 | `src/data/runs.json` | Output of the released CLI and examples | `npm run record -- ../../knotrail` |
 | `src/fonts` | Fraunces, Inter and Geist Mono, Latin only, with their licence | Copied from the first Knotrail site |
-| `public/app` | Workbench v0.2.1, drawing its own windows | Replace by hand when the app changes |
+| `public/app` | Workbench v0.3.0, drawing its own windows | Replace by hand when the app changes |
 | `public/tutorials` | The app screens and live CLI replies, captioned from `src/data/tutorials.json` | `python3 scripts/tutorials.py path/to/knotrail` |
 | `hause.lock.json` | HAUSE at one commit | See HAUSE's SYNC.md |
 
-The main guides stay at v0.2.0 until v0.2.1 is on crates.io, because the newer install guide tells readers to expect 0.2.1.
+Everything describes v0.3.0. For a new release, run the three refresh commands from a clean checkout of its tag, then search `src` for the old version number. Wait until the crates are on crates.io, because the install guide names the version a reader will get.
 
 Benchmark tables and quoted passages are read from `docs.json`. If a guide's heading changes, the build fails until the page that quotes it is updated.
 

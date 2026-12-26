@@ -1,12 +1,1075 @@
 {
-	"commit": "7c1eaf7fa4d69e5c1c8a79b1775e2419e9916009",
-	"version": "knotrail 0.2.0",
-	"recorded": "2026-12-25",
+	"commit": "425c80aa6e76cff573b3e206a64563de882580fc",
+	"version": "knotrail 0.3.0",
+	"recorded": "2026-12-26",
 	"base": "7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77",
 	"child": "96d91f2c397c56d1b40909d0fb4a28172ae4304de14ae735dd75e1a9fd2e92c6",
 	"grid": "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",
-	"incremental": "first observation: town receives Some(129.60), ran [1, 2, 3, 4, 5, 6]\none stronger line: town receives Some(138.60), ran [6]\nnorth fails: town receives Some(92.70), ran [1, 2, 3, 4, 6]\nafter a restart: town receives Some(92.70), ran []",
+	"incremental": "     run  tick 0  town Some(129.60)  ran [[0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [0, 6]]\n  weight  tick 0  town Some(138.60)  ran [[0, 6]]\n    fail  tick 1  town None  ran []\n reserve  tick 1  town Some(92.70)  ran [[1, 1], [1, 2], [1, 3], [1, 4], [1, 6]]\n  resume  tick 1  town Some(92.70)  ran []\n correct  tick 1  town Some(99.90)  ran [[0, 5], [0, 6], [1, 2], [1, 5], [1, 6]]\n    undo  tick 1  town Some(92.70)  ran []\n    west  tick 0  town Some(132.80)  ran [[0, 5], [0, 6]]\n   merge  tick 0  town Some(141.80)  ran [[0, 6]]\n restore  tick 0  town Some(129.60)  ran []",
 	"branches": "changed nodes=309 edges=309\nnodes=1000 commits=12 all states reproduced after compaction and restore",
+	"live": [
+		{
+			"command": "knotrail live demo shop",
+			"operations": [
+				{
+					"id": "1",
+					"name": "price",
+					"reads": []
+				},
+				{
+					"id": "2",
+					"name": "ada",
+					"reads": []
+				},
+				{
+					"id": "3",
+					"name": "grace",
+					"reads": []
+				},
+				{
+					"id": "4",
+					"name": "edsger",
+					"reads": []
+				},
+				{
+					"id": "5",
+					"name": "approval",
+					"reads": [
+						"2",
+						"3",
+						"4"
+					]
+				},
+				{
+					"id": "6",
+					"name": "total",
+					"reads": [
+						"1"
+					]
+				},
+				{
+					"id": "7",
+					"name": "payment",
+					"reads": [
+						"6",
+						"5"
+					]
+				},
+				{
+					"id": "8",
+					"name": "delivery",
+					"reads": []
+				},
+				{
+					"id": "9",
+					"name": "backup",
+					"reads": []
+				},
+				{
+					"id": "10",
+					"name": "stock",
+					"reads": [
+						"8"
+					]
+				},
+				{
+					"id": "11",
+					"name": "buyer",
+					"reads": [
+						"8"
+					]
+				}
+			],
+			"root": "2df2f9192fdb491ba47812351630825cbb6fdac62bc78662cc7cd36e9d8c6c38",
+			"tick": null,
+			"ticks": 0
+		},
+		{
+			"command": "knotrail live observe shop ada=1 delivery=10 backup=4",
+			"changed_tick": 0,
+			"graphs_derived": 0,
+			"operations": [
+				{
+					"id": "1",
+					"name": "price",
+					"reads": [],
+					"waits_for": [
+						{
+							"id": "1",
+							"name": "price",
+							"tick": 0
+						}
+					]
+				},
+				{
+					"id": "2",
+					"name": "ada",
+					"reads": [],
+					"value": 1
+				},
+				{
+					"id": "3",
+					"name": "grace",
+					"reads": [],
+					"waits_for": [
+						{
+							"id": "3",
+							"name": "grace",
+							"tick": 0
+						}
+					]
+				},
+				{
+					"id": "4",
+					"name": "edsger",
+					"reads": [],
+					"waits_for": [
+						{
+							"id": "4",
+							"name": "edsger",
+							"tick": 0
+						}
+					]
+				},
+				{
+					"id": "5",
+					"name": "approval",
+					"reads": [
+						"2",
+						"3",
+						"4"
+					],
+					"waits_for": [
+						{
+							"id": "3",
+							"name": "grace",
+							"tick": 0
+						},
+						{
+							"id": "4",
+							"name": "edsger",
+							"tick": 0
+						}
+					]
+				},
+				{
+					"id": "6",
+					"name": "total",
+					"reads": [
+						"1"
+					],
+					"waits_for": [
+						{
+							"id": "1",
+							"name": "price",
+							"tick": 0
+						}
+					]
+				},
+				{
+					"id": "7",
+					"name": "payment",
+					"reads": [
+						"6",
+						"5"
+					],
+					"waits_for": [
+						{
+							"id": "1",
+							"name": "price",
+							"tick": 0
+						},
+						{
+							"id": "3",
+							"name": "grace",
+							"tick": 0
+						},
+						{
+							"id": "4",
+							"name": "edsger",
+							"tick": 0
+						}
+					]
+				},
+				{
+					"id": "8",
+					"name": "delivery",
+					"reads": [],
+					"value": 10
+				},
+				{
+					"id": "9",
+					"name": "backup",
+					"reads": [],
+					"value": 4
+				},
+				{
+					"id": "10",
+					"name": "stock",
+					"reads": [
+						"8"
+					],
+					"value": 10
+				},
+				{
+					"id": "11",
+					"name": "buyer",
+					"reads": [
+						"8"
+					],
+					"value": 0
+				}
+			],
+			"ran": [
+				{
+					"id": "2",
+					"tick": 0
+				},
+				{
+					"id": "8",
+					"tick": 0
+				},
+				{
+					"id": "9",
+					"tick": 0
+				},
+				{
+					"id": "10",
+					"tick": 0
+				},
+				{
+					"id": "11",
+					"tick": 0
+				}
+			],
+			"root": "2df2f9192fdb491ba47812351630825cbb6fdac62bc78662cc7cd36e9d8c6c38",
+			"tick": 0,
+			"ticks": 1
+		},
+		{
+			"command": "knotrail live observe shop price=2.5",
+			"changed_tick": 1,
+			"graphs_derived": 0,
+			"operations": [
+				{
+					"id": "1",
+					"name": "price",
+					"reads": [],
+					"value": 2.5
+				},
+				{
+					"id": "2",
+					"name": "ada",
+					"reads": [],
+					"value": 1
+				},
+				{
+					"id": "3",
+					"name": "grace",
+					"reads": [],
+					"waits_for": [
+						{
+							"id": "3",
+							"name": "grace",
+							"tick": 1
+						}
+					]
+				},
+				{
+					"id": "4",
+					"name": "edsger",
+					"reads": [],
+					"waits_for": [
+						{
+							"id": "4",
+							"name": "edsger",
+							"tick": 1
+						}
+					]
+				},
+				{
+					"id": "5",
+					"name": "approval",
+					"reads": [
+						"2",
+						"3",
+						"4"
+					],
+					"waits_for": [
+						{
+							"id": "3",
+							"name": "grace",
+							"tick": 1
+						},
+						{
+							"id": "4",
+							"name": "edsger",
+							"tick": 1
+						}
+					]
+				},
+				{
+					"id": "6",
+					"name": "total",
+					"reads": [
+						"1"
+					],
+					"value": 30
+				},
+				{
+					"id": "7",
+					"name": "payment",
+					"reads": [
+						"6",
+						"5"
+					],
+					"waits_for": [
+						{
+							"id": "3",
+							"name": "grace",
+							"tick": 1
+						},
+						{
+							"id": "4",
+							"name": "edsger",
+							"tick": 1
+						}
+					]
+				},
+				{
+					"id": "8",
+					"name": "delivery",
+					"reads": [],
+					"value": 10
+				},
+				{
+					"id": "9",
+					"name": "backup",
+					"reads": [],
+					"value": 4
+				},
+				{
+					"id": "10",
+					"name": "stock",
+					"reads": [
+						"8"
+					],
+					"value": 10
+				},
+				{
+					"id": "11",
+					"name": "buyer",
+					"reads": [
+						"8"
+					],
+					"value": 0
+				}
+			],
+			"ran": [
+				{
+					"id": "1",
+					"tick": 1
+				},
+				{
+					"id": "2",
+					"tick": 1
+				},
+				{
+					"id": "6",
+					"tick": 1
+				},
+				{
+					"id": "8",
+					"tick": 1
+				},
+				{
+					"id": "9",
+					"tick": 1
+				},
+				{
+					"id": "11",
+					"tick": 1
+				}
+			],
+			"root": "2df2f9192fdb491ba47812351630825cbb6fdac62bc78662cc7cd36e9d8c6c38",
+			"tick": 1,
+			"ticks": 2
+		},
+		{
+			"command": "knotrail live observe shop grace=1",
+			"changed_tick": 2,
+			"graphs_derived": 0,
+			"operations": [
+				{
+					"id": "1",
+					"name": "price",
+					"reads": [],
+					"value": 2.5
+				},
+				{
+					"id": "2",
+					"name": "ada",
+					"reads": [],
+					"value": 1
+				},
+				{
+					"id": "3",
+					"name": "grace",
+					"reads": [],
+					"value": 1
+				},
+				{
+					"id": "4",
+					"name": "edsger",
+					"reads": [],
+					"waits_for": [
+						{
+							"id": "4",
+							"name": "edsger",
+							"tick": 2
+						}
+					]
+				},
+				{
+					"id": "5",
+					"name": "approval",
+					"reads": [
+						"2",
+						"3",
+						"4"
+					],
+					"value": 1
+				},
+				{
+					"id": "6",
+					"name": "total",
+					"reads": [
+						"1"
+					],
+					"value": 30
+				},
+				{
+					"id": "7",
+					"name": "payment",
+					"reads": [
+						"6",
+						"5"
+					],
+					"value": 30
+				},
+				{
+					"id": "8",
+					"name": "delivery",
+					"reads": [],
+					"value": 10
+				},
+				{
+					"id": "9",
+					"name": "backup",
+					"reads": [],
+					"value": 4
+				},
+				{
+					"id": "10",
+					"name": "stock",
+					"reads": [
+						"8"
+					],
+					"value": 10
+				},
+				{
+					"id": "11",
+					"name": "buyer",
+					"reads": [
+						"8"
+					],
+					"value": 0
+				}
+			],
+			"ran": [
+				{
+					"id": "1",
+					"tick": 2
+				},
+				{
+					"id": "3",
+					"tick": 2
+				},
+				{
+					"id": "5",
+					"tick": 2
+				},
+				{
+					"id": "7",
+					"tick": 2
+				}
+			],
+			"root": "2df2f9192fdb491ba47812351630825cbb6fdac62bc78662cc7cd36e9d8c6c38",
+			"tick": 2,
+			"ticks": 3
+		},
+		{
+			"command": "knotrail live withdraw shop 2 grace",
+			"changed_tick": 2,
+			"graphs_derived": 0,
+			"operations": [
+				{
+					"id": "1",
+					"name": "price",
+					"reads": [],
+					"value": 2.5
+				},
+				{
+					"id": "2",
+					"name": "ada",
+					"reads": [],
+					"value": 1
+				},
+				{
+					"id": "3",
+					"name": "grace",
+					"reads": [],
+					"waits_for": [
+						{
+							"id": "3",
+							"name": "grace",
+							"tick": 2
+						}
+					]
+				},
+				{
+					"id": "4",
+					"name": "edsger",
+					"reads": [],
+					"waits_for": [
+						{
+							"id": "4",
+							"name": "edsger",
+							"tick": 2
+						}
+					]
+				},
+				{
+					"id": "5",
+					"name": "approval",
+					"reads": [
+						"2",
+						"3",
+						"4"
+					],
+					"waits_for": [
+						{
+							"id": "3",
+							"name": "grace",
+							"tick": 2
+						},
+						{
+							"id": "4",
+							"name": "edsger",
+							"tick": 2
+						}
+					]
+				},
+				{
+					"id": "6",
+					"name": "total",
+					"reads": [
+						"1"
+					],
+					"value": 30
+				},
+				{
+					"id": "7",
+					"name": "payment",
+					"reads": [
+						"6",
+						"5"
+					],
+					"waits_for": [
+						{
+							"id": "3",
+							"name": "grace",
+							"tick": 2
+						},
+						{
+							"id": "4",
+							"name": "edsger",
+							"tick": 2
+						}
+					]
+				},
+				{
+					"id": "8",
+					"name": "delivery",
+					"reads": [],
+					"value": 10
+				},
+				{
+					"id": "9",
+					"name": "backup",
+					"reads": [],
+					"value": 4
+				},
+				{
+					"id": "10",
+					"name": "stock",
+					"reads": [
+						"8"
+					],
+					"value": 10
+				},
+				{
+					"id": "11",
+					"name": "buyer",
+					"reads": [
+						"8"
+					],
+					"value": 0
+				}
+			],
+			"ran": [],
+			"root": "2df2f9192fdb491ba47812351630825cbb6fdac62bc78662cc7cd36e9d8c6c38",
+			"tick": 2,
+			"ticks": 3
+		},
+		{
+			"command": "knotrail live observe shop edsger=1",
+			"changed_tick": 3,
+			"graphs_derived": 0,
+			"operations": [
+				{
+					"id": "1",
+					"name": "price",
+					"reads": [],
+					"value": 2.5
+				},
+				{
+					"id": "2",
+					"name": "ada",
+					"reads": [],
+					"value": 1
+				},
+				{
+					"id": "3",
+					"name": "grace",
+					"reads": [],
+					"waits_for": [
+						{
+							"id": "3",
+							"name": "grace",
+							"tick": 3
+						}
+					]
+				},
+				{
+					"id": "4",
+					"name": "edsger",
+					"reads": [],
+					"value": 1
+				},
+				{
+					"id": "5",
+					"name": "approval",
+					"reads": [
+						"2",
+						"3",
+						"4"
+					],
+					"value": 1
+				},
+				{
+					"id": "6",
+					"name": "total",
+					"reads": [
+						"1"
+					],
+					"value": 30
+				},
+				{
+					"id": "7",
+					"name": "payment",
+					"reads": [
+						"6",
+						"5"
+					],
+					"value": 30
+				},
+				{
+					"id": "8",
+					"name": "delivery",
+					"reads": [],
+					"value": 10
+				},
+				{
+					"id": "9",
+					"name": "backup",
+					"reads": [],
+					"value": 4
+				},
+				{
+					"id": "10",
+					"name": "stock",
+					"reads": [
+						"8"
+					],
+					"value": 10
+				},
+				{
+					"id": "11",
+					"name": "buyer",
+					"reads": [
+						"8"
+					],
+					"value": 0
+				}
+			],
+			"ran": [
+				{
+					"id": "4",
+					"tick": 3
+				},
+				{
+					"id": "5",
+					"tick": 3
+				}
+			],
+			"root": "2df2f9192fdb491ba47812351630825cbb6fdac62bc78662cc7cd36e9d8c6c38",
+			"tick": 3,
+			"ticks": 4
+		},
+		{
+			"command": "knotrail live observe shop delivery=3",
+			"changed_tick": 4,
+			"graphs_derived": 1,
+			"operations": [
+				{
+					"id": "1",
+					"name": "price",
+					"reads": [],
+					"value": 2.5
+				},
+				{
+					"id": "2",
+					"name": "ada",
+					"reads": [],
+					"value": 1
+				},
+				{
+					"id": "3",
+					"name": "grace",
+					"reads": [],
+					"waits_for": [
+						{
+							"id": "3",
+							"name": "grace",
+							"tick": 4
+						}
+					]
+				},
+				{
+					"id": "4",
+					"name": "edsger",
+					"reads": [],
+					"value": 1
+				},
+				{
+					"id": "5",
+					"name": "approval",
+					"reads": [
+						"2",
+						"3",
+						"4"
+					],
+					"value": 1
+				},
+				{
+					"id": "6",
+					"name": "total",
+					"reads": [
+						"1"
+					],
+					"value": 30
+				},
+				{
+					"id": "7",
+					"name": "payment",
+					"reads": [
+						"6",
+						"5"
+					],
+					"value": 30
+				},
+				{
+					"id": "8",
+					"name": "delivery",
+					"reads": [],
+					"value": 3
+				},
+				{
+					"id": "9",
+					"name": "backup",
+					"reads": [],
+					"value": 4
+				},
+				{
+					"id": "10",
+					"name": "stock",
+					"reads": [
+						"8"
+					],
+					"value": 3
+				},
+				{
+					"id": "11",
+					"name": "buyer",
+					"reads": [
+						"8"
+					],
+					"value": 1
+				}
+			],
+			"ran": [
+				{
+					"id": "4",
+					"tick": 4
+				},
+				{
+					"id": "8",
+					"tick": 4
+				},
+				{
+					"id": "10",
+					"tick": 4
+				},
+				{
+					"id": "11",
+					"tick": 4
+				}
+			],
+			"root": "2df2f9192fdb491ba47812351630825cbb6fdac62bc78662cc7cd36e9d8c6c38",
+			"tick": 4,
+			"ticks": 5
+		},
+		{
+			"command": "knotrail live observe shop",
+			"changed_tick": 5,
+			"graphs_derived": 0,
+			"operations": [
+				{
+					"id": "1",
+					"name": "price",
+					"reads": [],
+					"value": 2.5
+				},
+				{
+					"id": "2",
+					"name": "ada",
+					"reads": [],
+					"value": 1
+				},
+				{
+					"id": "3",
+					"name": "grace",
+					"reads": [],
+					"waits_for": [
+						{
+							"id": "3",
+							"name": "grace",
+							"tick": 5
+						}
+					]
+				},
+				{
+					"id": "4",
+					"name": "edsger",
+					"reads": [],
+					"value": 1
+				},
+				{
+					"id": "5",
+					"name": "approval",
+					"reads": [
+						"2",
+						"3",
+						"4"
+					],
+					"value": 1
+				},
+				{
+					"id": "6",
+					"name": "total",
+					"reads": [
+						"1"
+					],
+					"value": 30
+				},
+				{
+					"id": "7",
+					"name": "payment",
+					"reads": [
+						"6",
+						"5"
+					],
+					"value": 30
+				},
+				{
+					"id": "8",
+					"name": "delivery",
+					"reads": [],
+					"value": 3
+				},
+				{
+					"id": "9",
+					"name": "backup",
+					"reads": [],
+					"value": 4
+				},
+				{
+					"id": "10",
+					"name": "stock",
+					"reads": [
+						"9",
+						"8"
+					],
+					"value": 7
+				},
+				{
+					"id": "11",
+					"name": "buyer",
+					"reads": [
+						"8"
+					],
+					"value": 2
+				}
+			],
+			"ran": [
+				{
+					"id": "8",
+					"tick": 5
+				},
+				{
+					"id": "10",
+					"tick": 5
+				},
+				{
+					"id": "11",
+					"tick": 5
+				}
+			],
+			"root": "991c4f88789d5fe7d4ac05acfe9bea5144d7996f8446e8c7528f2f0e667e7c28",
+			"tick": 5,
+			"ticks": 6
+		},
+		{
+			"command": "knotrail live correct shop 4 delivery 12",
+			"changed_tick": 4,
+			"graphs_derived": 0,
+			"operations": [
+				{
+					"id": "1",
+					"name": "price",
+					"reads": [],
+					"value": 2.5
+				},
+				{
+					"id": "2",
+					"name": "ada",
+					"reads": [],
+					"value": 1
+				},
+				{
+					"id": "3",
+					"name": "grace",
+					"reads": [],
+					"waits_for": [
+						{
+							"id": "3",
+							"name": "grace",
+							"tick": 5
+						}
+					]
+				},
+				{
+					"id": "4",
+					"name": "edsger",
+					"reads": [],
+					"value": 1
+				},
+				{
+					"id": "5",
+					"name": "approval",
+					"reads": [
+						"2",
+						"3",
+						"4"
+					],
+					"value": 1
+				},
+				{
+					"id": "6",
+					"name": "total",
+					"reads": [
+						"1"
+					],
+					"value": 30
+				},
+				{
+					"id": "7",
+					"name": "payment",
+					"reads": [
+						"6",
+						"5"
+					],
+					"value": 30
+				},
+				{
+					"id": "8",
+					"name": "delivery",
+					"reads": [],
+					"value": 12
+				},
+				{
+					"id": "9",
+					"name": "backup",
+					"reads": [],
+					"value": 4
+				},
+				{
+					"id": "10",
+					"name": "stock",
+					"reads": [
+						"8"
+					],
+					"value": 12
+				},
+				{
+					"id": "11",
+					"name": "buyer",
+					"reads": [
+						"8"
+					],
+					"value": 0
+				}
+			],
+			"ran": [
+				{
+					"id": "10",
+					"tick": 4
+				},
+				{
+					"id": "11",
+					"tick": 4
+				},
+				{
+					"id": "8",
+					"tick": 5
+				}
+			],
+			"root": "2df2f9192fdb491ba47812351630825cbb6fdac62bc78662cc7cd36e9d8c6c38",
+			"tick": 5,
+			"ticks": 6
+		}
+	],
 	"cli": [
 		{
 			"args": [

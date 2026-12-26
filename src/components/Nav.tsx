@@ -13,6 +13,7 @@ const LINKS: NavLink[] = [
 	{ href: "/get-started", label: "Get started", boxed: true, group: "EXPLORE" },
 	{ href: "/tutorials", label: "Tutorials", panelOnly: true, group: "EXPLORE" },
 	{ href: "/commands", label: "Commands", panelOnly: true, group: "EXPLORE" },
+	{ href: "/live", label: "Graphs that wait", panelOnly: true, group: "EXPLORE" },
 	{ href: "/file-format", label: "File format", panelOnly: true, group: "EXPLORE" },
 	{ href: "/vindex3", label: "From VINDEX3", panelOnly: true, group: "EXPLORE" },
 	{ href: "/ask", label: "Questions", panelOnly: true, group: "EXPLORE" },

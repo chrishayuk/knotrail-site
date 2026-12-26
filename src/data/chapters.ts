@@ -95,7 +95,7 @@ export const CHAPTERS: Chapter[] = [
 	},
 	{
 		slug: "/equivalence", plain: "Two sums can give the same answer today and different answers tomorrow. So Knotrail does not swap one for the other just because they match once.", act: "II", name: "Equivalence", hook: "Why the same answer isn't always enough.",
-		kicker: "II · THE CHANGE · RESEARCH · NOT IN V0.2", title: "EQUAL IS NOT THE SAME",
+		kicker: "II · THE CHANGE · RESEARCH · NOT RELEASED", title: "EQUAL IS NOT THE SAME",
 		dek: "Two formulas can agree today and part company on the next edit. The rule that runs through Knotrail is that one matching answer proves very little.",
 		metaTitle: "Equal Outputs Are Not Equivalent Computation", description: "Why matching results do not make two computations interchangeable, shown with a one-cell spreadsheet and two candidate formulas.",
 		question: "If two computations give the same answer, can one replace the other?",
@@ -123,10 +123,10 @@ export const CHAPTERS: Chapter[] = [
 	{
 		slug: "/record", plain: "An honest list of what you can use today, what is still an experiment and what has not been tested.", act: "III", name: "The Record", hook: "What works today, and what doesn't yet.",
 		kicker: "III · THE EVIDENCE · STATUS", title: "THE RECORD",
-		dek: "Knotrail 0.2 is an engineering preview. This page separates what is supported, what is experimental and what nobody has shown yet.",
-		metaTitle: "Knotrail Status, Roadmap and Open Questions", description: "What Knotrail v0.2.0 supports, which features are experimental, the gate each release must pass and the questions still open.",
+		dek: "Knotrail 0.3 is an engineering preview. This page separates what is supported, what is experimental and what nobody has shown yet.",
+		metaTitle: "Knotrail Status, Roadmap and Open Questions", description: "What Knotrail v0.3.0 supports, which features are experimental, the gate each release must pass and the questions still open.",
 		question: "Is Knotrail ready for production?",
-		answer: "Not yet. Version 0.2.0 is an engineering preview, and its API and stored bytes can change. Ordered traversal, ordered1 snapshots and the linear journal are the supported part. Branching storage and incremental execution are experimental and off by default. Recovery after a stopped process is tested. Power loss is not. There is no server, no distributed execution and no protection against an untrusted SQLite file.",
+		answer: "Not yet. Version 0.3.0 is an engineering preview, and its API and stored bytes can change. Ordered traversal, ordered1 snapshots and the linear journal are the supported part. Branching storage, incremental execution and graphs that wait are experimental and off by default. Recovery after a stopped process is tested. Power loss is not. There is no server, no distributed execution and no protection against an untrusted SQLite file.",
 		sources: ["roadmap.md: releases and acceptance tests", "docs/ordered2.md: before this can replace ordered1", "CHANGELOG.md: release history"],
 	},
 ];

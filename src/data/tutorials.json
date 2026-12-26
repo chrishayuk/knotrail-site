@@ -44,5 +44,21 @@
 			"Combine both changes: 141.8.",
 			"Go back to the original: 129.6."
 		]
+	},
+	{
+		"slug": "waiting",
+		"title": "A graph that waits",
+		"where": "In the Mac app",
+		"text": "An order that waits for a price and two approvals, then fixes its own supply.",
+		"steps": [
+			"A payment needs a price and two approvals. Until then, it waits.",
+			"The price arrives. The total is 30. The payment still waits.",
+			"Grace approves. The payment goes through on its own: 30.",
+			"Grace withdraws. The payment waits again.",
+			"Edsger approves instead. The payment is 30 again.",
+			"A delivery is short: 3, not 10. The buyer notices.",
+			"The buyer connects a backup supplier. Stock is now 7.",
+			"The delivery was really 12. Correct it, and the extra link goes."
+		]
 	}
 ]

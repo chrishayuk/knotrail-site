@@ -23,7 +23,7 @@ export default function Page() {
 			<Statement text="The engine finds the work. The application says what the work is." />
 			<Observation label="WHO DOES WHAT" text="You write the operations as deterministic functions and declare every dependency as a connection in the graph. Knotrail orders them, runs them, keeps or drops their results and can say why each one ran. It never reads your labels. It also cannot see a dependency you did not declare." />
 			<Refusal kicker="WHEN A RUN DOES NOT FINISH" title="THE PASS IS REFUSED" lines={["the operation limit was reached, or the run was cancelled", "partial results are dropped", "the session is as it was before"]} principle="A refused pass changes nothing." />
-			<Connection text="All of this rests on one uncomfortable idea: that two equal answers may not be interchangeable." links={[{"href":"/equivalence","label":"EQUIVALENCE: EQUAL IS NOT THE SAME"},{"href":"/measurements#compute","label":"MEASUREMENTS: WARM AGAINST COLD"},{"href":"/docs/compute","label":"THE GUIDE: INCREMENTAL EXECUTION"}]} />
+			<Connection text="All of this rests on one uncomfortable idea: that two equal answers may not be interchangeable." links={[{"href":"/live","label":"GRAPHS THAT WAIT: NEW IN 0.3"},{"href":"/equivalence","label":"EQUIVALENCE: EQUAL IS NOT THE SAME"},{"href":"/measurements#compute","label":"MEASUREMENTS: WARM AGAINST COLD"},{"href":"/docs/compute","label":"THE GUIDE: INCREMENTAL EXECUTION"}]} />
 		</Chapter>
 	);
 }
