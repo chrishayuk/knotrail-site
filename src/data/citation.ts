@@ -30,6 +30,7 @@ export const SOFTWARE: CitationRecord = {
 };
 
 export const HISTORY: ProvenanceEvent[] = [
+	{ date: "2026-12-26", text: "v0.7.2. Five building blocks for programs that keep their own graph are settled: code that uses them will keep working in every 0.x release. The supported files and API are unchanged." },
 	{ date: "2026-12-26", text: "v0.7.1. Ask what if on a graph that changes itself, and swap how one step is carried out without redoing the rest. Experimental. The supported files and API are unchanged." },
 	{ date: "2026-12-26", text: "v0.7.0. Correct an early step without running everything after it again. Ask what if on a running graph, see every difference and take it back. Results stay when a step never looked at what changed. All experimental. The supported files and API are unchanged." },
 	{ date: "2026-12-26", text: "v0.6.1. The Mac app can be downloaded. In experimental runs, a step can depend on nothing being there, and wakes up when something appears. The supported files and API are unchanged." },
