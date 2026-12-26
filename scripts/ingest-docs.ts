@@ -20,7 +20,7 @@ const commit = check ? pinned : git("rev-parse", `${args[1] ?? "HEAD"}^{commit}`
 
 const DOCS: [slug: string, path: string][] = [
 	["overview", "docs/README.md"], ["getting-started", "docs/getting-started.md"], ["cli", "docs/cli.md"], ["workbench", "workbench/README.md"],
-	["architecture", "docs/architecture.md"], ["query-planning", "docs/query-planning.md"],
+	["architecture", "docs/architecture.md"], ["adopting", "docs/adopting.md"], ["query-planning", "docs/query-planning.md"],
 	["storage-format", "docs/storage-format.md"], ["transactions-and-revisions", "docs/transactions-and-revisions.md"],
 	["ordered2", "docs/ordered2.md"], ["compute", "docs/compute.md"],
 	["performance", "docs/performance.md"], ["conformance", "docs/conformance.md"], ["roadmap", "roadmap.md"], ["changelog", "CHANGELOG.md"],

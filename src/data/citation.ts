@@ -30,6 +30,7 @@ export const SOFTWARE: CitationRecord = {
 };
 
 export const HISTORY: ProvenanceEvent[] = [
+	{ date: "2026-12-26", text: "v0.4.1. Four more pieces for programs that keep their own graph, and a guide to using them. All experimental. Nothing that was there before changes." },
 	{ date: "2026-12-26", text: "v0.4.0. Limits on how much work a change may do, results kept when only the reason behind them changed, and faster ways to look up connections. All experimental. The supported files and API are unchanged." },
 	{ date: "2026-12-26", text: "v0.3.1. Pages written by knotrail view draw their icons at the right size in Chrome. Nothing else changes." },
 	{ date: "2026-12-26", text: "v0.3.0. Experimental graphs that wait for what is missing and change themselves, with knotrail live to try them. The supported files and API are unchanged." },

@@ -11,7 +11,7 @@ export const REPO = "https://github.com/chrishayuk/knotrail";
 /** The reference shelf, in reading order. The label is what the shelf calls a guide. */
 export const SHELVES: { label: string; docs: [slug: string, label: string][] }[] = [
 	{ label: "USE IT", docs: [["overview", "Overview"], ["getting-started", "Getting started"], ["cli", "CLI and revisions"], ["workbench", "Workbench"]] },
-	{ label: "THE CONTRACTS", docs: [["architecture", "Graph model"], ["query-planning", "Queries"], ["storage-format", "File formats"], ["transactions-and-revisions", "Journal and recovery"]] },
+	{ label: "THE CONTRACTS", docs: [["architecture", "Graph model"], ["adopting", "Use parts of Knotrail"], ["query-planning", "Queries"], ["storage-format", "File formats"], ["transactions-and-revisions", "Journal and recovery"]] },
 	{ label: "EXPERIMENTAL", docs: [["ordered2", "ordered2 storage"], ["compute", "Incremental execution"]] },
 	{ label: "THE EVIDENCE", docs: [["performance", "Measurements"], ["conformance", "Conformance"], ["roadmap", "Roadmap"], ["changelog", "Changelog"]] },
 ];

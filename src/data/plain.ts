@@ -5,6 +5,7 @@ export const PLAIN: Record<string, { text: string; easier?: [href: string, label
 	"cli": { text: "Every command, including the new experimental ones for a graph that waits.", easier: ["/commands", "The commands in plain words"] },
 	"workbench": { text: "How to build the Mac app and find your way around it.", easier: ["/workbench", "Pictures and videos of the app"] },
 	"architecture": { text: "How a graph is described, and which jobs belong to Knotrail and which to your program.", easier: ["/graph", "How connections are stored"] },
+	"adopting": { text: "Already have your own graph? See which pieces of Knotrail you can use on their own." },
 	"query-planning": { text: "The questions you can ask a graph, how to write them, and what is not supported.", easier: ["/query", "Asking a question"] },
 	"storage-format": { text: "What is in a Knotrail file, byte by byte. For people writing their own reader.", easier: ["/file-format", "The file format in pictures"] },
 	"transactions-and-revisions": { text: "How versions are saved safely, and what is checked when you read one back.", easier: ["/revisions", "How versions are kept"] },
