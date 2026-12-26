@@ -39,7 +39,7 @@ npm run build
 | `public/sudoku.wasm` | `cd playground/sudoku && cargo test --release && cargo build --release --lib --target wasm32-wasip1`, then copy `target/wasm32-wasip1/release/sudoku.wasm`. It pins the released crate, so change its version with `VERSION` |
 | `public/games.wasm` | The same in `playground/games`, for the adder and the maze |
 | `public/stories.wasm` | The same in `playground/stories`, for the small AI |
-| `public/tinystories.bin`, `src/data/tinystories.json` | `scripts/tinystories.py`, from TinyStories 1M on Hugging Face, which states no licence |
+| `public/tinystories.bin`, `src/data/tinystories.json` | `scripts/tinystories.py`, from TinyStories 1M on Hugging Face. MIT, see `public/tinystories-licence.txt` |
 | `hause.lock.json` | HAUSE at one commit | See HAUSE's SYNC.md |
 
 ### For a new release

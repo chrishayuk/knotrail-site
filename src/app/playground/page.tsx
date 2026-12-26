@@ -6,7 +6,7 @@ import { AdderPicture } from "@/components/AdderPicture";
 import { MazePicture } from "@/components/MazePicture";
 import { VERSION } from "@/data/version";
 
-export const metadata: Metadata = { title: "Knotrail Playground: Real Knotrail in Your Browser", description: "Four things to play with: an adder made of logic gates, a maze, a Sudoku and a small AI. Each one runs Knotrail in your browser. Nothing to install.", alternates: { canonical: "/playground" } };
+export const metadata: Metadata = { title: "Knotrail Playground: Real Knotrail in Your Browser", description: "An adder made of logic gates, a maze, a Sudoku and a small AI. Each one runs Knotrail in your browser. Nothing to install.", alternates: { canonical: "/playground" } };
 const LINE = { borderColor: "var(--color-mist)" };
 
 function Game({ id, n, title, text, to, children }: { id: string; n: number; title: string; text: string; to?: [string, string]; children?: ReactNode }) {
@@ -37,9 +37,10 @@ export default function Page() {
 			<Game id="maze" n={2} title="Get out of a maze." text="Every square asks its neighbours how far they are from the way out, and adds one. Put a wall in the way and the answers change."><MazePicture /></Game>
 			<Game id="sudoku" n={3} title="Finish a Sudoku." text="Add one number and watch the rest follow. Then press any number to see why it has to be there." to={["/sudoku", "Play the Sudoku"]} />
 			<Game id="stories" n={4} title="Take a small AI apart." text="It writes stories for small children. Switch off one of its parts and see what it says instead." to={["/stories", "Open the small AI"]} />
+			<Game id="glimmer" n={5} title="Explore a large one." text="Glimmer is a language model with 30 billion numbers inside. Look at its 1,334 steps and see what one change reaches. This one is a recording, because the model is too large for a browser." to={["/glimmer", "Explore Glimmer"]} />
 			<section className="hause-grid py-16 border-t" style={LINE}>
 				<h2 className="col-span-12 voice-editorial text-3xl sm:text-4xl">What is real here?</h2>
-				<p className="col-span-12 md:col-span-9 voice-system text-base leading-relaxed opacity-80 mt-4">All of it. This is Knotrail {VERSION} running in your browser, and nothing you do is sent anywhere. The rules for each one are small programs written for this page. Knotrail decides what to run again. For something this small, working it all out from nothing would be just as quick. The part used here is still an experiment.</p>
+				<p className="col-span-12 md:col-span-9 voice-system text-base leading-relaxed opacity-80 mt-4">Numbers 1 to 4 are Knotrail {VERSION} running in your browser, and nothing you do is sent anywhere. The rules for each one are <a className="border-b" href="https://github.com/chrishayuk/knotrail-site/tree/main/playground">small Rust programs</a> written for this site. Knotrail decides what to run again. For something this small, working it all out from nothing would be just as quick. The part used here is still an experiment.</p>
 			</section>
 			<Connection text="Want to see how it does that?" links={[{ href: "/how-it-works", label: "HOW IT WORKS" }, { href: "/demos", label: "MORE DEMOS" }, { href: "/get-started", label: "GET STARTED" }]} />
 		</main>

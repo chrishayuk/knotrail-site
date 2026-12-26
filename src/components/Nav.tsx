@@ -7,7 +7,7 @@ import { REPO } from "@/data/docs";
 const LINKS: NavLink[] = [
 	{ href: "/how-it-works", label: "How it works", group: "EXPLORE" },
 	{ href: "/what-it-can-do", label: "What it can do", hide: "lg", group: "EXPLORE" },
-	{ href: "/explorer", label: "Try it", group: "EXPLORE" },
+	{ href: "/playground", label: "Playground", group: "EXPLORE" },
 	{ href: "/workbench", label: "Mac app", hide: "md", group: "EXPLORE" },
 	{ href: "/docs", label: "Docs", group: "EXPLORE" },
 	{ href: "/get-started", label: "Get started", boxed: true, group: "EXPLORE" },
@@ -16,13 +16,15 @@ const LINKS: NavLink[] = [
 	{ href: "/commands", label: "Commands", panelOnly: true, group: "EXPLORE" },
 	{ href: "/live", label: "Graphs that wait", panelOnly: true, group: "EXPLORE" },
 	{ href: "/file-format", label: "File format", panelOnly: true, group: "EXPLORE" },
-	{ href: "/playground", label: "Playground", panelOnly: true, group: "EXPLORE" },
-	{ href: "/stories", label: "A small AI", panelOnly: true, group: "EXPLORE" },
-	{ href: "/sudoku", label: "Sudoku", panelOnly: true, group: "EXPLORE" },
-	{ href: "/glimmer", label: "Explore Glimmer", panelOnly: true, group: "EXPLORE" },
 	{ href: "/vindex3", label: "From VINDEX3", panelOnly: true, group: "EXPLORE" },
 	{ href: "/ask", label: "Questions", panelOnly: true, group: "EXPLORE" },
 	{ href: REPO, label: "GitHub", panelOnly: true, group: "EXPLORE" },
+	{ href: "/playground#gates", label: "Logic gates", panelOnly: true, group: "PLAYGROUND" },
+	{ href: "/playground#maze", label: "Maze", panelOnly: true, group: "PLAYGROUND" },
+	{ href: "/sudoku", label: "Sudoku", panelOnly: true, group: "PLAYGROUND" },
+	{ href: "/stories", label: "A small AI", panelOnly: true, group: "PLAYGROUND" },
+	{ href: "/glimmer", label: "Explore Glimmer", panelOnly: true, group: "PLAYGROUND" },
+	{ href: "/explorer", label: "Follow a graph", panelOnly: true, group: "PLAYGROUND" },
 	...ACTS.flatMap((act) => CHAPTERS.filter((c) => c.act === act.n).map((c): NavLink => ({ href: c.slug, label: c.name, panelOnly: true, group: act.title }))),
 ];
 export function Nav() {
