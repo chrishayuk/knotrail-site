@@ -34,6 +34,7 @@ export default function Page() {
 	return (
 		<main>
 			<Hero kicker="DEMOS" title="PRESS SOMETHING" dek="Nine small demos. Nothing to install, nothing to break." />
+			<section className="hause-grid py-14 border-t" style={LINE}><div className="col-span-12 lg:col-span-9"><h2 className="voice-editorial text-4xl sm:text-5xl leading-none">Start with a Sudoku.</h2><p className="voice-system text-lg leading-relaxed opacity-85 mt-5">Add one number and watch the rest follow. It has a page of its own.</p><Link href="/sudoku" className={LINK} style={{ borderColor: "var(--color-accent)" }}>Play the Sudoku →</Link></div></section>
 			<Demo id="change" n={1} title="Change a power grid." text="Improve a line, then break a plant. The parts that light up are the only ones worked out again." more={["/execution", "How it knows"]}><ChangePicture steps={STEPS} /></Demo>
 			<Demo id="follow" n={2} title="Follow the power." text="Press a place to see everything that depends on it." more={["/graph", "How connections are stored"]}><FollowPicture /></Demo>
 			<Demo id="back" n={3} title="Change your mind." text="Move a wire, then go back. Both versions are kept." more={["/revisions", "How versions are kept"]}><BackPicture /></Demo>

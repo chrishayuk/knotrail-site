@@ -1,0 +1,21 @@
+[package]
+name = "sudoku"
+version = "0.0.0"
+edition = "2021"
+publish = false
+description = "The Sudoku demo on knotrail.org: an ordinary consumer of the released Knotrail"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+knotrail = { version = "=0.5.4", default-features = false, features = ["compute"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[workspace]

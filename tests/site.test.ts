@@ -1,11 +1,14 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { target, toHtml } from "../src/components/Guide";
+import { target, toHtml } from "../src/lib/guide";
 import { ANSWERS } from "../src/data/answers";
 import { CHAPTERS } from "../src/data/chapters";
 import { GROUPS, OPERATIONS } from "../src/data/operations";
 import { refusal } from "../src/data/runs";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+import { load } from "../src/lib/sudoku";
+import { put, PUZZLE, RIGHT, SPOT, WRONG } from "../src/data/sudoku";
+import { VERSION } from "../src/data/version";
 import { affected, BLOCKS, GLIMMER, LAYERS, RUN, WIRES } from "../src/data/glimmer";
 import { PLAIN } from "../src/data/plain";
 import tutorials from "../src/data/tutorials.json";
@@ -49,4 +52,34 @@ test("the map of Glimmer gives the counts that Knotrail gave for the same graph"
 	for (const [from, count] of [[1, 1334], [333, 1002], [667, 668], [1008, 325], [1330, 5], [1334, 1]]) assert.equal(affected(from).size, count, "from " + from);
 	assert.deepEqual([RUN.ran, RUN.again, RUN.undo], [1334, affected(RUN.at).size, 0]);
 	for (let l = 1; l <= LAYERS; l++) assert.equal(GLIMMER.filter((s) => s.layer === l && s.simpler).length, 2);
+});
+
+test("the Sudoku page's story is what the engine really does", async () => {
+	assert.match(readFileSync("playground/sudoku/Cargo.toml", "utf8"), new RegExp(`version = "=${VERSION}"`));
+	const play = await load(readFileSync("public/sudoku.wasm"));
+	const filled = (board: string) => {
+		const reply = play(board);
+		assert("cells" in reply);
+		return { ran: reply.ran, digits: reply.cells.filter((c) => c.digit).length };
+	};
+	assert.equal([...PUZZLE].filter((d) => d !== "0").length + 2, filled(PUZZLE).digits);
+	assert.equal(filled(put(PUZZLE, SPOT, RIGHT)).digits, 81);
+	assert.deepEqual(filled(PUZZLE), { ran: 0, digits: 26 });
+	assert.deepEqual(play(put(PUZZLE, SPOT, WRONG)), { clash: "nowhere", digit: 7, node: 117 });
+	assert.deepEqual(filled(PUZZLE), { ran: 0, digits: 26 });
+});
+
+test("every picture in a guide follows a heading that is there", () => {
+	const figures = readFileSync("src/components/GuideFigures.tsx", "utf8").split("export const FIGURES")[1];
+	let slug = "", seen = 0;
+	for (const line of figures.split("\n")) {
+		const guide = line.match(/^\t"?([a-z0-9-]+)"?: \{$/), heading = line.match(/^\t\t"?([a-z0-9-]+)"?: </);
+		if (guide) slug = guide[1];
+		if (!heading) continue;
+		const d = DOCS.find((x) => x.slug === slug)!;
+		const headings = [...d.markdown.matchAll(/^#+ (.+)$/gm)].map((m) => anchor(m[1].replaceAll("`", "")));
+		assert(headings.includes(heading[1]), slug + ": " + heading[1]);
+		seen++;
+	}
+	assert(seen >= 35, String(seen));
 });
