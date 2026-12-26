@@ -1620,6 +1620,7 @@
 		}
 	],
 	"round": "letters go to [9, 9, 2]\n3 stops to pass, parcels at [7]\nwithout letters: [4, 7]\nletters are back: [9, 4, 9, 7, 2]",
+	"clinics": "No clinic\n  Ashby    waits\n  Brook    waits\n  Corley   waits\n  Denham   waits\n  Elton    waits\n  Farley   waits\nA clinic opens in Ashby. At rest after step 4\n  Ashby     0 km\n  Brook     4 km\n  Corley   11 km\n  Denham   14 km\n  Elton    11 km\n  Farley    6 km\nAnother opens in Denham. At rest after step 5\n  Ashby     0 km\n  Brook     4 km\n  Corley    3 km\n  Denham    0 km\n  Elton     9 km\n  Farley    6 km\nThe one in Ashby closes. At rest after step 6\n  Ashby    14 km\n  Brook    10 km\n  Corley    3 km\n  Denham    0 km\n  Elton     9 km\n  Farley   14 km",
 	"swap": "only once: {3, 4} for {3, 4}, rejected, differs at tick 1\none cell: {4} for {3, 4}, accepted\none cell, tried again: {4} for {3, 4}, rejected, differs at tick 3\ntaken back: cell 4 is Sum again, cell 6 stays Twice",
 	"cli": [
 		{

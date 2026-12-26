@@ -30,6 +30,20 @@ export const LIMIT = runs.limit;
 /** The same total worked out two ways. */
 export const REASON = runs.reason;
 
+/** Kilometres from each town to the next, around the loop, as the clinics example declares them. */
+export const ROADS = [4, 7, 3, 9, 5, 6];
+/** The four situations the clinics example prints. A distance is null while the town waits. */
+export const CLINICS = runs.clinics.split(/\n(?=\S)/).map((part) => {
+	const [title, ...rows] = part.split("\n");
+	const towns = rows.map((row) => { const [name, far] = row.trim().split(/\s+/); return { name, km: far === "waits" ? null : Number(far) }; });
+	// Every distance must follow from a neighbour and the road between them, or the roads above are wrong.
+	towns.forEach(({ name, km }, i) => {
+		const ways = [[(i + 1) % 6, ROADS[i]], [(i + 5) % 6, ROADS[(i + 5) % 6]]].map(([n, road]) => (towns[n].km ?? NaN) + road);
+		if (towns.length !== 6 || (km && km !== Math.min(...ways))) throw new Error("The clinics example has changed: " + title + ", " + name);
+	});
+	return { title, towns };
+});
+
 /** The recorded live session, one CLI process per step. */
 export type Live = { command: string; operations: { id: string; name: string; reads: string[]; value?: number; waits_for?: { name: string }[] }[]; ran?: { id: string }[] };
 export const LIVE = runs.live as Live[];

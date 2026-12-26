@@ -40,7 +40,7 @@ export default function Page() {
 				<div className="col-span-12 lg:col-span-8 min-w-0"><Video slug="waiting" /></div>
 			</section>
 			<section className="hause-grid py-16 border-t" style={LINE}><p className="col-span-12 md:col-span-8 voice-system text-lg leading-relaxed opacity-85">This is an experiment. The folder it makes will change in a later version, so don&apos;t keep anything important in it. You can describe your own graph in <Link className="underline underline-offset-4" href="/docs/cli#write-a-plan">a small text file</Link>.</p></section>
-			<Connection text="Want to go further?" links={[{ href: "/docs/cli#run-a-graph-that-waits-and-changes", label: "EVERY LIVE COMMAND" }, { href: "/what-it-can-do", label: "WHAT ELSE IT CAN DO" }, { href: "/docs/compute", label: "USE IT IN A RUST PROGRAM" }]} />
+			<Connection text="Want to go further?" links={[{ href: "/docs/cli#run-a-graph-that-waits-and-changes", label: "EVERY LIVE COMMAND" }, { href: "/demos#clinics", label: "SIX TOWNS WAITING FOR A CLINIC" }, { href: "/workbench#try", label: "TRY A CHANGE FIRST" }, { href: "/docs/compute", label: "USE IT IN A RUST PROGRAM" }]} />
 		</main>
 	);
 }

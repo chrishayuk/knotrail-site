@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Video } from "@/components/Video";
 import { Connection } from "@chrishayuk/hause/components/forms/Connection";
 import { FileMap, Fingerprint, type Part } from "@/components/FileMap";
 import { Terms } from "@/components/Plain";
@@ -59,6 +60,7 @@ export default function Page() {
 					<p className="voice-system text-base opacity-75 mt-8">{MIGRATED.revisions} versions of a graph with {MIGRATED.nodes} things and {MIGRATED.wires} wires, one wire changed each time. Bars drawn to scale.</p>
 					<p className="voice-evidence text-sm break-words mt-4" style={{ color: "var(--color-accent)" }}>$ knotrail migrate grid.db LATEST_ROOT grid.commits</p>
 				</div>
+				<div className="col-span-12 lg:col-start-3 lg:col-span-8 min-w-0 mt-10"><p className="voice-system text-lg opacity-85 mb-6">Here is a smaller history, copied for real. A very short history can come out bigger, because the new file has some fixed overhead.</p><Video slug="copy-a-history" /></div>
 			</section>
 			<Connection text="Use .ktr and .db files today, though they can still change before version 1. The format that saves only changes is an experiment." links={[{ href: "/bytes", label: "HOW A FILE IS CHECKED" }, { href: "/docs/storage-format", label: "THE FULL SPECIFICATION" }, { href: "/branches", label: "THE EXPERIMENTAL FORMAT" }, { href: "/docs/ordered2-format", label: "THE EXPERIMENT, BYTE BY BYTE" }, { href: "/vindex3", label: "COMING FROM VINDEX3?" }]} />
 		</main>

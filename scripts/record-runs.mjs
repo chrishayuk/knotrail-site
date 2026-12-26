@@ -83,6 +83,7 @@ const reason = ["observe sales left=3 right=4", "try sales audit-swapped.json", 
 	return { noticed: before ? reply.noticed : undefined, command: "knotrail live " + line.replace("sales audit", "sales cli/plans/audit"), operations, ran, kept };
 });
 const round = cargo("run", "--locked", "-q", "-p", "knotrail", "--example", "round").trimEnd();
+const clinics = cargo("run", "--locked", "-q", "-p", "knotrail", "--example", "clinics", "--features", "compute").trimEnd();
 const swap = cargo("run", "--locked", "-q", "-p", "knotrail", "--example", "substitute", "--all-features").trimEnd();
 const incremental = cargo("run", "--locked", "-q", "-p", "knotrail", "--example", "incremental", "--all-features").trimEnd();
 // Timings of a debug build are noise. Keep only what the example establishes.
@@ -90,6 +91,6 @@ const branches = cargo("run", "--locked", "-q", "-p", "knotrail", "--example", "
 	.split("\n").filter((line) => line && !/_ms=/.test(line)).join("\n");
 const grid = readFileSync(join(work, "grid.ktr"));
 if (!grid.equals(readFileSync(join(work, "original.ktr")))) throw new Error("Restore did not return the original bytes.");
-const record = { commit, version: execFileSync(tool, ["--version"], { encoding: "utf8" }).trim(), recorded: new Date().toISOString().slice(0, 10), base: BASE, child: CHILD, grid: grid.toString("base64"), incremental, branches, live, limit, reason, round, swap, cli };
+const record = { commit, version: execFileSync(tool, ["--version"], { encoding: "utf8" }).trim(), recorded: new Date().toISOString().slice(0, 10), base: BASE, child: CHILD, grid: grid.toString("base64"), incremental, branches, live, limit, reason, round, clinics, swap, cli };
 writeFileSync("src/data/runs.json", JSON.stringify(record, null, "\t") + "\n");
 console.log(cli.length + " commands and 2 examples recorded at " + commit.slice(0, 7));

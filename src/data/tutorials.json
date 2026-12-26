@@ -86,5 +86,30 @@
 			"Grace says yes. Two is enough. Payment now needs a price.",
 			"One button checks every answer against starting from nothing."
 		]
+	},
+	{
+		"slug": "try-a-change",
+		"title": "Try it before you change it",
+		"where": "In the Mac app",
+		"text": "See what a change would do. Nothing is saved until you say so.",
+		"steps": [
+			"3 and 4 make 7. The bill and the audit both read that total.",
+			"Try a plan that adds them the other way round: 4 and 3.",
+			"Only the audit would change. The bill would not. Nothing is saved.",
+			"Press Follow This Plan to make it real. The bill is kept.",
+			"One button checks every answer against starting from nothing."
+		]
+	},
+	{
+		"slug": "copy-a-history",
+		"title": "Save only what changed",
+		"where": "In the terminal",
+		"text": "An experiment. Copy a saved history into a new format that keeps one full copy, then only the changes.",
+		"steps": [
+			"A history of 200 versions. Each one is a full copy.",
+			"Copy it to the new format. Every version is checked on the way.",
+			"Now compare the two files.",
+			"The old file is just as it was. Keep it until you are sure."
+		]
 	}
 ]
