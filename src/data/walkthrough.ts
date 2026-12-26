@@ -21,4 +21,5 @@ export const COMMANDS: { name: string; does: string; type: string; note?: string
 	{ name: "audit", does: "Check a whole history for damage.", type: "knotrail audit grid.db LATEST_ROOT 2", note: "The 2 is the most versions it may check." },
 	{ name: "restore", does: "Get an old version back as a new file.", type: "knotrail restore grid.db ROOT original.ktr" },
 	{ name: "verify", does: "Check that a file is exactly the one you expect.", type: "knotrail verify grid.ktr ROOT" },
+	{ name: "migrate", does: "An experiment. Copy a history into the new format, which saves only what changed.", type: "knotrail migrate grid.db LATEST_ROOT grid.commits", note: "Your history file is only read. Keep it, because the new format can still change." },
 ];

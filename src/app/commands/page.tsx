@@ -4,11 +4,11 @@ import { Hero } from "@chrishayuk/hause/components/forms/Hero";
 import Link from "next/link";
 import { COMMANDS } from "@/data/walkthrough";
 
-export const metadata: Metadata = { title: "Knotrail Commands in Plain Words", description: "The nine Knotrail commands: what each one does and an example you can copy.", alternates: { canonical: "/commands" } };
+export const metadata: Metadata = { title: "Knotrail Commands in Plain Words", description: "The ten Knotrail commands: what each one does and an example you can copy.", alternates: { canonical: "/commands" } };
 export default function Page() {
 	return (
 		<main>
-			<Hero kicker="THE COMMAND LINE" title="NINE COMMANDS" dek="Start with the first two. Come back for the rest when you need them." />
+			<Hero kicker="THE COMMAND LINE" title="TEN COMMANDS" dek="Start with the first two. Come back for the rest when you need them." />
 			<div className="pb-16">
 				{COMMANDS.map((c) => (
 					<section key={c.name} className="hause-grid gap-y-4 py-8 border-t" style={{ borderColor: "var(--color-mist)" }}>

@@ -46,7 +46,7 @@ The Docker build runs `npm run check:release`, so a site recorded from an unrele
 3. Read the changelog again. Pages that say "new in" should name the right version.
 4. Run `npm run check:release`, the tests and the build. Then deploy.
 
-The app screens are from v0.5.1. Take new ones if the app changes.
+The app screens are from v0.5.1, and the app did not change in v0.5.2. Take new ones if the app changes.
 
 Benchmark tables and quoted passages are read from `docs.json`. If a guide's heading changes, the build fails until the page that quotes it is updated.
 

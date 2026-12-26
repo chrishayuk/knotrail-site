@@ -4,6 +4,7 @@ import { FileMap, Fingerprint, type Part } from "@/components/FileMap";
 import { Terms } from "@/components/Plain";
 import runs from "@/data/runs.json";
 import { decode, fromBase64, sections } from "@/lib/snapshot";
+import { MIGRATED } from "@/data/migrate";
 
 export const metadata: Metadata = { title: "The Knotrail File Format", description: "What is inside a Knotrail file, in plain words and pictures: six parts, one fingerprint, and a size you can work out in advance.", alternates: { canonical: "/file-format" } };
 
@@ -46,7 +47,20 @@ export default function Page() {
 				<h2 className="col-span-12 lg:col-span-5 voice-editorial text-4xl sm:text-6xl leading-none">Three kinds of file.</h2>
 				<div className="col-span-12 lg:col-start-7 lg:col-span-6"><Terms items={[[".ktr", "One version of a graph. This is the file shown above. It is never changed after it is written."], [".db", "A history: many versions in order, each naming the one before. It is an ordinary SQLite file."], [".html", "A copy to look at in your browser. Keep the .ktr, because Knotrail can't read this one back."]]} /></div>
 			</section>
-			<Connection text="This is the format to use today, though it can still change before version 1. A second one, which saves only what changed, is an experiment." links={[{ href: "/bytes", label: "HOW A FILE IS CHECKED" }, { href: "/docs/storage-format", label: "THE FULL SPECIFICATION" }, { href: "/branches", label: "THE EXPERIMENTAL FORMAT" }, { href: "/vindex3", label: "COMING FROM VINDEX3?" }]} />
+			<section id="migrate" className={ROW} style={LINE}>
+				<div className="col-span-12 lg:col-span-5"><p className="voice-evidence text-sm" style={{ color: "var(--color-accent)" }}>NEW IN 0.5.2 · EXPERIMENTAL</p><h2 className="voice-editorial text-4xl sm:text-6xl leading-none mt-4">Save only the change.</h2><p className="voice-system text-lg opacity-85 mt-6">Today every version is a full copy. A new format saves only what changed. One command copies your history over and checks that every version comes back the same. Keep the old file, because the new format can still change.</p></div>
+				<div className="col-span-12 lg:col-start-7 lg:col-span-6 min-w-0">
+					{[["Full copies", MIGRATED.before], ["Only the changes", MIGRATED.after]].map(([name, mb], i) => (
+						<div key={name} className={i ? "mt-8" : ""}>
+							<p className="flex justify-between items-baseline gap-4"><span className="voice-system text-lg">{name}</span><span className="voice-editorial text-4xl">{mb} MB</span></p>
+							<div className="h-12 mt-3" style={{ width: `${(Number(mb) / MIGRATED.before) * 100}%`, background: i ? "var(--color-accent)" : "var(--color-mist)" }} />
+						</div>
+					))}
+					<p className="voice-system text-base opacity-75 mt-8">{MIGRATED.revisions} versions of a graph with {MIGRATED.nodes} things and {MIGRATED.wires} wires, one wire changed each time. Bars drawn to scale.</p>
+					<p className="voice-evidence text-sm break-words mt-4" style={{ color: "var(--color-accent)" }}>$ knotrail migrate grid.db LATEST_ROOT grid.commits</p>
+				</div>
+			</section>
+			<Connection text="Use .ktr and .db files today, though they can still change before version 1. The format that saves only changes is an experiment." links={[{ href: "/bytes", label: "HOW A FILE IS CHECKED" }, { href: "/docs/storage-format", label: "THE FULL SPECIFICATION" }, { href: "/branches", label: "THE EXPERIMENTAL FORMAT" }, { href: "/docs/ordered2-format", label: "THE EXPERIMENT, BYTE BY BYTE" }, { href: "/vindex3", label: "COMING FROM VINDEX3?" }]} />
 		</main>
 	);
 }

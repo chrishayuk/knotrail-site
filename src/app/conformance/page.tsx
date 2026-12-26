@@ -29,8 +29,8 @@ export default function Page() {
 				{ id: "spec", label: "SPEC", hint: "the words that govern it", content: <Clause quotes={[["conformance","Compatibility and conformance"]]} /> },
 			]} />
 			<Measured doc="conformance" heading="Compatibility and conformance" caption="Each obligation, and the control that exercises it" />
-			<Observation label="THIS SITE IS HELD TO THE SAME RULE" text="The Explorer and the instruments use a small reader written for the browser. Before the site is built, that reader replays recorded commands from the released tool and must return the same text, including the refusals and the root of an edited graph. It covers one fixture. It is not the independent reader the project still needs." />
-			<Refusal kicker="NOT YET SHOWN" title="NO CLAIM IS MADE" lines={["recovery after power loss on a real device", "an independent implementation that reproduces the fixtures", "safety against an untrusted SQLite file"]} principle="An untested guarantee is a hope." />
+			<Observation label="THIS SITE IS HELD TO THE SAME RULE" text="The Explorer and the instruments use a small reader written for the browser. Before the site is built, that reader replays recorded commands from the released tool and must return the same text, including the refusals and the root of an edited graph. It covers one fixture. It is not the independent reader the supported format still needs. The experimental one has had a second reader since v0.5.2, written from its description alone." />
+			<Refusal kicker="NOT YET SHOWN" title="NO CLAIM IS MADE" lines={["recovery after power loss on a real device", "an independent reader for the supported format", "safety against an untrusted SQLite file"]} principle="An untested guarantee is a hope." />
 			<Connection text="Everything shown, and everything not shown, ends up in one place." links={[{"href":"/record","label":"THE RECORD"},{"href":"/docs/conformance","label":"THE GUIDE: COMPATIBILITY AND CONFORMANCE"}]} />
 		</Chapter>
 	);

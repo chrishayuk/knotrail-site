@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import runs from "../src/data/runs.json";
 import { Shell, split } from "../src/lib/shell";
+import { MIGRATED } from "../src/data/migrate";
+import { doc } from "../src/data/docs";
 import { LIVE_STEPS } from "../src/data/live";
 import { STOPS } from "../src/data/round";
 import { GUIDE } from "../src/data/walkthrough";
@@ -81,4 +83,9 @@ test("the swap that is taken back is the one in Knotrail's example", () => {
 	assert.ok(runs.swap.includes("one cell: {4} for {3, 4}, accepted"));
 	assert.match(runs.swap, /one cell, tried again: .* rejected/);
 	assert.ok(runs.swap.includes("cell 4 is Sum again, cell 6 stays Twice"));
+});
+
+test("the copied history is the one the guide measured", () => {
+	const { revisions, nodes, wires, before, after } = MIGRATED;
+	assert.ok(doc("ordered2").markdown.includes(`${revisions} revisions of a graph with ${nodes} nodes and ${wires} uses, each with one changed connection, went from ${before} MB to ${after} MB`));
 });

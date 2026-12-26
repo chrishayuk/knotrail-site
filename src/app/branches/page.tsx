@@ -25,11 +25,11 @@ export default function Page() {
 				{ label: "R and E", note: "DERIVED", detail: "Who points at a node, and who owns an edge ID. Rebuilt from the first two, and never trusted over them." },
 				{ label: "chunks", note: "SHARED", detail: "About 32 entries each, cut by key and named by content. Changing a value never moves a boundary, so unchanged neighbours are reused." },
 			]} /></> },
-				{ id: "spec", label: "SPEC", hint: "the words that govern it", content: <Clause quotes={[["ordered2","Identities"],["ordered2","Edits, branches and merges"]]} /> },
+				{ id: "spec", label: "SPEC", hint: "the words that govern it", content: <Clause quotes={[["ordered2","Identities"],["ordered2","Edits, branches and merges"],["ordered2","Carry a history over"]]} /> },
 			]} />
 			<Refusal kicker="A MERGE, HELD BACK" title="CONFLICT" lines={["two branches changed the same row in different ways", "the order of its uses matters", "no automatic choice is made"]} principle="A clean merge is a valid graph, not a valid computation." />
 			<Measured doc="ordered2" heading="Measurements" caption="ordered2 on three graphs, in milliseconds unless stated" note="Shared macOS arm64 machine with 128 GiB of memory. One million nodes is the median of three runs. The others are single runs, and the 100M run shared the machine with builds." />
-			<Connection text="A graph that can change cheaply is only half of it. Something has to work out what the change means." links={[{"href":"/execution","label":"EXECUTION: RUN ONLY WHAT MOVED"},{"href":"/record","label":"THE RECORD: BEFORE THIS CAN REPLACE ORDERED1"}]} />
+			<Connection text="A graph that can change cheaply is only half of it. Something has to work out what the change means." links={[{"href":"/file-format#migrate","label":"COPY A HISTORY OVER"},{"href":"/execution","label":"EXECUTION: RUN ONLY WHAT MOVED"},{"href":"/record","label":"THE RECORD: BEFORE THIS CAN REPLACE ORDERED1"}]} />
 		</Chapter>
 	);
 }

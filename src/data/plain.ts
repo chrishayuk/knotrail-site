@@ -10,6 +10,7 @@ export const PLAIN: Record<string, { text: string; easier?: [href: string, label
 	"storage-format": { text: "What is in a Knotrail file, byte by byte. For people writing their own reader.", easier: ["/file-format", "The file format in pictures"] },
 	"transactions-and-revisions": { text: "How versions are saved safely, and what is checked when you read one back.", easier: ["/revisions", "How versions are kept"] },
 	"ordered2": { text: "A new file format being tried out. It saves only what changed. Don't rely on it yet.", easier: ["/branches", "Branches and merges"] },
+	"ordered2-format": { text: "The new format, byte by byte. For people writing their own reader. It can still change.", easier: ["/file-format#migrate", "What it saves, in one picture"] },
 	"compute": { text: "The experimental part: redo only what a change affects, wait for what is missing, limit the work, and let the graph change itself.", easier: ["/execution", "How it knows what to redo"] },
 	"substitution": { text: "The experimental way to swap part of a graph for something simpler, keep the test results, and take it back if you were wrong.", easier: ["/demos#swap", "Press through an example"] },
 	"performance": { text: "How long things take, from a thousand parts to a million, and how that was measured.", easier: ["/measurements", "How fast is it?"] },
