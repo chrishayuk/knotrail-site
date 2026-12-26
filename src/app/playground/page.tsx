@@ -6,17 +6,17 @@ import { AdderPicture } from "@/components/AdderPicture";
 import { MazePicture } from "@/components/MazePicture";
 import { VERSION } from "@/data/version";
 
-export const metadata: Metadata = { title: "Knotrail Playground: Real Knotrail in Your Browser", description: "Three things to play with: a Sudoku, an adder made of logic gates and a maze. Each one runs Knotrail in your browser. Nothing to install.", alternates: { canonical: "/playground" } };
+export const metadata: Metadata = { title: "Knotrail Playground: Real Knotrail in Your Browser", description: "Four things to play with: an adder made of logic gates, a maze, a Sudoku and a small AI. Each one runs Knotrail in your browser. Nothing to install.", alternates: { canonical: "/playground" } };
 const LINE = { borderColor: "var(--color-mist)" };
 
-function Game({ id, n, title, text, children }: { id: string; n: number; title: string; text: string; children?: ReactNode }) {
+function Game({ id, n, title, text, to, children }: { id: string; n: number; title: string; text: string; to?: [string, string]; children?: ReactNode }) {
 	return (
 		<section id={id} className="hause-grid gap-y-10 py-20 border-t" style={LINE}>
 			<div className="col-span-12 lg:col-span-4">
 				<p className="voice-editorial text-3xl" style={{ color: "var(--color-accent)" }}>{n}</p>
 				<h2 className="voice-editorial text-4xl sm:text-5xl leading-none mt-3">{title}</h2>
 				<p className="voice-system text-lg leading-relaxed opacity-85 mt-5">{text}</p>
-				{id === "sudoku" && <Link href="/sudoku" className="voice-system text-lg inline-block border-b pb-1 mt-6" style={{ borderColor: "var(--color-accent)" }}>Play the Sudoku →</Link>}
+				{to && <Link href={to[0]} className="voice-system text-lg inline-block border-b pb-1 mt-6" style={{ borderColor: "var(--color-accent)" }}>{to[1]} →</Link>}
 			</div>
 			{children && <div className="col-span-12 lg:col-start-6 lg:col-span-7 min-w-0">{children}</div>}
 		</section>
@@ -35,10 +35,11 @@ export default function Page() {
 			</header>
 			<Game id="gates" n={1} title="Add with switches." text="Computers add numbers with tiny parts called gates. Each gate reads two things and is on or off. Here are 17 of them. Add 1 to 7, and only some of them have to run."><AdderPicture /></Game>
 			<Game id="maze" n={2} title="Get out of a maze." text="Every square asks its neighbours how far they are from the way out, and adds one. Put a wall in the way and the answers change."><MazePicture /></Game>
-			<Game id="sudoku" n={3} title="Finish a Sudoku." text="Add one number and watch the rest follow. Then press any number to see why it has to be there." />
+			<Game id="sudoku" n={3} title="Finish a Sudoku." text="Add one number and watch the rest follow. Then press any number to see why it has to be there." to={["/sudoku", "Play the Sudoku"]} />
+			<Game id="stories" n={4} title="Take a small AI apart." text="It writes stories for small children. Switch off one of its parts and see what it says instead." to={["/stories", "Open the small AI"]} />
 			<section className="hause-grid py-16 border-t" style={LINE}>
 				<h2 className="col-span-12 voice-editorial text-3xl sm:text-4xl">What is real here?</h2>
-				<p className="col-span-12 md:col-span-9 voice-system text-base leading-relaxed opacity-80 mt-4">All of it. This is Knotrail {VERSION} running in your browser, and nothing you do is sent anywhere. The rules for gates and mazes are small programs written for this page. Knotrail decides what to run again. For something this small, working it all out from nothing would be just as quick. The part used here is still an experiment.</p>
+				<p className="col-span-12 md:col-span-9 voice-system text-base leading-relaxed opacity-80 mt-4">All of it. This is Knotrail {VERSION} running in your browser, and nothing you do is sent anywhere. The rules for each one are small programs written for this page. Knotrail decides what to run again. For something this small, working it all out from nothing would be just as quick. The part used here is still an experiment.</p>
 			</section>
 			<Connection text="Want to see how it does that?" links={[{ href: "/how-it-works", label: "HOW IT WORKS" }, { href: "/demos", label: "MORE DEMOS" }, { href: "/get-started", label: "GET STARTED" }]} />
 		</main>

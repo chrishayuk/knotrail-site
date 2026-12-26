@@ -8,6 +8,7 @@ import { refusal } from "../src/data/runs";
 import { existsSync, readFileSync } from "node:fs";
 import { load } from "../src/lib/sudoku";
 import { load as loadGames } from "../src/lib/games";
+import { load as loadStories } from "../src/lib/stories";
 import { BLOCK, CLOSE, MAZE, wall, wayOut } from "../src/data/games";
 import { put, PUZZLE, RIGHT, SPOT, WRONG } from "../src/data/sudoku";
 import { VERSION } from "../src/data/version";
@@ -96,4 +97,15 @@ test("the playground's stories are what the engine really does", async () => {
 	const once = wall(MAZE, BLOCK, true);
 	assert.deepEqual([out(MAZE), out(once), out(wall(once, CLOSE, true))], [16, 26, -1]);
 	assert.equal(maze(MAZE).ran, 0);
+});
+
+test("switching off a part of the small model runs only what follows", async () => {
+	assert.match(readFileSync("playground/stories/Cargo.toml", "utf8"), new RegExp(`version = "=${VERSION}"`));
+	const { starts } = JSON.parse(readFileSync("src/data/tinystories.json", "utf8"));
+	const read = await loadStories(readFileSync("public/stories.wasm"), readFileSync("public/tinystories.bin"));
+	const before = read(starts[0].tokens, []);
+	const off = read(starts[0].tokens, [9]);
+	assert.deepEqual(off.ran, [9, 10, 11, 12, 13, 14, 15, 16, 17]);
+	const back = read(starts[0].tokens, []);
+	assert.deepEqual([back.ran, back.guesses], [[], before.guesses]);
 });

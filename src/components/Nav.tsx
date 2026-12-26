@@ -17,6 +17,7 @@ const LINKS: NavLink[] = [
 	{ href: "/live", label: "Graphs that wait", panelOnly: true, group: "EXPLORE" },
 	{ href: "/file-format", label: "File format", panelOnly: true, group: "EXPLORE" },
 	{ href: "/playground", label: "Playground", panelOnly: true, group: "EXPLORE" },
+	{ href: "/stories", label: "A small AI", panelOnly: true, group: "EXPLORE" },
 	{ href: "/sudoku", label: "Sudoku", panelOnly: true, group: "EXPLORE" },
 	{ href: "/glimmer", label: "Explore Glimmer", panelOnly: true, group: "EXPLORE" },
 	{ href: "/vindex3", label: "From VINDEX3", panelOnly: true, group: "EXPLORE" },

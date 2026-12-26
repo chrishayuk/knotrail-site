@@ -1,0 +1,43 @@
+{
+	"model": "roneneldan/TinyStories-1M",
+	"revision": "77f1b168e219585646439073245fe87e56b3023e",
+	"starts": [
+		{
+			"text": "Once upon a time, there was a",
+			"tokens": [
+				7454,
+				2402,
+				257,
+				640,
+				11,
+				612,
+				373,
+				257
+			]
+		},
+		{
+			"text": "Lily found a red ball in the",
+			"tokens": [
+				43,
+				813,
+				1043,
+				257,
+				2266,
+				2613,
+				287,
+				262
+			]
+		},
+		{
+			"text": "The little dog was sad because",
+			"tokens": [
+				464,
+				1310,
+				3290,
+				373,
+				6507,
+				780
+			]
+		}
+	]
+}
