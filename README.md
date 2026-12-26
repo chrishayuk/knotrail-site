@@ -40,6 +40,7 @@ npm run build
 | `public/games.wasm` | The same in `playground/games`, for the adder and the maze |
 | `public/stories.wasm` | The same in `playground/stories`, for the small AI |
 | `public/tinystories.bin`, `src/data/tinystories.json` | `scripts/tinystories.py`, from TinyStories 1M on Hugging Face. MIT, see `public/tinystories-licence.txt` |
+| `src/data/program.json` | `node scripts/first-program.mjs`, from `playground/start` |
 | `hause.lock.json` | HAUSE at one commit | See HAUSE's SYNC.md |
 
 ### For a new release

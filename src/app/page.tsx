@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import { CodeBlock } from "@chrishayuk/hause/components/CodeBlock";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { BackPicture, ChangePicture, FollowPicture } from "@/components/Pictures";
+import { BackPicture, ChangePicture } from "@/components/Pictures";
 import { ProblemPicture } from "@/components/Problem";
+import { ReasonPicture } from "@/components/ReasonPicture";
 import { LookAround } from "@/components/LookAround";
 import { Video } from "@/components/Video";
-import { STEPS } from "@/data/runs";
+import { REPO } from "@/data/docs";
+import { REASON, STEPS } from "@/data/runs";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -18,6 +20,12 @@ function Idea({ title, text, more, children, first = false }: { title: string; t
 			<div className="col-span-12 lg:col-span-5">
 				<H className={`voice-editorial leading-[1] ${first ? "text-5xl sm:text-7xl" : "text-4xl sm:text-6xl"}`}>{title}</H>
 				<p className="voice-system text-lg sm:text-xl leading-relaxed opacity-85 mt-6 max-w-md">{text}</p>
+				{first && (
+					<div className="flex flex-wrap gap-3 mt-8">
+						<Link href="/playground" className="voice-system text-lg font-medium min-h-14 px-7 inline-flex items-center" style={{ background: "var(--color-accent)", color: "var(--color-ink)" }}>Try it here</Link>
+						<a href={REPO} className="voice-system text-lg min-h-14 px-7 inline-flex items-center border" style={{ borderColor: "var(--color-mist)" }}>See it on GitHub</a>
+					</div>
+				)}
 				{more && <Link href={more[0]} className="voice-system text-base inline-block border-b pb-1 mt-6" style={{ borderColor: "var(--color-accent)" }}>{more[1]} →</Link>}
 			</div>
 			<div className="col-span-12 lg:col-start-7 lg:col-span-6 min-w-0">{children}</div>
@@ -28,10 +36,10 @@ function Idea({ title, text, more, children, first = false }: { title: string; t
 export default function Home() {
 	return (
 		<main>
-			<Idea first title="Change one thing. See what it affects." text="Knotrail is a free tool for programmers. It keeps track of computational graphs: calculations where one step feeds the next." more={["/execution", "How it knows what to redo"]}><ChangePicture steps={STEPS} /></Idea>
+			<Idea first title="Change one thing. See what it affects." text="Knotrail is a free, open-source engine for calculations where one step feeds the next. It redoes only what a change affects, keeps every version, and can tell you why a result is what it is." more={["/compare", "Is it right for you?"]}><ChangePicture steps={STEPS} /></Idea>
 			<Idea title="The problem it solves." text="Spreadsheets, software builds and AI models are all computational graphs. Change one step and you need to know three things. What is out of date? What is still good? What was it before? Knotrail is built to answer them." more={["/how-it-works", "How it works"]}><ProblemPicture /></Idea>
-			<Idea title="Follow any connection." text="Press a place to see everything that depends on it." more={["/graph", "How connections are stored"]}><FollowPicture /></Idea>
 			<Idea title="Go back any time." text="Every change is a new version. The old one is never lost." more={["/demos", "More demos to press"]}><BackPicture /></Idea>
+			<Idea title="Same answer, different reason." text="3 + 4 and 4 + 3 are both 7. A bill only needs the 7. An auditor needs to know how you got there. Knotrail can tell the two apart, and redoes only the work that cares." more={["/equivalence", "When is the same really the same?"]}><ReasonPicture steps={REASON} /></Idea>
 			<Idea title="Prefer to click?" text="Knotrail Workbench is a Mac app. See the graph, move a wire and compare versions." more={["/workbench", "See the Mac app"]}>
 				<Video slug="move-a-wire" steps={false} />
 			</Idea>

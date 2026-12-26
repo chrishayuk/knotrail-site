@@ -17,7 +17,7 @@ export default function Page() {
 				<div className="col-span-12 lg:col-span-4"><h2 className="voice-editorial text-4xl leading-none">Now change something.</h2><p className="voice-system text-lg opacity-85 mt-4">Watch how to ask a question, move a wire and keep the first version.</p></div>
 				<div className="col-span-12 lg:col-span-8 min-w-0"><Video slug="first-graph" /></div>
 			</section>
-			<Connection text="That's it. What next?" links={[{ href: "/commands", label: "EVERY COMMAND, IN PLAIN WORDS" }, { href: "/docs/getting-started", label: "USE IT IN A RUST PROGRAM" }, { href: "/workbench", label: "USE THE MAC APP" }]} />
+			<Connection text="That's it. What next?" links={[{ href: "/commands", label: "EVERY COMMAND, IN PLAIN WORDS" }, { href: "/rust", label: "USE IT IN A RUST PROGRAM" }, { href: "/workbench", label: "USE THE MAC APP" }]} />
 		</main>
 	);
 }

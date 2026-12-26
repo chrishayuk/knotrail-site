@@ -29,7 +29,7 @@ export default function Page() {
 				]} /></div>
 			</section>
 			<section className="hause-grid gap-y-10 py-20 border-t" style={LINE}>
-				<div className="col-span-12 lg:col-span-4"><p className="voice-evidence text-sm" style={{ color: "var(--color-accent)" }}>NEW IN 0.4</p><h2 className="voice-editorial text-4xl sm:text-5xl leading-none mt-4">Set a limit.</h2><p className="voice-system text-lg leading-relaxed opacity-85 mt-6">One small change can wake up a lot of work. Say how much you will allow. If it needs more, Knotrail says no and changes nothing.</p></div>
+				<div className="col-span-12 lg:col-span-4"><p className="voice-evidence text-sm" style={{ color: "var(--color-accent)" }}>EXPERIMENTAL</p><h2 className="voice-editorial text-4xl sm:text-5xl leading-none mt-4">Set a limit.</h2><p className="voice-system text-lg leading-relaxed opacity-85 mt-6">One small change can wake up a lot of work. Say how much you will allow. If it needs more, Knotrail says no and changes nothing.</p></div>
 				<div className="col-span-12 lg:col-start-6 lg:col-span-7 min-w-0"><LimitPicture limit={LIMIT} /></div>
 			</section>
 			<Step n={1} title="Start the shop" why="This makes a folder called shop with the example inside." code="knotrail live demo shop" />

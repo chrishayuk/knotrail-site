@@ -1,0 +1,11 @@
+[package]
+name = "start"
+version = "0.0.0"
+edition = "2021"
+publish = false
+description = "The first program on knotrail.org"
+
+[dependencies]
+knotrail = { version = "=0.6.0", features = ["compute"] }
+
+[workspace]

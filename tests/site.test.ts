@@ -124,3 +124,9 @@ test("the gates that are drawn are the gates that run", async () => {
 		assert.deepEqual(add(a, b).on.sort(), DRAWN.map((g) => g[0]).filter((id) => on.get(id)).sort());
 	}
 });
+
+test("the Rust page shows the program that ran, on this version", () => {
+	const { code } = JSON.parse(readFileSync("src/data/program.json", "utf8"));
+	assert.equal(code, readFileSync("playground/start/src/main.rs", "utf8"));
+	assert.match(readFileSync("playground/start/Cargo.toml", "utf8"), new RegExp(`version = "=${VERSION}"`));
+});

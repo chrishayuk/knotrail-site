@@ -17,6 +17,8 @@ const LINKS: NavLink[] = [
 	{ href: "/live", label: "Graphs that wait", panelOnly: true, group: "EXPLORE" },
 	{ href: "/file-format", label: "File format", panelOnly: true, group: "EXPLORE" },
 	{ href: "/vindex3", label: "From VINDEX3", panelOnly: true, group: "EXPLORE" },
+	{ href: "/rust", label: "Use it in Rust", panelOnly: true, group: "EXPLORE" },
+	{ href: "/compare", label: "Is it right for you?", panelOnly: true, group: "EXPLORE" },
 	{ href: "/ask", label: "Questions", panelOnly: true, group: "EXPLORE" },
 	{ href: REPO, label: "GitHub", panelOnly: true, group: "EXPLORE" },
 	{ href: "/playground#gates", label: "Logic gates", panelOnly: true, group: "PLAYGROUND" },
