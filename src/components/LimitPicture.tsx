@@ -1,5 +1,6 @@
 "use client";
 
+import { CodeBlock } from "@chrishayuk/hause/components/CodeBlock";
 import { useState } from "react";
 import { tick } from "@chrishayuk/hause/sound";
 
@@ -31,7 +32,7 @@ export function LimitPicture({ limit }: { limit: Limit }) {
 			</div>
 			<details className="border-t pt-4 mt-6" style={{ borderColor: QUIET }}>
 				<summary className="voice-system text-base cursor-pointer min-h-11 flex items-center underline underline-offset-4">See the real command</summary>
-				<p className="voice-evidence text-sm break-words mt-3" style={{ color: ACCENT }}>$ {limit.change.replace("live ", `live --most ${most} `)}</p>
+				<CodeBlock kind="shell" code={limit.change.replace("live ", `live --most ${most} `)} className="mt-3" />
 			</details>
 		</div>
 	);

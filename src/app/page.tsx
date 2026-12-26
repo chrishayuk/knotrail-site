@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CodeBlock } from "@chrishayuk/hause/components/CodeBlock";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { BackPicture, ChangePicture, FollowPicture } from "@/components/Pictures";
@@ -36,7 +37,7 @@ export default function Home() {
 			</Idea>
 			<LookAround />
 			<Idea title="Try it on your computer." text="It runs inside your own program. No server and no account.">
-				<pre className="voice-evidence text-sm sm:text-base border p-5 sm:p-6 overflow-x-auto" style={{ borderColor: "var(--color-mist)", background: "var(--color-ink)", color: "var(--color-white)" }}>cargo install --locked knotrail-cli</pre>
+				<CodeBlock kind="shell" code="cargo install --locked knotrail-cli" name="the install command" />
 				<div className="flex flex-wrap items-center gap-x-6 gap-y-4 mt-6">
 					<Link href="/get-started" className="voice-system text-base font-medium min-h-12 px-6 inline-flex items-center" style={{ background: "var(--color-accent)", color: "var(--color-ink)" }}>Get started</Link>
 					<p className="voice-system text-base opacity-70 flex-1 basis-56">An early version. The first demo uses an experimental feature.</p>

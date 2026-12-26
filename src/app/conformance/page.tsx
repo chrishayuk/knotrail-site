@@ -25,7 +25,7 @@ export default function Page() {
 			<Snippet label="THE PINNED FIXTURE" code={reply("inspect", "grid.ktr").replace(/,/g, ",\n ")} aside="Twelve nodes, sixteen uses, 1,916 bytes. Run knotrail demo grid.ktr and compare the root." />
 			<Lens kicker="CONFORMANCE, AT THREE DEPTHS" concept="Conformance" caption="What passing means, refusals from the released tool, and the obligations." depths={[
 				{ id: "learn", label: "LEARN", hint: "what it means", content: <><Observation label="WHAT PASSING MEANS" text="It means the structure is sound and the reader behaves as described. It does not mean the graph is useful, that its origin is honest, or that an operation built on it is valid. A sound graph can still point at something that does not exist outside it." /></> },
-				{ id: "inspect", label: "INSPECT", hint: "work the real thing", content: <>{REFUSED.map(([title, args]) => <Snippet key={title} label={title} code={"$ knotrail " + args.map(quote).join(" ") + "\n" + refusal(...args)} />)}</> },
+				{ id: "inspect", label: "INSPECT", hint: "work the real thing", content: <>{REFUSED.map(([title, args]) => <Snippet key={title} label={title} kind="shell" code={"knotrail " + args.map(quote).join(" ")} output={refusal(...args)} />)}</> },
 				{ id: "spec", label: "SPEC", hint: "the words that govern it", content: <Clause quotes={[["conformance","Compatibility and conformance"]]} /> },
 			]} />
 			<Measured doc="conformance" heading="Compatibility and conformance" caption="Each obligation, and the control that exercises it" />

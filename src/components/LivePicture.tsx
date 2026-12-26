@@ -1,5 +1,6 @@
 "use client";
 
+import { CodeBlock } from "@chrishayuk/hause/components/CodeBlock";
 import { useState } from "react";
 import { swap } from "@chrishayuk/hause/sound";
 import { LIVE_STEPS } from "@/data/live";
@@ -44,7 +45,7 @@ export function LivePicture({ steps }: { steps: Live[] }) {
 			</div>
 			<details className="col-span-12 border-t pt-4" style={{ borderColor: QUIET }}>
 				<summary className="voice-system text-base cursor-pointer min-h-11 flex items-center underline underline-offset-4">See the real command</summary>
-				<p className="voice-evidence text-sm break-words mt-3" style={{ color: ACCENT }}>$ {s.command}</p>
+				<CodeBlock kind="shell" code={s.command} className="mt-3" />
 			</details>
 		</div>
 	);

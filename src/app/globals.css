@@ -25,9 +25,10 @@ a.row:hover { color: var(--color-accent); }
 .guide li::marker { color: var(--color-accent); font-family: var(--font-evidence); font-size: .8em; }
 .guide a { text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: .25em; }
 .guide blockquote { border-left: 2px solid var(--color-accent); padding-left: 1.25rem; font: 480 1.35rem/1.4 var(--font-display); }
-.guide code { font: .88em var(--font-evidence); color: var(--color-accent); }
-.guide pre { max-width: none; overflow-x: auto; border: 1px solid var(--color-mist); background: var(--color-ink); color: var(--color-white); padding: 1.25rem; margin-block: 1.5rem; font-size: .82rem; line-height: 1.7; }
-.guide pre code { color: inherit; font-size: inherit; }
+.guide :not(pre) > code { font: .88em var(--font-evidence); color: var(--color-accent); }
+.guide .hause-code { margin-block: 1.5rem; }
+.guide pre:not(.hause-code-body) { max-width: none; overflow-x: auto; border: 1px solid var(--color-mist); background: var(--color-ink); color: var(--color-white); padding: 1.25rem; margin-block: 1.5rem; font-size: .82rem; line-height: 1.7; }
+.guide pre:not(.hause-code-body) code { font-family: var(--font-evidence); }
 .guide .scroll { max-width: none; overflow-x: auto; margin-block: 1.75rem; }
 .guide table { border-collapse: collapse; width: 100%; font: .78rem/1.6 var(--font-evidence); font-variant-numeric: tabular-nums; overflow-wrap: normal; }
 .guide :is(th, td) { text-align: left; vertical-align: top; padding: .7rem 1.25rem .7rem 0; border-bottom: 1px solid var(--color-mist); min-width: 6rem; }

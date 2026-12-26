@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { JsonLd } from "@chrishayuk/hause/components/JsonLd";
 import { breadcrumbLd } from "@chrishayuk/hause/seo";
 import { Drawing, GROUP_ART } from "@/components/Drawings";
-import { toHtml } from "@/components/Guide";
+import { Words } from "@/components/Guide";
 import { SITE } from "@/data/citation";
 import { REPO } from "@/data/docs";
 import { availability, GROUPS, OPERATIONS, operationSource } from "@/data/operations";
@@ -47,7 +47,7 @@ export default async function Page({ params }: Props) {
 			</section>
 			<section className="hause-grid pb-20">
 				{availability(o) !== "Research, not released" && <p className="col-span-12 md:col-span-8 voice-system text-base opacity-75 leading-relaxed">To follow along, get <a href={`${REPO}/tree/v${VERSION}`} className="underline underline-offset-4">Knotrail v{VERSION} from GitHub</a>. The guide calls this the tutorial checkout.</p>}
-				<article className="guide voice-system col-span-12 lg:col-span-9 min-w-0" dangerouslySetInnerHTML={{ __html: toHtml({ ...o, title: o.name }, o.markdown, operationSource) }} />
+				<article className="guide voice-system col-span-12 lg:col-span-9 min-w-0"><Words doc={{ ...o, title: o.name }} markdown={o.markdown} source={operationSource} /></article>
 				<div className="col-span-12 border-t mt-14 pt-6 flex flex-wrap justify-between gap-6 voice-system text-base" style={{ borderColor: "var(--color-mist)" }}>
 					<a href={operationSource(o.path)} className="underline underline-offset-4">This guide on GitHub</a>
 					<Link href={next ? `/what-it-can-do/${next.slug}` : "/what-it-can-do"} style={{ color: "var(--color-accent)" }}>{next ? `Next: ${next.name}` : "All operations"} →</Link>

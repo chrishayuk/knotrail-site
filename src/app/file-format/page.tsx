@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CodeBlock } from "@chrishayuk/hause/components/CodeBlock";
 import { Video } from "@/components/Video";
 import { Connection } from "@chrishayuk/hause/components/forms/Connection";
 import { FileMap, Fingerprint, type Part } from "@/components/FileMap";
@@ -58,7 +59,7 @@ export default function Page() {
 						</div>
 					))}
 					<p className="voice-system text-base opacity-75 mt-8">{MIGRATED.revisions} versions of a graph with {MIGRATED.nodes} things and {MIGRATED.wires} wires, one wire changed each time. Bars drawn to scale.</p>
-					<p className="voice-evidence text-sm break-words mt-4" style={{ color: "var(--color-accent)" }}>$ knotrail migrate grid.db LATEST_ROOT grid.commits</p>
+					<CodeBlock kind="shell" code="knotrail migrate grid.db LATEST_ROOT grid.commits" className="mt-6" />
 				</div>
 				<div className="col-span-12 lg:col-start-3 lg:col-span-8 min-w-0 mt-10"><p className="voice-system text-lg opacity-85 mb-6">Here is a smaller history, copied for real. A very short history can come out bigger, because the new file has some fixed overhead.</p><Video slug="copy-a-history" /></div>
 			</section>

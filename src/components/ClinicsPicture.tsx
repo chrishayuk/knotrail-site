@@ -1,5 +1,6 @@
 "use client";
 
+import { CodeBlock } from "@chrishayuk/hause/components/CodeBlock";
 import { useState } from "react";
 import { swap } from "@chrishayuk/hause/sound";
 
@@ -51,7 +52,7 @@ export function ClinicsPicture({ steps, roads }: { steps: Clinics; roads: number
 			<button onClick={() => { setI((i + 1) % steps.length); swap(); }} className="voice-system text-lg font-medium min-h-14 px-8 mt-6 w-full sm:w-auto" style={{ background: ACCENT, color: "var(--color-ink)" }}>{TEXT[i].next}</button>
 			<details className="border-t pt-4 mt-8" style={{ borderColor: QUIET }}>
 				<summary className="voice-system text-base cursor-pointer min-h-11 flex items-center underline underline-offset-4">See the real command</summary>
-				<p className="voice-evidence text-sm break-words mt-3" style={{ color: ACCENT }}>$ cargo run --locked -p knotrail --example clinics --features compute</p>
+				<CodeBlock kind="shell" code="cargo run --locked -p knotrail --example clinics --features compute" className="mt-3" />
 			</details>
 		</div>
 	);

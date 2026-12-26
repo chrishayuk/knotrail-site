@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { CodeBlock } from "@chrishayuk/hause/components/CodeBlock";
 
 /** A numbered instruction: what to do, why, then the thing to type. */
 export function Step({ n, title, why, code, result }: { n: number; title: string; why: ReactNode; code?: string; result?: ReactNode }) {
@@ -9,7 +10,7 @@ export function Step({ n, title, why, code, result }: { n: number; title: string
 				<div className="min-w-0">
 					<h2 className="voice-editorial text-2xl sm:text-4xl leading-tight">{title}</h2>
 					<div className="voice-system text-base sm:text-lg leading-relaxed opacity-85 mt-4 max-w-2xl">{why}</div>
-					{code && <pre className="voice-evidence text-[13px] leading-relaxed border p-4 sm:p-5 overflow-x-auto mt-6" style={{ borderColor: "var(--color-mist)", background: "var(--color-ink)", color: "var(--color-white)" }}>{code}</pre>}
+					{code && <CodeBlock kind="shell" code={code} className="mt-6" />}
 					{result && <div className="voice-system text-base leading-relaxed opacity-75 mt-4 max-w-2xl">{result}</div>}
 				</div>
 			</div>
