@@ -47,7 +47,7 @@ export default function Page() {
 				<div className="col-span-12"><h2 className="voice-editorial text-3xl sm:text-4xl">The whole program</h2><p className="voice-system text-lg leading-relaxed opacity-85 mt-4 max-w-3xl">It was compiled and run with Knotrail {VERSION}. The part it uses is an experiment and will change, so keep to one version.</p></div>
 				<div className="col-span-12 min-w-0"><CodeBlock kind="code" name="the whole program" code={PROGRAM.code.trimEnd()} /></div>
 			</section>
-			<Connection text="Want more than a bill?" links={[{ href: "/playground", label: "A SUDOKU, A MAZE AND A SMALL AI" }, { href: "/docs/compute", label: "THE FULL GUIDE" }, { href: "/compare", label: "IS IT RIGHT FOR YOU?" }]} />
+			<Connection text="Want more than a bill?" links={[{ href: "/playground", label: "A SUDOKU, A MAZE AND A SMALL AI" }, { href: "/docs/compute", label: "THE FULL GUIDE" }, { href: "/record", label: "WHAT IS FINISHED" }]} />
 		</main>
 	);
 }

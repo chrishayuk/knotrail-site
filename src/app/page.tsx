@@ -36,7 +36,7 @@ function Idea({ title, text, more, children, first = false }: { title: string; t
 export default function Home() {
 	return (
 		<main>
-			<Idea first title="Change one thing. See what it affects." text="Knotrail is a free, open-source engine for calculations where one step feeds the next. It redoes only what a change affects, keeps every version, and can tell you why a result is what it is." more={["/compare", "Is it right for you?"]}><ChangePicture steps={STEPS} /></Idea>
+			<Idea first title="Change one thing. See what it affects." text="Knotrail is a free, open-source engine for calculations where one step feeds the next. It redoes only what a change affects, keeps every version, and can tell you why a result is what it is." more={["/execution", "How it knows what to redo"]}><ChangePicture steps={STEPS} /></Idea>
 			<Idea title="The problem it solves." text="Spreadsheets, software builds and AI models are all computational graphs. Change one step and you need to know three things. What is out of date? What is still good? What was it before? Knotrail is built to answer them." more={["/how-it-works", "How it works"]}><ProblemPicture /></Idea>
 			<Idea title="Go back any time." text="Every change is a new version. The old one is never lost." more={["/demos", "More demos to press"]}><BackPicture /></Idea>
 			<Idea title="Same answer, different reason." text="3 + 4 and 4 + 3 are both 7. A bill only needs the 7. An auditor needs to know how you got there. Knotrail can tell the two apart, and redoes only the work that cares." more={["/equivalence", "When is the same really the same?"]}><ReasonPicture steps={REASON} /></Idea>
