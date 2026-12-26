@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { REPO } from "@/data/docs";
-import { VERSION } from "@/data/version";
+import { APP_VERSION, VERSION } from "@/data/version";
 import { Connection } from "@chrishayuk/hause/components/forms/Connection";
 import { Hero } from "@chrishayuk/hause/components/forms/Hero";
 import { Snippet } from "@chrishayuk/hause/components/forms/Snippet";
 import { Screen } from "@/components/Screen";
 import { Video } from "@/components/Video";
 
-const RELEASE = `${REPO}/releases/tag/v${VERSION}`;
-const DOWNLOAD = `${REPO}/releases/download/v${VERSION}/Knotrail-Workbench-${VERSION}-macos.zip`;
+const RELEASE = `${REPO}/releases/tag/v${APP_VERSION}`;
+const DOWNLOAD = `${REPO}/releases/download/v${APP_VERSION}/Knotrail-Workbench-${APP_VERSION}-macos.zip`;
 
 export const metadata: Metadata = { title: "Knotrail Workbench: A Native Mac Graph Explorer", description: "A Mac app for looking at a graph: see what is connected, move one connection, compare versions and go back. Download it, or watch the videos.", alternates: { canonical: "/workbench" } };
 export default function Page() {
@@ -19,7 +19,7 @@ export default function Page() {
 			<section id="download" className="hause-grid gap-y-8 pb-16 scroll-mt-8">
 				<div className="col-span-12 lg:col-start-2 lg:col-span-4">
 					<a href={DOWNLOAD} className="inline-block px-7 py-4 voice-system text-lg" style={{ background: "var(--color-accent)", color: "#111" }}>Download for Mac</a>
-					<p className="voice-system text-base opacity-85 mt-4">Version {VERSION}, 4 MB, free. For macOS 14 or later, on any Mac.</p>
+					<p className="voice-system text-base opacity-85 mt-4">Version {APP_VERSION}, 4 MB, free. For macOS 14 or later, on any Mac.</p>
 					<p className="voice-system text-base mt-4"><Link href="/playground" className="border-b">No Mac? Try it in your browser</Link></p>
 				</div>
 				<div className="col-span-12 lg:col-start-7 lg:col-span-5 border-l-2 pl-5" style={{ borderColor: "var(--color-accent)" }}>

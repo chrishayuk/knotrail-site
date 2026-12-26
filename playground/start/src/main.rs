@@ -1,5 +1,5 @@
 use knotrail::{compute::*, ordered2::*, snapshot::pin, snapshot::Pin};
-use std::fmt::Debug;
+use std::error::Error;
 
 /// Your rules. Knotrail decides when to use them.
 struct Shop;
@@ -34,21 +34,13 @@ impl Operations for Shop {
     }
 }
 
-/// Any error, as text.
-struct Problem(String);
-impl<E: Debug> From<E> for Problem {
-    fn from(error: E) -> Self {
-        Self(format!("{error:?}"))
-    }
-}
-
-fn number(id: u64, name: &str, is: i64) -> Result<Edit, Problem> {
+fn number(id: u64, name: &str, is: i64) -> Result<Edit, Box<dyn Error>> {
     Ok(Edit::PutNode(
         id,
         Body::new(name, 1, &[("is", Value::Int(is))])?,
     ))
 }
-fn step(id: u64, name: &str, reads: [u64; 2]) -> Result<[Edit; 2], Problem> {
+fn step(id: u64, name: &str, reads: [u64; 2]) -> Result<[Edit; 2], Box<dyn Error>> {
     let mut row = vec![];
     for (i, target) in reads.into_iter().enumerate() {
         let body = Body::new("READS", 1, &[])?;
@@ -66,7 +58,7 @@ fn step(id: u64, name: &str, reads: [u64; 2]) -> Result<[Edit; 2], Problem> {
     ])
 }
 
-fn run() -> Result<(), Problem> {
+fn main() -> Result<(), Box<dyn Error>> {
     // Three numbers, and two steps that read them.
     let mut edits = vec![
         number(1, "Price", 10)?,
@@ -98,10 +90,4 @@ fn run() -> Result<(), Problem> {
     shop.revise(&Graph::open(&store, first)?)?;
     println!("  total {}", shop.value(0, 5).unwrap_or(&0));
     Ok(())
-}
-
-fn main() {
-    if let Err(Problem(why)) = run() {
-        eprintln!("{why}");
-    }
 }

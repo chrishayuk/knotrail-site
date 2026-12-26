@@ -30,6 +30,7 @@ export const SOFTWARE: CitationRecord = {
 };
 
 export const HISTORY: ProvenanceEvent[] = [
+	{ date: "2026-12-26", text: "v0.7.0. Correct an early step without running everything after it again. Ask what if on a running graph, see every difference and take it back. Results stay when a step never looked at what changed. All experimental. The supported files and API are unchanged." },
 	{ date: "2026-12-26", text: "v0.6.1. The Mac app can be downloaded. In experimental runs, a step can depend on nothing being there, and wakes up when something appears. The supported files and API are unchanged." },
 	{ date: "2026-12-26", text: "v0.6.0. Experimental runs need less than half the memory to get started, and stop at the first step that fails. One experimental interface changes. The supported files and API are unchanged." },
 	{ date: "2026-12-26", text: "v0.5.4. Large experimental runs stop sooner when you ask them to. The supported files and API are unchanged." },

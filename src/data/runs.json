@@ -1,6 +1,6 @@
 {
-	"commit": "2a79f020fad5986bb18e0bfc2fa99625d1c1c878",
-	"version": "knotrail 0.6.1",
+	"commit": "230456ddc0c02809c9145e7f70b69c3ad798450a",
+	"version": "knotrail 0.7.0",
 	"recorded": "2026-12-26",
 	"base": "7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77",
 	"child": "96d91f2c397c56d1b40909d0fb4a28172ae4304de14ae735dd75e1a9fd2e92c6",
@@ -1621,7 +1621,8 @@
 	],
 	"round": "letters go to [9, 9, 2]\n3 stops to pass, parcels at [7]\nwithout letters: [4, 7]\nletters are back: [9, 4, 9, 7, 2]",
 	"clinics": "No clinic\n  Ashby    waits\n  Brook    waits\n  Corley   waits\n  Denham   waits\n  Elton    waits\n  Farley   waits\nA clinic opens in Ashby. At rest after step 4\n  Ashby     0 km\n  Brook     4 km\n  Corley   11 km\n  Denham   14 km\n  Elton    11 km\n  Farley    6 km\nAnother opens in Denham. At rest after step 5\n  Ashby     0 km\n  Brook     4 km\n  Corley    3 km\n  Denham    0 km\n  Elton     9 km\n  Farley    6 km\nThe one in Ashby closes. At rest after step 6\n  Ashby    14 km\n  Brook    10 km\n  Corley    3 km\n  Denham    0 km\n  Elton     9 km\n  Farley   14 km",
-	"swap": "only once: {3, 4} for {3, 4}, rejected, differs at tick 1\none cell: {4} for {3, 4}, accepted\none cell, tried again: {4} for {3, 4}, rejected, differs at tick 3\ntaken back: cell 4 is Sum again, cell 6 stays Twice",
+	"vote": "Ada and Ben count, result 3\nBen is chosen and silent\n  1 ran, 2 values changed, result 5\nBen is not trusted\n  6 ran, 6 values changed, result -3\nBen is trusted more\n  2 ran, 2 values changed, result 3\nCleo thinks otherwise\n  0 ran, 1 values changed, result 3\nBen and Cleo exchange opinions\n  3 ran, 2 values changed, result -3\nAfter all that, result 3",
+	"swap": "only once, tried once: {3, 4} for {3, 4}, insufficient evidence: use 14 had a value in 1 of 3 ticks needed\nonly once: {3, 4} for {3, 4}, rejected, differs at tick 1\none cell: {4} for {3, 4}, accepted\none cell, tried again: {4} for {3, 4}, rejected, differs at tick 3\ntaken back: cell 4 is Sum again, cell 6 stays Twice",
 	"cli": [
 		{
 			"args": [

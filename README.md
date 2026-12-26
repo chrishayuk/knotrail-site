@@ -52,9 +52,9 @@ The Docker build runs `npm run check:release`, so a site recorded from an unrele
 3. Read the changelog again. Pages that say "new in" should name the right version.
 4. Run `npm run check:release`, the tests and the build. Then deploy.
 
-The app screens are from v0.5.1, and the app has not changed up to v0.6.1. Take new ones if the app changes.
+The app screens are from v0.5.1, and the app has not changed up to v0.7.0. Take new ones if the app changes.
 
-The Mac page links to `Knotrail-Workbench-VERSION-macos.zip` on the GitHub release. Check that the release has it before deploying.
+The Mac page links to `Knotrail-Workbench-VERSION-macos.zip` on a GitHub release. Not every release has it, so set `APP_VERSION` in `src/data/version.ts` to the newest one that does.
 
 Benchmark tables and quoted passages are read from `docs.json`. If a guide's heading changes, the build fails until the page that quotes it is updated.
 

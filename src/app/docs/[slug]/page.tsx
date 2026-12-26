@@ -5,7 +5,6 @@ import { breadcrumbLd } from "@chrishayuk/hause/seo";
 import { Guide } from "@/components/Guide";
 import { PLAIN } from "@/data/plain";
 import { SITE } from "@/data/citation";
-import { VERSION } from "@/data/version";
 import { doc, DOCS, PIN, SHELVES, sourceLink } from "@/data/docs";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -31,7 +30,7 @@ export default async function Page({ params }: Props) {
 				<aside aria-label="In plain words" className="border-l-2 pl-5 mb-12" style={{ borderColor: "var(--color-accent)" }}>
 					<p className="text-lg">{plain.text}</p>
 					{plain.easier && <p className="text-base opacity-85">Easier to start with: <Link href={plain.easier[0]}>{plain.easier[1]}</Link></p>}
-					{d.slug === "getting-started" && <p className="text-base opacity-85">This guide still names versions 0.3 and 0.4 in two places. Use {VERSION}. For a program that recalculates, see <Link href="/rust">Use Knotrail in a Rust program</Link>.</p>}
+					{d.slug === "getting-started" && <p className="text-base opacity-85">For the Rust program on its own, step by step, see <Link href="/rust">Use Knotrail in a Rust program</Link>.</p>}
 				</aside>
 			</Guide>
 			<div className="col-span-12 lg:col-start-4 lg:col-span-9 border-t mt-12 pt-6 flex flex-wrap justify-between gap-6 voice-evidence text-xs tracking-[0.08em] uppercase" style={{ borderColor: "var(--color-mist)" }}>

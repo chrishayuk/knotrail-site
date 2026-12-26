@@ -127,7 +127,7 @@ export const CHAPTERS: Chapter[] = [
 		metaTitle: "Knotrail Status, Roadmap and Open Questions", description: "What Knotrail supports, which features are experimental, the gate each release must pass and the questions still open.",
 		question: "Is Knotrail ready for production?",
 		answer: "Not yet. Knotrail is an engineering preview, and its API and stored bytes can change. Ordered traversal, ordered1 snapshots and the linear journal are the supported part. Branching storage, incremental execution and graphs that wait are experimental and off by default. Recovery after a stopped process is tested. Power loss is not. There is no server, no distributed execution and no protection against an untrusted SQLite file.",
-		sources: ["roadmap.md: releases and acceptance tests", "docs/ordered2.md: before this can replace ordered1", "CHANGELOG.md: release history"],
+		sources: ["roadmap.md: goals and acceptance tests", "docs/ordered2.md: before this can replace ordered1", "CHANGELOG.md: release history"],
 	},
 ];
 

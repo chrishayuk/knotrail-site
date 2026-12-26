@@ -44,6 +44,26 @@ export const CLINICS = runs.clinics.split(/\n(?=\S)/).map((part) => {
 	return { title, towns };
 });
 
+/** The council of the vote example: how much each member is trusted, and what each one says. The two most trusted count. */
+export type Member = { name: string; trust: number; says: number };
+const COUNCIL: Member[] = [{ name: "Ada", trust: 9, says: 5 }, { name: "Ben", trust: 6, says: -2 }, { name: "Cleo", trust: 4, says: -8 }];
+export const counted = (members: Member[]) => [...members].sort((a, b) => b.trust - a.trust).slice(0, 2).map((m) => m.name);
+const but = (name: string, change: Partial<Member>) => COUNCIL.map((m) => (m.name === name ? { ...m, ...change } : m));
+/** Three questions from the vote example. The printed results must follow from the members shown, or the build stops. */
+export const WHAT_IF = [
+	{ line: null, members: COUNCIL },
+	{ line: "Ben is chosen and silent", members: but("Ben", { says: 0 }) },
+	{ line: "Ben is not trusted", members: but("Ben", { trust: 1 }) },
+	{ line: "Cleo thinks otherwise", members: but("Cleo", { says: 100 }) },
+].map(({ line, members }) => {
+	const lines = runs.vote.split("\n");
+	const said = line === null ? lines[0].match(/result (-?\d+)$/) : lines[lines.indexOf(line) + 1]?.match(/^\s+(\d+) ran, .*result (-?\d+)$/);
+	const result = Number(said?.at(-1)), ran = line === null ? null : Number(said?.[1]);
+	const sum = members.filter((m) => counted(members).includes(m.name)).reduce((all, m) => all + m.says, 0);
+	if (!said || result !== sum || !/^After all that, result 3$/m.test(runs.vote)) throw new Error("The vote example has changed: " + line);
+	return { members, result, ran };
+});
+
 /** The recorded live session, one CLI process per step. */
 export type Live = { command: string; operations: { id: string; name: string; reads: string[]; value?: number; waits_for?: { name: string }[] }[]; ran?: { id: string }[] };
 export const LIVE = runs.live as Live[];

@@ -9,7 +9,7 @@ description = "The Sudoku demo on knotrail.org: an ordinary consumer of the rele
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-knotrail = { version = "=0.6.1", default-features = false, features = ["compute"] }
+knotrail = { version = "=0.7.0", default-features = false, features = ["compute"] }
 
 [profile.release]
 opt-level = "s"

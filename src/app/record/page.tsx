@@ -23,9 +23,10 @@ export default function Page() {
 				{ label: "Graphs that wait and change themselves", status: "ONGOING", detail: "Experimental. Try it with knotrail live, or in the Mac app. The folder it writes will change." },
 				{ label: "Depending on something that is not there", status: "ONGOING", detail: "Experimental. A release can go out while nothing blocks it. If somebody reports a problem anywhere in the graph, the release waits again, and only what follows from it is looked at." },
 				{ label: "Limits on how much a run may do", status: "ONGOING", detail: "Experimental. A refused call changes no result, and the limit gives the same answer whatever is remembered. Since v0.5.1 more of the work is counted, since v0.5.4 a large run stops sooner when you ask, and since v0.6.0 it ends at the first step that fails. Saving and memory are not." },
-				{ label: "Keeping a result when only its reason changed", status: "ONGOING", detail: "Experimental. Your program says which steps need only the value. knotrail live check compares every result with a run from nothing." },
-				{ label: "Trying a change before making it", status: "ONGOING", detail: "Experimental. Use knotrail live try, or Try Another Plan in the Mac app. It looks only at what has happened so far, and saves nothing." },
-				{ label: "Swapping part of a graph", status: "ONGOING", detail: "Experimental. Try a replacement, keep the evidence, test it again and take it back. It covers only what was tested. No program or smaller model has replaced a neural part yet." },
+				{ label: "Keeping a result when only its reason changed", status: "ONGOING", detail: "Experimental. Your program says which steps need only the value. knotrail live check compares every result with a run from nothing. Since v0.7.0 a result also stays when its step never looked at what changed." },
+				{ label: "Trying a change before making it", status: "ONGOING", detail: "Experimental. Use knotrail live try, or Try Another Plan in the Mac app. It looks only at what has happened so far, and saves nothing. Since v0.7.0 a Rust program can try any change, see every value that differs and take it back." },
+				{ label: "Correcting an early step", status: "ONGOING", detail: "Experimental. In a history of a million payments, correcting the first one ran 12 of them again. Every random correction in the tests matches running all the steps from the start." },
+				{ label: "Swapping part of a graph", status: "ONGOING", detail: "Experimental. Try a replacement, keep the evidence, test it again and take it back. It covers only what was tested, and a trial can end with not enough evidence to say. No program or smaller model has replaced a neural part yet." },
 				{ label: "Pieces for programs that keep their own graph", status: "ONGOING", detail: "Experimental, more in v0.4.1 and v0.4.2. Take back a set of edits, put linked things in order, keep part of a graph, and find what rests on something missing. The guide says what each one replaces." },
 				{ label: "ordered2 walks within 25% of ordered1", status: "REFUTED", detail: "Met on a synthetic graph, where walks were 14% slower. Missed on git's own history, where they were 1.8 times slower." },
 			]} />
@@ -41,7 +42,7 @@ export default function Page() {
 				{ id: "Goal 8", question: "Other languages, and hardware acceleration", status: "OPEN", gate: "A consumer outside Rust runs the conformance fixture. Accelerated operations state how exact they are." },
 				{ id: "Goal 9", question: "Hardening and compatibility", status: "OPEN", gate: "Upgrades, injected faults and independent readers have been exercised." },
 				{ id: "Goal 10", question: "A stable engine and storage specification", status: "OPEN", gate: "Compatibility commitments are published, backed by conformance fixtures." },
-			]} caption="Priorities, not promised dates. A goal is met only when its own test is passed, however many releases that takes. The roadmap guide names these goals v0.1 to v1.0." />
+			]} caption="Priorities, not promised dates. A goal is met only when its own test is passed, however many releases that takes." />
 			<Clause quotes={[["ordered2", "Before this can replace ordered1"], ["ordered2", "Open questions"], ["compute", "Not done yet"]]} />
 			<Question status="ONGOING" text="Does it hold when the power goes?" detail="Twenty-five killed processes recovered a complete history. Nobody has yet cut the power to a real device in the middle of a write. Until someone does, this stays open for both storages." />
 			<Timeline entries={HISTORY} />
