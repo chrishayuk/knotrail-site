@@ -35,6 +35,7 @@ npm run build
 | `src/fonts` | Fraunces, Inter and Geist Mono, Latin only, with their licence | Copied from the first Knotrail site |
 | `public/app` | Workbench v0.5.1, drawing its own windows | Replace by hand when the app changes |
 | `public/tutorials` | The app screens and live CLI replies, captioned from `src/data/tutorials.json` | `python3 scripts/tutorials.py path/to/knotrail` |
+| `src/data/glimmer.json` | The steps of Glimmer and one recorded change, without weights | `python3 scripts/glimmer.py`, with the four files it names |
 | `hause.lock.json` | HAUSE at one commit | See HAUSE's SYNC.md |
 
 ### For a new release

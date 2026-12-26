@@ -6,6 +6,7 @@ import { CHAPTERS } from "../src/data/chapters";
 import { GROUPS, OPERATIONS } from "../src/data/operations";
 import { refusal } from "../src/data/runs";
 import { existsSync } from "node:fs";
+import { affected, BLOCKS, GLIMMER, LAYERS, RUN, WIRES } from "../src/data/glimmer";
 import { PLAIN } from "../src/data/plain";
 import tutorials from "../src/data/tutorials.json";
 import { COMMANDS } from "../src/data/walkthrough";
@@ -41,4 +42,11 @@ test("every guide has a plain introduction, every command is explained, every tu
 	const named = [...DOCS.find((d) => d.slug === "cli")!.markdown.matchAll(/^\| `(\w+) FILE|^\| `(\w+) DATABASE/gm)].map((m) => m[1] ?? m[2]);
 	assert.deepEqual([...COMMANDS.map((c) => c.name)].sort(), named.sort());
 	for (const t of tutorials) for (const ext of ["mp4", "webp"]) assert.ok(existsSync(`public/tutorials/${t.slug}.${ext}`), t.slug + "." + ext);
+});
+
+test("the map of Glimmer gives the counts that Knotrail gave for the same graph", () => {
+	assert.deepEqual([GLIMMER.length, WIRES, BLOCKS, GLIMMER.filter((s) => s.simpler).length], [1334, 1645, 731, 104]);
+	for (const [from, count] of [[1, 1334], [333, 1002], [667, 668], [1008, 325], [1330, 5], [1334, 1]]) assert.equal(affected(from).size, count, "from " + from);
+	assert.deepEqual([RUN.ran, RUN.again, RUN.undo], [1334, affected(RUN.at).size, 0]);
+	for (let l = 1; l <= LAYERS; l++) assert.equal(GLIMMER.filter((s) => s.layer === l && s.simpler).length, 2);
 });

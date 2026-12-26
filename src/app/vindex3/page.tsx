@@ -38,7 +38,7 @@ export default function Page() {
 					["Can say no", "It understands some containers and not others. If it isn't sure, it refuses instead of guessing."],
 				]} /></div>
 			</section>
-			<Connection text="New to either one?" links={[{ href: "https://vindex3.org/container", label: "WHAT IS IN A VINDEX3 CONTAINER" }, { href: "/file-format", label: "WHAT IS IN A KNOTRAIL FILE" }]} />
+			<Connection text="New to either one?" links={[{ href: "/glimmer", label: "SEE A WHOLE MODEL AS A GRAPH" }, { href: "https://vindex3.org/container", label: "WHAT IS IN A VINDEX3 CONTAINER" }, { href: "/file-format", label: "WHAT IS IN A KNOTRAIL FILE" }]} />
 		</main>
 	);
 }
