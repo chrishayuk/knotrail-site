@@ -48,11 +48,11 @@ export function GlimmerMap() {
 				<div aria-live="polite">
 					<p className="voice-system text-base opacity-75">{where(s)} · step {at.toLocaleString("en")}</p>
 					<h2 className="voice-editorial text-4xl sm:text-5xl leading-none mt-3">{s.name}</h2>
-					<p className="voice-system text-lg leading-relaxed mt-6"><strong style={{ color: ACCENT }}>{lit.size.toLocaleString("en")} of {TOTAL}</strong> steps would have to run again if you changed this one.</p>
+					<p className="voice-system text-lg leading-relaxed mt-6">Change this step and you would redo <strong style={{ color: ACCENT }}>{lit.size.toLocaleString("en")}</strong> of the {TOTAL}. {lit.size < GLIMMER.length ? `The other ${(GLIMMER.length - lit.size).toLocaleString("en")} are still good.` : "Everything depends on it."}</p>
 				</div>
-				<p className="voice-system text-base opacity-75 mt-8 mb-3">{s.reads.length ? "It needs" : "It needs only your words."}</p>
+				<p className="voice-system text-base opacity-75 mt-8 mb-3">{s.reads.length ? "It uses the result of" : "It uses only the words you typed."}</p>
 				<div className="flex flex-wrap gap-2">{[...new Set(s.reads)].map((r) => wire(GLIMMER[r - 1]))}</div>
-				<p className="voice-system text-base opacity-75 mt-6 mb-3">{feeds.length ? "It feeds" : "Nothing comes after it. This is the answer."}</p>
+				<p className="voice-system text-base opacity-75 mt-6 mb-3">{feeds.length ? "Its own result goes to" : "Nothing comes after it. This is the answer."}</p>
 				<div className="flex flex-wrap gap-2">{feeds.map(wire)}</div>
 				<label className="voice-system text-base block mt-10">Jump to a layer
 					<input type="range" min={1} max={LAYERS} value={Math.min(LAYERS, Math.max(1, s.layer))} onChange={(e) => setAt(GLIMMER.find((x) => x.layer === Number(e.target.value))!.id)} className="block w-full h-11" style={{ accentColor: ACCENT }} />
@@ -65,32 +65,35 @@ export function GlimmerMap() {
 /** Some of a model's pieces are not words. Code 65533 marks half a character. */
 const plain = (t: string) => (t.trim() ? (t.charCodeAt(0) === 65533 ? "part of a symbol" : t.trim()) : t.length > 1 ? "an empty line" : "a new line");
 
-/** One recorded change to the real model, and its undo. */
+/** One recorded change to the real model, and its undo. Orange squares are the steps that ran each time. */
 export function GlimmerRun() {
 	const [i, setI] = useState(0);
-	const lit = i === 1 ? affected(RUN.at) : new Set<number>();
+	const lit = useMemo(() => (i === 0 ? affected(1) : i === 1 ? affected(RUN.at) : new Set<number>()), [i]);
 	const text = [
-		{ title: "Its best guess is green.", says: "That is wrong. A holds red. But it is what the model said, and we can see how sure it was.", next: "Rewire one step" },
-		{ title: `${RUN.again} steps ran again.`, says: `The other ${(RUN.ran - RUN.again).toLocaleString("en")} were kept. Now the model mostly wants to leave an empty line. We broke it, on purpose.`, next: "Undo it" },
-		{ title: `${RUN.undo} steps ran.`, says: "Every answer came back, because Knotrail still had them all.", next: "Start again" },
+		{ title: `To answer, it ran all ${TOTAL} steps.`, says: "We asked it to finish a sentence. Each square is one step, and orange means it just ran. Now let's change one.", next: "Change one step" },
+		{ title: `Knotrail ran ${RUN.again} steps, not ${TOTAL}.`, says: "We made one step near the end use the wrong input. Only the orange steps depend on it. Everything above them was still good, so it was kept.", next: "Undo the change" },
+		{ title: "Undoing it ran nothing.", says: "Knotrail still had the earlier answers, so it just put them back.", next: "Start again" },
 	][i];
 	return (
 		<div className="hause-grid items-start gap-y-10">
-			<div className="col-span-12 lg:col-span-6 min-w-0">
-				<p className="voice-editorial text-2xl sm:text-3xl leading-snug">A holds red. B holds green. A holds <span style={{ color: ACCENT }}>…</span></p>
-				<div className="mt-8 space-y-4">
-					{(i === 1 ? RUN.after : RUN.before).map(([t, p], n) => (
+			<div className="col-span-12 lg:col-start-7 lg:col-span-6 lg:row-start-1 min-w-0">
+				<div aria-live="polite" className="sm:min-h-56"><h2 className="voice-editorial text-4xl sm:text-5xl leading-none">{text.title}</h2><p className="voice-system text-lg leading-relaxed opacity-85 mt-5">{text.says}</p></div>
+				<button onClick={() => { setI((i + 1) % 3); swap(); }} className={MAIN + " mt-6"} style={{ background: ACCENT, color: "var(--color-ink)" }}>{text.next}</button>
+			</div>
+			<div className="col-span-12 lg:col-span-5 lg:row-start-1 lg:row-span-2 min-w-0"><Squares lit={lit} label={`${lit.size.toLocaleString("en")} of ${TOTAL} steps ran.`} /></div>
+			<div className="col-span-12 lg:col-start-7 lg:col-span-6 min-w-0">
+				<p className="voice-system text-base opacity-75">The sentence</p>
+				<p className="voice-editorial text-2xl sm:text-3xl leading-snug mt-1">A holds red. B holds green. A holds <span style={{ color: ACCENT }}>…</span></p>
+				<p className="voice-system text-base opacity-75 mt-6">What the AI thinks comes next</p>
+				<div className="mt-3 space-y-3">
+					{(i === 1 ? RUN.after : RUN.before).slice(0, 3).map(([t, p], n) => (
 						<div key={n}>
 							<p className="flex justify-between voice-system text-lg"><span>{plain(t)}</span><span>{Math.round(p)}%</span></p>
-							<div className="h-4 mt-1" style={{ width: p + "%", background: n ? QUIET : ACCENT, transition: "width var(--motion-considered) var(--ease-hause)" }} />
+							<div className="h-3 mt-1" style={{ width: p + "%", background: n ? QUIET : ACCENT, transition: "width var(--motion-considered) var(--ease-hause)" }} />
 						</div>
 					))}
 				</div>
-			</div>
-			<div className="col-span-12 lg:col-start-8 lg:col-span-5 min-w-0">
-				<div aria-live="polite" className="sm:min-h-44"><p className="voice-editorial text-4xl leading-none">{text.title}</p><p className="voice-system text-lg leading-relaxed opacity-85 mt-4">{text.says}</p></div>
-				<button onClick={() => { setI((i + 1) % 3); swap(); }} className={MAIN + " mt-6"} style={{ background: ACCENT, color: "var(--color-ink)" }}>{text.next}</button>
-				<div className="mt-10 max-w-xs"><Squares lit={lit} label={`${lit.size} of ${TOTAL} steps ran again.`} /></div>
+				<p className="voice-system text-base leading-relaxed opacity-75 mt-5 sm:min-h-14">{i === 1 ? "The answer got worse. We broke it on purpose, to see what that step was doing." : "The right answer is red, so its best guess is wrong. That is really what it said."}</p>
 			</div>
 		</div>
 	);
@@ -103,7 +106,7 @@ export function GlimmerSimpler() {
 	return (
 		<div>
 			<Squares lit={on ? lit : new Set()} label={on ? `${lit.size} steps made simpler, two in every layer.` : "All the steps."} />
-			<button aria-pressed={on} onClick={() => { setOn(!on); swap(); }} className={MAIN + " mt-8"} style={{ background: ACCENT, color: "var(--color-ink)" }}>{on ? "Hide them" : `Show the ${lit.size} steps`}</button>
+			<button aria-pressed={on} onClick={() => { setOn(!on); swap(); }} className={MAIN + " mt-8"} style={{ background: ACCENT, color: "var(--color-ink)" }}>{on ? "Hide them" : `Show me the ${lit.size} steps`}</button>
 		</div>
 	);
 }
