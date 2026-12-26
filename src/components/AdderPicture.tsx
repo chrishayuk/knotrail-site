@@ -2,27 +2,35 @@
 
 import { useEffect, useState } from "react";
 import { swap } from "@chrishayuk/hause/sound";
+import { Behind, Dots, timed, type Dot, type Version, type Wire } from "@/components/Behind";
+import { DRAWN } from "@/data/games";
 import { games, type Added, type Games } from "@/lib/games";
 
 const A = "var(--color-accent)", QUIET = "var(--color-mist)";
 const GATES = [[10, 11], [20, 21, 22, 23, 24], [30, 31, 32, 33, 34], [40, 41, 42, 43, 44]];
 const SUM = [10, 22, 32, 42, 44], WORTH = [1, 2, 4, 8, 16];
+const WIRES: Wire[] = DRAWN.flatMap(([id, , reads]) => reads.map((from): Wire => [from, id]));
 
 /** Two numbers added by 17 gates. Knotrail itself runs them, compiled for the browser. */
 export function AdderPicture() {
 	const [play, setPlay] = useState<Games | null>(null);
 	const [now, setNow] = useState<{ a: number; b: number; got: Added; said: string } | null>(null);
+	const [versions, setVersions] = useState<Version[]>([]);
 	const [failed, setFailed] = useState(false);
 	useEffect(() => {
 		let gone = false;
-		games().then((g) => { if (!gone) { setPlay(g); setNow({ a: 7, b: 0, got: { on: g.add(7, 0).on, ran: [] }, said: "" }); } }).catch(() => !gone && setFailed(true));
+		games().then((g) => { if (gone) return;
+			const [got, ms] = timed(() => g.add(7, 0));
+			setPlay(g); setNow({ a: 7, b: 0, got: { ...got, ran: [] }, said: "" }); setVersions([{ name: "7 + 0", ran: null, kept: 0, ms }]);
+		 }).catch(() => !gone && setFailed(true));
 		return () => { gone = true; };
 	}, []);
 	if (failed) return <p className="voice-system text-lg">This browser couldn&apos;t load the demo. Reload the page, or try another browser.</p>;
-	const { a, b, got, said } = now ?? { a: 7, b: 0, got: { on: [], ran: [] }, said: "" };
+	const { a, b, got, said } = now ?? { a: 7, b: 0, got: { on: [], ran: [], kept: 0 }, said: "" };
 	const set = (x: number, y: number) => {
 		if (!play) return;
-		const next = play.add(x, y), n = next.ran.length;
+		const [next, ms] = timed(() => play.add(x, y)), n = next.ran.length;
+		setVersions((v) => [...v, { name: `${x} + ${y}`, ran: n, kept: next.kept, ms }]);
 		setNow({ a: x, b: y, got: next, said: n === 0 ? "Knotrail remembered this one, so no gate ran." : `${n} of the 17 gates ran. The rest kept their answers.` });
 		swap();
 	};
@@ -54,6 +62,12 @@ export function AdderPicture() {
 			<div aria-live="polite" className="sm:min-h-28"><p className="voice-editorial text-4xl leading-none mt-8">{a} + {b} = {sum}</p><p className="voice-system text-lg leading-relaxed opacity-85 mt-4">{said || "The filled circles are worth " + sum + " together. Now add 1 and watch the gates."}</p></div>
 			<button onClick={go} disabled={!play} className="voice-system text-lg font-medium min-h-14 px-8 mt-5 w-full sm:w-auto" style={{ background: A, color: "var(--color-ink)" }}>{play ? label : "Loading"}</button>
 			<p className="voice-system text-base opacity-75 mt-5">Orange squares just ran. Grey ones are on. Press any switch to try other numbers.</p>
+			<Behind things={25} links={34} code="games/src/adder.rs" versions={versions.map((v) => ({ ...v, back: () => { const [x, y] = v.name.split(" + ").map(Number); set(x, y); } }))} says="The switches are at the top. Lines lead down to the gates that read them. A gate runs again only if something it reads has changed.">
+				<Dots width={400} height={285} r={13} label="8 switches and 17 gates, joined by 34 lines" wires={WIRES} dots={[
+					...[0, 1, 2, 3].flatMap((i): Dot[] => [[a, 1, 28], [b, 5, 74]].map(([value, id, dx]) => ({ id: id + i, x: (3 - i) * 100 + dx, y: 24, label: String(WORTH[i]), shape: "round", on: ((value >> i) & 1) === 1 }))),
+					...DRAWN.map(([id, kind, , x, y]): Dot => ({ id, x, y, label: kind, ran: got.ran.includes(id), on: got.on.includes(id) })),
+				]} />
+			</Behind>
 		</div>
 	);
 }

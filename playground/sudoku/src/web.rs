@@ -44,7 +44,7 @@ fn reply(page: &mut Page) -> Result<String, Stop> {
     Ok(state(game))
 }
 pub fn state(game: &Game) -> String {
-    let mut out = format!("{{\"ran\":{},\"cells\":[", game.ran);
+    let mut out = format!("{{\"ran\":{},\"kept\":{},\"nodes\":{:?},\"cells\":[", game.last.ran, game.last.kept, game.last.nodes.iter().collect::<Vec<_>>());
     for c in 0..81 {
         let square = game.square(c);
         let why = match square.why {

@@ -3,11 +3,17 @@
 import { useEffect, useRef, useState } from "react";
 import { reducedMotion } from "@chrishayuk/hause/figure";
 import { refuse, swap, tick } from "@chrishayuk/hause/sound";
+import { Behind, Dots, timed, type Dot, type Version, type Wire } from "@/components/Behind";
 import { load, type Reply, type Square } from "@/lib/sudoku";
 import { inGroup, put, PUZZLE, RIGHT, SPOT, squareName, WRONG } from "@/data/sudoku";
 
 const ACCENT = "var(--color-accent)", QUIET = "var(--color-mist)";
 type Done = "start" | "added" | "back" | "refused" | "own";
+/** Each cell reads its row, column and box. The box stands beside the middle cell. */
+const place = (c: number) => ({ x: 20 + (c % 9) * 38, y: 20 + Math.floor(c / 9) * 38 });
+const GROUPS: Dot[] = Array.from({ length: 27 }, (_, g): Dot => ({ id: 101 + g, shape: "round", ...(g < 9 ? { x: 372, y: 20 + g * 38 } : g < 18 ? { x: 20 + (g - 9) * 38, y: 372 } : { x: 77 + ((g - 18) % 3) * 114, y: 77 + Math.floor((g - 18) / 3) * 114 }) }));
+const WIRES: Wire[] = Array.from({ length: 81 }, (_, c) => c).flatMap((c): Wire[] => { const y = Math.floor(c / 9), x = c % 9; return [[c + 1, 101 + y], [c + 1, 110 + x], [c + 1, 119 + Math.floor(y / 3) * 3 + Math.floor(x / 3)]]; });
+const filled = (cells: Square[]) => cells.filter((c) => c.digit).length;
 const a = (d: number) => (d === 8 ? "an 8" : "a " + d);
 
 function clashText(r: Extract<Reply, { clash: string }>): string {
@@ -27,6 +33,8 @@ export function SudokuPicture() {
 	const [picked, setPicked] = useState<number | null>(null);
 	const [done, setDone] = useState<Done>("start");
 	const [news, setNews] = useState({ title: "", says: "" });
+	const [nodes, setNodes] = useState<number[]>([]);
+	const [versions, setVersions] = useState<Version[]>([]);
 	const [failed, setFailed] = useState(false);
 	const [before, setBefore] = useState<number>(0);
 
@@ -36,10 +44,11 @@ export function SudokuPicture() {
 			const file = await fetch("/sudoku.wasm");
 			if (!file.ok) throw new Error("missing");
 			const play = await load(await file.arrayBuffer());
-			const first = play(PUZZLE);
+			const [first, ms] = timed(() => play(PUZZLE));
 			if (gone || !("cells" in first)) return;
 			engine.current = play;
 			setCells(first.cells);
+			setVersions([{ name: `${filled(first.cells)} squares filled`, ran: null, kept: 0, ms }]);
 		})().catch(() => !gone && setFailed(true));
 		return () => { gone = true; };
 	}, []);
@@ -53,9 +62,10 @@ export function SudokuPicture() {
 
 	function play(next: string, how: Done, start?: string) {
 		if (!engine.current || !cells) return;
-		const reply = engine.current(next);
+		const run = engine.current, [reply, ms] = timed(() => run(next));
 		if ("cells" in reply) {
 			const was = cells.filter((c) => c.digit).length, now = reply.cells.filter((c) => c.digit).length;
+			setNodes(reply.nodes); setVersions((v) => [...v, { name: `${now} squares filled`, ran: reply.ran, kept: reply.kept, ms }]);
 			setBefore(was); setCells(reply.cells); setBoard(next); setRan(reply.ran); setDone(how);
 			setStep(now > was && !reducedMotion() ? 0 : Infinity);
 			const more = now - was - (how === "added" || how === "own" ? 1 : 0);
@@ -133,6 +143,11 @@ export function SudokuPicture() {
 						</>}
 				</div>
 				{done !== "start" && !settling && ran > 0 && before < 81 && <p className="voice-system text-base opacity-70">For that, Knotrail ran {ran.toLocaleString("en-GB")} small checks in your browser.</p>}
+			</div>
+			<div className="lg:col-span-2">
+				<Behind things={108} links={486} code="sudoku/src/lib.rs" versions={versions} waiting={cells ? `${81 - filled(cells)} squares` : undefined} says="Small squares are the board. Round ones are its rows, columns and boxes. Squares and groups read each other, so each line is two links. A square with too little to go on waits until something it reads changes.">
+					<Dots width={392} height={392} r={7} label="81 squares joined to 9 rows, 9 columns and 9 boxes" wires={WIRES} dots={[...Array.from({ length: 81 }, (_, c): Dot => ({ id: c + 1, ...place(c), ran: nodes.includes(c + 1), on: Boolean(cells?.[c].digit) })), ...GROUPS.map((g) => ({ ...g, ran: nodes.includes(g.id) }))]} />
+				</Behind>
 			</div>
 		</div>
 	);

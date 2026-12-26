@@ -51,7 +51,7 @@ fn reply(page: &mut Page) -> Result<String, Stop> {
             let Some(adder) = &mut page.adder else { return Err(Stop("no adder".into())) };
             adder.set(next)?;
             let on: Vec<Id> = gates().iter().map(|g| g.0).filter(|id| adder.is_on(*id)).collect();
-            Ok(format!("{{\"on\":{on:?},\"ran\":{:?}}}", adder.ran))
+            Ok(format!("{{\"on\":{on:?},\"ran\":{:?},\"kept\":{}}}", adder.ran, adder.kept))
         }
         Some((b'm', rest)) => {
             let next = bits::<SQUARES>(rest)?;
@@ -61,7 +61,7 @@ fn reply(page: &mut Page) -> Result<String, Stop> {
             let Some(maze) = &mut page.maze else { return Err(Stop("no maze".into())) };
             maze.set(next)?;
             let steps: Vec<i64> = (0..SQUARES).map(|at| maze.steps(at).map_or(-1, i64::from)).collect();
-            Ok(format!("{{\"steps\":{steps:?},\"ran\":{}}}", maze.ran))
+            Ok(format!("{{\"steps\":{steps:?},\"ran\":{},\"kept\":{},\"nodes\":{:?}}}", maze.last.ran, maze.last.kept, maze.last.squares.iter().collect::<Vec<_>>()))
         }
         _ => Err(Stop("no such game".into())),
     }

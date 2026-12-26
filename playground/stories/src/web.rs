@@ -64,5 +64,5 @@ fn reply(page: &mut Page) -> Result<String, Stop> {
         format!("{{\"token\":{token},\"text\":{},\"chance\":{chance:.4}}}", quoted(story.model.word(token)))
     };
     let guesses: Vec<String> = story.guesses().into_iter().map(guess).collect();
-    Ok(format!("{{\"guesses\":[{}],\"ran\":{:?}}}", guesses.join(","), story.ran))
+    Ok(format!("{{\"guesses\":[{}],\"ran\":{:?},\"kept\":{}}}", guesses.join(","), story.ran, story.kept))
 }

@@ -77,6 +77,8 @@ pub struct Story {
     /// What ran in the last call: 0 for the words, 1 to 16 for the parts and
     /// 17 for the guess.
     pub ran: Vec<usize>,
+    /// Results it looked at and did not have to work out.
+    pub kept: usize,
 }
 impl Story {
     pub fn new(model: Arc<Model>, tokens: &[usize]) -> Result<Self, Stop> {
@@ -94,10 +96,10 @@ impl Story {
         let graph = Graph::open(&store, root)?;
         let mut session = Session::new(Reading(model.clone()), &graph, LIMITS).map_err(|e| Stop(format!("{e:?}")))?;
         session.observe(&graph, [])?;
-        Ok(Self { model, store, root, session, now: (tokens.to_vec(), [false; PARTS]), ran: (0..=PARTS + 1).collect() })
+        Ok(Self { model, store, root, session, now: (tokens.to_vec(), [false; PARTS]), ran: (0..=PARTS + 1).collect(), kept: 0 })
     }
     pub fn set(&mut self, tokens: &[usize], off: [bool; PARTS]) -> Result<(), Stop> {
-        self.ran.clear();
+        (self.ran, self.kept) = (vec![], 0);
         let mut edits = vec![];
         if tokens != self.now.0 {
             edits.push(Edit::PutNode(WORDS, words(tokens)?));
@@ -110,6 +112,7 @@ impl Story {
         }
         let root = commit(&self.store, &[self.root], &edits)?.admit(&mut self.store)?;
         let trace = self.session.revise(&Graph::open(&self.store, root)?)?;
+        self.kept = trace.reused();
         self.ran = trace.events().filter(|(.., what)| matches!(what, Outcome::Ran(_))).map(|(_, id, _)| id as usize - 1).collect();
         (self.root, self.now) = (root, (tokens.to_vec(), off));
         Ok(())

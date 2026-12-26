@@ -9,7 +9,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { load } from "../src/lib/sudoku";
 import { load as loadGames } from "../src/lib/games";
 import { load as loadStories } from "../src/lib/stories";
-import { BLOCK, CLOSE, MAZE, wall, wayOut } from "../src/data/games";
+import { BLOCK, CLOSE, DRAWN, MAZE, wall, wayOut } from "../src/data/games";
 import { put, PUZZLE, RIGHT, SPOT, WRONG } from "../src/data/sudoku";
 import { VERSION } from "../src/data/version";
 import { affected, BLOCKS, GLIMMER, LAYERS, RUN, WIRES } from "../src/data/glimmer";
@@ -108,4 +108,19 @@ test("switching off a part of the small model runs only what follows", async () 
 	assert.deepEqual(off.ran, [9, 10, 11, 12, 13, 14, 15, 16, 17]);
 	const back = read(starts[0].tokens, []);
 	assert.deepEqual([back.ran, back.guesses], [[], before.guesses]);
+});
+
+test("the gates that are drawn are the gates that run", async () => {
+	const { add } = await loadGames(readFileSync("public/games.wasm"));
+	assert.equal(DRAWN.length, 17);
+	for (let n = 0; n < 256; n++) {
+		const a = n & 15, b = n >> 4, on = new Map<number, boolean>();
+		for (let i = 0; i < 4; i++) on.set(i + 1, Boolean((a >> i) & 1)).set(i + 5, Boolean((b >> i) & 1));
+		for (const [id, kind, [x, y]] of DRAWN) {
+			const p = on.get(x), q = on.get(y);
+			assert.ok(p !== undefined && q !== undefined);
+			on.set(id, kind === "XOR" ? p !== q : kind === "AND" ? p && q : p || q);
+		}
+		assert.deepEqual(add(a, b).on.sort(), DRAWN.map((g) => g[0]).filter((id) => on.get(id)).sort());
+	}
 });

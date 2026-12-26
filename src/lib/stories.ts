@@ -1,7 +1,7 @@
 import { load as engine } from "./engine";
 
 export type Guess = { token: number; text: string; chance: number };
-export type Read = { guesses: Guess[]; ran: number[] };
+export type Read = { guesses: Guess[]; ran: number[]; kept: number };
 export type Reader = (tokens: number[], off: number[]) => Read;
 
 /** The program and the model's numbers. Parts count from 1 to 16. */

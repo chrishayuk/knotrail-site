@@ -87,8 +87,8 @@ fn going_back_runs_nothing() {
     game.set(board).unwrap();
     board[40] = 5;
     game.set(board).unwrap();
-    assert!(game.ran > 0);
+    assert!(game.last.ran > 0);
     board[40] = 0;
     game.set(board).unwrap();
-    assert_eq!(game.ran, 0);
+    assert_eq!(game.last.ran, 0);
 }

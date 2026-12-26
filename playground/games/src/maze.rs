@@ -2,10 +2,11 @@
 //! neighbours how far they were one step ago, and adds one.
 use crate::{edge, Stop, LIMITS};
 use knotrail::{
-    compute::{Call, Dependence, Operations, Session},
+    compute::{Call, Dependence, Operations, Outcome, Session, Trace},
     ordered2::{commit, Body, Edit, Graph, Occurrence, Outgoing, Store},
     snapshot::{pin, Error as GraphError, Id, Pin},
 };
+use std::collections::BTreeSet;
 
 pub const SIDE: usize = 9;
 pub const SQUARES: usize = SIDE * SIDE;
@@ -57,8 +58,23 @@ pub struct Maze {
     root: Pin,
     session: Session<Steps>,
     now: Walls,
-    /// Operations that ran in the last call.
+    pub last: Work,
+}
+/// What the last call did, over all its steps.
+#[derive(Default)]
+pub struct Work {
     pub ran: usize,
+    /// Results it looked at and did not have to work out.
+    pub kept: usize,
+    /// Squares that ran at one step at least.
+    pub squares: BTreeSet<Id>,
+}
+impl Work {
+    fn add(&mut self, trace: &Trace) {
+        self.ran += trace.ran();
+        self.kept += trace.reused();
+        self.squares.extend(trace.events().filter(|(.., what)| matches!(what, Outcome::Ran(_))).map(|(_, id, _)| id));
+    }
 }
 impl Maze {
     pub fn new() -> Result<Self, Stop> {
@@ -77,13 +93,14 @@ impl Maze {
             let graph = Graph::open(&store, root)?;
             Session::new(Steps, &graph, LIMITS).map_err(|e| Stop(format!("{e:?}")))?
         };
-        let ran = rest(&mut session, &Graph::open(&store, root)?)?;
-        Ok(Self { store, root, session, now: [false; SQUARES], ran })
+        let mut last = Work::default();
+        rest(&mut session, &Graph::open(&store, root)?, &mut last)?;
+        Ok(Self { store, root, session, now: [false; SQUARES], last })
     }
     /// Put the walls here. The way out cannot be walled up.
     pub fn set(&mut self, mut next: Walls) -> Result<(), Stop> {
         next[EXIT] = false;
-        self.ran = 0;
+        self.last = Work::default();
         let mut edits = vec![];
         for at in (0..SQUARES).filter(|at| next[*at] != self.now[*at]) {
             edits.push(Edit::PutNode(at as Id + 1, square(at, next[at])?));
@@ -95,8 +112,8 @@ impl Maze {
         let graph = Graph::open(&self.store, root)?;
         // Every step is looked at again from the first, so no square can go on
         // relying on a way out that has been closed.
-        self.ran = self.session.revise(&graph)?.ran();
-        self.ran += rest(&mut self.session, &graph)?;
+        self.last.add(&self.session.revise(&graph)?);
+        rest(&mut self.session, &graph, &mut self.last)?;
         (self.root, self.now) = (root, next);
         Ok(())
     }
@@ -105,13 +122,12 @@ impl Maze {
     }
 }
 /// Go on until a step repeats the one before. Then every later one would too.
-fn rest(session: &mut Session<Steps>, graph: &Graph<'_>) -> Result<usize, Stop> {
-    let mut ran = 0;
+fn rest(session: &mut Session<Steps>, graph: &Graph<'_>, work: &mut Work) -> Result<(), Stop> {
     loop {
         let ticks = session.ticks();
         if ticks > 1 && (1..=SQUARES as Id).all(|id| session.value(ticks - 1, id) == session.value(ticks - 2, id)) {
-            return Ok(ran);
+            return Ok(());
         }
-        ran += session.observe(graph, [])?.ran();
+        work.add(&session.observe(graph, [])?);
     }
 }

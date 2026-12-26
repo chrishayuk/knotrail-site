@@ -69,7 +69,7 @@ fn taking_a_wall_away_again_runs_nothing() {
     let mut walls = [false; SQUARES];
     walls[40] = true;
     maze.set(walls).unwrap();
-    assert!(maze.ran > 0);
+    assert!(maze.last.ran > 0);
     maze.set([false; SQUARES]).unwrap();
-    assert_eq!(maze.ran, 0);
+    assert_eq!(maze.last.ran, 0);
 }

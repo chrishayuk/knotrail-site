@@ -17,3 +17,10 @@ export function wayOut(steps: number[]): number[] {
 		at = next;
 	}
 }
+
+/** The same gates as playground/games/src/adder.rs: ID, kind, the two it reads, and where it is drawn. */
+export const DRAWN = [0, 1, 2, 3].flatMap((b): [number, string, number[], number, number][] => {
+	const at = 10 * b + 10, x = (3 - b) * 100, carry = b === 1 ? 11 : 10 * b + 4;
+	const first: [number, string, number[], number, number][] = [[at, "XOR", [b + 1, b + 5], x + 74, 100], [at + 1, "AND", [b + 1, b + 5], x + 28, 100]];
+	return b === 0 ? first : [...first, [at + 2, "XOR", [at, carry], x + 74, 190], [at + 3, "AND", [at, carry], x + 34, 190], [at + 4, "OR", [at + 1, at + 3], x + 18, 260]];
+});

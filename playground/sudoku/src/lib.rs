@@ -2,7 +2,7 @@
 //! the groups read the cells. Knotrail decides what to run again. The rules
 //! below are all it is told about Sudoku. There is no guessing.
 use knotrail::{
-    compute::{Call, Dependence, Limits, Operations, Refusal, Session},
+    compute::{Call, Dependence, Limits, Operations, Outcome, Refusal, Session, Trace},
     ordered2::{commit, Body, EdgeDecl, Edit, Graph, Occurrence, Outgoing, Store, Value},
     snapshot::{pin, Error as GraphError, Id, Pin},
 };
@@ -200,8 +200,23 @@ pub struct Game {
     root: Pin,
     session: Session<Rules>,
     board: Board,
-    /// Operations that ran in the last call.
+    pub last: Work,
+}
+/// What the last call did, over all its steps.
+#[derive(Default)]
+pub struct Work {
     pub ran: usize,
+    /// Results it looked at and did not have to work out.
+    pub kept: usize,
+    /// Cells and groups that ran at one step at least.
+    pub nodes: BTreeSet<Id>,
+}
+impl Work {
+    fn add(&mut self, trace: &Trace) {
+        self.ran += trace.ran();
+        self.kept += trace.reused();
+        self.nodes.extend(trace.events().filter(|(.., what)| matches!(what, Outcome::Ran(_))).map(|(_, id, _)| id));
+    }
 }
 impl Game {
     pub fn new() -> Result<Self, Stop> {
@@ -211,12 +226,13 @@ impl Game {
             let graph = Graph::open(&store, root)?;
             Session::new(Rules, &graph, LIMITS).map_err(|e| Stop::Engine(format!("{e:?}")))?
         };
-        let ran = rest(&mut session, &Graph::open(&store, root)?)?;
-        Ok(Self { store, root, session, board: [0; 81], ran })
+        let mut last = Work::default();
+        rest(&mut session, &Graph::open(&store, root)?, &mut last)?;
+        Ok(Self { store, root, session, board: [0; 81], last })
     }
     /// Make the givens equal to `board`. If they contradict each other, nothing changes.
     pub fn set(&mut self, board: Board) -> Result<(), Stop> {
-        self.ran = 0;
+        self.last = Work::default();
         let changed = (0..81).filter(|c| board[*c] != self.board[*c]);
         let edits: Result<Vec<_>, GraphError> = changed.map(|c| Ok(Edit::PutNode(c as Id + 1, cell(board[c])?))).collect();
         let edits = edits?;
@@ -225,15 +241,13 @@ impl Game {
         }
         let next = commit(&self.store, &[self.root], &edits)?.admit(&mut self.store)?;
         let after = Graph::open(&self.store, next)?;
-        let mut ran = self.session.revise(&after)?.ran();
-        match rest(&mut self.session, &after) {
-            Ok(more) => ran += more,
-            Err(stop) => {
-                self.session.revise(&Graph::open(&self.store, self.root)?)?;
-                return Err(stop);
-            }
+        let mut work = Work::default();
+        work.add(&self.session.revise(&after)?);
+        if let Err(stop) = rest(&mut self.session, &after, &mut work) {
+            self.session.revise(&Graph::open(&self.store, self.root)?)?;
+            return Err(stop);
         }
-        (self.root, self.board, self.ran) = (next, board, ran);
+        (self.root, self.board, self.last) = (next, board, work);
         Ok(())
     }
     fn known(&self, tick: u64, c: usize) -> (u16, Why) {
@@ -275,14 +289,13 @@ impl Game {
 }
 /// Go on until a step repeats the one before. Uses look one step back at most,
 /// so every later step would be the same.
-fn rest(session: &mut Session<Rules>, graph: &Graph<'_>) -> Result<usize, Stop> {
-    let mut ran = 0;
+fn rest(session: &mut Session<Rules>, graph: &Graph<'_>, work: &mut Work) -> Result<(), Stop> {
     loop {
         let ticks = session.ticks();
         let nodes = || (1..=81).chain(101..=127);
         if ticks > 1 && nodes().all(|id| session.value(ticks - 1, id) == session.value(ticks - 2, id)) {
-            return Ok(ran);
+            return Ok(());
         }
-        ran += session.observe(graph, [])?.ran();
+        work.add(&session.observe(graph, [])?);
     }
 }

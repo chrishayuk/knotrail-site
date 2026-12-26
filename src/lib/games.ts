@@ -1,7 +1,7 @@
 import { load as engine } from "./engine";
 
-export type Added = { on: number[]; ran: number[] };
-export type Steps = { steps: number[]; ran: number };
+export type Added = { on: number[]; ran: number[]; kept: number };
+export type Steps = { steps: number[]; ran: number; kept: number; nodes: number[] };
 export type Games = { add(a: number, b: number): Added; maze(walls: string): Steps };
 
 export async function load(bytes: BufferSource): Promise<Games> {
