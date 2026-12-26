@@ -75,9 +75,12 @@ const limit = { change: "knotrail live " + change, refused: { most: 5, says: no.
 // Change how a total is worked out, and not the total. Only the audit should notice.
 const plan = (name) => join(repo, "cli/plans", name);
 must("start sales " + plan("audit.json"));
-const reason = ["observe sales left=3 right=4", "revise sales audit-swapped.json", "revise sales audit.json"].map((line) => {
-	const { operations, ran, kept_with_new_provenance: kept } = must(line.replace(/audit\S*\.json/, plan));
-	return { command: "knotrail live " + line.replace("sales audit", "sales cli/plans/audit"), operations, ran, kept };
+const reason = ["observe sales left=3 right=4", "try sales audit-swapped.json", "revise sales audit-swapped.json", "revise sales audit.json"].map((line) => {
+	const before = line.startsWith("try") ? must("status sales") : null;
+	const reply = must(line.replace(/audit\S*\.json/, plan));
+	if (before && JSON.stringify(must("status sales")) !== JSON.stringify(before)) throw new Error("Trying a plan should change nothing.");
+	const { operations, ran, kept_with_new_provenance: kept } = before ? { ...before, ran: [] } : reply;
+	return { noticed: before ? reply.noticed : undefined, command: "knotrail live " + line.replace("sales audit", "sales cli/plans/audit"), operations, ran, kept };
 });
 const round = cargo("run", "--locked", "-q", "-p", "knotrail", "--example", "round").trimEnd();
 const swap = cargo("run", "--locked", "-q", "-p", "knotrail", "--example", "substitute", "--all-features").trimEnd();

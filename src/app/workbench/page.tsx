@@ -22,6 +22,9 @@ export default function Page() {
 				<div className="col-span-12 lg:col-span-4"><p className="voice-evidence text-sm" style={{ color: "var(--color-accent)" }}>NEW IN 0.4.2 · EXPERIMENTAL</p><h2 className="voice-editorial text-4xl sm:text-5xl leading-none mt-4">Run one yourself.</h2><p className="voice-system text-lg opacity-85 mt-4">Choose Run, then Live Graph. Type what you know and press Run. The graph waits for the rest, and you can go back and fix a mistake.</p></div>
 				<div className="col-span-12 lg:col-span-8 min-w-0"><Video slug="run-it" /></div>
 			</section>
+			<section id="try" className="hause-grid gap-y-10 py-20 border-t" style={{ borderColor: "var(--color-mist)" }}>
+				<Screen wide file="try-01" title="Try it before you change it." text="New in 0.5.1, experimental. Press Try Another Plan. The right side lists what would change. Nothing is saved until you press Follow This Plan." alt="A small graph of two numbers, a total, a bill and an audit. On the right, a tried plan reports that only the audit would change, above a button named Follow This Plan" />
+			</section>
 			<section className="hause-grid gap-y-10 py-20 border-t" style={{ borderColor: "var(--color-mist)" }}>
 				<div className="col-span-12 lg:col-span-4"><h2 className="voice-editorial text-4xl sm:text-5xl leading-none">Take the tour.</h2><p className="voice-system text-lg opacity-85 mt-4">Choose Learn, then Grid operations. Ten steps show what one change does. Your own graph is left alone.</p></div>
 				<div className="col-span-12 lg:col-span-8 min-w-0"><Video slug="power-grid" /></div>

@@ -67,11 +67,14 @@ test("the delivery round is the one in Knotrail's example", () => {
 test("a new reason runs the audit and leaves the bill alone", () => {
 	const names = (i: number) => runs.reason[i].ran.map((r) => runs.reason[i].operations.find((o) => o.id === r.id)!.name);
 	const value = (i: number, name: string) => runs.reason[i].operations.find((o) => o.name === name)!.value;
-	assert.deepEqual(names(1), ["total", "audit"]);
-	assert.deepEqual(names(2), []);
-	assert.deepEqual([0, 1, 2].map((i) => value(i, "total")), [7, 7, 7]);
-	assert.notEqual(value(0, "audit"), value(1, "audit"));
-	assert.equal(value(0, "audit"), value(2, "audit"));
+	assert.deepEqual(names(1), []);
+	assert.deepEqual(runs.reason[1].noticed!.map((o) => o.name), ["audit"]);
+	assert.deepEqual(runs.reason[1].operations, runs.reason[0].operations);
+	assert.deepEqual(names(2), ["total", "audit"]);
+	assert.deepEqual(names(3), []);
+	assert.deepEqual([0, 1, 2, 3].map((i) => value(i, "total")), [7, 7, 7, 7]);
+	assert.notEqual(value(0, "audit"), value(2, "audit"));
+	assert.equal(value(0, "audit"), value(3, "audit"));
 });
 
 test("the swap that is taken back is the one in Knotrail's example", () => {

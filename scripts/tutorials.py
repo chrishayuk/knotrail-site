@@ -3,7 +3,7 @@
   python3 scripts/tutorials.py KNOTRAIL_BINARY [slug ...]
 
 Needs Pillow, fontTools, Brotli and FFmpeg. Captions come from src/data/tutorials.json.
-The Mac screens in public/app were drawn by Workbench v0.4.2 itself. The terminal
+The Mac screens in public/app were drawn by Workbench v0.5.1 itself. The terminal
 replies come from running the given binary now. Nothing on screen is mocked up.
 """
 import io, json, subprocess, sys, tempfile

@@ -1,5 +1,5 @@
 {
-	"commit": "14338201345bddfafd4ff1f7992047a2138a3d5d",
+	"commit": "004c768f8654090f420565c99f253c08519af21a",
 	"operations": [
 		{
 			"slug": "node",
@@ -417,7 +417,7 @@
 			"before": "Results and inputs known",
 			"after": "Cells 3 and 4 lie between them",
 			"path": "docs/operations/select.md",
-			"markdown": "## Follow the Rust call\n\nFrom the tutorial checkout run `cargo run --locked -p knotrail --example substitute --all-features`. Find this excerpt in [the full Rust example](../../examples/substitute.rs).\n\n```rust\nlet region = between(&graph, [REDUCED], &[AMOUNT, DISCOUNT].into()).map_err(text)?;\n```\n\n## In Workbench\n\nWorkbench has no view for this yet. The example prints the verdict of each trial and the first tick at which two versions differ. See [replacing part of a graph](../substitution.md).\n\n## Cost and limits\n\nThe walk opens every row of the region. A dependency kept in application code does not show up in it."
+			"markdown": "## Follow the Rust call\n\nFrom the tutorial checkout run `cargo run --locked -p knotrail --example substitute --all-features`. Find this excerpt in [the full Rust example](../../examples/substitute.rs).\n\n```rust\nlet region = between(&graph, [REDUCED], &[AMOUNT, DISCOUNT].into()).map_err(text)?;\n```\n\n## In Workbench\n\nIn a live graph (**⇧⌘L**), **Try Another Plan…** runs a plan on the history so far and lists what would change. It keeps no receipt. The example prints the verdict of each trial and the first tick at which two versions differ. See [replacing part of a graph](../substitution.md).\n\n## Cost and limits\n\nThe walk opens every row of the region. A dependency kept in application code does not show up in it."
 		},
 		{
 			"slug": "replace",
@@ -428,7 +428,7 @@
 			"before": "Two cells",
 			"after": "One cell and a receipt",
 			"path": "docs/operations/replace.md",
-			"markdown": "## Follow the Rust call\n\nFrom the tutorial checkout run `cargo run --locked -p knotrail --example substitute --all-features`. Find this excerpt in [the full Rust example](../../examples/substitute.rs).\n\n```rust\nlet good = substitute(repository, MAIN, proposal(&shorter), &few).map_err(text)?;\n```\n\n## In Workbench\n\nWorkbench has no view for this yet. The example prints the verdict of each trial and the first tick at which two versions differ. See [replacing part of a graph](../substitution.md).\n\n## Cost and limits\n\nBoth versions run on the same observations. A rejected one leaves the branch as it was."
+			"markdown": "## Follow the Rust call\n\nFrom the tutorial checkout run `cargo run --locked -p knotrail --example substitute --all-features`. Find this excerpt in [the full Rust example](../../examples/substitute.rs).\n\n```rust\nlet good = substitute(repository, MAIN, proposal(&shorter), &few).map_err(text)?;\n```\n\n## In Workbench\n\nIn a live graph (**⇧⌘L**), **Try Another Plan…** runs a plan on the history so far and lists what would change. It keeps no receipt. The example prints the verdict of each trial and the first tick at which two versions differ. See [replacing part of a graph](../substitution.md).\n\n## Cost and limits\n\nBoth versions run on the same observations. A rejected one leaves the branch as it was."
 		},
 		{
 			"slug": "qualify",
@@ -439,7 +439,7 @@
 			"before": "Accepted without a discount",
 			"after": "Rejected with one",
 			"path": "docs/operations/qualify.md",
-			"markdown": "## Follow the Rust call\n\nFrom the tutorial checkout run `cargo run --locked -p knotrail --example substitute --all-features`. Find this excerpt in [the full Rust example](../../examples/substitute.rs).\n\n```rust\nlet again = requalify(&mut store, receipt, &more).map_err(text)?;\n```\n\n## In Workbench\n\nWorkbench has no view for this yet. The example prints the verdict of each trial and the first tick at which two versions differ. See [replacing part of a graph](../substitution.md).\n\n## Cost and limits\n\nAgreement covers the observations that were tried. Repeating the trial runs both versions again."
+			"markdown": "## Follow the Rust call\n\nFrom the tutorial checkout run `cargo run --locked -p knotrail --example substitute --all-features`. Find this excerpt in [the full Rust example](../../examples/substitute.rs).\n\n```rust\nlet again = requalify(&mut store, receipt, &more).map_err(text)?;\n```\n\n## In Workbench\n\nIn a live graph (**⇧⌘L**), **Try Another Plan…** runs a plan on the history so far and lists what would change. It keeps no receipt. The example prints the verdict of each trial and the first tick at which two versions differ. See [replacing part of a graph](../substitution.md).\n\n## Cost and limits\n\nAgreement covers the observations that were tried. Repeating the trial runs both versions again."
 		},
 		{
 			"slug": "rollback",
@@ -450,7 +450,7 @@
 			"before": "Replacement and a later change",
 			"after": "Old cells and the later change",
 			"path": "docs/operations/rollback.md",
-			"markdown": "## Follow the Rust call\n\nFrom the tutorial checkout run `cargo run --locked -p knotrail --example substitute --all-features`. Find this excerpt in [the full Rust example](../../examples/substitute.rs).\n\n```rust\nlet Merged::Clean(back) = revert(&store, tip, accepted, HISTORY).map_err(text)? else {\n```\n\n## In Workbench\n\nWorkbench has no view for this yet. The example prints the verdict of each trial and the first tick at which two versions differ. See [replacing part of a graph](../substitution.md).\n\n## Cost and limits\n\nA later change to the same row is a conflict and is never overwritten. The history keeps every commit."
+			"markdown": "## Follow the Rust call\n\nFrom the tutorial checkout run `cargo run --locked -p knotrail --example substitute --all-features`. Find this excerpt in [the full Rust example](../../examples/substitute.rs).\n\n```rust\nlet Merged::Clean(back) = revert(&store, tip, accepted, HISTORY).map_err(text)? else {\n```\n\n## In Workbench\n\nIn a live graph (**⇧⌘L**), **Try Another Plan…** runs a plan on the history so far and lists what would change. It keeps no receipt. The example prints the verdict of each trial and the first tick at which two versions differ. See [replacing part of a graph](../substitution.md).\n\n## Cost and limits\n\nA later change to the same row is a conflict and is never overwritten. The history keeps every commit."
 		},
 		{
 			"slug": "audit",
