@@ -33,6 +33,7 @@ export default function Page() {
 			]} caption="Priorities, not promised dates. A release is done only when its own gate is met." />
 			<Clause quotes={[["ordered2", "Before this can replace ordered1"], ["ordered2", "Open questions"], ["compute", "Not done yet"]]} />
 			<Question status="ONGOING" text="Does it hold when the power goes?" detail="Twenty-five killed processes recovered a complete history. Nobody has yet cut the power to a real device in the middle of a write. Until someone does, this stays open for both storages." />
+			<Observation label="COMING NEXT" text="Version 0.4 is being built now and is not released. So far it adds two things: a limit on how much work one run may do, with a way to stop it, and a faster way to look up the connections leaving a thing." />
 			<Timeline entries={HISTORY} />
 			<Connection text="The best way to test a claim is to try to break it." links={[{"href":"/explorer","label":"THE EXPLORER: BREAK ONE GRAPH"},{"href":"/get-started","label":"GET STARTED: ON YOUR OWN MACHINE"},{"href":"/docs/roadmap","label":"THE GUIDE: ROADMAP"}]} />
 		</Chapter>
