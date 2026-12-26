@@ -63,9 +63,9 @@ dependencies = [
 
 [[package]]
 name = "knotrail"
-version = "0.7.2"
+version = "0.7.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c9699609daa090d37b392b539cad923f857a35ac9766b5adedf566d374bad30b"
+checksum = "e4bff46c182d35703261cd5f6af3e252e98b34529c3326fbc935234d4c187b8b"
 dependencies = [
  "sha2",
 ]
