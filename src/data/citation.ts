@@ -30,6 +30,8 @@ export const SOFTWARE: CitationRecord = {
 };
 
 export const HISTORY: ProvenanceEvent[] = [
+	{ date: "2026-12-26", text: "v0.5.4. Large experimental runs stop sooner when you ask them to. The supported files and API are unchanged." },
+	{ date: "2026-12-26", text: "v0.5.3. Walks through a graph in the experimental format are fast again on a real graph. v0.5.2 had made them 14 to 22% slower there. The supported files and API are unchanged." },
 	{ date: "2026-12-26", text: "v0.5.2. Copy a saved history into the experimental format that stores only changes, with every version checked on the way. That format is now described byte by byte and read by a second program. Experimental runs take about 30% less time. The supported files and API are unchanged." },
 	{ date: "2026-12-26", text: "v0.5.1. Try another plan on a running graph and see what would change before you save anything, from the command line or the Mac app. Limits now count more of the work. Experimental. The supported files and API are unchanged." },
 	{ date: "2026-12-26", text: "v0.5.0. Swap part of a graph for something simpler, keep the evidence and take it back later without losing newer work. All experimental. The supported files and API are unchanged." },

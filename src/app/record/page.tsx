@@ -20,12 +20,12 @@ export default function Page() {
 				{ label: "ordered2 storage", status: "ONGOING", detail: "Experimental. Branches, merges, diffs, packs and backup work in the tests. Since v0.5.2 every byte is described, a second reader agrees, and old histories can be copied over. Its bytes can still change." },
 				{ label: "Incremental execution", status: "ONGOING", detail: "Experimental. Warm results equal cold ones in random histories and on one trained model. Its API will change." },
 				{ label: "Graphs that wait and change themselves", status: "ONGOING", detail: "Experimental, new in v0.3.0. Try it with knotrail live, or in the Mac app since v0.4.2. The folder it writes will change." },
-				{ label: "Limits on how much a run may do", status: "ONGOING", detail: "Experimental, new in v0.4.0. A refused call changes no result, and the limit gives the same answer whatever is remembered. Since v0.5.1 more of the work is counted. Saving and memory are not." },
+				{ label: "Limits on how much a run may do", status: "ONGOING", detail: "Experimental, new in v0.4.0. A refused call changes no result, and the limit gives the same answer whatever is remembered. Since v0.5.1 more of the work is counted, and since v0.5.4 a large run stops sooner when you ask. Saving and memory are not." },
 				{ label: "Keeping a result when only its reason changed", status: "ONGOING", detail: "Experimental, new in v0.4.0. Your program says which steps need only the value. knotrail live check compares every result with a run from nothing." },
 				{ label: "Trying a change before making it", status: "ONGOING", detail: "Experimental, new in v0.5.1. Use knotrail live try, or Try Another Plan in the Mac app. It looks only at what has happened so far, and saves nothing." },
 				{ label: "Swapping part of a graph", status: "ONGOING", detail: "Experimental, new in v0.5.0. Try a replacement, keep the evidence, test it again and take it back. It covers only what was tested. No program or smaller model has replaced a neural part yet." },
 				{ label: "Pieces for programs that keep their own graph", status: "ONGOING", detail: "Experimental, more in v0.4.1 and v0.4.2. Take back a set of edits, put linked things in order, keep part of a graph, and find what rests on something missing. The guide says what each one replaces." },
-				{ label: "ordered2 walks within 25% of ordered1", status: "REFUTED", detail: "Met on a synthetic graph and missed on git's own history, where walks were 1.8 times slower." },
+				{ label: "ordered2 walks within 25% of ordered1", status: "REFUTED", detail: "Met on a synthetic graph, where walks were 14% slower. Missed on git's own history, where they were 1.8 times slower." },
 			]} />
 			<Ladder kicker="THE RELEASES, AND WHAT CLOSES EACH ONE" rungs={[
 				{ id: "v0.1", question: "An embedded foundation", status: "PASSED", gate: "Released as a source preview." },
