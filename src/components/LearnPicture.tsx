@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { swap } from "@chrishayuk/hause/sound";
 import { timed } from "@/components/Behind";
+import { Stage } from "@/components/Stage";
 import { CALM, learner, switches, type Learner, type Tick, type Work, type World } from "@/lib/learner";
 
 const A = "var(--color-accent)", QUIET = "var(--color-mist)", FG = "var(--fg)";
@@ -78,8 +79,9 @@ export function LearnPicture() {
 		const on = switches(world)[i];
 		return <button key={i} onClick={() => flip(i)} aria-pressed={on} className="voice-system text-base min-h-12 px-4 border-2" style={{ borderColor: on ? A : QUIET, background: on ? A : "transparent", color: on ? "var(--color-ink)" : undefined }}>{label}</button>;
 	};
+	const move = (by: number) => { if (!running && ticks.length) { setLook(Math.max(0, Math.min(last, at + by))); setOther(null); } };
 	return (
-		<div>
+		<Stage keys={[{ key: " ", label: "start or pause", run: () => { if (play && !full) start(); } }, { key: "m", label: "change the machine", run: () => flip(0) }, { key: "ArrowLeft", label: "a tick back", run: () => move(-1) }, { key: "ArrowRight", label: "a tick on", run: () => move(1) }, { key: "w", label: "what if the machine had changed", run: () => { if (!running && ticks.length > 1) ask(0); } }, { key: "r", label: "start again", run: again }]}>
 			<svg viewBox="-3 -3 606 296" className="w-full h-auto" role="img" fill="none" aria-label={shown ? `Tick ${shown.tick}. The machine made ${n2(shown.truth)} and the model guessed ${n2(shown.guess)}. Weights: ${NAMES.map((name, i) => `${name} ${shown.weights[i] === null ? "not read" : n2(shown.weights[i]!)}`).join(", ")}.` : "Three sensors, a model that reads the first one, the measured output, and a learner that compares the two."}>
 				{NAMES.map((name, i) => {
 					const y = 35 + 90 * i, fresh = shown?.tick !== undefined && ticks[at - 1]?.added === i + 1;
@@ -134,6 +136,6 @@ export function LearnPicture() {
 				</div>
 			)}
 			<a href="https://github.com/chrishayuk/knotrail-site/blob/main/playground/learner/src/rules.rs" className="voice-system text-lg inline-block border-b pb-1 mt-10" style={{ borderColor: A }}>Read the Rust behind it →</a>
-		</div>
+		</Stage>
 	);
 }

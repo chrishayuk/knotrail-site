@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { refuse, swap } from "@chrishayuk/hause/sound";
+import { Stage } from "@/components/Stage";
 import { NEEDED, OFFERS, replace, sum, type Replace, type Sheet, type Trial } from "@/lib/replace";
 
 const A = "var(--color-accent)", QUIET = "var(--color-mist)", FG = "var(--fg)";
@@ -49,10 +50,13 @@ export function ReplacePicture() {
 	);
 	const wire = (d: string, there: boolean) => <path d={d} stroke={QUIET} strokeWidth={2} style={{ opacity: there ? 1 : 0, transition: FADE }} />;
 	const t = asked?.trial, offer = asked ? OFFERS[asked.offer] : null;
-	const headline = !t || !offer ? "" : t.verdict === "accepted" ? (asked.again ? "It still holds." : one ? `${offer.name} is in use.` : `${offer.name} can take their place.`) : t.verdict === "rejected" ? `No. With ${n(asked.inputs[t.differs])} it gives ${n(t.after[t.differs])}, not ${n(t.before[t.differs])}.` : "Can't tell yet.";
-	const says = !t || !offer ? "" : t.verdict === "accepted" ? (asked.again ? "The recorded trial was run again with these inputs, and both versions agree on all of them." : one ? `${t.region.length} steps went and ${t.candidate.length} came. The result is read as before, and the trial is kept with the new graph. Now change x.` : `Knotrail ran both versions on ${asked.inputs.length} inputs. What reads the result saw the same every time.`) : t.verdict === "rejected" ? (asked.again ? "The trial that was recorded with the replacement fails with this input. The replacement is still in use. Take it back." : "One difference is enough. Nothing was changed.") : `They agree on ${asked.inputs.length === 1 ? "the one input" : `the ${asked.inputs.length} inputs`} tried. This check wants ${NEEDED} before agreement counts. Add more inputs. Nothing was changed.`;
+	const different = (all: number[]) => new Set(all).size, counted = (all: number[]) => `${all.length} tried, ${different(all)} different`;
+	// Agreement that rests on one input asked several times.
+	const thin = Boolean(t && asked && t.verdict === "accepted" && different(asked.inputs) < NEEDED);
+	const headline = !t || !offer ? "" : t.verdict === "accepted" ? (asked.again ? "It still holds." : one ? `${offer.name} is in use.` : thin ? `Accepted, on ${different(asked.inputs) === 1 ? "one input asked" : `${different(asked.inputs)} inputs asked`} ${asked.inputs.length} times.` : `${offer.name} can take their place.`) : t.verdict === "rejected" ? `No. With ${n(asked.inputs[t.differs])} it gives ${n(t.after[t.differs])}, not ${n(t.before[t.differs])}.` : "Can't tell yet.";
+	const says = !t || !offer ? "" : t.verdict === "accepted" ? (asked.again ? "The recorded trial was run again with these inputs, and both versions agree on all of them." : one ? `${t.region.length} steps went and ${t.candidate.length} came. The result is read as before, and the trial is kept with the new graph. Now change x.` : thin ? `Knotrail counts ${asked.inputs.length} agreements, and ${NEEDED} are enough for this check. It does not judge whether they are ${asked.inputs.length} different questions. That is for you.` : `Knotrail ran both versions on ${asked.inputs.length} inputs, ${different(asked.inputs)} of them different. What reads the result saw the same every time.`) : t.verdict === "rejected" ? (asked.again ? "The trial that was recorded with the replacement fails with this input. The replacement is still in use. Take it back." : "One difference is enough. Nothing was changed.") : `They agree on ${asked.inputs.length === 1 ? "the one input" : `the ${asked.inputs.length} inputs`} tried. This check wants ${NEEDED} before agreement counts. Add more inputs. Nothing was changed.`;
 	return (
-		<div>
+		<Stage keys={[{ key: "ArrowLeft", label: "x down", run: () => put(x - 1) }, { key: "ArrowRight", label: "x up", run: () => put(x + 1) }, { key: "1", label: "try 4x + 4", run: () => !one && ask(0, "tryOut") }, { key: "2", label: "try 6x", run: () => !one && ask(1, "tryOut") }, { key: "u", label: "use it", run: () => { if (!one && asked && t?.verdict === "accepted") ask(asked.offer, "use"); } }, { key: "a", label: "run the trial again", run: () => one && ask(used, "askAgain") }, { key: "b", label: "take it back", run: () => one && back() }, { key: "r", label: "start again", run: again }]}>
 			<svg viewBox="-3 -3 666 236" className="w-full h-auto" role="img" fill="none" aria-label={`x is ${n(x)}. ${one ? `One step, ${OFFERS[used].name}` : "Four steps, x plus 2 squared minus x squared"}, gives ${n(shown)}${wrong ? `. The four steps would give ${n(sum(x))}` : ""}.`}>
 				<rect x={122} y={2} width={406} height={222} stroke={A} strokeWidth={1.5} strokeDasharray="6 5" opacity={0.8} />
 				<text x={516} y={214} textAnchor="end" fill={FG} opacity={0.8} fontSize={15} style={SYSTEM}>{one ? "one step now" : "the part to replace"}</text>
@@ -73,7 +77,7 @@ export function ReplacePicture() {
 			<div className="border-t mt-8 pt-6" style={{ borderColor: QUIET }}>
 				<h3 className="voice-editorial text-2xl">{one ? "Is it still right?" : "Could one step do it?"}</h3>
 				<p className="voice-system text-base opacity-75 mt-2">{one ? "Add inputs and run the recorded trial again. Or take the replacement back." : "Knotrail tries a replacement on inputs you choose, and compares what the result's reader sees."}</p>
-				<p className="voice-system text-base mt-4">Inputs to try: <span className="voice-evidence">{inputs.map(n).join(", ")}</span></p>
+				<p className="voice-system text-base mt-4">Inputs to try: <span className="voice-evidence">{inputs.map(n).join(", ")}</span> <span className="opacity-75">({counted(inputs)})</span></p>
 				<div className="flex flex-wrap items-center gap-2 mt-3">
 					<span className="voice-system text-base opacity-75">Add</span>
 					{TO_ADD.map((v) => <button key={v} onClick={() => { if (inputs.length < 12) setInputs([...inputs, v]); }} aria-label={`Add ${v} to the inputs`} className="voice-system text-base min-h-11 min-w-11 px-3 border" style={{ borderColor: QUIET }}>{n(v)}</button>)}
@@ -100,6 +104,6 @@ export function ReplacePicture() {
 				</div>
 			)}
 			<a href="https://github.com/chrishayuk/knotrail-site/blob/main/playground/replace/src/lib.rs" className="voice-system text-lg inline-block border-b pb-1 mt-10" style={{ borderColor: A }}>Read the Rust behind it →</a>
-		</div>
+		</Stage>
 	);
 }

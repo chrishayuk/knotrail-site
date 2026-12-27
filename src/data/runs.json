@@ -1619,6 +1619,7 @@
 			]
 		}
 	],
+	"early": "Chain Value follow=All behind=1000000 invalidated=1000001 examined=1000001 executed=1 reused=1000000 reads=4000054\nChain Value follow=Values behind=1000000 invalidated=1 examined=1 executed=1 reused=0 reads=58\nChain Value follow=ValuesAndAudit behind=1000000 invalidated=2 examined=2 executed=2 reused=0 reads=63",
 	"round": "letters go to [9, 9, 2]\n3 stops to pass, parcels at [7]\nwithout letters: [4, 7]\nletters are back: [9, 4, 9, 7, 2]",
 	"clinics": "No clinic\n  Ashby    waits\n  Brook    waits\n  Corley   waits\n  Denham   waits\n  Elton    waits\n  Farley   waits\nA clinic opens in Ashby. At rest after step 4\n  Ashby     0 km\n  Brook     4 km\n  Corley   11 km\n  Denham   14 km\n  Elton    11 km\n  Farley    6 km\nAnother opens in Denham. At rest after step 5\n  Ashby     0 km\n  Brook     4 km\n  Corley    3 km\n  Denham    0 km\n  Elton     9 km\n  Farley    6 km\nThe one in Ashby closes. At rest after step 6\n  Ashby    14 km\n  Brook    10 km\n  Corley    3 km\n  Denham    0 km\n  Elton     9 km\n  Farley   14 km",
 	"vote": "Ada and Ben count, result 3\nBen is chosen and silent\n  1 ran, 2 values changed, result 5\nBen is not trusted\n  6 ran, 6 values changed, result -3\nBen is trusted more\n  2 ran, 2 values changed, result 3\nCleo thinks otherwise\n  0 ran, 1 values changed, result 3\nBen and Cleo exchange opinions\n  3 ran, 2 values changed, result -3\nAfter all that, result 3",

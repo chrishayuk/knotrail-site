@@ -11,6 +11,9 @@ import { load as loadGames } from "../src/lib/games";
 import { load as loadStories } from "../src/lib/stories";
 import { CALM, load as loadLearner } from "../src/lib/learner";
 import { load as loadReplace, NEEDED, OFFERS, sum } from "../src/lib/replace";
+import { load as loadSteps } from "../src/lib/steps";
+import { load as loadTimelines, STEPS_A_DAY } from "../src/lib/timelines";
+import { EARLY } from "../src/data/runs";
 import { BLOCK, CLOSE, DRAWN, MAZE, wall, wayOut } from "../src/data/games";
 import { put, PUZZLE, RIGHT, SPOT, WRONG } from "../src/data/sudoku";
 import { VERSION } from "../src/data/version";
@@ -176,4 +179,42 @@ test("a replacement is tried, used, found out and taken back, as its page says",
 	assert.deepEqual([right.trial!.verdict, right.trial!.region, right.trial!.candidate, right.trial!.reads, right.trial!.readers], ["accepted", [2, 3, 4, 5], [5], 2, 1]);
 	for (let x = -20; x <= 20; x++) assert.equal(play.put(x).shown, sum(x));
 	assert.equal(play.put(7).ran.length, 0);
+});
+
+test("a swap is followed to the end or stopped at the total, as the steps page says", async () => {
+	assert.match(readFileSync("playground/steps/Cargo.toml", "utf8"), new RegExp(`knotrail = \\{ (version = "=${VERSION}"|git = "https://github.com/chrishayuk/knotrail", rev = "[0-9a-f]{40}")`));
+	const play = await loadSteps(readFileSync("public/steps.wasm")), N = 2_000;
+	assert.deepEqual([play.start(N).total, play.swap().looked, play.swap().kept], [3, N + 1, N]);
+	const early = play.follow(true), stopped = play.swap();
+	assert.deepEqual([early.early, stopped.looked, stopped.ran, stopped.total, stopped.last, stopped.knows], [true, 1, 1, 3, 3, false]);
+	const asked = play.why();
+	assert.deepEqual([asked.found, asked.knows], [true, false]);
+	const changed = play.setRight(3);
+	assert.deepEqual([changed.total, changed.last, changed.ran], [4, 4, N + 2]);
+	assert.equal(play.follow(false).knows, true);
+	// The recorded million tells the same story at its size.
+	assert.deepEqual([EARLY.all, EARLY.early], [1_000_001, 1]);
+});
+
+test("a change to the past gives a second timeline, and both go on apart", async () => {
+	assert.match(readFileSync("playground/timelines/Cargo.toml", "utf8"), new RegExp(`knotrail = \\{ (version = "=${VERSION}"|git = "https://github.com/chrishayuk/knotrail", rev = "[0-9a-f]{40}")`));
+	const play = await loadTimelines(readFileSync("public/timelines.wasm"));
+	play.restart();
+	let cafe = play.nextDay();
+	for (let day = 1; day < 5; day++) cafe = play.nextDay();
+	const first = JSON.stringify(cafe.lines[0]);
+	assert.deepEqual([cafe.lines.length, cafe.lines[0].days.reduce((n, d) => n + d.turnedAway, 0)], [1, 0]);
+	// From Tuesday on, the far supplier. Monday is not looked at.
+	cafe = play.supplier(1);
+	assert.equal(cafe.lines.length, 2);
+	assert.equal(JSON.stringify(cafe.lines[0]), first);
+	assert.deepEqual([cafe.work!.ran[0], cafe.work!.kept[0]], [0, 0]);
+	assert.ok(cafe.work!.copied > 0 && cafe.work!.copied <= 5 * STEPS_A_DAY);
+	assert.ok(cafe.lines[1].days.reduce((n, d) => n + d.turnedAway, 0) > 0);
+	assert.deepEqual(cafe.lines.map((l) => l.far), [false, true]);
+	// Each goes on with its own supplier.
+	play.orderFrom(0, true);
+	cafe = play.nextDay();
+	assert.deepEqual(cafe.lines.map((l) => l.days[5].far), [true, true]);
+	assert.notEqual(cafe.lines[0].days[5].total, cafe.lines[1].days[5].total);
 });

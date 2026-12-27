@@ -1,0 +1,23 @@
+[package]
+name = "timelines"
+version = "0.0.0"
+edition = "2021"
+publish = false
+description = "Two timelines on knotrail.org: an ordinary consumer of Knotrail"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+# v0.8.0 is not released yet, so this names the commit it was built from.
+# Change it to version = "=0.8.0" once that is on crates.io. The site cannot be deployed before.
+[dependencies]
+knotrail = { git = "https://github.com/chrishayuk/knotrail", rev = "c2f9782fd901cd616c2c65bfd54cd8b501df696a", default-features = false, features = ["compute"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[workspace]

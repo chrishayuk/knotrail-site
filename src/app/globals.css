@@ -52,3 +52,10 @@ main p { overflow-wrap: anywhere; }
 	.wires-row .relative[aria-hidden="true"] { zoom: 0.62; }
 	.wires-row .relative[aria-hidden="true"] p { font-size: 16px; }
 }
+
+/* A demo that fills the screen for showing it to others. */
+.stage-full { overflow-y: auto; padding: clamp(1.5rem, 4vw, 4rem); outline: none; }
+.stage-full .stage-inner { max-width: 62rem; margin-inline: auto; }
+/* What a change reached, swept in the time it really took. */
+@keyframes sweep { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@media (prefers-reduced-motion: reduce) { .sweep { animation: none !important; } }

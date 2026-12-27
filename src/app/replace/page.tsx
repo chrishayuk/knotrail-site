@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Replace a Computation: Knotrail Play
 const LINE = { borderColor: "var(--color-mist)" };
 const FACTS: [string, string][] = [
 	["Try this first.", "Try 6x with only the input 2. Knotrail can't tell, because one input is not enough. Add 3 and try again. It says no."],
-	["Then fool it.", "Start again. Add 2 two more times, try 6x, and use it. Three times the same input counts as three, so it is accepted. Now change x, and the result is wrong."],
+	["Then fool it.", "Start again. Add 2 two more times, try 6x, and use it. That is three inputs and one different one. Three agreements are enough for this check, so it is accepted. Now change x, and the result is wrong."],
 	["Then find out.", "Add 3 and run the trial again. The trial that was kept with the replacement now fails. Take it back, and the four steps return."],
 ];
 
@@ -30,7 +30,7 @@ export default function Page() {
 				<h2 className="col-span-12 voice-editorial text-3xl sm:text-4xl">What is real here?</h2>
 				<div className="col-span-12 md:col-span-9 voice-system text-base leading-relaxed opacity-80 mt-4 space-y-4">
 					<p>This is Knotrail {VERSION} running in your browser, and nothing you do is sent anywhere. Knotrail finds the part between the result and x, checks that the replacement touches nothing else, runs both versions on your inputs and compares what the reader of the result sees. A test checks every number on this page against plain arithmetic.</p>
-					<p><strong>Being accepted means that it agreed on the inputs that were tried, and nothing more.</strong> Knotrail does not know algebra, and it does not judge whether your inputs differ enough. You do. That is why it keeps the trial, so that you can ask again when you know more.</p>
+					<p><strong>Being accepted means that it agreed on the inputs that were tried, and nothing more.</strong> Asking the same thing three times is repeated evidence. Asking three different things is diverse evidence. Knotrail counts both the same way, because it does not know algebra and cannot tell which inputs would differ. The page counts them apart for you, next to the inputs. That is also why Knotrail keeps the trial, so that you can ask again when you know more.</p>
 					<p>A browser has no disk, so nothing is published to a repository here, and no receipt is stored. On your computer both happen in one step. The part of Knotrail used here is still an experiment.</p>
 				</div>
 			</section>
