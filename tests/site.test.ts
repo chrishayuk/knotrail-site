@@ -274,3 +274,12 @@ test("the language model runs as 68 operations a position, and changes to it are
 	const more = model.append(first.top[0][0]);
 	assert.ok(more.ran <= STRIDE + 1 && more.ran > 60);
 });
+
+test("the words that the video quotes from the pages are still there", () => {
+	// A recording script quotes these in its checks. Change one, and tell whoever films.
+	const quoted: Record<string, string[]> = {"src/components/ReplacePicture.tsx":["Can't tell yet.","Accepted, on "," is in use.","THE FOUR STEPS WOULD GIVE","it gives"," can take their place."],"src/components/InsidePicture.tsx":[" operations.","One more token, one more column.","Now it says something else.","Every bit is back.","Same scores, to the last bit."]};
+	for (const [path, all] of Object.entries(quoted)) {
+		const source = readFileSync(path, "utf8");
+		for (const words of all) assert.ok(source.includes(words), `${path} no longer says ${JSON.stringify(words)}`);
+	}
+});
