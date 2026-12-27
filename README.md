@@ -11,7 +11,7 @@ The Knotrail website, built with HAUSE on the same stack as vindex3.org.
 - **Questions** give one short answer each, with the passage it rests on.
 - **Demos** puts every picture you can press on one page. New demos go there first. It says which ones are recorded and which are drawings.
 - **Graphs that wait** replays the recorded `knotrail live` session. The words are in `src/data/live.ts`, the values in `runs.json`.
-- **From VINDEX3** describes the unreleased `v3k` adapter. Its sizes were recorded on real containers in `src/data/vindex3.json`. Update the page when the adapter ships.
+- **From VINDEX3** describes the importer in `importers/vindex3`, which is only in the source. Its sizes were recorded with the `inspect` example on real containers in `src/data/vindex3.json`. Update the page when the crate is published.
 - **File format** draws the real example file and explains its parts. The layout comes from `src/lib/snapshot.ts`, not from the page.
 - **Try it, Tutorials and Commands** show the same small change three ways: press a button, watch it, type it.
 - **Docs** are the project's own guides, unedited, each with a plain introduction from `src/data/plain.ts`.
@@ -52,7 +52,7 @@ The Docker build runs `npm run check:release`, so a site recorded from an unrele
 3. Read the changelog again. Pages that say "new in" should name the right version.
 4. Run `npm run check:release`, the tests and the build. Then deploy.
 
-The app screens are from v0.5.1, and the app has not changed up to v0.7.6. Take new ones if the app changes.
+The app screens are from v0.5.1, and the app has not changed up to v0.7.7. Take new ones if the app changes.
 
 The Mac page links to `Knotrail-Workbench-VERSION-macos.zip` on a GitHub release. Not every release has it, so set `APP_VERSION` in `src/data/version.ts` to the newest one that does.
 

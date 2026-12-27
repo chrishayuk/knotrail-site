@@ -30,6 +30,7 @@ export const SOFTWARE: CitationRecord = {
 };
 
 export const HISTORY: ProvenanceEvent[] = [
+	{ date: "2026-12-27", text: "v0.7.7. A review of the whole engine found mistakes in the experimental parts, and this fixes them. Upgrade if you stop early where answers stay the same, publish or compact experimental graphs, or save into an archive that is full. New pieces keep both directions of a graph, its labels and its names in step. Files move between v0.7.6 and v0.7.7 both ways. The supported files are unchanged. The five settled pieces are now promised for every 0.7 release, not every 0.x." },
 	{ date: "2026-12-26", text: "v0.7.6. If a changed step still gives the same answer, Knotrail can stop there and leave everything after it alone. You choose when to use this. Experimental. The supported files and API are unchanged." },
 	{ date: "2026-12-26", text: "v0.7.5. Limits can now cover the start too: setting up a running graph, or picking up a saved one. Experimental. The supported files and API are unchanged." },
 	{ date: "2026-12-26", text: "v0.7.4. A program can stop a run that uses too much memory, with everything undone. Keeping track of many answers that rest on something missing takes far less memory. Experimental. The supported files and API are unchanged." },

@@ -55,7 +55,7 @@ test("the limit picture shows one change that was refused and then allowed", () 
 	assert.ok(refused.most < allowed.needs && allowed.needs <= allowed.most);
 	assert.equal(refused.payment, null);
 	assert.equal(allowed.payment, 30);
-	assert.match(refused.says, /Budget/);
+	assert.match(refused.says, /budget/);
 });
 
 test("the delivery round is the one in Knotrail's example", () => {
