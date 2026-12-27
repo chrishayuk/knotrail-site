@@ -24,6 +24,7 @@ const LINKS: NavLink[] = [
 	{ href: "/replace", label: "Replace a computation", panelOnly: true, group: "PLAYGROUND" },
 	{ href: "/steps", label: "Steps left alone", panelOnly: true, group: "PLAYGROUND" },
 	{ href: "/what-if", label: "What if?", panelOnly: true, group: "PLAYGROUND" },
+	{ href: "/inside", label: "Inside a language model", panelOnly: true, group: "PLAYGROUND" },
 	{ href: "/playground#gates", label: "Logic gates", panelOnly: true, group: "PLAYGROUND" },
 	{ href: "/playground#maze", label: "Maze", panelOnly: true, group: "PLAYGROUND" },
 	{ href: "/sudoku", label: "Sudoku", panelOnly: true, group: "PLAYGROUND" },

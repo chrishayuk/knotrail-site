@@ -5,6 +5,10 @@ The file tinystories.bin next to this one is made from that model, by Ronen
 Eldan and Yuanzhi Li. Its numbers are rounded to 8 and 16 bits, it keeps the
 first 128 places only, and the words are packed with it.
 
+The files in tinystories-1m next to this one are from that model too:
+config.json and merges.txt as published, and model.safetensors with the numbers
+unchanged and the tensors left out that the page does not read.
+
 Ronen Eldan confirmed on 16 September 2026 that the model is under the MIT
 licence:
 https://huggingface.co/roneneldan/TinyStories-1M/discussions/15

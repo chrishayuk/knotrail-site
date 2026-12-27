@@ -12,6 +12,7 @@ import { load as loadStories } from "../src/lib/stories";
 import { CALM, load as loadLearner } from "../src/lib/learner";
 import { load as loadReplace, NEEDED, OFFERS, sum } from "../src/lib/replace";
 import { load as loadSteps } from "../src/lib/steps";
+import { idOf, load as loadInside, place, SCORES, STRIDE } from "../src/lib/inside";
 import { load as loadTimelines, STEPS_A_DAY } from "../src/lib/timelines";
 import { EARLY } from "../src/data/runs";
 import { BLOCK, CLOSE, DRAWN, MAZE, wall, wayOut } from "../src/data/games";
@@ -240,4 +241,29 @@ test("a learner that was kept goes on where it was saved, and nothing runs again
 	// Bytes that are not a snapshot are refused, and what was open stays open.
 	await assert.rejects(second.open(new Uint8Array([9, 9, 9, 9, 1, 2, 3])));
 	assert.equal(second.save().ticks, 50);
+});
+
+test("the language model runs as 68 operations a position, and changes to it are taken back to the bit", async () => {
+	assert.match(readFileSync("playground/inside/Cargo.toml", "utf8"), new RegExp(`knotrail = \\{ (version = "=${VERSION}"|git = "https://github.com/chrishayuk/knotrail", rev = "[0-9a-f]{40}")`));
+	const model = await loadInside(readFileSync("public/inside.wasm"), readFileSync("public/tinystories-1m/config.json"), readFileSync("public/tinystories-1m/model.safetensors"), readFileSync("public/tinystories-1m/merges.txt", "utf8"));
+	const text = "Once upon a time there was a little girl named Lily. She loved to", tokens = model.encode(text);
+	assert.deepEqual(tokens, [7454, 2402, 257, 640, 612, 373, 257, 1310, 2576, 3706, 20037, 13, 1375, 6151, 284]);
+	assert.equal(model.decode(tokens), text);
+	const first = model.run(tokens);
+	assert.deepEqual([first.ran, first.events.length, first.top.length], [15 * STRIDE + 1, 15 * STRIDE + 1, 5]);
+	assert.ok(first.events.some(([id]) => id === SCORES));
+	// The order of an addition's operands changes nothing, and Knotrail looks at that one step only.
+	const sum = idOf(7, 3 + 8 * 2 + 4);
+	assert.deepEqual([place(sum).addition, place(sum).layer, place(sum).name], [true, 2, "sum with attention"]);
+	const exchanged = model.exchange(sum);
+	assert.deepEqual([exchanged.ran, exchanged.examined, exchanged.digest], [1, 1, first.digest]);
+	assert.equal(model.exchange(sum).digest, first.digest);
+	// Zeros for one feed forward change the scores. Giving it back restores every bit.
+	const feed = idOf(14, 3 + 8 * 3 + 6), off = model.zero(feed, true);
+	assert.ok(off.ran < 60 && off.digest !== first.digest);
+	assert.equal(model.value(feed).row.every((n) => n === 0), true);
+	assert.equal(model.zero(feed, false).digest, first.digest);
+	// One more word runs one more position.
+	const more = model.append(first.top[0][0]);
+	assert.ok(more.ran <= STRIDE + 1 && more.ran > 60);
 });

@@ -6,7 +6,7 @@ import { AdderPicture } from "@/components/AdderPicture";
 import { MazePicture } from "@/components/MazePicture";
 import { VERSION } from "@/data/version";
 
-export const metadata: Metadata = { title: "Knotrail Playground: Real Knotrail in Your Browser", description: "A graph that learns, a part that is replaced, a hundred thousand steps left alone, two timelines, an adder made of logic gates, a maze, a Sudoku and a small AI. Each one runs Knotrail in your browser. Nothing to install.", alternates: { canonical: "/playground" } };
+export const metadata: Metadata = { title: "Knotrail Playground: Real Knotrail in Your Browser", description: "A graph that learns, a part that is replaced, a hundred thousand steps left alone, two timelines, a language model, an adder made of logic gates, a maze, a Sudoku and a small AI. Each one runs Knotrail in your browser. Nothing to install.", alternates: { canonical: "/playground" } };
 const LINE = { borderColor: "var(--color-mist)" };
 
 function Game({ id, n, title, text, to, children }: { id: string; n: number; title: string; text: string; to?: [string, string]; children?: ReactNode }) {
@@ -37,14 +37,15 @@ export default function Page() {
 			<Game id="replace" n={2} title="Replace a part." text="Four steps work out a number. One step could do it. Let Knotrail try the replacement, use it, and take it back when it turns out wrong." to={["/replace", "Replace a computation"]} />
 			<Game id="steps" n={3} title="Leave the rest alone." text="A hundred thousand steps rest on one total. Change how it is worked out, and choose how far Knotrail follows the change." to={["/steps", "Open the steps"]} />
 			<Game id="what-if" n={4} title="Change the past." text="A café's week, and the week it would have had with another supplier. Both go on, side by side." to={["/what-if", "Open the two timelines"]} />
-			<Game id="gates" n={5} title="Add with switches." text="Computers add numbers with tiny parts called gates. Each gate reads two things and is on or off. Here are 17 of them. Add 1 to 7, and only some of them have to run."><AdderPicture /></Game>
-			<Game id="maze" n={6} title="Get out of a maze." text="Every square asks its neighbours how far they are from the way out, and adds one. Put a wall in the way and the answers change."><MazePicture /></Game>
-			<Game id="sudoku" n={7} title="Finish a Sudoku." text="Add one number and watch the rest follow. Then press any number to see why it has to be there." to={["/sudoku", "Play the Sudoku"]} />
-			<Game id="stories" n={8} title="Take a small AI apart." text="It writes stories for small children. Switch off one of its parts and see what it says instead." to={["/stories", "Open the small AI"]} />
-			<Game id="glimmer" n={9} title="Explore a large one." text="Glimmer is a language model with 30 billion numbers inside. Look at its 1,334 steps and see what one change reaches. This one is a recording, because the model is too large for a browser." to={["/glimmer", "Explore Glimmer"]} />
+			<Game id="inside" n={5} title="Look inside a language model." text="A story writer as a graph of everything it works out: 68 operations for each word. Put zeros in place of any of them." to={["/inside", "Open the model"]} />
+			<Game id="gates" n={6} title="Add with switches." text="Computers add numbers with tiny parts called gates. Each gate reads two things and is on or off. Here are 17 of them. Add 1 to 7, and only some of them have to run."><AdderPicture /></Game>
+			<Game id="maze" n={7} title="Get out of a maze." text="Every square asks its neighbours how far they are from the way out, and adds one. Put a wall in the way and the answers change."><MazePicture /></Game>
+			<Game id="sudoku" n={8} title="Finish a Sudoku." text="Add one number and watch the rest follow. Then press any number to see why it has to be there." to={["/sudoku", "Play the Sudoku"]} />
+			<Game id="stories" n={9} title="Take a small AI apart." text="It writes stories for small children. Switch off one of its parts and see what it says instead." to={["/stories", "Open the small AI"]} />
+			<Game id="glimmer" n={10} title="Explore a large one." text="Glimmer is a language model with 30 billion numbers inside. Look at its 1,334 steps and see what one change reaches. This one is a recording, because the model is too large for a browser." to={["/glimmer", "Explore Glimmer"]} />
 			<section className="hause-grid py-16 border-t" style={LINE}>
 				<h2 className="col-span-12 voice-editorial text-3xl sm:text-4xl">What is real here?</h2>
-				<p className="col-span-12 md:col-span-9 voice-system text-base leading-relaxed opacity-80 mt-4">Numbers 1 to 8 are Knotrail {VERSION} running in your browser, and nothing you do is sent anywhere. The rules for each one are <a className="border-b" href="https://github.com/chrishayuk/knotrail-site/tree/main/playground">small Rust programs</a> written for this site. Knotrail decides what to run again. For something this small, working it all out from nothing would be just as quick. The part used here is still an experiment.</p>
+				<p className="col-span-12 md:col-span-9 voice-system text-base leading-relaxed opacity-80 mt-4">Numbers 1 to 9 are Knotrail {VERSION} running in your browser, and nothing you do is sent anywhere. The rules for each one are <a className="border-b" href="https://github.com/chrishayuk/knotrail-site/tree/main/playground">small Rust programs</a> written for this site. Knotrail decides what to run again. For something this small, working it all out from nothing would be just as quick. The part used here is still an experiment.</p>
 			</section>
 			<Connection text="Want to see how it does that?" links={[{ href: "/how-it-works", label: "HOW IT WORKS" }, { href: "/demos", label: "MORE DEMOS" }, { href: "/get-started", label: "GET STARTED" }]} />
 		</main>
