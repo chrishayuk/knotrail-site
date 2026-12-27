@@ -9,6 +9,8 @@ import { existsSync, readFileSync } from "node:fs";
 import { load } from "../src/lib/sudoku";
 import { load as loadGames } from "../src/lib/games";
 import { load as loadStories } from "../src/lib/stories";
+import { CALM, load as loadLearner } from "../src/lib/learner";
+import { load as loadReplace, NEEDED, OFFERS, sum } from "../src/lib/replace";
 import { BLOCK, CLOSE, DRAWN, MAZE, wall, wayOut } from "../src/data/games";
 import { put, PUZZLE, RIGHT, SPOT, WRONG } from "../src/data/sudoku";
 import { VERSION } from "../src/data/version";
@@ -129,4 +131,49 @@ test("the Rust page shows the program that ran, on this version", () => {
 	const { code } = JSON.parse(readFileSync("src/data/program.json", "utf8"));
 	assert.equal(code, readFileSync("playground/start/src/main.rs", "utf8"));
 	assert.match(readFileSync("playground/start/Cargo.toml", "utf8"), new RegExp(`version = "=${VERSION}"`));
+});
+
+test("the graph that learns tells the story on its page, and another past leaves the first one alone", async () => {
+	// Until v0.8.0 is released the learner names the commit it was built from, and check:release refuses to deploy.
+	assert.match(readFileSync("playground/learner/Cargo.toml", "utf8"), new RegExp(`knotrail = \\{ (version = "=${VERSION}"|git = "https://github.com/chrishayuk/knotrail", rev = "[0-9a-f]{40}")`));
+	const learner = await loadLearner(readFileSync("public/learner.wasm"));
+	learner.restart();
+	const course = Array.from({ length: 100 }, (_, tick) => learner.step({ ...CALM, changed: tick >= 60 }));
+	assert.deepEqual(course.filter((c) => c.at.added).map((c) => [c.at.tick, c.at.added]), [[8, 2], [62, 3]]);
+	assert.deepEqual(course[0].at.weights, [0, null, null]);
+	assert.deepEqual(course[99].at.weights.map((w) => Math.round(w! * 10) / 10), [-1, -1.5, 3]);
+	assert.equal(new Set(course.map((c) => c.at.graph)).size, 100);
+	// Had the machine never changed, speed would never have been read.
+	const other = learner.whatIf(60, 0);
+	assert.equal(other.ticks.length, 40);
+	assert.deepEqual(other.ticks[39].weights.map((w) => w === null ? w : Math.round(w * 10) / 10), [2, -1.5, null]);
+	assert.ok(other.ran > 0 && other.graphs > 0);
+	// Asking the same again costs the same and says the same, so nothing was kept of it.
+	assert.deepEqual(learner.whatIf(60, 0), other);
+	const next = learner.step({ ...CALM, changed: true });
+	assert.equal(next.at.tick, 100);
+	assert.deepEqual(next.at.weights.map((w) => Math.round(w! * 10) / 10), [-1, -1.5, 3]);
+});
+
+test("a replacement is tried, used, found out and taken back, as its page says", async () => {
+	assert.match(readFileSync("playground/replace/Cargo.toml", "utf8"), new RegExp(`knotrail = \\{ (version = "=${VERSION}"|git = "https://github.com/chrishayuk/knotrail", rev = "[0-9a-f]{40}")`));
+	const play = await loadReplace(readFileSync("public/replace.wasm"));
+	assert.deepEqual([play.restart().shown, sum(2), OFFERS[0].of(2), OFFERS[1].of(2), NEEDED], [12, 12, 12, 12, 3]);
+	// Try this first.
+	assert.equal(play.tryOut(1, [2]).trial!.verdict, "insufficient");
+	const no = play.tryOut(1, [2, 3]).trial!;
+	assert.deepEqual([no.verdict, no.differs, no.before, no.after], ["rejected", 1, [12, 16], [12, 18]]);
+	// Then fool it.
+	const fooled = play.use(1, [2, 2, 2]);
+	assert.deepEqual([fooled.trial!.verdict, fooled.published, fooled.steps, fooled.shown], ["accepted", 1, [1, 5, 6], 12]);
+	assert.deepEqual([play.put(3).shown, sum(3)], [18, 16]);
+	// Then find out.
+	const again = play.askAgain([2, 2, 2, 3]);
+	assert.deepEqual([again.trial!.verdict, again.published], ["rejected", 1]);
+	assert.deepEqual([play.takeBack().shown, play.put(3).steps.length], [16, 6]);
+	// The right one holds for every x the page lets you reach.
+	const right = play.use(0, [2, 3, -1]);
+	assert.deepEqual([right.trial!.verdict, right.trial!.region, right.trial!.candidate, right.trial!.reads, right.trial!.readers], ["accepted", [2, 3, 4, 5], [5], 2, 1]);
+	for (let x = -20; x <= 20; x++) assert.equal(play.put(x).shown, sum(x));
+	assert.equal(play.put(7).ran.length, 0);
 });

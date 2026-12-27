@@ -20,6 +20,8 @@ const LINKS: NavLink[] = [
 	{ href: "/rust", label: "Use it in Rust", panelOnly: true, group: "EXPLORE" },
 	{ href: "/ask", label: "Questions", panelOnly: true, group: "EXPLORE" },
 	{ href: REPO, label: "GitHub", panelOnly: true, group: "EXPLORE" },
+	{ href: "/learns", label: "A graph that learns", panelOnly: true, group: "PLAYGROUND" },
+	{ href: "/replace", label: "Replace a computation", panelOnly: true, group: "PLAYGROUND" },
 	{ href: "/playground#gates", label: "Logic gates", panelOnly: true, group: "PLAYGROUND" },
 	{ href: "/playground#maze", label: "Maze", panelOnly: true, group: "PLAYGROUND" },
 	{ href: "/sudoku", label: "Sudoku", panelOnly: true, group: "PLAYGROUND" },
