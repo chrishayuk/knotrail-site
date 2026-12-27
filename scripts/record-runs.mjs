@@ -82,6 +82,9 @@ const reason = ["observe sales left=3 right=4", "try sales audit-swapped.json", 
 	const { operations, ran, kept_with_new_provenance: kept } = before ? { ...before, ran: [] } : reply;
 	return { noticed: before ? reply.noticed : undefined, command: "knotrail live " + line.replace("sales audit", "sales cli/plans/audit"), operations, ran, kept };
 });
+// A million steps behind a total that stays the same. Keep the counts, and leave out the times.
+const early = cargo("run", "--release", "--locked", "-q", "-p", "knotrail", "--example", "propagation", "--features", "compute", "--", "1000000")
+	.split("\n").filter((line) => line.startsWith("Chain Value")).map((line) => line.replace(/ best_ms=.*$/, "")).join("\n");
 const round = cargo("run", "--locked", "-q", "-p", "knotrail", "--example", "round").trimEnd();
 const clinics = cargo("run", "--locked", "-q", "-p", "knotrail", "--example", "clinics", "--features", "compute").trimEnd();
 const vote = cargo("run", "--locked", "-q", "-p", "knotrail", "--example", "vote", "--features", "compute").trimEnd();
@@ -92,6 +95,6 @@ const branches = cargo("run", "--locked", "-q", "-p", "knotrail", "--example", "
 	.split("\n").filter((line) => line && !/_ms=/.test(line)).join("\n");
 const grid = readFileSync(join(work, "grid.ktr"));
 if (!grid.equals(readFileSync(join(work, "original.ktr")))) throw new Error("Restore did not return the original bytes.");
-const record = { commit, version: execFileSync(tool, ["--version"], { encoding: "utf8" }).trim(), recorded: new Date().toISOString().slice(0, 10), base: BASE, child: CHILD, grid: grid.toString("base64"), incremental, branches, live, limit, reason, round, clinics, vote, swap, cli };
+const record = { commit, version: execFileSync(tool, ["--version"], { encoding: "utf8" }).trim(), recorded: new Date().toISOString().slice(0, 10), base: BASE, child: CHILD, grid: grid.toString("base64"), incremental, branches, live, limit, reason, early, round, clinics, vote, swap, cli };
 writeFileSync("src/data/runs.json", JSON.stringify(record, null, "\t") + "\n");
 console.log(cli.length + " commands and 2 examples recorded at " + commit.slice(0, 7));
