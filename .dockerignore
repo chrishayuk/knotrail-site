@@ -1,5 +1,7 @@
 node_modules
-playground
+# The release check reads which Knotrail each demo pins. Nothing else of the demos is needed.
+playground/**
+!playground/*/Cargo.toml
 .next
 .git
 .github
