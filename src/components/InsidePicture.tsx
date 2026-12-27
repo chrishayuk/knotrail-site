@@ -19,7 +19,7 @@ const percent = (log: number) => { const p = Math.exp(log) * 100; return p >= 10
 const time = (ms: number) => (ms < 1 ? "under 1 ms" : `${Math.round(ms)} ms`);
 type Did = { step: Step; ms: number; what: "run" | "word" | "exchange" | "zero" | "back" | "all back" };
 
-/** TinyStories 1M as 68 operations at each position of the text. Knotrail itself runs them, compiled for the browser. */
+/** TinyStories 1M as 68 operations for each token of the text. Knotrail itself runs them, compiled for the browser. */
 export function InsidePicture() {
 	const [play, setPlay] = useState<Inside | null>(null);
 	const [state, setState] = useState<"idle" | "loading" | "failed">("idle");
@@ -84,9 +84,9 @@ export function InsidePicture() {
 			fill={off ? FG : what === "ran" ? A : "var(--bg)"} fillOpacity={off || what === "ran" ? 1 : 0} stroke={what === "kept" || swapped.includes(id) ? A : off ? FG : QUIET} strokeOpacity={what === "none" && !off && !swapped.includes(id) ? 0.45 : 1} strokeWidth={0.8} />);
 	}
 	const step = did?.step, same = step && plain && step.digest === plain.digest;
-	const title = !did || !step ? "" : did.what === "run" ? `${step.ran.toLocaleString("en-GB")} operations.` : did.what === "word" ? "One more word, one more column." : did.what === "exchange" ? (same ? "Same scores, to the last bit." : "The scores changed.") : did.what === "zero" ? (step.top[0][0] === plain?.top[0][0] ? "It still says the same." : "Now it says something else.") : same ? "Every bit is back." : "Not all of it is back.";
-	const says = !did || !step ? "" : did.what === "run" ? `Each column is a word of the text, and each of its ${STRIDE} squares is one operation of the model: ${LAYERS} layers of ${PER_LAYER}, top to bottom. All of them ran, in ${time(did.ms)}. Pick a square.`
-		: did.what === "word" ? `Knotrail ran ${step.ran} operations for the new word. The columns before it were not looked at: their numbers cannot change.`
+	const title = !did || !step ? "" : did.what === "run" ? `${step.ran.toLocaleString("en-GB")} operations.` : did.what === "word" ? "One more token, one more column." : did.what === "exchange" ? (same ? "Same scores, to the last bit." : "The scores changed.") : did.what === "zero" ? (step.top[0][0] === plain?.top[0][0] ? "It still says the same." : "Now it says something else.") : same ? "Every bit is back." : "Not all of it is back.";
+	const says = !did || !step ? "" : did.what === "run" ? `Each column is a token of the text, which is roughly a word, and each of its ${STRIDE} squares is one operation of the model: ${LAYERS} layers of ${PER_LAYER}, top to bottom. All of them ran, in ${time(did.ms)}. Pick a square.`
+		: did.what === "word" ? `Knotrail ran ${step.ran} operations for the new token. The columns before it were not looked at: their numbers cannot change.`
 		: did.what === "exchange" ? `An addition gives the same whichever number comes first. Knotrail ran that one operation again, looked at ${step.examined}, and stopped, in ${time(did.ms)}.`
 		: did.what === "zero" ? `Zeros went in where that result was. Knotrail ran the ${step.ran} operations that read it, directly or through others, in ${time(did.ms)}. Everything to the left and above stayed as it was.`
 		: `${did.what === "back" ? "The operation has its result again" : "Every change is taken back"}. Knotrail ran ${step.ran} operations in ${time(did.ms)}${same ? ", and the scores have the same fingerprint as before: " + step.digest.slice(0, 8) : ""}.`;
@@ -107,8 +107,8 @@ export function InsidePicture() {
 			</form>
 			{problem && <p className="voice-system text-base mt-3" role="alert">{problem}</p>}
 			<p className="voice-system text-xl leading-relaxed mt-6">{tokens.map((t, i) => <span key={i} onClick={() => pick(idOf(i, at?.offset ?? STRIDE - 1))} className="cursor-pointer" style={{ borderBottom: at?.position === i ? `2px solid ${A}` : "2px solid transparent", background: i % 2 ? "color-mix(in srgb, var(--fg) 7%, transparent)" : "transparent" }}>{play.decode([t])}</span>)}</p>
-			<svg viewBox={`0 -2 ${LEFT + WIDE + 2} ${HEIGHT + 4}`} className="w-full h-auto mt-4" role="img" fill="none" aria-label={`${n} words, ${STRIDE} operations for each. The last change ran ${step?.ran ?? 0}.`}>
-				<text x={0} y={y(1) + TALL} fill={FG} opacity={0.75} fontSize={9} style={SYSTEM}>word</text>
+			<svg viewBox={`0 -2 ${LEFT + WIDE + 2} ${HEIGHT + 4}`} className="w-full h-auto mt-4" role="img" fill="none" aria-label={`${n} tokens, ${STRIDE} operations for each. The last change ran ${step?.ran ?? 0}.`}>
+				<text x={0} y={y(1) + TALL} fill={FG} opacity={0.75} fontSize={9} style={SYSTEM}>token</text>
 				{Array.from({ length: LAYERS }, (_, layer) => <text key={layer} x={0} y={y(3 + PER_LAYER * layer) + 4 * TALL + 3} fill={FG} opacity={0.75} fontSize={9} style={SYSTEM}>layer {layer + 1}</text>)}
 				{cells}
 				{at && picked !== SCORES && <rect x={LEFT + at.position * wide - 1} y={y(at.offset) - 1} width={wide + 2} height={TALL + 2} stroke={FG} strokeWidth={1.6} />}
@@ -134,7 +134,7 @@ export function InsidePicture() {
 			{changed && <p className="voice-system text-base opacity-75 mt-3">Put everything back to write on.</p>}
 			{at && picked !== null && (
 				<div className="border-t mt-10 pt-6" style={{ borderColor: QUIET }}>
-					<p className="voice-evidence text-sm" style={{ color: A }}>OPERATION {picked} · {at.layer < 0 ? "" : `LAYER ${at.layer + 1} · `}WORD {at.position + 1}, {JSON.stringify(play.decode([tokens[at.position]]))}</p>
+					<p className="voice-evidence text-sm" style={{ color: A }}>OPERATION {picked} · {at.layer < 0 ? "" : `LAYER ${at.layer + 1} · `}TOKEN {at.position + 1}, {JSON.stringify(play.decode([tokens[at.position]]))}</p>
 					<h3 className="voice-editorial text-3xl mt-2">{at.name[0].toUpperCase() + at.name.slice(1)}</h3>
 					{row && (
 						<svg viewBox="0 0 640 70" className="w-full h-auto mt-4" role="img" aria-label={`Its result: ${row.length} numbers, the largest ${most.toFixed(2)} either way.`}>

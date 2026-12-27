@@ -13,7 +13,7 @@ export type Inside = Words & {
 	zero(id: number, on: boolean): Step;
 	value(id: number): { digest: string; row: number[] };
 };
-/** Operations at each position: the word, its place, their sum, eight for each of eight layers, and a last scaling. */
+/** Operations at each position: the token, its place, their sum, eight for each of eight layers, and a last scaling. */
 export const LAYERS = 8, PER_LAYER = 8, STRIDE = 4 + PER_LAYER * LAYERS, MOST = 64, SCORES = 1 + MOST * STRIDE;
 const PARTS = ["scaling before attention", "key", "value", "attention", "sum with attention", "scaling before feed forward", "feed forward", "sum with feed forward"];
 export type Place = { position: number; offset: number; layer: number; part: number; name: string; addition: boolean; input: boolean };
@@ -21,7 +21,7 @@ export type Place = { position: number; offset: number; layer: number; part: num
 export function place(id: number): Place {
 	const position = Math.floor((id - 1) / STRIDE), offset = (id - 1) % STRIDE, inner = offset >= 3 && offset < STRIDE - 1;
 	const layer = inner ? Math.floor((offset - 3) / PER_LAYER) : -1, part = inner ? (offset - 3) % PER_LAYER : -1;
-	const name = offset === 0 ? "the word" : offset === 1 ? "its place in the text" : offset === 2 ? "word plus place" : inner ? PARTS[part] : "last scaling";
+	const name = offset === 0 ? "the token" : offset === 1 ? "its place in the text" : offset === 2 ? "token plus place" : inner ? PARTS[part] : "last scaling";
 	return { position, offset, layer, part, name, addition: offset === 2 || part === 4 || part === 7, input: offset < 2 };
 }
 export const idOf = (position: number, offset: number) => 1 + position * STRIDE + offset;

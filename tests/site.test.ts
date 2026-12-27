@@ -263,7 +263,14 @@ test("the language model runs as 68 operations a position, and changes to it are
 	assert.ok(off.ran < 60 && off.digest !== first.digest);
 	assert.equal(model.value(feed).row.every((n) => n === 0), true);
 	assert.equal(model.zero(feed, false).digest, first.digest);
-	// One more word runs one more position.
+	// The page starts with this text. Zeros for the feed forward of the last layer at the last token,
+	// two squares up from the bottom of the last column, change what it says, and three operations run.
+	const say = (step: { top: [number, number][] }) => [model.decode([step.top[0][0]]), Math.round(Math.exp(step.top[0][1]) * 100)];
+	assert.deepEqual(say(first), [" play", 44]);
+	const late = idOf(14, STRIDE - 3), helped = model.zero(late, true);
+	assert.deepEqual([place(late).layer, place(late).name, helped.ran, say(helped)], [7, "feed forward", 3, [" help", 72]]);
+	assert.equal(model.zero(late, false).digest, first.digest);
+	// One more token runs one more position.
 	const more = model.append(first.top[0][0]);
 	assert.ok(more.ran <= STRIDE + 1 && more.ran > 60);
 });
