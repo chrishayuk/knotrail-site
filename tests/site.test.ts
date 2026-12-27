@@ -12,7 +12,8 @@ import { load as loadStories } from "../src/lib/stories";
 import { CALM, load as loadLearner } from "../src/lib/learner";
 import { load as loadReplace, NEEDED, OFFERS, sum } from "../src/lib/replace";
 import { load as loadSteps } from "../src/lib/steps";
-import { idOf, load as loadInside, place, SCORES, STRIDE } from "../src/lib/inside";
+import { idOf, load as loadInside, LONGEST, place, SCORES, STRIDE } from "../src/lib/inside";
+import { MISHEARD, PUMP, running, scaleName, spliced, STORY } from "../src/lib/reads";
 import { load as loadTimelines, STEPS_A_DAY } from "../src/lib/timelines";
 import { EARLY } from "../src/data/runs";
 import { BLOCK, CLOSE, DRAWN, MAZE, wall, wayOut } from "../src/data/games";
@@ -273,6 +274,45 @@ test("the language model runs as 68 operations a position, and changes to it are
 	// One more token runs one more position.
 	const more = model.append(first.top[0][0]);
 	assert.ok(more.ran <= STRIDE + 1 && more.ran > 60);
+});
+
+test("the language model learns while it reads, and another past is tried and taken back", async () => {
+	const model = await loadInside(readFileSync("public/inside.wasm"), readFileSync("public/tinystories-1m/config.json"), readFileSync("public/tinystories-1m/model.safetensors"), readFileSync("public/tinystories-1m/merges.txt", "utf8"));
+	const course = (text: string) => {
+		const tokens = model.encode(text), reader = model.reader();
+		assert.equal(model.decode(tokens), text);
+		const all = tokens.map((token) => reader.read(token));
+		const reads = all.map((one) => one.read), mean = (of: (number | null)[]) => running(of).at(-1)!.toFixed(3);
+		return { tokens, reader, all, reads, trained: mean(reads.map((r) => r.trained)), learning: mean(reads.map((r) => r.loss)) };
+	};
+	// The two texts of Knotrail's example, and the averages that Knotrail's own run with LARQL gives for them.
+	const pump = course(PUMP);
+	assert.deepEqual([pump.tokens.length, pump.trained, pump.learning], [180, "6.223", "5.939"]);
+	assert.ok(pump.tokens.length <= LONGEST);
+	assert.deepEqual([pump.reads[0].loss, pump.reads[0].trained, pump.reads[0].scales.length, pump.reads[0].scales.every((s) => s === 1)], [null, null, 17, true]);
+	// Each tick runs nearly all of its 75 operations once, and learns one graph.
+	assert.ok(pump.all.every(({ work }) => work.ran >= 70 && work.ran <= 75 && work.ran + work.kept <= 75 && work.graphs <= 1), JSON.stringify(pump.all.find(({ work }) => work.ran < 70 || work.ran > 75)?.work));
+	// The learner adds the connection by itself, and from the next tick on it has a weight.
+	const starts = pump.reads.findIndex((r) => r.starts);
+	assert.equal(starts, 3);
+	assert.deepEqual([pump.reads[starts].bonus, pump.reads[starts + 1].bonus], [null, 0]);
+	assert.ok(pump.reads.at(-1)!.bonus! > 1);
+	assert.equal(scaleName(0), "the token and its place"); assert.equal(scaleName(1), "attention of layer 1"); assert.equal(scaleName(16), "feed forward of layer 8");
+	// Another word at token 41, as Knotrail's example hears it: every later graph is learned again.
+	const heard = model.encode(MISHEARD);
+	assert.deepEqual(heard, [640]);
+	const other = pump.reader.whatIf(40, heard[0]);
+	assert.deepEqual([other.reads.length, other.reads[0].tick, other.reads[0].token, other.work.graphs], [140, 40, 640, 140]);
+	assert.ok(other.work.ran > 140 * 60);
+	const tried = running(spliced(pump.reads, other.reads));
+	assert.equal(tried.length, 180);
+	assert.notEqual(tried.at(-1)!.toFixed(3), pump.learning);
+	// It is what a reader gives that heard it so from the start.
+	const wrong = model.reader(), from = pump.tokens.map((token, at) => wrong.read(at === 40 ? 640 : token).read);
+	assert.deepEqual(other.reads.map((r) => [r.loss, r.scales, r.bonus]), from.slice(40).map((r) => [r.loss, r.scales, r.bonus]));
+	// On a story like those it was trained on, learning does not help.
+	const story = course(STORY);
+	assert.deepEqual([story.tokens.length, story.trained, story.learning], [194, "3.353", "3.419"]);
 });
 
 test("the words that the video quotes from the pages are still there", () => {
