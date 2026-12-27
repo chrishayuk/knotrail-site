@@ -1,6 +1,7 @@
 //! A graph that learns. Three sensors, one prediction, and a learner that is
 //! part of the graph and edits it: weights at every tick, a new input where
 //! errors stay large. Knotrail keeps every graph, and can try another past.
+pub mod kept;
 pub mod rules;
 mod web;
 pub mod world;
@@ -13,7 +14,7 @@ use knotrail::{
 use rules::{Rules, Value, JITTER, LEARNER, MODEL, READINGS, SWITCHES, TERMS, TRUTH};
 use world::{jitter, readings, World, SENSORS};
 
-const OPTIONS: Options = Options { operations: 10_000, ..Options::DEFAULT };
+pub(crate) const OPTIONS: Options = Options { operations: 10_000, ..Options::DEFAULT };
 
 #[derive(Debug)]
 pub struct Stop(pub String);
@@ -54,8 +55,9 @@ pub struct Learner {
     evolution: Evolution<Rules>,
     /// The world at each tick so far.
     pub worlds: Vec<World>,
+    kept: Option<kept::Kept>,
 }
-fn read(evolution: &Evolution<Rules>, tick: u64) -> Result<Tick, Stop> {
+pub(crate) fn read(evolution: &Evolution<Rules>, tick: u64) -> Result<Tick, Stop> {
     let session = evolution.session();
     let number = |node| match session.value(tick, node) {
         Some(Value::Number(n)) => Ok(*n),
@@ -74,7 +76,7 @@ impl Learner {
         let mut store = Store::new();
         let root = commit(&store, &[], &rules::first()?)?.admit(&mut store)?;
         let evolution = Evolution::new(Rules, &Graph::open(&store, root)?, OPTIONS)?;
-        Ok(Self { store, evolution, worlds: vec![] })
+        Ok(Self { store, evolution, worlds: vec![], kept: None })
     }
     /// One more tick in this world. Only the switches that were moved are told to
     /// the graph. The learner's edits make the graph of the next tick.
@@ -88,6 +90,7 @@ impl Learner {
         let evolved = self.evolution.observe(&mut self.store, values)?;
         self.worlds.push(world);
         let work = Work { ran: evolved.trace.ran(), kept: evolved.trace.reused(), graphs: evolved.commits.len() };
+        self.learned(evolved.commits);
         Ok((read(&self.evolution, tick)?, work))
     }
     pub fn at(&self, tick: u64) -> Result<Tick, Stop> {

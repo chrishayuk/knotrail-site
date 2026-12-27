@@ -42,6 +42,7 @@ npm run build
 | `public/steps.wasm` | The same in `playground/steps`, for the steps that are left alone. It names a commit too. The page runs 100,000 steps and quotes the million from `runs.json` |
 | `public/timelines.wasm` | The same in `playground/timelines`, for the two timelines. It names a commit too |
 | `public/replace.wasm` | The same in `playground/replace`, for the part that is replaced. It names a commit too |
+| `src/lib/files.ts` | The files that `learner.wasm` asks its host for, held in memory. Knotrail's repository and archive are SQLite, so building the learner for the browser needs a C compiler for WASI. With zig installed: `CC_wasm32_wasip1=$PWD/playground/cc/zig-cc AR_wasm32_wasip1=$PWD/playground/cc/zig-ar cargo build --release --lib --target wasm32-wasip1` in `playground/learner` |
 | `public/learner.wasm` | The same in `playground/learner`, for the graph that learns. **It names a commit of Knotrail until v0.8.0 is released.** Then pin `version = "=0.8.0"`, build it again, and the release check passes |
 | `public/tinystories.bin`, `src/data/tinystories.json` | `scripts/tinystories.py`, from TinyStories 1M on Hugging Face. MIT, see `public/tinystories-licence.txt` |
 | `src/data/program.json` | `node scripts/first-program.mjs`, from `playground/start` |

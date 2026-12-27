@@ -80,7 +80,7 @@ fn flag(input: &Input<'_, Value>) -> Result<bool, String> {
         other => Err(format!("{other:?} is no switch")),
     }
 }
-fn bytes(value: &Value) -> Vec<u8> {
+pub(crate) fn bytes(value: &Value) -> Vec<u8> {
     let words = match value {
         Value::Number(number) => vec![0, number.to_bits()],
         Value::Flag(on) => vec![3, u64::from(*on)],

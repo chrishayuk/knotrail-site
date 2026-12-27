@@ -1,0 +1,5 @@
+#!/bin/sh
+# A C compiler for wasm32-wasi: clang with zig's own wasi-libc headers.
+# cc-rs passes --target=wasm32-wasip1, which zig does not know, so that is left out.
+for a in "$@"; do shift; case "$a" in --target=*) ;; *) set -- "$@" "$a";; esac; done
+exec zig cc -target wasm32-wasi "$@"

@@ -140,7 +140,7 @@ test("the graph that learns tells the story on its page, and another past leaves
 	// Until v0.8.0 is released the learner names the commit it was built from, and check:release refuses to deploy.
 	assert.match(readFileSync("playground/learner/Cargo.toml", "utf8"), new RegExp(`knotrail = \\{ (version = "=${VERSION}"|git = "https://github.com/chrishayuk/knotrail", rev = "[0-9a-f]{40}")`));
 	const learner = await loadLearner(readFileSync("public/learner.wasm"));
-	learner.restart();
+	assert.deepEqual(await learner.open(), { ticks: [], worlds: [], resumed: null });
 	const course = Array.from({ length: 100 }, (_, tick) => learner.step({ ...CALM, changed: tick >= 60 }));
 	assert.deepEqual(course.filter((c) => c.at.added).map((c) => [c.at.tick, c.at.added]), [[8, 2], [62, 3]]);
 	assert.deepEqual(course[0].at.weights, [0, null, null]);
@@ -217,4 +217,27 @@ test("a change to the past gives a second timeline, and both go on apart", async
 	cafe = play.nextDay();
 	assert.deepEqual(cafe.lines.map((l) => l.days[5].far), [true, true]);
 	assert.notEqual(cafe.lines[0].days[5].total, cafe.lines[1].days[5].total);
+});
+
+test("a learner that was kept goes on where it was saved, and nothing runs again", async () => {
+	const module = await WebAssembly.compile(readFileSync("public/learner.wasm"));
+	const world = (tick: number) => ({ ...CALM, changed: tick >= 60, off: [false, tick >= 90, false] });
+	const whole = await loadLearner(module);
+	await whole.open();
+	const expected = Array.from({ length: 120 }, (_, tick) => whole.step(world(tick)).at);
+	const first = await loadLearner(module);
+	await first.open();
+	for (let tick = 0; tick < 70; tick++) first.step(world(tick));
+	const saved = first.save(), kept = first.snapshot();
+	assert.equal(saved.ticks, 70);
+	// Ten more ticks that are never saved are lost, and only they.
+	for (let tick = 70; tick < 80; tick++) first.step(world(tick));
+	// Another visit has nothing but the bytes.
+	const second = await loadLearner(module), found = await second.open(kept);
+	assert.deepEqual([found.ticks, found.worlds, found.resumed?.ran], [expected.slice(0, 70), expected.slice(0, 70).map((_, tick) => world(tick)), 0]);
+	for (let tick = 70; tick < 120; tick++) assert.deepEqual(second.step(world(tick)).at, expected[tick]);
+	assert.deepEqual(second.whatIf(60, 0), whole.whatIf(60, 0));
+	// Bytes that are not a snapshot are refused, and what was open stays open.
+	await assert.rejects(second.open(new Uint8Array([9, 9, 9, 9, 1, 2, 3])));
+	assert.equal(second.save().ticks, 50);
 });

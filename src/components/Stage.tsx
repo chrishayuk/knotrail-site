@@ -27,7 +27,7 @@ export function Stage({ keys, children }: { keys: Key[]; children: ReactNode }) 
 		return () => { document.removeEventListener("fullscreenchange", changed); window.removeEventListener("keydown", down); };
 	}, []);
 	return (
-		<div ref={box} tabIndex={-1} className={full ? "stage-full" : "outline-none"} style={full ? { background: "var(--bg)", color: "var(--fg)" } : undefined}>
+		<div ref={box} tabIndex={-1} className={full ? "stage-full" : "outline-none"} style={full ? { background: "var(--bg)", color: "var(--fg)", outline: "none" } : { outline: "none" }}>
 			<div className={full ? "stage-inner" : undefined}>{children}</div>
 			<p className="voice-evidence text-xs opacity-70 mt-8 flex flex-wrap items-center gap-x-4 gap-y-2">
 				<button onClick={() => { if (full) void document.exitFullscreen(); else void box.current?.requestFullscreen?.(); }} className="border px-3 min-h-9" style={{ borderColor: "var(--color-mist)" }}>{full ? "LEAVE FULL SCREEN" : "FULL SCREEN"}</button>

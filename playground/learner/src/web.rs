@@ -1,5 +1,9 @@
 //! The browser's side: text in, JSON out. One learner, one thread.
 use crate::{world::{World, SWITCHES}, Learner, Stop, Tick, Work};
+use std::path::Path;
+
+/// Where the host gives the page a directory.
+const KEPT: &str = "/knotrail";
 use std::cell::RefCell;
 
 #[derive(Default)]
@@ -49,12 +53,26 @@ fn work(w: Work) -> String {
     format!("\"ran\":{},\"kept\":{},\"graphs\":{}", w.ran, w.kept, w.graphs)
 }
 fn reply(page: &mut Page) -> Result<String, Stop> {
+    // "o" opens what is kept, or starts there. "v" saves.
+    if page.input.first() == Some(&b'o') {
+        page.learner = None;
+        let opened = Learner::open(Path::new(KEPT))?;
+        let ticks: Vec<String> = opened.learner.ticks()?.iter().map(tick).collect();
+        let resumed = opened.resumed.map_or("null".into(), |did| format!("{{{}}}", work(did)));
+        let worlds: Vec<String> = opened.learner.worlds().iter().map(|w| format!("\"{}\"", w.switches().map(|on| if on { '1' } else { '0' }).iter().collect::<String>())).collect();
+        page.learner = Some(opened.learner);
+        return Ok(format!("{{\"ticks\":[{}],\"worlds\":[{}],\"resumed\":{resumed}}}", ticks.join(","), worlds.join(",")));
+    }
     if page.learner.is_none() || page.input.first() == Some(&b'n') {
         page.learner = Some(Learner::new()?);
     }
     let Some(learner) = &mut page.learner else { return Err(Stop("no learner".into())) };
     match page.input.split_first() {
         Some((b'n', _)) => Ok("{\"ticks\":0}".into()),
+        Some((b'v', _)) => {
+            let (written, published) = learner.save()?;
+            Ok(format!("{{\"saved\":{{\"ticks\":{},\"results\":{},\"bytes\":{},\"graphs\":{published}}}}}", written.ticks, written.results, written.bytes))
+        }
         Some((b's', rest)) => {
             let (at, did) = learner.step(world(rest)?)?;
             Ok(format!("{{\"at\":{},{}}}", tick(&at), work(did)))

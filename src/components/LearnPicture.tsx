@@ -4,13 +4,18 @@ import { useEffect, useRef, useState } from "react";
 import { swap } from "@chrishayuk/hause/sound";
 import { timed } from "@/components/Behind";
 import { Stage } from "@/components/Stage";
-import { CALM, learner, switches, type Learner, type Tick, type Work, type World } from "@/lib/learner";
+import { clear, read, write } from "@/lib/kept";
+import { CALM, learner, switches, type Learner, type Opened, type Tick, type Work, type World } from "@/lib/learner";
 
 const A = "var(--color-accent)", QUIET = "var(--color-mist)", FG = "var(--fg)";
 const DISPLAY = { fontFamily: "var(--font-display)" }, SYSTEM = { fontFamily: "var(--font-system)" };
 const NAMES = ["Temperature", "Pressure", "Speed"];
 /** The course ends here, so that asking about another past stays quick. */
 export const MOST = 200;
+/** While it runs, what was learned is saved every so many ticks. */
+const EVERY = 25;
+const KEPT = "knotrail-learner";
+const FIRST = "The model reads temperature only, and gives it a weight of zero. So its first guess is zero.";
 const W = 600, TOP = 100, BASE = 190;
 const n2 = (n: number) => (Math.abs(n) < 0.005 ? "0.00" : n.toFixed(2));
 const off = (ticks: Tick[]) => ticks.slice(-10).reduce((sum, t) => sum + Math.abs(t.error), 0) / Math.max(1, Math.min(10, ticks.length));
@@ -34,13 +39,40 @@ export function LearnPicture() {
 	const [running, setRunning] = useState(false);
 	const [look, setLook] = useState<number | null>(null);
 	const [other, setOther] = useState<Other | null>(null);
-	const [said, setSaid] = useState("The model reads temperature only, and gives it a weight of zero. So its first guess is zero.");
-	const now = useRef(world);
-	now.current = world;
+	const [said, setSaid] = useState(FIRST);
+	/** How many ticks are kept in this browser, and null if keeping failed. */
+	const [kept, setKept] = useState<number | null>(0);
+	const now = useRef(world), count = useRef(0), file = useRef<HTMLInputElement>(null);
+	now.current = world; count.current = ticks.length;
+	/** Show what opening found. */
+	const show = (found: Opened, words: (n: number, did: Work) => string) => {
+		setTicks(found.ticks); setWorlds(found.worlds); setWorld(found.worlds[found.worlds.length - 1] ?? CALM);
+		setWork(null); setOther(null); setLook(null); setRunning(false); setKept(found.ticks.length);
+		setSaid(found.resumed && found.ticks.length ? words(found.ticks.length, found.resumed) : FIRST);
+	};
+	const resumed = (n: number, did: Work) => `This is where you left it: ${n} ticks, kept in this browser. Knotrail read them back and ran ${did.ran === 0 ? "nothing" : did.ran + " steps"} again. Go on, or go back to any of them.`;
+	/** Save into Knotrail's files, then put those files into the browser's storage. */
+	const keep = async (l: Learner | null = play) => {
+		if (!l || !count.current) return;
+		try { const saved = count.current; l.save(); await write(KEPT, l.snapshot()); setKept(saved); } catch { setKept(null); }
+	};
+	const save = useRef(keep);
+	save.current = keep;
 	useEffect(() => {
 		let gone = false;
-		learner().then((l) => { if (!gone) { l.restart(); setPlay(l); } }).catch(() => !gone && setFailed(true));
-		return () => { gone = true; };
+		(async () => {
+			const l = await learner(), bytes = await read(KEPT).catch(() => undefined);
+			let found: Opened, lost = false;
+			try { found = await l.open(bytes); } catch { found = await l.open(); lost = true; }
+			if (gone) return;
+			setPlay(l); show(found, resumed);
+			if (lost) setSaid("What was kept in this browser could not be read, so this is a new graph.");
+		})().catch(() => !gone && setFailed(true));
+		// A page that is hidden may never come back.
+		const hidden = () => { if (document.visibilityState === "hidden") void save.current(); };
+		document.addEventListener("visibilitychange", hidden);
+		return () => { gone = true; document.removeEventListener("visibilitychange", hidden); };
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 	useEffect(() => {
 		if (!running || !play) return;
@@ -48,15 +80,35 @@ export function LearnPicture() {
 			const { at, ...did } = play.step(now.current);
 			setTicks((all) => [...all, at]); setWorlds((all) => [...all, now.current]); setWork(did);
 			if (at.added) setSaid(`The guess was far off three times in a row. So the learner gave the model ${NAMES[at.added - 1].toLowerCase()} to read. That is an edit to the graph, made by the graph.`);
+			count.current = at.tick + 1;
 			if (at.tick + 1 >= MOST) { setRunning(false); setSaid(`That is ${MOST} ticks, and ${MOST} graphs. Go back to any of them, or start again.`); }
+			if ((at.tick + 1) % EVERY === 0 || at.tick + 1 >= MOST) void save.current(play);
 		}, 140);
 		return () => clearInterval(timer);
 	}, [running, play]);
 	if (failed) return <p className="voice-system text-lg">This browser couldn&apos;t load the demo. Reload the page, or try another browser.</p>;
 
 	const last = ticks.length - 1, at = look ?? last, shown = ticks[at], full = ticks.length >= MOST;
-	const start = () => { setOther(null); setLook(null); setRunning(!running); swap(); };
-	const again = () => { play?.restart(); setTicks([]); setWorlds([]); setWork(null); setOther(null); setLook(null); setRunning(false); setWorld(CALM); setSaid("A new graph. The model reads temperature only."); swap(); };
+	const start = () => { setOther(null); setLook(null); setRunning(!running); if (running) void keep(); swap(); };
+	const again = () => { if (!play) return; setRunning(false); void play.open().then(async (found) => { show(found, resumed); setSaid("A new graph. The model reads temperature only. Nothing is kept of the one before."); await clear(KEPT).catch(() => setKept(null)); }); swap(); };
+	const download = async () => {
+		if (!play) return;
+		await keep();
+		const link = document.createElement("a");
+		link.href = URL.createObjectURL(new Blob([play.snapshot() as BlobPart], { type: "application/octet-stream" }));
+		link.download = `knotrail-learner-${ticks.length}-ticks.bin`;
+		link.click();
+		setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+	};
+	const take = async (from: File | undefined) => {
+		if (!play || !from) return;
+		setRunning(false);
+		try {
+			const bytes = new Uint8Array(await from.arrayBuffer());
+			show(await play.open(bytes), (n, did) => `That file held ${n} ticks. Knotrail read them back and ran ${did.ran === 0 ? "nothing" : did.ran + " steps"} again.`);
+			await write(KEPT, bytes).catch(() => setKept(null));
+		} catch { setSaid("That file is not a learner that Knotrail saved. Nothing was changed."); }
+	};
 	const flip = (i: number) => { const on = switches(world); on[i] = !on[i]; setWorld({ changed: on[0], noisy: on[1], off: on.slice(2) }); swap(); };
 	const ask = (i: number) => {
 		if (!play || !shown) return;
@@ -115,6 +167,12 @@ export function LearnPicture() {
 			<div className="flex flex-wrap gap-3 mt-4">
 				<button onClick={start} disabled={!play || full} className="voice-system text-lg font-medium min-h-14 px-8" style={{ background: A, color: "var(--color-ink)" }}>{!play ? "Loading" : running ? "Pause" : ticks.length ? "Go on learning" : "Start learning"}</button>
 				<button onClick={again} disabled={!ticks.length} className="voice-system text-lg min-h-14 px-6 border" style={{ borderColor: QUIET }}>Start again</button>
+			</div>
+			<p className="voice-system text-base opacity-75 mt-4" aria-live="polite">{kept === null ? "This browser would not keep it. Download it instead." : !ticks.length ? "What it learns is kept in this browser when you pause, and every " + EVERY + " ticks." : kept >= ticks.length ? `All ${ticks.length} ticks are kept in this browser. Close the page and come back: it goes on from here.` : `${kept} of ${ticks.length} ticks are kept in this browser. The rest is kept when you pause.`}</p>
+			<div className="flex flex-wrap gap-x-6 gap-y-2 mt-2">
+				<button onClick={() => void download()} disabled={!ticks.length || running} className="voice-system text-base border-b pb-0.5 min-h-9" style={{ borderColor: A, opacity: !ticks.length || running ? 0.4 : 1 }}>Download what it learned</button>
+				<button onClick={() => file.current?.click()} disabled={!play || running} className="voice-system text-base border-b pb-0.5 min-h-9" style={{ borderColor: A, opacity: !play || running ? 0.4 : 1 }}>Open a download</button>
+				<input ref={file} type="file" accept=".bin,application/octet-stream" className="hidden" onChange={(e) => { void take(e.target.files?.[0]); e.target.value = ""; }} />
 			</div>
 			<h3 className="voice-editorial text-2xl mt-10">Make it harder</h3>
 			<p className="voice-system text-base opacity-75 mt-2">These hold from the next tick on. The machine feels a sensor that is switched off, but the model can&apos;t read it.</p>
