@@ -4,7 +4,7 @@ use crate::model::{Answer, Model};
 use knotrail::{
     compute::{Call, Dependence, Operations, Options},
     ordered2::{Body, EdgeDecl, Edit, Occurrence, Outgoing, Value},
-    snapshot::{pin, Error, Id, Pin},
+    pin, Error, Id, Pin,
 };
 use std::sync::Arc;
 

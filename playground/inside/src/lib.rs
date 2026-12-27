@@ -9,7 +9,7 @@ pub mod weights;
 use knotrail::{
     compute::{Dependence, Outcome, Session},
     ordered2::{commit, Edit, Graph, Store},
-    snapshot::{Id, Pin},
+    Id, Pin,
 };
 use model::Model;
 use program::{options, Part, Plan, Program};

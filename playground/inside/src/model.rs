@@ -3,7 +3,7 @@
 //! ReferenceBackend (plain loops, no BLAS) at rev 927d696: kernels.rs (matvec,
 //! norm, activate, softmax) and reference/ops.rs (attend_position_tapped).
 use crate::weights::{Layer, Norm, Shape, Weights};
-use knotrail::snapshot::{pin, Pin};
+use knotrail::{pin, Pin};
 
 pub type Answer = Result<Vec<f32>, String>;
 const NAMED: &str = "transcribed from LARQL 927d6969524f7bcfad373ce66fe81fd5a05c918e reference 1";
