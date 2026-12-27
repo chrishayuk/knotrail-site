@@ -1,27 +1,27 @@
 {
-	"adapter": "adapters/vindex3 at 49fc27c, not published",
-	"recorded": "2026-12-25",
+	"adapter": "importers/vindex3 in the Knotrail repository, v0.7.7, not published",
+	"recorded": "2026-12-27",
 	"models": [
 		{
 			"name": "GPT-2",
-			"weights": 497759232,
-			"map": 26220,
+			"weights": 497777392,
+			"map": 93624,
 			"parts": 196,
 			"files": 4,
 			"checked": true
 		},
 		{
 			"name": "GPT-1",
-			"weights": 466139136,
-			"map": 25888,
+			"weights": 466157072,
+			"map": 92016,
 			"parts": 194,
 			"files": 3,
 			"checked": true
 		},
 		{
 			"name": "Qwen3 0.6B",
-			"weights": 1503264768,
-			"map": 41400,
+			"weights": 1503296688,
+			"map": 153320,
 			"parts": 311,
 			"files": 4,
 			"checked": true

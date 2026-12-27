@@ -6,6 +6,6 @@ publish = false
 description = "The first program on knotrail.org"
 
 [dependencies]
-knotrail = { version = "=0.7.6", features = ["compute"] }
+knotrail = { version = "=0.7.7", features = ["compute"] }
 
 [workspace]
