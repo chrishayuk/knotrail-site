@@ -4,7 +4,7 @@ use crate::{
     maze::{Maze, SQUARES},
     Stop,
 };
-use knotrail::snapshot::Id;
+use knotrail::Id;
 use std::cell::RefCell;
 
 #[derive(Default)]

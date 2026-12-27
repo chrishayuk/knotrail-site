@@ -39,6 +39,13 @@ npm run build
 | `public/sudoku.wasm` | `cd playground/sudoku && cargo test --release && cargo build --release --lib --target wasm32-wasip1`, then copy `target/wasm32-wasip1/release/sudoku.wasm`. It pins the released crate, so change its version with `VERSION` |
 | `public/games.wasm` | The same in `playground/games`, for the adder and the maze |
 | `public/stories.wasm` | The same in `playground/stories`, for the small AI |
+| `public/steps.wasm` | The same in `playground/steps`, for the steps that are left alone. The page runs 100,000 steps and quotes the million from `runs.json` |
+| `public/inside.wasm` | The same in `playground/inside`, for the language model as a graph. Its arithmetic is a copy of LARQL's reference backend, written out in `src/model.rs` |
+| `public/tinystories-1m/` | What `/inside` fetches: `config.json` and `merges.txt` of TinyStories 1M as published, and `model.safetensors` with the numbers unchanged and the tensors that the graph does not read left out. `node scripts/trim-tinystories.mjs IN.safetensors OUT.safetensors` makes it from the model's safetensors file. The licence is in `public/tinystories-licence.txt` |
+| `public/timelines.wasm` | The same in `playground/timelines`, for the two timelines |
+| `public/replace.wasm` | The same in `playground/replace`, for the part that is replaced |
+| `src/lib/files.ts` | The files that `learner.wasm` asks its host for, held in memory. Knotrail's repository and archive are SQLite, so building the learner for the browser needs a C compiler for WASI. With zig installed: `CC_wasm32_wasip1=$PWD/playground/cc/zig-cc AR_wasm32_wasip1=$PWD/playground/cc/zig-ar cargo build --release --lib --target wasm32-wasip1` in `playground/learner` |
+| `public/learner.wasm` | The same in `playground/learner`, for the graph that learns. It pins the released crate, like the others |
 | `public/tinystories.bin`, `src/data/tinystories.json` | `scripts/tinystories.py`, from TinyStories 1M on Hugging Face. MIT, see `public/tinystories-licence.txt` |
 | `src/data/program.json` | `node scripts/first-program.mjs`, from `playground/start` |
 | `hause.lock.json` | HAUSE at one commit | See HAUSE's SYNC.md |
@@ -52,7 +59,7 @@ The Docker build runs `npm run check:release`, so a site recorded from an unrele
 3. Read the changelog again. Pages that say "new in" should name the right version.
 4. Run `npm run check:release`, the tests and the build. Then deploy.
 
-The app screens are from v0.5.1, and the app has not changed up to v0.7.7. Take new ones if the app changes.
+The app screens are from v0.5.1, and the app's screens have not been compared with v0.8.0. Take new ones if the app changes.
 
 The Mac page links to `Knotrail-Workbench-VERSION-macos.zip` on a GitHub release. Not every release has it, so set `APP_VERSION` in `src/data/version.ts` to the newest one that does.
 

@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { Connection } from "@chrishayuk/hause/components/forms/Connection";
 import { Hero } from "@chrishayuk/hause/components/forms/Hero";
 import { ClinicsPicture } from "@/components/ClinicsPicture";
+import { EarlyPicture } from "@/components/EarlyPicture";
 import { LimitPicture } from "@/components/LimitPicture";
 import { LivePicture } from "@/components/LivePicture";
 import { BackPicture, ChangePicture, FollowPicture } from "@/components/Pictures";
@@ -11,9 +12,9 @@ import { ReasonPicture } from "@/components/ReasonPicture";
 import { RoundPicture } from "@/components/RoundPicture";
 import { SwapPicture } from "@/components/SwapPicture";
 import { WhatIfPicture } from "@/components/WhatIfPicture";
-import { CLINICS, counted, WHAT_IF, LIMIT, LIVE, REASON, ROADS, STEPS } from "@/data/runs";
+import { CLINICS, counted, EARLY, WHAT_IF, LIMIT, LIVE, REASON, ROADS, STEPS } from "@/data/runs";
 
-export const metadata: Metadata = { title: "Knotrail Demos", description: "Ten small demos to press: change a power grid, follow a connection, go back, run a shop that waits, set a limit, swap a sum, plan a delivery round, replace a part, find the nearest clinic and ask what if.", alternates: { canonical: "/demos" } };
+export const metadata: Metadata = { title: "Knotrail Demos", description: "Eleven small demos to press: change a power grid, follow a connection, go back, run a shop that waits, set a limit, swap a sum, plan a delivery round, replace a part, find the nearest clinic, ask what if and stop early.", alternates: { canonical: "/demos" } };
 const LINE = { borderColor: "var(--color-mist)" };
 const LINK = "voice-system text-base inline-block border-b pb-1 mt-6";
 
@@ -34,7 +35,7 @@ function Demo({ id, n, title, text, more, children }: { id: string; n: number; t
 export default function Page() {
 	return (
 		<main>
-			<Hero kicker="DEMOS" title="PRESS SOMETHING" dek="Ten small demos. Nothing to install, nothing to break." />
+			<Hero kicker="DEMOS" title="PRESS SOMETHING" dek="Eleven small demos. Nothing to install, nothing to break." />
 			<section className="hause-grid py-14 border-t" style={LINE}><div className="col-span-12 lg:col-span-9"><h2 className="voice-editorial text-4xl sm:text-5xl leading-none">Start in the playground.</h2><p className="voice-system text-lg leading-relaxed opacity-85 mt-5">A Sudoku, a maze and an adder made of logic gates. Each one runs real Knotrail in your browser.</p><Link href="/playground" className={LINK} style={{ borderColor: "var(--color-accent)" }}>Open the playground →</Link></div></section>
 			<Demo id="change" n={1} title="Change a power grid." text="Improve a line, then break a plant. The parts that light up are the only ones worked out again." more={["/execution", "How it knows"]}><ChangePicture steps={STEPS} /></Demo>
 			<Demo id="follow" n={2} title="Follow the power." text="Press a place to see everything that depends on it." more={["/graph", "How connections are stored"]}><FollowPicture /></Demo>
@@ -49,7 +50,8 @@ export default function Page() {
 			<Demo id="swap" n={8} title="Swap a part. Swap it back." text="Use something simpler in place of part of a graph. If it turns out wrong, undo only that." more={["/docs/substitution", "The full guide"]}><SwapPicture /></Demo>
 			<Demo id="clinics" n={9} title="Find the nearest clinic." text="Six towns on a loop of road, and no clinic yet. Open one, open another, then close the first." more={["/docs/compute#loops-and-absent-things", "The full guide"]}><ClinicsPicture steps={CLINICS} roads={ROADS} /></Demo>
 			<Demo id="what-if" n={10} title="Ask what if." text="Try a change on something that is running. See what would be different. Then take it back, and nothing has changed." more={["/docs/compute#trying-a-change", "The full guide"]}><WhatIfPicture steps={WHAT_IF} names={WHAT_IF.map((s) => counted(s.members))} /></Demo>
-			<section className="hause-grid py-16 border-t" style={LINE}><p className="col-span-12 md:col-span-8 voice-system text-base leading-relaxed opacity-75">The results in demos 1, 4, 5, 6, 9 and 10 were recorded from real Knotrail runs. Demos 7 and 8 follow Knotrail&apos;s own examples. Demos 2 and 3 are drawings of the idea. Demos 1 and 4 to 10 use experimental features.</p></section>
+			<Demo id="early" n={11} title="Stop early." text="A million steps rest on one total. Change how it is worked out, and see how far Knotrail has to look." more={["/docs/compute#stopping-where-values-stay-the-same", "The full guide"]}><EarlyPicture run={EARLY} /></Demo>
+			<section className="hause-grid py-16 border-t" style={LINE}><p className="col-span-12 md:col-span-8 voice-system text-base leading-relaxed opacity-75">The results in demos 1, 4, 5, 6, 9, 10 and 11 were recorded from real Knotrail runs. Demos 7 and 8 follow Knotrail&apos;s own examples. Demos 2 and 3 are drawings of the idea. Demos 1 and 4 to 11 use experimental features.</p></section>
 			<Connection text="Now do it for real." links={[{ href: "/explorer", label: "TRY THE COMMANDS" }, { href: "/tutorials", label: "WATCH THE VIDEOS" }, { href: "/get-started", label: "GET STARTED" }]} />
 		</main>
 	);

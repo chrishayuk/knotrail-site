@@ -2,7 +2,6 @@ import { inspect, parse } from "./query";
 import { fromBase64, open, repoint, ZERO, type Snapshot } from "./snapshot";
 
 /** The CLI's commands over files that exist only in this page. */
-const NOT_FOUND = 'Os { code: 2, kind: NotFound, message: "No such file or directory" }';
 const EXISTS = 'Os { code: 17, kind: AlreadyExists, message: "File exists" }';
 export type Reply = { ok: boolean; value?: Record<string, unknown>; text: string };
 
@@ -26,7 +25,7 @@ export class Shell {
 
 	private async read(name: string) {
 		const bytes = this.files.get(name);
-		if (!bytes) throw new Error(NOT_FOUND);
+		if (!bytes) throw new Error(`there is no file ${name}`);
 		return open(bytes);
 	}
 	private async save(name: string, bytes: Uint8Array) {
@@ -36,7 +35,7 @@ export class Shell {
 	}
 	private journal(name: string) {
 		const j = this.journals.get(name);
-		if (!j) throw new Error("missing journal");
+		if (!j) throw new Error(`there is no file ${name}`);
 		return j;
 	}
 	async run(args: string[]): Promise<Reply> {

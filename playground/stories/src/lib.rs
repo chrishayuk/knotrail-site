@@ -4,9 +4,9 @@ pub mod model;
 mod web;
 
 use knotrail::{
-    compute::{Call, Limits, Operations, Outcome, Refusal, Session},
+    compute::{Call, Options, Operations, Outcome, Refusal, Session},
     ordered2::{commit, Body, Edit, EdgeDecl, Graph, Store, Value},
-    snapshot::{pin, Error as GraphError, Id, Pin},
+    pin, Error as GraphError, Id, Pin,
 };
 use model::{Model, PLACES, TOKENS};
 use std::sync::Arc;
@@ -17,7 +17,7 @@ const GUESS: Id = PARTS as Id + 2;
 const TEXT: &str = "text";
 const PART: &str = "part";
 const OFF: &str = "off";
-const LIMITS: Limits = Limits { operations: 10_000, workers: 1, remembered: 1 << 25 };
+const LIMITS: Options = Options { operations: 10_000, workers: 1, remembered: 1 << 25, ..Options::DEFAULT };
 
 #[derive(Debug)]
 pub struct Stop(pub String);

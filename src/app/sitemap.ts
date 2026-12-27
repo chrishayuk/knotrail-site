@@ -6,5 +6,5 @@ import { DOCS } from "@/data/docs";
 import { OPERATIONS } from "@/data/operations";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-	return ["", ...CHAPTERS.map((c) => c.slug), "/how-it-works", "/what-it-can-do", "/explorer", "/demos", "/tutorials", "/commands", "/file-format", "/live", "/vindex3", "/glimmer", "/sudoku", "/playground", "/rust", "/stories", "/get-started", "/workbench", "/ask", "/docs", "/cite", ...OPERATIONS.map((o) => `/what-it-can-do/${o.slug}`), ...ANSWERS.map((a) => `/ask/${a.slug}`), ...DOCS.map((d) => `/docs/${d.slug}`)].map((p) => ({ url: SITE + p }));
+	return ["", ...CHAPTERS.map((c) => c.slug), "/how-it-works", "/what-it-can-do", "/explorer", "/demos", "/tutorials", "/commands", "/file-format", "/live", "/vindex3", "/glimmer", "/sudoku", "/playground", "/learns", "/replace", "/steps", "/what-if", "/inside", "/rust", "/stories", "/get-started", "/workbench", "/ask", "/docs", "/cite", ...OPERATIONS.map((o) => `/what-it-can-do/${o.slug}`), ...ANSWERS.map((a) => `/ask/${a.slug}`), ...DOCS.map((d) => `/docs/${d.slug}`)].map((p) => ({ url: SITE + p }));
 }

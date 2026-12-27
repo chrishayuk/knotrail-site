@@ -30,6 +30,19 @@ export const LIMIT = runs.limit;
 /** The same total worked out two ways. */
 export const REASON = runs.reason;
 
+/** How many steps Knotrail looked at when a total was worked out another way and stayed the same: following the change to the end, stopping early, and with one audit of the total. */
+export const EARLY = (() => {
+	const looked = (follow: string) => {
+		const m = runs.early.split("\n").find((l) => l.includes(` follow=${follow} `))?.match(/ behind=(\d+) .*examined=(\d+) /);
+		if (!m) throw new Error("The propagation example has changed: " + follow);
+		return { behind: Number(m[1]), looked: Number(m[2]) };
+	};
+	const all = looked("All"), early = looked("Values"), audit = looked("ValuesAndAudit");
+	// The picture says one million, one step, and two with the audit.
+	if (all.behind !== 1_000_000 || all.looked !== all.behind + 1 || early.looked !== 1 || audit.looked !== 2) throw new Error("The propagation example has other counts now.");
+	return { behind: all.behind, all: all.looked, early: early.looked, audit: audit.looked };
+})();
+
 /** Kilometres from each town to the next, around the loop, as the clinics example declares them. */
 export const ROADS = [4, 7, 3, 9, 5, 6];
 /** The four situations the clinics example prints. A distance is null while the town waits. */

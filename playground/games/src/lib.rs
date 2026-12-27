@@ -5,12 +5,12 @@ pub mod maze;
 mod web;
 
 use knotrail::{
-    compute::{Limits, Refusal},
+    compute::{Options, Refusal},
     ordered2::{Body, EdgeDecl},
-    snapshot::{Error as GraphError, Id},
+    Error as GraphError, Id,
 };
 
-const LIMITS: Limits = Limits { operations: 200_000, workers: 1, remembered: 1 << 22 };
+const LIMITS: Options = Options { operations: 200_000, workers: 1, remembered: 1 << 22, ..Options::DEFAULT };
 
 /// Only the engine can refuse here. Both games accept every board.
 #[derive(Debug)]

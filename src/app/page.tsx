@@ -4,11 +4,11 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { BackPicture, ChangePicture } from "@/components/Pictures";
 import { ProblemPicture } from "@/components/Problem";
-import { ReasonPicture } from "@/components/ReasonPicture";
+import { EarlyPicture } from "@/components/EarlyPicture";
 import { LookAround } from "@/components/LookAround";
 import { Video } from "@/components/Video";
 import { REPO } from "@/data/docs";
-import { REASON, STEPS } from "@/data/runs";
+import { EARLY, STEPS } from "@/data/runs";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -39,7 +39,7 @@ export default function Home() {
 			<Idea first title="Change one thing. See what it affects." text="Knotrail is a free, open-source engine for calculations where one step feeds the next. It redoes only what a change affects, keeps every version, and can tell you why a result is what it is." more={["/execution", "How it knows what to redo"]}><ChangePicture steps={STEPS} /></Idea>
 			<Idea title="The problem it solves." text="Spreadsheets, software builds and AI models are all computational graphs. Change one step and you need to know three things. What is out of date? What is still good? What was it before? Knotrail is built to answer them." more={["/how-it-works", "How it works"]}><ProblemPicture /></Idea>
 			<Idea title="Go back any time." text="Every change is a new version. The old one is never lost." more={["/demos", "More demos to press"]}><BackPicture /></Idea>
-			<Idea title="Same answer, different reason." text="3 + 4 and 4 + 3 are both 7. A bill only needs the 7. An auditor needs to know how you got there. Knotrail can tell the two apart, and redoes only the work that cares." more={["/equivalence", "When is the same really the same?"]}><ReasonPicture steps={REASON} /></Idea>
+			<Idea title="A million steps. One look." text="If a change leaves the answer the same, Knotrail can stop right there. Everything after it stays as it was." more={["/demos#reason", "Same answer, different reason"]}><EarlyPicture run={EARLY} /></Idea>
 			<Idea title="Prefer to click?" text="Knotrail Workbench is a Mac app. See the graph, move a wire and compare versions." more={["/workbench", "See the Mac app"]}>
 				<Video slug="move-a-wire" steps={false} />
 			</Idea>
@@ -48,7 +48,7 @@ export default function Home() {
 				<CodeBlock kind="shell" code="cargo install --locked knotrail-cli" name="the install command" />
 				<div className="flex flex-wrap items-center gap-x-6 gap-y-4 mt-6">
 					<Link href="/get-started" className="voice-system text-base font-medium min-h-12 px-6 inline-flex items-center" style={{ background: "var(--color-accent)", color: "var(--color-ink)" }}>Get started</Link>
-					<p className="voice-system text-base opacity-70 flex-1 basis-56">An early version. The first demo uses an experimental feature.</p>
+					<p className="voice-system text-base opacity-70 flex-1 basis-56">An early version. The first demo and the million steps use experimental features.</p>
 				</div>
 			</Idea>
 		</main>

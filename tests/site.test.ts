@@ -9,6 +9,12 @@ import { existsSync, readFileSync } from "node:fs";
 import { load } from "../src/lib/sudoku";
 import { load as loadGames } from "../src/lib/games";
 import { load as loadStories } from "../src/lib/stories";
+import { CALM, load as loadLearner } from "../src/lib/learner";
+import { load as loadReplace, NEEDED, OFFERS, sum } from "../src/lib/replace";
+import { load as loadSteps } from "../src/lib/steps";
+import { idOf, load as loadInside, place, SCORES, STRIDE } from "../src/lib/inside";
+import { load as loadTimelines, STEPS_A_DAY } from "../src/lib/timelines";
+import { EARLY } from "../src/data/runs";
 import { BLOCK, CLOSE, DRAWN, MAZE, wall, wayOut } from "../src/data/games";
 import { put, PUZZLE, RIGHT, SPOT, WRONG } from "../src/data/sudoku";
 import { VERSION } from "../src/data/version";
@@ -129,4 +135,151 @@ test("the Rust page shows the program that ran, on this version", () => {
 	const { code } = JSON.parse(readFileSync("src/data/program.json", "utf8"));
 	assert.equal(code, readFileSync("playground/start/src/main.rs", "utf8"));
 	assert.match(readFileSync("playground/start/Cargo.toml", "utf8"), new RegExp(`version = "=${VERSION}"`));
+});
+
+test("the graph that learns tells the story on its page, and another past leaves the first one alone", async () => {
+	// A demo built from a commit of Knotrail would run an engine that nobody can install, and check:release refuses it.
+	assert.match(readFileSync("playground/learner/Cargo.toml", "utf8"), new RegExp(`knotrail = \\{ (version = "=${VERSION}"|git = "https://github.com/chrishayuk/knotrail", rev = "[0-9a-f]{40}")`));
+	const learner = await loadLearner(readFileSync("public/learner.wasm"));
+	assert.deepEqual(await learner.open(), { ticks: [], worlds: [], resumed: null });
+	const course = Array.from({ length: 100 }, (_, tick) => learner.step({ ...CALM, changed: tick >= 60 }));
+	assert.deepEqual(course.filter((c) => c.at.added).map((c) => [c.at.tick, c.at.added]), [[8, 2], [62, 3]]);
+	assert.deepEqual(course[0].at.weights, [0, null, null]);
+	assert.deepEqual(course[99].at.weights.map((w) => Math.round(w! * 10) / 10), [-1, -1.5, 3]);
+	assert.equal(new Set(course.map((c) => c.at.graph)).size, 100);
+	// Had the machine never changed, speed would never have been read.
+	const other = learner.whatIf(60, 0);
+	assert.equal(other.ticks.length, 40);
+	assert.deepEqual(other.ticks[39].weights.map((w) => w === null ? w : Math.round(w * 10) / 10), [2, -1.5, null]);
+	assert.ok(other.ran > 0 && other.graphs > 0);
+	// Asking the same again costs the same and says the same, so nothing was kept of it.
+	assert.deepEqual(learner.whatIf(60, 0), other);
+	const next = learner.step({ ...CALM, changed: true });
+	assert.equal(next.at.tick, 100);
+	assert.deepEqual(next.at.weights.map((w) => Math.round(w! * 10) / 10), [-1, -1.5, 3]);
+});
+
+test("a replacement is tried, used, found out and taken back, as its page says", async () => {
+	assert.match(readFileSync("playground/replace/Cargo.toml", "utf8"), new RegExp(`knotrail = \\{ (version = "=${VERSION}"|git = "https://github.com/chrishayuk/knotrail", rev = "[0-9a-f]{40}")`));
+	const play = await loadReplace(readFileSync("public/replace.wasm"));
+	assert.deepEqual([play.restart().shown, sum(2), OFFERS[0].of(2), OFFERS[1].of(2), NEEDED], [12, 12, 12, 12, 3]);
+	// Try this first.
+	assert.equal(play.tryOut(1, [2]).trial!.verdict, "insufficient");
+	const no = play.tryOut(1, [2, 3]).trial!;
+	assert.deepEqual([no.verdict, no.differs, no.before, no.after], ["rejected", 1, [12, 16], [12, 18]]);
+	// Then fool it.
+	const fooled = play.use(1, [2, 2, 2]);
+	assert.deepEqual([fooled.trial!.verdict, fooled.published, fooled.steps, fooled.shown], ["accepted", 1, [1, 5, 6], 12]);
+	assert.deepEqual([play.put(3).shown, sum(3)], [18, 16]);
+	// Then find out.
+	const again = play.askAgain([2, 2, 2, 3]);
+	assert.deepEqual([again.trial!.verdict, again.published], ["rejected", 1]);
+	assert.deepEqual([play.takeBack().shown, play.put(3).steps.length], [16, 6]);
+	// The right one holds for every x the page lets you reach.
+	const right = play.use(0, [2, 3, -1]);
+	assert.deepEqual([right.trial!.verdict, right.trial!.region, right.trial!.candidate, right.trial!.reads, right.trial!.readers], ["accepted", [2, 3, 4, 5], [5], 2, 1]);
+	for (let x = -20; x <= 20; x++) assert.equal(play.put(x).shown, sum(x));
+	assert.equal(play.put(7).ran.length, 0);
+});
+
+test("a swap is followed to the end or stopped at the total, as the steps page says", async () => {
+	assert.match(readFileSync("playground/steps/Cargo.toml", "utf8"), new RegExp(`knotrail = \\{ (version = "=${VERSION}"|git = "https://github.com/chrishayuk/knotrail", rev = "[0-9a-f]{40}")`));
+	const play = await loadSteps(readFileSync("public/steps.wasm")), N = 2_000;
+	assert.deepEqual([play.start(N).total, play.swap().looked, play.swap().kept], [3, N + 1, N]);
+	const early = play.follow(true), stopped = play.swap();
+	assert.deepEqual([early.early, stopped.looked, stopped.ran, stopped.total, stopped.last, stopped.knows], [true, 1, 1, 3, 3, false]);
+	const asked = play.why();
+	assert.deepEqual([asked.found, asked.knows], [true, false]);
+	const changed = play.setRight(3);
+	assert.deepEqual([changed.total, changed.last, changed.ran], [4, 4, N + 2]);
+	assert.equal(play.follow(false).knows, true);
+	// The recorded million tells the same story at its size.
+	assert.deepEqual([EARLY.all, EARLY.early], [1_000_001, 1]);
+});
+
+test("a change to the past gives a second timeline, and both go on apart", async () => {
+	assert.match(readFileSync("playground/timelines/Cargo.toml", "utf8"), new RegExp(`knotrail = \\{ (version = "=${VERSION}"|git = "https://github.com/chrishayuk/knotrail", rev = "[0-9a-f]{40}")`));
+	const play = await loadTimelines(readFileSync("public/timelines.wasm"));
+	play.restart();
+	let cafe = play.nextDay();
+	for (let day = 1; day < 5; day++) cafe = play.nextDay();
+	const first = JSON.stringify(cafe.lines[0]);
+	assert.deepEqual([cafe.lines.length, cafe.lines[0].days.reduce((n, d) => n + d.turnedAway, 0)], [1, 0]);
+	// From Tuesday on, the far supplier. Monday is not looked at.
+	cafe = play.supplier(1);
+	assert.equal(cafe.lines.length, 2);
+	assert.equal(JSON.stringify(cafe.lines[0]), first);
+	assert.deepEqual([cafe.work!.ran[0], cafe.work!.kept[0]], [0, 0]);
+	assert.ok(cafe.work!.copied > 0 && cafe.work!.copied <= 5 * STEPS_A_DAY);
+	assert.ok(cafe.lines[1].days.reduce((n, d) => n + d.turnedAway, 0) > 0);
+	assert.deepEqual(cafe.lines.map((l) => l.far), [false, true]);
+	// Each goes on with its own supplier.
+	play.orderFrom(0, true);
+	cafe = play.nextDay();
+	assert.deepEqual(cafe.lines.map((l) => l.days[5].far), [true, true]);
+	assert.notEqual(cafe.lines[0].days[5].total, cafe.lines[1].days[5].total);
+});
+
+test("a learner that was kept goes on where it was saved, and nothing runs again", async () => {
+	const module = await WebAssembly.compile(readFileSync("public/learner.wasm"));
+	const world = (tick: number) => ({ ...CALM, changed: tick >= 60, off: [false, tick >= 90, false] });
+	const whole = await loadLearner(module);
+	await whole.open();
+	const expected = Array.from({ length: 120 }, (_, tick) => whole.step(world(tick)).at);
+	const first = await loadLearner(module);
+	await first.open();
+	for (let tick = 0; tick < 70; tick++) first.step(world(tick));
+	const saved = first.save(), kept = first.snapshot();
+	assert.equal(saved.ticks, 70);
+	// Ten more ticks that are never saved are lost, and only they.
+	for (let tick = 70; tick < 80; tick++) first.step(world(tick));
+	// Another visit has nothing but the bytes.
+	const second = await loadLearner(module), found = await second.open(kept);
+	assert.deepEqual([found.ticks, found.worlds, found.resumed?.ran], [expected.slice(0, 70), expected.slice(0, 70).map((_, tick) => world(tick)), 0]);
+	for (let tick = 70; tick < 120; tick++) assert.deepEqual(second.step(world(tick)).at, expected[tick]);
+	assert.deepEqual(second.whatIf(60, 0), whole.whatIf(60, 0));
+	// Bytes that are not a snapshot are refused, and what was open stays open.
+	await assert.rejects(second.open(new Uint8Array([9, 9, 9, 9, 1, 2, 3])));
+	assert.equal(second.save().ticks, 50);
+});
+
+test("the language model runs as 68 operations a position, and changes to it are taken back to the bit", async () => {
+	assert.match(readFileSync("playground/inside/Cargo.toml", "utf8"), new RegExp(`knotrail = \\{ (version = "=${VERSION}"|git = "https://github.com/chrishayuk/knotrail", rev = "[0-9a-f]{40}")`));
+	const model = await loadInside(readFileSync("public/inside.wasm"), readFileSync("public/tinystories-1m/config.json"), readFileSync("public/tinystories-1m/model.safetensors"), readFileSync("public/tinystories-1m/merges.txt", "utf8"));
+	const text = "Once upon a time there was a little girl named Lily. She loved to", tokens = model.encode(text);
+	assert.deepEqual(tokens, [7454, 2402, 257, 640, 612, 373, 257, 1310, 2576, 3706, 20037, 13, 1375, 6151, 284]);
+	assert.equal(model.decode(tokens), text);
+	const first = model.run(tokens);
+	assert.deepEqual([first.ran, first.events.length, first.top.length], [15 * STRIDE + 1, 15 * STRIDE + 1, 5]);
+	assert.ok(first.events.some(([id]) => id === SCORES));
+	// The order of an addition's operands changes nothing, and Knotrail looks at that one step only.
+	const sum = idOf(7, 3 + 8 * 2 + 4);
+	assert.deepEqual([place(sum).addition, place(sum).layer, place(sum).name], [true, 2, "sum with attention"]);
+	const exchanged = model.exchange(sum);
+	assert.deepEqual([exchanged.ran, exchanged.examined, exchanged.digest], [1, 1, first.digest]);
+	assert.equal(model.exchange(sum).digest, first.digest);
+	// Zeros for one feed forward change the scores. Giving it back restores every bit.
+	const feed = idOf(14, 3 + 8 * 3 + 6), off = model.zero(feed, true);
+	assert.ok(off.ran < 60 && off.digest !== first.digest);
+	assert.equal(model.value(feed).row.every((n) => n === 0), true);
+	assert.equal(model.zero(feed, false).digest, first.digest);
+	// The page starts with this text. Zeros for the feed forward of the last layer at the last token,
+	// two squares up from the bottom of the last column, change what it says, and three operations run.
+	const say = (step: { top: [number, number][] }) => [model.decode([step.top[0][0]]), Math.round(Math.exp(step.top[0][1]) * 100)];
+	assert.deepEqual(say(first), [" play", 44]);
+	const late = idOf(14, STRIDE - 3), helped = model.zero(late, true);
+	assert.deepEqual([place(late).layer, place(late).name, helped.ran, say(helped)], [7, "feed forward", 3, [" help", 72]]);
+	assert.equal(model.zero(late, false).digest, first.digest);
+	// One more token runs one more position.
+	const more = model.append(first.top[0][0]);
+	assert.ok(more.ran <= STRIDE + 1 && more.ran > 60);
+});
+
+test("the words that the video quotes from the pages are still there", () => {
+	// A recording script quotes these in its checks. Change one, and tell whoever films.
+	const quoted: Record<string, string[]> = {"src/components/ReplacePicture.tsx":["Can't tell yet.","Accepted, on "," is in use.","THE FOUR STEPS WOULD GIVE","it gives"," can take their place."],"src/components/InsidePicture.tsx":[" operations.","One more token, one more column.","Now it says something else.","Every bit is back.","Same scores, to the last bit."]};
+	for (const [path, all] of Object.entries(quoted)) {
+		const source = readFileSync(path, "utf8");
+		for (const words of all) assert.ok(source.includes(words), `${path} no longer says ${JSON.stringify(words)}`);
+	}
 });

@@ -4,7 +4,7 @@ use crate::{edge, Stop, LIMITS};
 use knotrail::{
     compute::{Call, Dependence, Operations, Outcome, Session, Trace},
     ordered2::{commit, Body, Edit, Graph, Occurrence, Outgoing, Store},
-    snapshot::{pin, Error as GraphError, Id, Pin},
+    pin, Error as GraphError, Id, Pin,
 };
 use std::collections::BTreeSet;
 
