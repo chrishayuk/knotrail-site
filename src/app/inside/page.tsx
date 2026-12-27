@@ -37,7 +37,7 @@ export default function Page() {
 				</div>
 				<div className="col-span-12 md:col-span-9 mt-4"><CodeBlock kind="shell" code="cargo run --release --locked --manifest-path qualify/larql/Cargo.toml -- CHECKPOINT" name="the same graph with LARQL" /></div>
 			</section>
-			<Connection text="Where next?" links={[{ href: "/stories", label: "THE SAME MODEL IN 16 PARTS" }, { href: "/docs/compute", label: "THE GUIDE TO COMPUTE" }, { href: "/playground", label: "MORE TO PRESS" }]} />
+			<Connection text="Where next?" links={[{ href: "/reads", label: "THE SAME MODEL, LEARNING AS IT READS" }, { href: "/stories", label: "THE SAME MODEL IN 16 PARTS" }, { href: "/docs/compute", label: "THE GUIDE TO COMPUTE" }, { href: "/playground", label: "MORE TO PRESS" }]} />
 		</main>
 	);
 }

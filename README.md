@@ -40,7 +40,7 @@ npm run build
 | `public/games.wasm` | The same in `playground/games`, for the adder and the maze |
 | `public/stories.wasm` | The same in `playground/stories`, for the small AI |
 | `public/steps.wasm` | The same in `playground/steps`, for the steps that are left alone. The page runs 100,000 steps and quotes the million from `runs.json` |
-| `public/inside.wasm` | The same in `playground/inside`, for the language model as a graph. Its arithmetic is a copy of LARQL's reference backend, written out in `src/model.rs` |
+| `public/inside.wasm` | The same in `playground/inside`, for the language model as a graph, and in `src/learn` for the same model learning while it reads (`/reads`), which is Knotrail's example `trained_learner`. Its arithmetic is a copy of LARQL's reference backend, written out in `src/model.rs` |
 | `public/tinystories-1m/` | What `/inside` fetches: `config.json` and `merges.txt` of TinyStories 1M as published, and `model.safetensors` with the numbers unchanged and the tensors that the graph does not read left out. `node scripts/trim-tinystories.mjs IN.safetensors OUT.safetensors` makes it from the model's safetensors file. The licence is in `public/tinystories-licence.txt` |
 | `public/timelines.wasm` | The same in `playground/timelines`, for the two timelines |
 | `public/replace.wasm` | The same in `playground/replace`, for the part that is replaced |

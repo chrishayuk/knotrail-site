@@ -55,6 +55,14 @@ impl Model {
     pub fn version(&self) -> Pin {
         self.version
     }
+    /// A row for each token, one after the other. Only a learner needs this.
+    pub fn table(&self) -> &[f32] {
+        &self.weights.tokens
+    }
+    /// What the last norm multiplies with. Only a learner needs this.
+    pub fn last_gain(&self) -> &[f32] {
+        &self.weights.last_norm.gain
+    }
     pub fn shape(&self) -> &Shape {
         &self.weights.shape
     }

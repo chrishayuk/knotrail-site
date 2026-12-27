@@ -25,6 +25,7 @@ const LINKS: NavLink[] = [
 	{ href: "/steps", label: "Steps left alone", panelOnly: true, group: "PLAYGROUND" },
 	{ href: "/what-if", label: "What if?", panelOnly: true, group: "PLAYGROUND" },
 	{ href: "/inside", label: "Inside a language model", panelOnly: true, group: "PLAYGROUND" },
+	{ href: "/reads", label: "A model that learns as it reads", panelOnly: true, group: "PLAYGROUND" },
 	{ href: "/playground#gates", label: "Logic gates", panelOnly: true, group: "PLAYGROUND" },
 	{ href: "/playground#maze", label: "Maze", panelOnly: true, group: "PLAYGROUND" },
 	{ href: "/sudoku", label: "Sudoku", panelOnly: true, group: "PLAYGROUND" },

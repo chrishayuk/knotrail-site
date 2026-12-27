@@ -1,6 +1,7 @@
 //! TinyStories 1M as a graph: one operation for each step of the model at each
 //! position of the text. The graph is the one that Knotrail's own qualification
 //! builds for LARQL (qualify/larql). The arithmetic is in model.rs.
+pub mod learn;
 pub mod model;
 pub mod program;
 mod web;
@@ -19,7 +20,7 @@ use std::{collections::BTreeSet, sync::Arc, time::Instant};
 pub const MOST: usize = 64;
 const PER_LAYER: usize = 8;
 
-fn said(e: impl std::fmt::Debug) -> String {
+pub(crate) fn said(e: impl std::fmt::Debug) -> String {
     format!("{e:?}")
 }
 pub struct Step {

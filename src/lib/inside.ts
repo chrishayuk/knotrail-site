@@ -3,7 +3,20 @@ import { words, type Words } from "./bpe";
 
 /** What one call cost, what the model now says comes next, and what happened to each operation that was reached. */
 export type Step = { ran: number; reused: number; examined: number; micros: number; top: [token: number, logProbability: number][]; digest: string; events: [id: number, outcome: number][] };
+/** One tick of the model that learns while it reads. Losses are in nats, and null at the first token. */
+export type Read = { tick: number; token: number; loss: number | null; trained: number | null; scales: number[]; bonus: number | null; recalled: number | null; starts: boolean; top: [token: number, logProbability: number][] };
+export type Work = { ran: number; kept: number; graphs: number; micros: number };
+export type Reader = {
+	/** Read one more token, and learn from what had been expected. */
+	read(token: number): { read: Read; work: Work };
+	/** Every tick from one on, had another token come there. Nothing is kept of it. */
+	whatIf(tick: number, token: number): { reads: Read[]; work: Work };
+};
+/** The longest text the reader takes, in tokens. */
+export const LONGEST = 200;
 export type Inside = Words & {
+	/** A new graph that has read nothing. The one before is gone. */
+	reader(): Reader;
 	/** A new text. Changes are followed only as far as numbers change. */
 	run(tokens: number[]): Step;
 	append(token: number): Step;
@@ -40,7 +53,8 @@ export async function load(wasm: BufferSource, config: Uint8Array, tensors: Uint
 	new DataView(model.buffer).setUint32(0, config.length, true);
 	model.set(config, 4); model.set(tensors, 4 + config.length);
 	ask(model);
-	return { ...words(merges), run: (tokens) => ask("early " + tokens.join(" ")), append: (token) => ask("append " + token), exchange: (id) => ask("exchange " + id), zero: (id, on) => ask((on ? "zero " : "restore ") + id), value: (id) => ask("value " + id) };
+	const reader = (): Reader => { ask("reader"); return { read: (token) => ask("read " + token), whatIf: (tick, token) => ask("whatif " + tick + " " + token) }; };
+	return { ...words(merges), reader, run: (tokens) => ask("early " + tokens.join(" ")), append: (token) => ask("append " + token), exchange: (id) => ask("exchange " + id), zero: (id, on) => ask((on ? "zero " : "restore ") + id), value: (id) => ask("value " + id) };
 }
 export const FILES = "/tinystories-1m/";
 export async function inside(): Promise<Inside> {
