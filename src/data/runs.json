@@ -1,6 +1,6 @@
 {
-	"commit": "48b4537ee1825a1fa9531697b785ea0726e22099",
-	"version": "knotrail 0.7.7",
+	"commit": "da17de7f90a6431fc90a43d95a83e1405257ef31",
+	"version": "knotrail 0.8.0",
 	"recorded": "2026-12-27",
 	"base": "7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77",
 	"child": "96d91f2c397c56d1b40909d0fb4a28172ae4304de14ae735dd75e1a9fd2e92c6",
@@ -1655,7 +1655,7 @@
 				"absent.ktr"
 			],
 			"code": 1,
-			"out": "knotrail: Os { code: 2, kind: NotFound, message: \"No such file or directory\" }"
+			"out": "knotrail: there is no file absent.ktr"
 		},
 		{
 			"args": [
@@ -2017,7 +2017,7 @@
 				"2"
 			],
 			"code": 1,
-			"out": "knotrail: missing journal"
+			"out": "knotrail: there is no file absent.db"
 		},
 		{
 			"args": [

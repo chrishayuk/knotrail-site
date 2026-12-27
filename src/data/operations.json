@@ -1,5 +1,5 @@
 {
-	"commit": "48b4537ee1825a1fa9531697b785ea0726e22099",
+	"commit": "da17de7f90a6431fc90a43d95a83e1405257ef31",
 	"operations": [
 		{
 			"slug": "node",
@@ -219,7 +219,7 @@
 			"before": "Main only",
 			"after": "Upgrade also points to base",
 			"path": "docs/operations/branch.md",
-			"markdown": "## Follow the Rust call\n\nFrom the tutorial checkout run `cargo run --locked -p knotrail --example incremental --all-features`. Find this excerpt in [the full Rust example](../../examples/incremental.rs).\n\n```rust\nrepo.branch(\"upgrade\", MAIN)?;\n```\n\n## In Workbench\n\nChoose **Learn → Grid operations → Compare branches** (step 8). Select a node to inspect its declared inputs and outcome. This replays the example without editing your open file.\n\n## Cost and limits\n\nCreating the name leaves the graph shared. Reusing an existing name is unsafe. Check publication errors."
+			"markdown": "## Follow the Rust call\n\nFrom the tutorial checkout run `cargo run --locked -p knotrail --example incremental --all-features`. Find this excerpt in [the full Rust example](../../examples/incremental.rs).\n\n```rust\nrepo.branch(\"upgrade\", MAIN)?;\n```\n\n## In Workbench\n\nChoose **Learn → Grid operations → Compare branches** (step 8). Select a node to inspect its declared inputs and outcome. This replays the example without editing your open file.\n\n## Cost and limits\n\nCreating the name leaves the graph shared. `branch_at` starts one at any earlier commit that was published. A name that is taken is refused."
 		},
 		{
 			"slug": "diff",
@@ -351,7 +351,7 @@
 			"before": "Upgrade at base",
 			"after": "Upgrade at child",
 			"path": "docs/operations/apply.md",
-			"markdown": "## Follow the Rust call\n\nFrom the tutorial checkout run `cargo run --locked -p knotrail --example incremental --all-features`. Find this excerpt in [the full Rust example](../../examples/incremental.rs).\n\n```rust\nrepo.publish(\"upgrade\", &second)?;\n```\n\n## In Workbench\n\nChoose **Learn → Grid operations → Change a weight** (step 2). Select a node to inspect its declared inputs and outcome. This replays the example without editing your open file.\n\n## Cost and limits\n\nCheck the expected parent before publication. A session must still revise to the new graph. An evolution applies proposals by itself."
+			"markdown": "## Follow the Rust call\n\nFrom the tutorial checkout run `cargo run --locked -p knotrail --example incremental --all-features`. Find this excerpt in [the full Rust example](../../examples/incremental.rs).\n\n```rust\nrepo.publish(\"upgrade\", &second, &[])?;\n```\n\n## In Workbench\n\nChoose **Learn → Grid operations → Change a weight** (step 2). Select a node to inspect its declared inputs and outcome. This replays the example without editing your open file.\n\n## Cost and limits\n\nCheck the expected parent before publication. A session must still revise to the new graph. An evolution applies proposals by itself."
 		},
 		{
 			"slug": "replay",

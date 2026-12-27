@@ -10,7 +10,7 @@ import { CALM, learner, switches, type Learner, type Opened, type Tick, type Wor
 const A = "var(--color-accent)", QUIET = "var(--color-mist)", FG = "var(--fg)";
 const DISPLAY = { fontFamily: "var(--font-display)" }, SYSTEM = { fontFamily: "var(--font-system)" };
 const NAMES = ["Temperature", "Pressure", "Speed"];
-/** The course ends here, so that asking about another past stays quick. */
+/** The course ends here, so that the picture stays readable and a save stays small. */
 export const MOST = 200;
 /** While it runs, what was learned is saved every so many ticks. */
 const EVERY = 25;

@@ -31,7 +31,7 @@ export default function Page() {
 				<div className="col-span-12 md:col-span-9 voice-system text-base leading-relaxed opacity-80 mt-4 space-y-4">
 					<p>Every number in both rows is worked out by Knotrail {VERSION} in your browser, and a test checks each day against the same café on plain numbers. The counts of steps are the engine&apos;s own.</p>
 					<p><strong>A second timeline is a second session.</strong> Knotrail has no call yet that splits one session in two. So the first change tells a new session everything the first was told, and the page says how many steps that took. After that a change to the past costs only what it reaches.</p>
-					<p>The café is made up, and small on purpose: ten steps a day for two weeks. On a long history one change to an early day gets slow, faster than the history grows. That is measured and reported, and <a href="/learns" className="border-b" style={{ borderColor: "var(--color-accent)" }}>the graph that learns</a> shows the times as they are.</p>
+					<p>The café is made up, and small on purpose: ten steps a day for two weeks. Building this page found that one change to an early day got slow faster than the history grew. Knotrail {VERSION} fixed that: it now costs the days that follow. <a href="/learns" className="border-b" style={{ borderColor: "var(--color-accent)" }}>The graph that learns</a> shows the times as they are.</p>
 				</div>
 			</section>
 			<Connection text="Where next?" links={[{ href: "/learns", label: "REWIND A GRAPH THAT LEARNS" }, { href: "/docs/compute", label: "THE GUIDE TO COMPUTE" }, { href: "/playground", label: "MORE TO PRESS" }]} />

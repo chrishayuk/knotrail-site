@@ -2,9 +2,9 @@
 //! the groups read the cells. Knotrail decides what to run again. The rules
 //! below are all it is told about Sudoku. There is no guessing.
 use knotrail::{
-    compute::{Call, Dependence, Limits, Operations, Outcome, Refusal, Session, Trace},
+    compute::{Call, Dependence, Options, Operations, Outcome, Refusal, Session, Trace},
     ordered2::{commit, Body, EdgeDecl, Edit, Graph, Occurrence, Outgoing, Store, Value},
-    snapshot::{pin, Error as GraphError, Id, Pin},
+    pin, Error as GraphError, Id, Pin,
 };
 use std::collections::BTreeSet;
 
@@ -19,7 +19,7 @@ const HOLDS: &str = "HOLDS";
 const OBEYS: &str = "OBEYS";
 /// One bit for each digit from 1 to 9.
 const ANY: u16 = 0b11_1111_1110;
-const LIMITS: Limits = Limits { operations: 100_000, workers: 1, remembered: 1 << 22 };
+const LIMITS: Options = Options { operations: 100_000, workers: 1, remembered: 1 << 22, ..Options::DEFAULT };
 
 pub type Board = [u8; 81];
 

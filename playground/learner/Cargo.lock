@@ -140,8 +140,9 @@ dependencies = [
 
 [[package]]
 name = "knotrail"
-version = "0.7.7"
-source = "git+https://github.com/chrishayuk/knotrail?rev=c2f9782fd901cd616c2c65bfd54cd8b501df696a#c2f9782fd901cd616c2c65bfd54cd8b501df696a"
+version = "0.8.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6496327ed5c968ebb9d4aea53ddbc04f8a40916ea5620dd3729567da08f45d1b"
 dependencies = [
  "rusqlite",
  "sha2",

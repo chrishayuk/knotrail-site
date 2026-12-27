@@ -138,7 +138,7 @@ test("the Rust page shows the program that ran, on this version", () => {
 });
 
 test("the graph that learns tells the story on its page, and another past leaves the first one alone", async () => {
-	// Until v0.8.0 is released the learner names the commit it was built from, and check:release refuses to deploy.
+	// A demo built from a commit of Knotrail would run an engine that nobody can install, and check:release refuses it.
 	assert.match(readFileSync("playground/learner/Cargo.toml", "utf8"), new RegExp(`knotrail = \\{ (version = "=${VERSION}"|git = "https://github.com/chrishayuk/knotrail", rev = "[0-9a-f]{40}")`));
 	const learner = await loadLearner(readFileSync("public/learner.wasm"));
 	assert.deepEqual(await learner.open(), { ticks: [], worlds: [], resumed: null });

@@ -1,4 +1,4 @@
-use knotrail::{compute::*, ordered2::*, snapshot::pin, snapshot::Pin};
+use knotrail::{compute::*, ordered2::*, pin, Pin};
 use std::error::Error;
 
 /// Your rules. Knotrail decides when to use them.
@@ -70,14 +70,15 @@ fn main() -> Result<(), Box<dyn Error>> {
 
     let mut store = Store::new();
     let first = commit(&store, &[], &edits)?.admit(&mut store)?;
-    let limits = Limits {
+    let options = Options {
         operations: 1000,
         workers: 1,
         remembered: 1 << 20,
+        ..Options::DEFAULT
     };
 
     println!("First run");
-    let mut shop = Session::new(Shop, &Graph::open(&store, first)?, limits)?;
+    let mut shop = Session::new(Shop, &Graph::open(&store, first)?, options)?;
     shop.observe(&Graph::open(&store, first)?, [])?;
     println!("  total {}", shop.value(0, 5).unwrap_or(&0));
 

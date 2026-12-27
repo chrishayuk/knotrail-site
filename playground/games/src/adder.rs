@@ -3,7 +3,7 @@ use crate::{edge, Stop, LIMITS};
 use knotrail::{
     compute::{Call, Dependence, Operations, Outcome, Session},
     ordered2::{commit, Body, Edit, Graph, Occurrence, Outgoing, Store, Value},
-    snapshot::{pin, Error as GraphError, Id, Pin},
+    pin, Error as GraphError, Id, Pin,
 };
 
 const ON: &str = "on";
