@@ -9,7 +9,7 @@ description = "The adder and maze demos on knotrail.org: ordinary consumers of t
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-knotrail = { version = "=0.8.0", default-features = false, features = ["compute"] }
+knotrail = { version = "=0.9.0", default-features = false, features = ["compute"] }
 
 [profile.release]
 opt-level = "s"

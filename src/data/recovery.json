@@ -1,8 +1,8 @@
 {
-	"commit": "77b25f4d74f0055310179cdc6b377556f0b568f1",
-	"tag": null,
-	"draft": true,
-	"version": "knotrail 0.8.0",
+	"commit": "5d38d78524a4f6b5365d9f05c7397b259c665563",
+	"tag": "v0.9.0",
+	"draft": false,
+	"version": "knotrail 0.9.0",
 	"recorded": "2026-12-28",
 	"days": 100,
 	"right": {
@@ -72,7 +72,7 @@
 			"branch": "knotrail: name/shop.db cannot be read: the list of branches is damaged. The commits are not concerned, and can be opened by their pins"
 		},
 		"order": {
-			"audit": "knotrail: order/shop.db is damaged. SQLite finds:\n  Tree 9 page 9 cell 0: Rowid 2 out of order\nThe rest of the audit: order/shop.db cannot be read: the segments in the database are damaged or out of order. Take the last good backup. Without one, Repository::recover makes a new repository if only the order is wrong. Otherwise Repository::restore can save the branches that can still be read\nWrite nothing more to this file, and keep a copy of it with its log and packs. Then take the last good backup. Without one, Repository::recover makes a new repository if only the order of rows, an index or saved results are wrong. That includes rows missing from an index. Otherwise load with Verify::OnRead and give Repository::restore the branches that verify_history still accepts. That leaves out sessions, commits that no branch reaches and every other branch",
+			"audit": "knotrail: order/shop.db is damaged. SQLite finds:\n  Tree 9 page 9 cell 0: Rowid 2 out of order\nThe rest of the audit: order/shop.db cannot be read: the segments in the database are damaged or out of order. Take the last good backup. Without one, Repository::recover makes a new repository if only the order is wrong. Otherwise Repository::restore can save the branches that can still be read\nWrite nothing more to this file, and copy it with its log and packs before anything else. Then take the last good backup. Without one, Repository::recover makes a new repository if only the order of rows, an index or saved results are wrong. That includes rows missing from an index. It refuses if a page of an index or of saved results cannot be read. Otherwise open a copy with Repository::open, load with Verify::OnRead and give Repository::restore the branches that verify_history still accepts. That leaves out sessions, commits that no branch reaches and every other branch",
 			"write": "knotrail: the segments in the database are damaged or out of order. Take the last good backup. Without one, Repository::recover makes a new repository if only the order is wrong. Otherwise Repository::restore can save the branches that can still be read",
 			"done": {
 				"segments": 2,
@@ -83,7 +83,7 @@
 				"branches": 3,
 				"format": 1,
 				"recovered": [
-					"knotrail.recovered 1\nlineage 39673314e02cdfe281dc5e99b76af0f925fb903b5e28ab8048abe16a3359dc6e\ncopy 875285b76742a8cffe81d26d7f74499eb9b3f3b950431c156ddfcfab428fbeab\ndigest cffc8b0b4c33c1c3dc374b1d7107276091410279496fa907841d886488fc6587\nlisting 81571dd9683859f9f00bc614d32ad08249d897021e5623556ce0d64d899d91d9\nsegments 2\nparts 0\nnotes 0\nindexes 0\nleft_out 1117\nseconds 1798474031\n"
+					"knotrail.recovered 1\nlineage 30ef455d15a5cef5b0e436899ddb09339cfec3462607fc2f7d4bc32a6213f0cb\ncopy e6084bdb6bbdce12bb68e2d42525662a31a2a9190cf2aa3b4bf5cd9750eae731\ndigest 5a1e376a9b619bbf974738e9c1335abc6ddfb3aaf4ea36b0978241a6431b16fd\nlisting 81571dd9683859f9f00bc614d32ad08249d897021e5623556ce0d64d899d91d9\nsegments 2\nparts 0\nnotes 0\nsessions 0\nentries 0\nticks 0\ncheckpoints 0\nindexes 0\nleft_out 1117\nunfit_checkpoints 0\nseconds 1798483369\n"
 				],
 				"revisions": 3
 			},

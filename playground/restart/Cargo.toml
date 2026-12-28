@@ -11,7 +11,7 @@ crate-type = ["cdylib", "rlib"]
 # sqlite brings Knotrail's Repository and Sessions.
 # SQLite is C, so the build for the browser needs a C compiler for WASI: see the README.
 [dependencies]
-knotrail = { git = "https://github.com/chrishayuk/knotrail", rev = "4f9450c701f52b634d26e51330498bbc0948eb69", default-features = false, features = ["compute", "sqlite"] }
+knotrail = { version = "=0.9.0", default-features = false, features = ["compute", "sqlite"] }
 
 [features]
 # Repository::recover came late in v0.9. Without this the recorder leaves its scenario out.
