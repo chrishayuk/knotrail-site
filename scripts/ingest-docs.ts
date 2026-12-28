@@ -9,6 +9,7 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { source } from "./source.mjs";
 
 const OUT = "src/data/docs.json";
 const args = process.argv.slice(2).filter((a) => a !== "--check");
@@ -21,7 +22,7 @@ const commit = check ? pinned : git("rev-parse", `${args[1] ?? "HEAD"}^{commit}`
 const DOCS: [slug: string, path: string][] = [
 	["overview", "docs/README.md"], ["getting-started", "docs/getting-started.md"], ["cli", "docs/cli.md"], ["workbench", "workbench/README.md"],
 	["architecture", "docs/architecture.md"], ["adopting", "docs/adopting.md"], ["query-planning", "docs/query-planning.md"],
-	["storage-format", "docs/storage-format.md"], ["transactions-and-revisions", "docs/transactions-and-revisions.md"],
+	["storage-format", "docs/storage-format.md"], ["session-format", "docs/session-format.md"], ["bindings", "docs/bindings.md"],
 	["ordered2", "docs/ordered2.md"], ["ordered2-format", "docs/ordered2-format.md"], ["compute", "docs/compute.md"], ["substitution", "docs/substitution.md"],
 	["performance", "docs/performance.md"], ["conformance", "docs/conformance.md"], ["roadmap", "roadmap.md"], ["changelog", "CHANGELOG.md"],
 ];
@@ -31,7 +32,7 @@ const docs = DOCS.map(([slug, path]) => {
 	if (!title) throw new Error(`${path} has no title`);
 	return { slug, path, title, markdown };
 });
-const next = JSON.stringify({ commit, date: git("show", "-s", "--format=%cs", commit).trim(), docs }, null, "\t") + "\n";
+const next = JSON.stringify({ commit, ...(({ tag, draft }) => ({ tag, draft }))(source(repo, { commit })), date: git("show", "-s", "--format=%cs", commit).trim(), docs }, null, "\t") + "\n";
 if (check) {
 	if (next !== readFileSync(OUT, "utf8")) throw new Error("docs.json differs from its pinned source.");
 	console.log(`${docs.length} guides match ${commit.slice(0, 7)}`);

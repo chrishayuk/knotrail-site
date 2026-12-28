@@ -25,5 +25,6 @@ export const GROUPS: { id: Group; title: string; text: string }[] = [
 /** What a guide's status line means to a reader. */
 export function availability(o: Operation): "Works today" | "Experimental" | "Research, not released" {
 	if (o.status.startsWith("Experimental branch")) return "Research, not released";
-	return o.status.startsWith("Experimental") ? "Experimental" : "Works today";
+	// Replacing a part of a computation keeps its mark. The rest is available, though the format on disk may change.
+	return o.group === "Substitute" ? "Experimental" : "Works today";
 }

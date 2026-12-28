@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { readFileSync } from "node:fs";
 import runs from "../src/data/runs.json";
 import { Shell, split } from "../src/lib/shell";
 import { MIGRATED } from "../src/data/migrate";
@@ -8,36 +9,43 @@ import { LIVE_STEPS } from "../src/data/live";
 import { STOPS } from "../src/data/round";
 import { GUIDE } from "../src/data/walkthrough";
 
-test("the page answers every recorded command exactly as the released CLI did", async () => {
-	const shell = new Shell(runs.grid, "");
+const tool = new WebAssembly.Module(readFileSync("public/knotrail.wasm"));
+
+test("the tool in the page answers every recorded command exactly as it did on a computer", async () => {
+	const shell = new Shell(tool);
 	for (const { args, code, out } of runs.cli) {
 		const reply = await shell.run(args);
-		assert.equal(reply.text, out, args.join(" "));
+		// The words of the operating system differ between machines, so only Knotrail's own are compared.
+		const own = (text: string) => text.replace(/cannot be written: .*/, "cannot be written");
+		assert.equal(own(reply.text), own(out), args.join(" "));
 		assert.equal(reply.ok, code === 0, args.join(" "));
 	}
-	assert.deepEqual(shell.files.get("original.ktr"), shell.files.get("grid.ktr"));
 });
 
-test("a typed line keeps its quoted pattern whole and fills in saved roots", () => {
-	assert.deepEqual(split("knotrail query g.ktr 4 'MATCH (s) RETURN t'"), ["query", "g.ktr", "4", "MATCH (s) RETURN t"]);
-	assert.deepEqual(split("verify g.ktr $base", { base: "ab" }), ["verify", "g.ktr", "ab"]);
+test("a typed line keeps its quoted pattern whole and fills in saved commits", () => {
+	assert.deepEqual(split("knotrail query g.db main 4 'MATCH (s) RETURN t'"), ["query", "g.db", "main", "4", "MATCH (s) RETURN t"]);
+	assert.deepEqual(split("verify g.db $base", { base: "ab" }), ["verify", "g.db", "ab"]);
 });
 
-test("the Try it page says what the commands answer, and its commands are ones the released CLI ran", async () => {
-	const shell = new Shell(runs.grid, "");
-	await shell.run(["demo", "grid.ktr"]);
-	const vars: Record<string, string> = { base: runs.base };
+test("the Try it page says what the commands answer, and its commands are ones the tool ran", async () => {
+	const shell = new Shell(tool);
+	assert.ok((await shell.run(["demo", "grid.db"])).ok);
 	for (const step of GUIDE) {
 		let answer: string | undefined;
 		for (const line of step.run) {
-			const reply = await shell.run(split(line, vars));
+			const reply = await shell.run(split(line, { base: runs.base }));
 			assert.ok(reply.ok, line + " " + reply.text);
-			if (line.startsWith("repoint")) vars.child = String(reply.value!.root);
 			if (Array.isArray(reply.value!.result)) answer = reply.value!.result.join(", ");
 		}
 		assert.equal(answer, step.answer, step.button);
 	}
-	assert.deepEqual(shell.files.get("original.ktr"), shell.files.get("grid.ktr"));
+});
+
+test("files of earlier versions are refused by name, and the page about them says which", () => {
+	const said = runs.older.refused.map((r) => r.out).join("\n");
+	assert.ok(runs.older.refused.every((r) => r.code !== 0));
+	for (const words of ["is an ordered1 snapshot and not a repository", "knotrail-convert", "is a file of sessions saved by v0.4 to v0.8 and not a repository. This version does not read it"]) assert.ok(said.includes(words), words);
+	assert.match(runs.older.convert.find((r) => r.code !== 0)!.out, /sessions saved by v0\.4 to v0\.8, which are not converted/);
 });
 
 test("the words beside the live session match what it recorded", () => {

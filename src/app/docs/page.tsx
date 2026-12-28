@@ -6,7 +6,7 @@ import { Hero } from "@chrishayuk/hause/components/forms/Hero";
 import { PLAIN } from "@/data/plain";
 import { PIN, REPO, SHELVES } from "@/data/docs";
 
-export const metadata: Metadata = { title: "Knotrail Documentation", description: "The complete Knotrail guides: getting started, the CLI, the graph model, file formats, the journal, experimental storage and execution, and benchmarks.", alternates: { canonical: "/docs" } };
+export const metadata: Metadata = { title: "Knotrail Documentation", description: "The complete Knotrail guides: getting started, the CLI, the graph model, storage, every byte of the file, incremental execution, saved sessions, and benchmarks.", alternates: { canonical: "/docs" } };
 export default function Page() {
 	return (
 		<main>

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import runs from "@/data/runs.json";
 import seg from "@/data/ordered2-bytes.json";
-import { decode, fromBase64, hex, sections } from "@/lib/snapshot";
+import { decode, fromBase64, hex, sections } from "@/lib/old-snapshot";
 import { Bytes } from "./Bytes";
 
 /** Pictures for the long guides, by guide and by the heading they follow. */
@@ -73,8 +73,8 @@ export const Views = () => (
 	]} />
 );
 
-/* ---- The real grid.ktr ---- */
-const grid = fromBase64(runs.grid), file = decode(grid), N = file.nodes.length, E = file.uses, at = sections(N, E);
+/* ---- The grid as v0.8 saved it, grid.ktr ---- */
+const grid = fromBase64(runs.older.grid), file = decode(grid), N = file.nodes.length, E = file.uses, at = sections(N, E);
 const view = new DataView(grid.buffer);
 const u32 = (o: number) => view.getUint32(o, true);
 const cut = (a: number, b: number) => hex(grid.slice(a, b));
@@ -122,7 +122,7 @@ const Share = () => (
 export const FIGURES: Record<string, Record<string, ReactNode>> = {
 	architecture: {
 		"three-structural-concepts": <Sketch says="A box is an occurrence: one particular thing. 120 is a typed value it holds. Each line is a directed use, and its slot number (0, 1, 2) says which line it is. Two lines to the same box are still two lines."><Go d="M62 38C95 38 95 18 138 18" /><Go d="M62 50C95 50 95 30 138 30" on /><Go d="M62 62C95 62 95 80 138 80" /><Box x={12} y={28} w={50} h={44} t="120" /><Box x={138} y={10} w={50} h={28} /><Box x={138} y={66} w={50} h={28} /><T x={72} y={33}>0</T><T x={116} y={49} on>1</T><T x={72} y={78}>2</T></Sketch>,
-		embedding: <Sketch says="Two ways to supply rows, one visitor. Your program can hand over its own rows, or rows borrowed from a checked file."><Go d="M60 24C90 24 90 50 118 50M60 76C90 76 90 50 118 50" /><Box x={6} y={10} w={54} h={28} t="Yours" /><Box x={6} y={62} w={54} h={28} t="File" /><Box x={118} y={32} w={72} h={36} on t="visit" /></Sketch>,
+		embedding: <Sketch says="Two ways to supply rows, one visitor. Your program can hand over its own rows, or rows borrowed from a checked repository."><Go d="M60 24C90 24 90 50 118 50M60 76C90 76 90 50 118 50" /><Box x={6} y={10} w={54} h={28} t="Yours" /><Box x={6} y={62} w={54} h={28} t="Stored" /><Box x={118} y={32} w={72} h={36} on t="visit" /></Sketch>,
 		"two-ways-to-compute": <div className="grid xl:grid-cols-2 gap-x-10"><Sketch says="The visitor: you ask, it follows one or two steps."><Go d="M40 50H80M110 50H150" on /><Box x={10} y={39} on /><Box x={80} y={39} /><Box x={150} y={39} /></Sketch><Sketch says="The engine: you change something, it finds everything affected."><Go d="M40 50C60 50 60 22 80 22M110 22H150" on /><Go d="M40 50C60 50 60 78 80 78M110 78H150" /><Box x={10} y={39} on /><Box x={80} y={11} on /><Box x={150} y={11} on /><Box x={80} y={67} /><Box x={150} y={67} /></Sketch></div>,
 		"five-orders": <Sketch says="The same three uses can lie in one order in the row and in another on the disk. If your answer needs a particular order, know which of the five it is."><path d="M85 28L165 72M125 28L85 72M165 28L125 72" /><T x={32} y={22}>In the row</T><T x={32} y={88}>On disk</T>{["A", "B", "C"].map((t, i) => <Box key={t} x={70 + 40 * i} y={6} t={t} />)}{["B", "C", "A"].map((t, i) => <Box key={t} x={70 + 40 * i} y={72} t={t} />)}</Sketch>,
 		"uses-in-order-of-arrival": <Sketch says="Like lorries at a warehouse: who came first, second and third."><Go d="M132 50H150" on />{["3", "2", "1"].map((t, i) => <Box key={t} x={10 + 42 * i} y={39} w={34} t={t} on={i === 2} />)}<path d="M150 80V36L172 20L194 36V80Z" fill="var(--bg)" /></Sketch>,
@@ -138,7 +138,7 @@ export const FIGURES: Record<string, Record<string, ReactNode>> = {
 		"indexes-evidence-and-reuse": <Sketch says="Each use is also listed at the far end. So you can ask what a thing uses, and what uses it."><Go d="M50 42H146" on /><Go d="M150 62H54" dash /><path d="M137 35L147 42L137 49" {...HOT} /><path d="M63 55L53 62L63 69" /><Box x={8} y={32} w={42} h={40} /><Box x={150} y={32} w={42} h={40} /></Sketch>,
 	},
 	"storage-format": {
-		"knotrail-file-formats": <Flow title="Three kinds of file" steps={[[".ktr", "One graph, complete. It never changes."], [".db", "A history: one complete graph for each revision."], [".html", "A page to look at in a browser. Not a copy to keep."]]} />,
+		"knotrail-file-formats": <Flow title="An old file becomes a repository" steps={[["1. The old file", "A .ktr graph, or a .db history of v0.8 and before. It is only read."], ["2. knotrail-convert", "Turns each version into a commit, and stops if one does not come back the same."], ["3. A new repository", "This is what Knotrail works with now."]]} />,
 		"snapshot-layout": <>
 			<Layout title={`A whole file: grid.ktr, ${n0(at.end)} bytes`} end={`${n0(at.end)}: the end. That is 76 + 68 × ${N} things + 64 × ${E} uses.`} rows={[
 				{ at: "0", name: "Header", size: "64 bytes", says: "What this is, how much is in it, and which graph came before." },

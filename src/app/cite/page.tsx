@@ -14,7 +14,7 @@ export default function Page() {
 	return (
 		<main>
 			<JsonLd data={citationLd(SOFTWARE)} />
-			<Hero kicker="REFERENCE" title="CITE THE VERSION" dek="The software changes and a release does not. Cite the version you used, and add the root of any graph your result depends on." />
+			<Hero kicker="REFERENCE" title="CITE THE VERSION" dek="The software changes and a release does not. Cite the version you used, and add the commit of any graph your result depends on." />
 			<Provenance record={SOFTWARE} history={HISTORY} citeHref="#cite" />
 			<Citation record={SOFTWARE} note={`Knotrail ${VERSION}. No DOI has been registered, so none is shown.`} />
 			<Connection text="Each chapter carries its own reference at its foot." links={[{ href: "/record", label: "THE RECORD" }]} />

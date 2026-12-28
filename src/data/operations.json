@@ -1,5 +1,7 @@
 {
-	"commit": "da17de7f90a6431fc90a43d95a83e1405257ef31",
+	"commit": "77b25f4d74f0055310179cdc6b377556f0b568f1",
+	"tag": null,
+	"draft": true,
 	"operations": [
 		{
 			"slug": "node",
@@ -30,7 +32,7 @@
 			"summary": "Store a fact with its units.",
 			"status": "Experimental · ordered2 and compute",
 			"before": "Town supplies 129.6",
-			"after": "Snapshot stores 1296",
+			"after": "The view stores 1296",
 			"path": "docs/operations/property.md",
 			"markdown": "## Follow the Rust call\n\nFrom the tutorial checkout run `cargo run --locked -p knotrail --example incremental --all-features`. Find this excerpt in [the full Rust example](../../examples/incremental.rs).\n\n```rust\nlet value = (*session.value(0, id).unwrap() * 10.).round() as i64;\n```\n\n## In Workbench\n\nChoose **Learn → Grid operations → Run computation** (step 1). Select a node to inspect its declared inputs and outcome. This replays the example without editing your open file.\n\n## Cost and limits\n\nThe inspection value uses one integer in tenths. Rounding loses precision, so never resume computation from this projection."
 		},
@@ -54,7 +56,7 @@
 			"before": "Start at 1",
 			"after": "Two hops reach 6",
 			"path": "docs/operations/traverse.md",
-			"markdown": "## Follow the Rust call\n\nThe [CLI](../../cli/src/main.rs) runs this Rust statement with a checked snapshot, query text and visit budget.\n\n```rust\nlet r = checked(checked(cypher::parse(text))?.inspect(g, budget))?;\n```\n\n## Try the CLI\n\n```bash\ncargo build --locked -p knotrail-cli\ntarget/debug/knotrail query workbench/Fixtures/supply.ktr 3 'MATCH (s {id:1})-[:FEEDS*2..2]->(t) RETURN t.id'\n```\n\nExpect `[\"6\"]` in 3 visits. Reduce the budget to 2 to see refusal without partial output.\n\n## In Workbench\n\nChoose **Learn → Grid operations → Query original grid…** and select **Two hops**. Run the query, then lower the visit limit and retry. Press **⌘O** and open `workbench/Fixtures/supply.ktr`. Paste the MATCH pattern above, set the visit limit and press **⌘Return**. The default twelve-node grid gives different results.\n\n## Cost and limits\n\nOne start and two slots cost three visits. A budget of two refuses the entire result."
+			"markdown": "## Follow the Rust call\n\nThe [CLI](../../cli/src/answer.rs) runs this Rust statement with the graph of a commit, query text and limits.\n\n```rust\nlet answer = checked(cypher::parse(text))?.run(graph, limits);\n```\n\n## Try the CLI\n\n```bash\ncargo build --locked -p knotrail-cli\ntarget/debug/knotrail query workbench/Fixtures/supply.db main 3 'MATCH (s {id:1})-[:FEEDS*2..2]->(t) RETURN t.id'\n```\n\nExpect `[\"6\"]` in 3 visits. Reduce the budget to 2 to see refusal without partial output.\n\n## In Workbench\n\nChoose **Learn → Grid operations → Query original grid…** and select **Two hops**. Run the query, then lower the visit limit and retry. Press **⌘O** and open `workbench/Fixtures/supply.db`. Paste the MATCH pattern above, set the visit limit and press **⌘Return**. The default twelve-node grid gives different results.\n\n## Cost and limits\n\nOne start and two slots cost three visits. A budget of two refuses the entire result."
 		},
 		{
 			"slug": "expand",
@@ -65,7 +67,7 @@
 			"before": "North selected",
 			"after": "East is 4",
 			"path": "docs/operations/expand.md",
-			"markdown": "## Follow the Rust call\n\nThe [CLI](../../cli/src/main.rs) runs this Rust statement with a checked snapshot, query text and visit budget.\n\n```rust\nlet r = checked(checked(cypher::parse(text))?.inspect(g, budget))?;\n```\n\n## Try the CLI\n\n```bash\ncargo build --locked -p knotrail-cli\ntarget/debug/knotrail query workbench/Fixtures/supply.ktr 2 'MATCH (s {id:1})-[:FEEDS]->(t) RETURN t.id'\n```\n\nExpect `[\"4\"]` in 2 visits. Reduce the budget to 1 to see refusal without partial output.\n\n## In Workbench\n\nChoose **Learn → Grid operations → Query original grid…** and select **One hop**. Run the query, then lower the visit limit and retry. Press **⌘O** and open `workbench/Fixtures/supply.ktr`. Paste the MATCH pattern above, set the visit limit and press **⌘Return**. The default twelve-node grid gives different results.\n\n## Cost and limits\n\nOne start and one slot cost two visits. Asking for one hop leaves Town outside the result."
+			"markdown": "## Follow the Rust call\n\nThe [CLI](../../cli/src/answer.rs) runs this Rust statement with the graph of a commit, query text and limits.\n\n```rust\nlet answer = checked(cypher::parse(text))?.run(graph, limits);\n```\n\n## Try the CLI\n\n```bash\ncargo build --locked -p knotrail-cli\ntarget/debug/knotrail query workbench/Fixtures/supply.db main 2 'MATCH (s {id:1})-[:FEEDS]->(t) RETURN t.id'\n```\n\nExpect `[\"4\"]` in 2 visits. Reduce the budget to 1 to see refusal without partial output.\n\n## In Workbench\n\nChoose **Learn → Grid operations → Query original grid…** and select **One hop**. Run the query, then lower the visit limit and retry. Press **⌘O** and open `workbench/Fixtures/supply.db`. Paste the MATCH pattern above, set the visit limit and press **⌘Return**. The default twelve-node grid gives different results.\n\n## Cost and limits\n\nOne start and one slot cost two visits. Asking for one hop leaves Town outside the result."
 		},
 		{
 			"slug": "reverse",
@@ -76,7 +78,7 @@
 			"before": "Town selected",
 			"after": "East and West",
 			"path": "docs/operations/reverse.md",
-			"markdown": "## Follow the Rust call\n\nThe [CLI](../../cli/src/main.rs) runs this Rust statement with a checked snapshot, query text and visit budget.\n\n```rust\nlet r = checked(checked(cypher::parse(text))?.inspect(g, budget))?;\n```\n\n## Try the CLI\n\n```bash\ncargo build --locked -p knotrail-cli\ntarget/debug/knotrail query workbench/Fixtures/supply.ktr 3 'MATCH (s {id:6})<-[:FEEDS]-(t) RETURN t.id'\n```\n\nExpect `[\"4\", \"5\"]` in 3 visits. Reduce the budget to 2 to see refusal without partial output.\n\n## In Workbench\n\nChoose **Learn → Grid operations → Query original grid…** and select **Reverse**. Run the query, then lower the visit limit and retry. Press **⌘O** and open `workbench/Fixtures/supply.ktr`. Paste the MATCH pattern above, set the visit limit and press **⌘Return**. The default twelve-node grid gives different results.\n\n## Cost and limits\n\nOne start and two incoming slots cost three visits. The inverse order belongs to this snapshot profile."
+			"markdown": "## Follow the Rust call\n\nThe [CLI](../../cli/src/answer.rs) runs this Rust statement with the graph of a commit, query text and limits.\n\n```rust\nlet answer = checked(cypher::parse(text))?.run(graph, limits);\n```\n\n## Try the CLI\n\n```bash\ncargo build --locked -p knotrail-cli\ntarget/debug/knotrail query workbench/Fixtures/supply.db main 3 'MATCH (s {id:6})<-[:FEEDS]-(t) RETURN t.id'\n```\n\nExpect `[\"4\", \"5\"]` in 3 visits. Reduce the budget to 2 to see refusal without partial output.\n\n## In Workbench\n\nChoose **Learn → Grid operations → Query original grid…** and select **Reverse**. Run the query, then lower the visit limit and retry. Press **⌘O** and open `workbench/Fixtures/supply.db`. Paste the MATCH pattern above, set the visit limit and press **⌘Return**. The default twelve-node grid gives different results.\n\n## Cost and limits\n\nOne start and two incoming slots cost three visits. The answers come in the order of owners and their slots."
 		},
 		{
 			"slug": "filter",
@@ -87,7 +89,7 @@
 			"before": "Two paths to Town",
 			"after": "Only East matches",
 			"path": "docs/operations/filter.md",
-			"markdown": "## Follow the Rust call\n\nThe [CLI](../../cli/src/main.rs) runs this Rust statement with a checked snapshot, query text and visit budget.\n\n```rust\nlet r = checked(checked(cypher::parse(text))?.inspect(g, budget))?;\n```\n\n## Try the CLI\n\n```bash\ncargo build --locked -p knotrail-cli\ntarget/debug/knotrail query workbench/Fixtures/supply.ktr 3 'MATCH (s {id:6})<-[:FEEDS]-(t) WHERE t.id = 4 RETURN t.id'\n```\n\nExpect `[\"4\"]` in 3 visits. Reduce the budget to 2 to see refusal without partial output.\n\n## In Workbench\n\nPress **⌘O** and open `workbench/Fixtures/supply.ktr`. Paste the MATCH pattern above, set the visit limit and press **⌘Return**. The default twelve-node grid gives different results.\n\n## Cost and limits\n\nBoth incoming slots are charged even though only one survives the filter."
+			"markdown": "## Follow the Rust call\n\nThe [CLI](../../cli/src/answer.rs) runs this Rust statement with the graph of a commit, query text and limits.\n\n```rust\nlet answer = checked(cypher::parse(text))?.run(graph, limits);\n```\n\n## Try the CLI\n\n```bash\ncargo build --locked -p knotrail-cli\ntarget/debug/knotrail query workbench/Fixtures/supply.db main 3 'MATCH (s {id:6})<-[:FEEDS]-(t) WHERE t.id = 4 RETURN t.id'\n```\n\nExpect `[\"4\"]` in 3 visits. Reduce the budget to 2 to see refusal without partial output.\n\n## In Workbench\n\nPress **⌘O** and open `workbench/Fixtures/supply.db`. Paste the MATCH pattern above, set the visit limit and press **⌘Return**. The default twelve-node grid gives different results.\n\n## Cost and limits\n\nBoth incoming slots are charged even though only one survives the filter."
 		},
 		{
 			"slug": "match",
@@ -98,7 +100,7 @@
 			"before": "Reserve selected",
 			"after": "No FEEDS match",
 			"path": "docs/operations/match.md",
-			"markdown": "## Follow the Rust call\n\nThe [CLI](../../cli/src/main.rs) runs this Rust statement with a checked snapshot, query text and visit budget.\n\n```rust\nlet r = checked(checked(cypher::parse(text))?.inspect(g, budget))?;\n```\n\n## Try the CLI\n\n```bash\ncargo build --locked -p knotrail-cli\ntarget/debug/knotrail query workbench/Fixtures/supply.ktr 2 'MATCH (s {id:3})-[:FEEDS]->(t) RETURN t.id'\n```\n\nExpect `[]` in 2 visits. Reduce the budget to 1 to see refusal without partial output.\n\n## In Workbench\n\nPress **⌘O** and open `workbench/Fixtures/supply.ktr`. Paste the MATCH pattern above, set the visit limit and press **⌘Return**. The default twelve-node grid gives different results.\n\n## Cost and limits\n\nThe RESERVE slot is still inspected. An empty result and a budget refusal are different outcomes."
+			"markdown": "## Follow the Rust call\n\nThe [CLI](../../cli/src/answer.rs) runs this Rust statement with the graph of a commit, query text and limits.\n\n```rust\nlet answer = checked(cypher::parse(text))?.run(graph, limits);\n```\n\n## Try the CLI\n\n```bash\ncargo build --locked -p knotrail-cli\ntarget/debug/knotrail query workbench/Fixtures/supply.db main 2 'MATCH (s {id:3})-[:FEEDS]->(t) RETURN t.id'\n```\n\nExpect `[]` in 2 visits. Reduce the budget to 1 to see refusal without partial output.\n\n## In Workbench\n\nPress **⌘O** and open `workbench/Fixtures/supply.db`. Paste the MATCH pattern above, set the visit limit and press **⌘Return**. The default twelve-node grid gives different results.\n\n## Cost and limits\n\nThe RESERVE slot is still inspected. An empty result and a budget refusal are different outcomes."
 		},
 		{
 			"slug": "project",
@@ -109,7 +111,7 @@
 			"before": "East and West",
 			"after": "Count 2",
 			"path": "docs/operations/project.md",
-			"markdown": "## Follow the Rust call\n\nThe [CLI](../../cli/src/main.rs) runs this Rust statement with a checked snapshot, query text and visit budget.\n\n```rust\nlet r = checked(checked(cypher::parse(text))?.inspect(g, budget))?;\n```\n\n## Try the CLI\n\n```bash\ncargo build --locked -p knotrail-cli\ntarget/debug/knotrail query workbench/Fixtures/supply.ktr 3 'MATCH (s {id:6})<-[:FEEDS]-(t) RETURN count(t)'\n```\n\nExpect `2` in 3 visits. Reduce the budget to 2 to see refusal without partial output.\n\n## In Workbench\n\nPress **⌘O** and open `workbench/Fixtures/supply.ktr`. Paste the MATCH pattern above, set the visit limit and press **⌘Return**. The default twelve-node grid gives different results.\n\n## Cost and limits\n\nCounting still reads both slots. Parallel paths would contribute separately."
+			"markdown": "## Follow the Rust call\n\nThe [CLI](../../cli/src/answer.rs) runs this Rust statement with the graph of a commit, query text and limits.\n\n```rust\nlet answer = checked(cypher::parse(text))?.run(graph, limits);\n```\n\n## Try the CLI\n\n```bash\ncargo build --locked -p knotrail-cli\ntarget/debug/knotrail query workbench/Fixtures/supply.db main 3 'MATCH (s {id:6})<-[:FEEDS]-(t) RETURN count(t)'\n```\n\nExpect `2` in 3 visits. Reduce the budget to 2 to see refusal without partial output.\n\n## In Workbench\n\nPress **⌘O** and open `workbench/Fixtures/supply.db`. Paste the MATCH pattern above, set the visit limit and press **⌘Return**. The default twelve-node grid gives different results.\n\n## Cost and limits\n\nCounting still reads both slots. Parallel paths would contribute separately."
 		},
 		{
 			"slug": "inspect",
@@ -120,7 +122,7 @@
 			"before": "Local file",
 			"after": "Root and visit count",
 			"path": "docs/operations/inspect.md",
-			"markdown": "## Follow the Rust call\n\nThe [CLI](../../cli/src/main.rs) runs this Rust statement with a checked snapshot, query text and visit budget.\n\n```rust\nlet r = checked(checked(cypher::parse(text))?.inspect(g, budget))?;\n```\n\n## Try the CLI\n\n```bash\ncargo build --locked -p knotrail-cli\ntarget/debug/knotrail query workbench/Fixtures/supply.ktr 2 'MATCH (s {id:1})-[:FEEDS]->(t) RETURN t.id'\n```\n\nExpect `[\"4\"]` in 2 visits. Reduce the budget to 1 to see refusal without partial output.\n\n## In Workbench\n\nPress **⌘O** and open `workbench/Fixtures/supply.ktr`. Paste the MATCH pattern above, set the visit limit and press **⌘Return**. The default twelve-node grid gives different results.\n\n## Cost and limits\n\nAdmission checks bytes separately from visits. Compare the root with a trusted value before acting."
+			"markdown": "## Follow the Rust call\n\nThe [CLI](../../cli/src/answer.rs) runs this Rust statement with the graph of a commit, query text and limits.\n\n```rust\nlet answer = checked(cypher::parse(text))?.run(graph, limits);\n```\n\n## Try the CLI\n\n```bash\ncargo build --locked -p knotrail-cli\ntarget/debug/knotrail query workbench/Fixtures/supply.db main 2 'MATCH (s {id:1})-[:FEEDS]->(t) RETURN t.id'\n```\n\nExpect `[\"4\"]` in 2 visits. Reduce the budget to 1 to see refusal without partial output.\n\n## In Workbench\n\nPress **⌘O** and open `workbench/Fixtures/supply.db`. Paste the MATCH pattern above, set the visit limit and press **⌘Return**. The default twelve-node grid gives different results.\n\n## Cost and limits\n\nAdmission checks bytes separately from visits. Compare the root with a trusted value before acting."
 		},
 		{
 			"slug": "insert",
@@ -164,18 +166,18 @@
 			"before": "Object 2 feeds 3",
 			"after": "Object 2 feeds 4",
 			"path": "docs/operations/repoint.md",
-			"markdown": "## Follow the Rust call\n\nFrom the tutorial checkout run `cargo run --locked -p knotrail --example recipes --all-features`. Find this excerpt in [the full Rust example](../../examples/recipes.rs).\n\n```rust\nbuild[2][0] = ((4, 4), 1.);\n```\n\nFor the ordered1 snapshot equivalent follow the [CLI journal walkthrough](../cli.md). It uses the twelve-node fixture and a separate storage profile.\n\n## In Workbench\n\nUse **Power grid → Repoint** on slot 1 of Generator 1. Choose 5 and compare the old revision. The build recipe also checks missing targets in Rust.\n\n## Cost and limits\n\nOne in-memory slot changes. Missing target 4 causes the recipe to refuse until insertion."
+			"markdown": "## Follow the Rust call\n\nFrom the tutorial checkout run `cargo run --locked -p knotrail --example recipes --all-features`. Find this excerpt in [the full Rust example](../../examples/recipes.rs).\n\n```rust\nbuild[2][0] = ((4, 4), 1.);\n```\n\nTo do this from the command line follow the [CLI walkthrough](../cli.md). It uses the twelve-node grid.\n\n## In Workbench\n\nUse **Power grid → Repoint** on slot 1 of Generator 1. Choose 5 and compare the old revision. The build recipe also checks missing targets in Rust.\n\n## Cost and limits\n\nOne in-memory slot changes. Missing target 4 causes the recipe to refuse until insertion."
 		},
 		{
-			"slug": "snapshot",
-			"name": "Snapshot",
+			"slug": "load",
+			"name": "Load",
 			"group": "Persist",
-			"summary": "Freeze supply directions for offline inspection.",
+			"summary": "Bring a complete graph in as the first commit of a repository.",
 			"status": "Experimental · ordered2 and compute",
 			"before": "Eight input uses",
-			"after": "Five visible lines",
-			"path": "docs/operations/snapshot.md",
-			"markdown": "## Follow the Rust call\n\nFrom the tutorial checkout run `cargo run --locked -p knotrail --example incremental --all-features`. Find this excerpt in [the full Rust example](../../examples/incremental.rs).\n\n```rust\nlet bytes = encode(&rows, [0; 32], 1 << 20)?;\n```\n\nFor the ordered1 snapshot equivalent follow the [CLI journal walkthrough](../cli.md). It uses the twelve-node fixture and a separate storage profile.\n\n## In Workbench\n\nChoose **Learn → Grid operations → Run computation** (step 1). Select a node to inspect its declared inputs and outcome. This replays the example without editing your open file.\n\n## Cost and limits\n\nEncoding visits all rows. The one MiB bound applies to this example. The projection omits three delayed reads."
+			"after": "Five visible lines in a commit of their own",
+			"path": "docs/operations/load.md",
+			"markdown": "## Follow the Rust call\n\nFrom the tutorial checkout run `cargo run --locked -p knotrail --example incremental --all-features`. Find this excerpt in [the full Rust example](../../examples/incremental.rs).\n\n```rust\nlet view = load(&Store::new(), graph.commit(), rows.into_iter().map(Ok))?;\n```\n\nTo do this from the command line follow the [CLI walkthrough](../cli.md). It uses the twelve-node grid.\n\n## In Workbench\n\nChoose **Learn → Grid operations → Run computation** (step 1). Select a node to inspect its declared inputs and outcome. This replays the example without editing your open file.\n\n## Cost and limits\n\nRows come in ascending order of ID and are stored as they arrive. The commit names what it was made from, and a history check cannot make it again without that. The view omits three delayed reads."
 		},
 		{
 			"slug": "commit",
@@ -186,7 +188,7 @@
 			"before": "Root pinned",
 			"after": "Child prepared",
 			"path": "docs/operations/commit.md",
-			"markdown": "## Follow the Rust call\n\nFrom the tutorial checkout run `cargo run --locked -p knotrail --example incremental --all-features`. Find this excerpt in [the full Rust example](../../examples/incremental.rs).\n\n```rust\nlet second = commit(&store, &[first], &[stronger])?;\n```\n\nFor the ordered1 snapshot equivalent follow the [CLI journal walkthrough](../cli.md). It uses the twelve-node fixture and a separate storage profile.\n\n## In Workbench\n\nChoose **Learn → Grid operations → Change a weight** (step 2). Select a node to inspect its declared inputs and outcome. This replays the example without editing your open file.\n\n## Cost and limits\n\nParent and edits must validate. Preparation alone cannot advance a head and a stale publication must fail."
+			"markdown": "## Follow the Rust call\n\nFrom the tutorial checkout run `cargo run --locked -p knotrail --example incremental --all-features`. Find this excerpt in [the full Rust example](../../examples/incremental.rs).\n\n```rust\nlet second = commit(&store, &[first], &[stronger])?;\n```\n\nTo do this from the command line follow the [CLI walkthrough](../cli.md). It uses the twelve-node grid.\n\n## In Workbench\n\nChoose **Learn → Grid operations → Change a weight** (step 2). Select a node to inspect its declared inputs and outcome. This replays the example without editing your open file.\n\n## Cost and limits\n\nParent and edits must validate. Preparation alone cannot advance a head and a stale publication must fail."
 		},
 		{
 			"slug": "reopen",
@@ -197,7 +199,7 @@
 			"before": "Process closed",
 			"after": "Town 92.7",
 			"path": "docs/operations/reopen.md",
-			"markdown": "## Follow the Rust call\n\nFrom the tutorial checkout run `cargo run --locked -p knotrail --example incremental --all-features`. Find this excerpt in [the full Rust example](../../examples/incremental.rs).\n\n```rust\nlet archive = Archive::open(&dir.join(\"results\"), Bits, 1 << 20)?;\n```\n\n## In Workbench\n\nChoose **Learn → Grid operations → Reopen** (step 5). Select a node to inspect its declared inputs and outcome. This replays the example without editing your open file.\n\n## Cost and limits\n\nSix results are recalled with zero operation calls. Reading and checking the archive still costs time."
+			"markdown": "## Follow the Rust call\n\nFrom the tutorial checkout run `cargo run --locked -p knotrail --example incremental --all-features`. Find this excerpt in [the full Rust example](../../examples/incremental.rs).\n\n```rust\nlet sessions = Arc::new(Sessions::of(&mut repo, Bits, 1 << 20)?);\n```\n\n## In Workbench\n\nChoose **Learn → Grid operations → Reopen** (step 5). Select a node to inspect its declared inputs and outcome. This replays the example without editing your open file.\n\n## Cost and limits\n\nAll six results hold at once, and no operation is called. Reading and checking what was saved still costs time."
 		},
 		{
 			"slug": "verify",
@@ -208,7 +210,7 @@
 			"before": "Bytes on disk",
 			"after": "Checked store",
 			"path": "docs/operations/verify.md",
-			"markdown": "## Follow the Rust call\n\nFrom the tutorial checkout run `cargo run --locked -p knotrail --example incremental --all-features`. Find this excerpt in [the full Rust example](../../examples/incremental.rs).\n\n```rust\nlet mut store = repo.load(Verify::Now)?;\n```\n\nFor the ordered1 snapshot equivalent follow the [CLI journal walkthrough](../cli.md). It uses the twelve-node fixture and a separate storage profile.\n\n## In Workbench\n\nChoose **Learn → Grid operations → Reopen** (step 5). Select a node to inspect its declared inputs and outcome. This replays the example without editing your open file.\n\n## Cost and limits\n\nImmediate verification adds admission work. A valid older revision can still be the wrong one. Check the expected root separately."
+			"markdown": "## Follow the Rust call\n\nFrom the tutorial checkout run `cargo run --locked -p knotrail --example incremental --all-features`. Find this excerpt in [the full Rust example](../../examples/incremental.rs).\n\n```rust\nlet mut store = repo.load(Verify::Now)?;\n```\n\nTo do this from the command line follow the [CLI walkthrough](../cli.md). It uses the twelve-node grid.\n\n## In Workbench\n\nChoose **Learn → Grid operations → Reopen** (step 5). Select a node to inspect its declared inputs and outcome. This replays the example without editing your open file.\n\n## Cost and limits\n\nImmediate verification adds admission work. A valid older revision can still be the wrong one. Check the expected root separately."
 		},
 		{
 			"slug": "branch",
@@ -252,7 +254,7 @@
 			"before": "Merged 141.8",
 			"after": "Original 129.6",
 			"path": "docs/operations/restore.md",
-			"markdown": "## Follow the Rust call\n\nFrom the tutorial checkout run `cargo run --locked -p knotrail --example incremental --all-features`. Find this excerpt in [the full Rust example](../../examples/incremental.rs).\n\n```rust\nlet old = Graph::open(&store, first)?;\n```\n\nFor the ordered1 snapshot equivalent follow the [CLI journal walkthrough](../cli.md). It uses the twelve-node fixture and a separate storage profile.\n\n## In Workbench\n\nChoose **Learn → Grid operations → Restore original** (step 10). Select a node to inspect its declared inputs and outcome. This replays the example without editing your open file.\n\n## Cost and limits\n\nThis warm return needs zero new runs. The latest branch head still points to the merge. A missing revision prevents opening."
+			"markdown": "## Follow the Rust call\n\nFrom the tutorial checkout run `cargo run --locked -p knotrail --example incremental --all-features`. Find this excerpt in [the full Rust example](../../examples/incremental.rs).\n\n```rust\nlet old = Graph::open(&store, first)?;\n```\n\nTo do this from the command line follow the [CLI walkthrough](../cli.md). It uses the twelve-node grid.\n\n## In Workbench\n\nChoose **Learn → Grid operations → Restore original** (step 10). Select a node to inspect its declared inputs and outcome. This replays the example without editing your open file.\n\n## Cost and limits\n\nThis warm return needs zero new runs. The latest branch head still points to the merge. A missing revision prevents opening."
 		},
 		{
 			"slug": "evaluate",

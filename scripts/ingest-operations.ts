@@ -9,6 +9,7 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { source } from "./source.mjs";
 
 const OUT = "src/data/operations.json";
 const args = process.argv.slice(2).filter((a) => a !== "--check");
@@ -33,7 +34,7 @@ for (const line of show("docs/operations/README.md").split("## Find an operation
 }
 const files = git("ls-tree", "--name-only", commit, "docs/operations/").split("\n").filter((f) => f.endsWith(".md") && !f.endsWith("README.md"));
 if (files.length !== operations.length) throw new Error(`${files.length} guides, but the index lists ${operations.length}.`);
-const next = JSON.stringify({ commit, operations }, null, "\t") + "\n";
+const next = JSON.stringify({ commit, ...(({ tag, draft }) => ({ tag, draft }))(source(repo, { commit })), operations }, null, "\t") + "\n";
 if (check && next !== readFileSync(OUT, "utf8")) throw new Error("operations.json differs from its pinned source.");
 if (!check) writeFileSync(OUT, next);
 console.log(`${operations.length} operations at ${commit.slice(0, 7)}`);

@@ -17,6 +17,7 @@ import { idOf, load as loadInside, LONGEST, place, SCORES, STRIDE } from "../src
 import { MISHEARD, PUMP, running, scaleName, spliced, STORY } from "../src/lib/reads";
 import { load as loadTimelines, STEPS_A_DAY } from "../src/lib/timelines";
 import { EARLY } from "../src/data/runs";
+import runs from "../src/data/runs.json";
 import { BLOCK, CLOSE, DRAWN, MAZE, wall, wayOut } from "../src/data/games";
 import { put, PUZZLE, RIGHT, SPOT, WRONG } from "../src/data/sudoku";
 import { VERSION } from "../src/data/version";
@@ -43,7 +44,7 @@ test("every quoted passage exists", () => {
 });
 
 test("a refusal shown on a page is a refusal, even when the command first succeeded", () => {
-	assert.equal(refusal("publish", "grid.db", "grid.ktr", "genesis"), "knotrail: Graph(Stale)");
+	assert.match(refusal("repoint", "grid.db", runs.base, "1", "1", "5", "main"), /^knotrail: branch main is at commit [0-9a-f]{64} and not at/);
 });
 
 test("every operation has a group on the page, and every group has an operation", () => {
@@ -53,7 +54,7 @@ test("every operation has a group on the page, and every group has an operation"
 
 test("every guide has a plain introduction, every command is explained, every tutorial has its files", () => {
 	assert.deepEqual(Object.keys(PLAIN).sort(), DOCS.map((d) => d.slug).sort());
-	const named = [...DOCS.find((d) => d.slug === "cli")!.markdown.matchAll(/^\| `(\w+) FILE|^\| `(\w+) DATABASE/gm)].map((m) => m[1] ?? m[2]);
+	const named = [...DOCS.find((d) => d.slug === "cli")!.markdown.matchAll(/^\| `(\w+) (?:NEW_)?REPOSITORY/gm)].map((m) => m[1]);
 	assert.deepEqual([...COMMANDS.map((c) => c.name)].sort(), named.sort());
 	for (const t of tutorials) for (const ext of ["mp4", "webp"]) assert.ok(existsSync(`public/tutorials/${t.slug}.${ext}`), t.slug + "." + ext);
 });

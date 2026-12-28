@@ -20,7 +20,7 @@ export const SOFTWARE: CitationRecord = {
 	publisher: "Knotrail",
 	kind: "software",
 	license: "Apache-2.0",
-	abstract: "An embedded computational graph engine in Rust. Ordered uses, immutable snapshots, a linear journal, and experimental branching storage and incremental execution.",
+	abstract: "An embedded computational graph engine in Rust. Ordered uses, versioned storage with branches and merges, incremental execution, and calculations that are saved, continued and corrected.",
 	about: ["computational graphs", "graph storage", "incremental computation"],
 	identifiers: [
 		{ label: "crate", value: `knotrail ${VERSION}`, href: `https://crates.io/crates/knotrail/${VERSION}` },

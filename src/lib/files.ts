@@ -244,6 +244,41 @@ export function wasi(files, { mount = "/knotrail", memory, watch = () => {} } = 
 		},
 	};
 }
+/**
+ * Run a command-line program once over a backing, as a shell would: a new process each time, which
+ * knows nothing but its arguments and the files.
+ */
+export async function command(module, files, args): Promise<{ code: number; out: string; err: string }> {
+	let instance;
+	const memory = () => instance.exports.memory, view = () => new DataView(memory().buffer);
+	const words = args.map((word) => new TextEncoder().encode(word + "\0")), said = { 1: [], 2: [] };
+	const imports = wasi(files, { mount: "/", memory });
+	const write = imports.fd_write;
+	Object.assign(imports, {
+		args_sizes_get: (count, size) => (view().setUint32(count, words.length, true), view().setUint32(size, words.reduce((sum, w) => sum + w.length, 0), true), OK),
+		args_get: (list, at) => {
+			words.forEach((word, i) => { view().setUint32(list + 4 * i, at, true); new Uint8Array(memory().buffer, at, word.length).set(word); at += word.length; });
+			return OK;
+		},
+		proc_exit: (code) => { throw { exit: code }; },
+		fd_write: (fd, iovs, count, done) => {
+			if (fd !== 1 && fd !== 2) return write(fd, iovs, count, done);
+			let size = 0;
+			for (let i = 0; i < count; i++) {
+				const at = view().getUint32(iovs + 8 * i, true), length = view().getUint32(iovs + 8 * i + 4, true);
+				said[fd].push(new Uint8Array(memory().buffer, at, length).slice()); size += length;
+			}
+			view().setUint32(done, size, true);
+			return OK;
+		},
+	});
+	const made = await WebAssembly.instantiate(module, { wasi_snapshot_preview1: imports });
+	instance = made.instance ?? made;
+	let code = 0;
+	try { instance.exports._start(); } catch (stop) { if (stop?.exit === undefined) throw stop; code = stop.exit; }
+	const text = (parts) => { const decoder = new TextDecoder(); return parts.map((p) => decoder.decode(p, { stream: true })).join("") + decoder.decode(); };
+	return { code, out: text(said[1]), err: text(said[2]) };
+}
 /** Load the engine over a backing. Returns what the site's engine.ts returns. */
 export async function load(module, files, options = {}): Promise<(input: string) => unknown> {
 	let instance;
