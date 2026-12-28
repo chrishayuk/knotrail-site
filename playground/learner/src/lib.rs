@@ -90,7 +90,7 @@ impl Learner {
         let evolved = self.evolution.observe(&mut self.store, values)?;
         self.worlds.push(world);
         let work = Work { ran: evolved.trace.ran(), kept: evolved.trace.reused(), graphs: evolved.commits.len() };
-        self.learned(evolved.commits);
+        self.learned(work.graphs);
         Ok((read(&self.evolution, tick)?, work))
     }
     pub fn at(&self, tick: u64) -> Result<Tick, Stop> {

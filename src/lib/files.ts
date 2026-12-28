@@ -1,7 +1,7 @@
 // @ts-nocheck
-// A file system for the engine, in the page's memory. Knotrail's Repository and Archive are SQLite files,
+// A file system for the engine, in the page's memory. Knotrail's Repository is a SQLite file,
 // and SQLite built for WASI asks its host for files through these calls.
-// These are the 25 wasi_snapshot_preview1 imports that the learner needs, over one flat directory.
+// These are the 26 wasi_snapshot_preview1 imports that a demo with a repository needs, over one flat directory.
 const OK = 0, EBADF = 8, EEXIST = 20, EINVAL = 28, EISDIR = 31, ENOENT = 44, ENOTDIR = 54, ENOTSUP = 58;
 const DIR = 3, FILE = 4, CHARACTER = 2;
 const O_CREAT = 1, O_DIRECTORY = 2, O_EXCL = 4, O_TRUNC = 8, APPEND = 1;
@@ -13,6 +13,7 @@ export class MemoryFiles {
 	names() { return [...this.files.keys()]; }
 	create(name) { this.files.set(name, { bytes: new Uint8Array(4096), size: 0 }); }
 	remove(name) { this.files.delete(name); }
+	rename(name, to) { this.files.set(to, this.files.get(name)); this.files.delete(name); }
 	size(name) { return this.files.get(name).size; }
 	truncate(name, size) {
 		const file = this.files.get(name);
@@ -177,6 +178,14 @@ export function wasi(files, { mount = "/knotrail", memory, watch = () => {} } = 
 			return OK;
 		},
 		path_remove_directory: (fd, path, length) => (locks.delete(named(path, length)) ? OK : ENOENT),
+		// A new repository is written beside its name and gets the name once it is complete.
+		path_rename: (_from, path, length, _to, next, nextLength) => {
+			const name = named(path, length), to = named(next, nextLength);
+			if (!files.exists(name)) return ENOENT;
+			files.rename(name, to); watch("rename", to);
+			for (const file of open.values()) if (file.name === name) file.name = to;
+			return OK;
+		},
 		path_unlink_file: (fd, path, length) => {
 			const name = named(path, length);
 			if (!files.exists(name)) return ENOENT;

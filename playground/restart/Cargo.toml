@@ -1,0 +1,23 @@
+[package]
+name = "restart"
+version = "0.0.0"
+edition = "2021"
+publish = false
+description = "The shop on knotrail.org that is stopped and goes on: an ordinary consumer of Knotrail"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+# sqlite brings Knotrail's Repository and Sessions.
+# SQLite is C, so the build for the browser needs a C compiler for WASI: see the README.
+[dependencies]
+knotrail = { git = "https://github.com/chrishayuk/knotrail", rev = "4f9450c701f52b634d26e51330498bbc0948eb69", default-features = false, features = ["compute", "sqlite"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[workspace]

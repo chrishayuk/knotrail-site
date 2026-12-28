@@ -1,17 +1,19 @@
-//! What was learned is kept by Knotrail's own Repository and Archive, under a
-//! directory that the page gives. Nothing here stores anything itself. The first commit is published once, an
-//! evolution is saved by name, and a later process resumes it.
-use crate::{read, rules::{self, Lesson, Rules, Value, SWITCHES}, world::{World, SWITCHES as COUNT}, Learner, Stop, Tick, Work, OPTIONS};
+//! What was learned is kept by Knotrail's own Repository and Sessions, in one file
+//! under a directory that the page gives. Nothing here stores anything itself. The
+//! first commit is published once, an evolution is saved by name with every graph
+//! that it learned, and a later process opens it.
+use crate::{read, rules::{self, Lesson, Rules, Value, LEARNER, SWITCHES}, world::{World, SWITCHES as COUNT}, Learner, Stop, Tick, Work, OPTIONS};
 use knotrail::{
-    compute::{Archive, Codec, Evolution, Unresumed, Written},
-    ordered2::{commit, Commit, Durability, Failure, Graph, Repository, Verify},
-    Id,
+    compute::{tables::Failed, Budget, Codec, Evolution, Sessions, Unadmitted, Unmade, Unopened},
+    ordered2::{commit, Durability, Failure, Graph, Repository, Store, Verify},
+    pin, Id, Pin,
 };
 use std::{path::Path, sync::Arc};
 
+const FILE: &str = "learner.db";
 const MAIN: &str = "main";
 const SAVED: &str = "learner";
-/// Bytes of results that the archive may hold.
+/// Bytes of results that the file may hold.
 const RESULTS: u64 = 8 << 20;
 
 impl From<Failure> for Stop {
@@ -19,15 +21,22 @@ impl From<Failure> for Stop {
         Self(format!("{e}"))
     }
 }
-impl<E: std::fmt::Debug> From<Unresumed<E>> for Stop {
-    fn from(e: Unresumed<E>) -> Self {
-        Self(format!("{e:?}"))
-    }
+macro_rules! told {
+    ($($error:ty),*) => {$(impl From<$error> for Stop {
+        fn from(e: $error) -> Self {
+            Self(format!("{e:?}"))
+        }
+    })*};
 }
+told!(Failed, Unadmitted, Unopened<String>, Unmade<String>);
+
 /// The bytes that the identity of a value covers, and back.
 pub struct Bits;
 impl Codec for Bits {
     type Value = Value;
+    fn version(&self) -> Pin {
+        pin(b"knotrail.org learner: words, little endian")
+    }
     fn encode(&self, value: &Value) -> Vec<u8> {
         rules::bytes(value)
     }
@@ -53,45 +62,65 @@ impl Codec for Bits {
 }
 pub struct Kept {
     repository: Repository,
-    archive: Arc<Archive<Bits>>,
-    /// Learned graphs that are not published yet, oldest first.
-    learned: Vec<Commit>,
+    sessions: Arc<Sessions<Bits>>,
+    /// Graphs that were learned since the last save.
+    learned: usize,
 }
 /// What opening found.
 pub struct Opened {
     pub learner: Learner,
-    /// None if nothing was saved there.
+    /// What bringing the rest back took, or None if nothing was saved there.
     pub resumed: Option<Work>,
+}
+/// What one save added.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Saved {
+    /// Entries of the log: what the learner was told.
+    pub entries: u64,
+    pub results: u64,
+    pub bytes: u64,
+    /// Learned graphs that went into the file.
+    pub graphs: usize,
+}
+/// A checkpoint that was worked out a second time and found the same.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Checked {
+    pub ticks: u64,
+    pub results: usize,
 }
 impl Learner {
     /// Continue what was saved in this directory, or start there.
     pub fn open(dir: &Path) -> Result<Opened, Stop> {
-        let (graph, results) = (dir.join("graph"), dir.join("results"));
-        let mut repository = match graph.try_exists().map_err(Failure::from)? {
-            true => Repository::open(&graph, Durability::Device)?,
-            false => Repository::create(&graph, Durability::Device)?,
+        let file = dir.join(FILE);
+        let is_there = file.try_exists().map_err(Failure::from)?;
+        let mut repository = match is_there {
+            true => Repository::open(&file, Durability::Device)?,
+            false => Repository::create(&file, Durability::Device)?,
         };
-        let mut store = repository.load(Verify::Now)?;
         // Publish the first commit before anything is saved that follows it.
-        let root = match repository.head(MAIN)? {
-            Some(_) => commit(&knotrail::ordered2::Store::new(), &[], &rules::first()?)?.pin(),
-            None => {
-                let first = commit(&store, &[], &rules::first()?)?;
-                repository.publish(MAIN, &first, &[])?;
-                first.admit(&mut store)?
-            }
-        };
-        let archive = Arc::new(Archive::open(&results, Bits, RESULTS)?);
-        let resumed = archive.resume_evolution(SAVED, Rules, &mut store, OPTIONS)?;
-        let (evolution, resumed, learned) = match resumed {
-            Some((mut evolution, evolved)) => {
-                // Editors were read or run to derive the graphs. Bring the rest up to date
-                // so that the page can draw every tick.
+        let first = commit(&Store::new(), &[], &rules::first()?)?;
+        if repository.head(MAIN)?.is_none() {
+            repository.publish(MAIN, &first, &[])?;
+        }
+        let mut store = repository.load(Verify::Now)?;
+        let sessions = Arc::new(Sessions::of(&mut repository, Bits, RESULTS)?);
+        let opened = sessions.open_evolution(&repository, SAVED, Rules, &mut store, OPTIONS)?;
+        let (evolution, resumed) = match opened {
+            Some(mut evolution) => {
+                // Opening runs nothing if every result was kept. What was not is absent
+                // until somebody asks. The page wants to draw every tick, so ask for all of
+                // them. Settling alone leaves out what lies before a checkpoint.
+                let mut work = Work::default();
+                for tick in 0..evolution.session().ticks() {
+                    let shown = (SWITCHES..SWITCHES + COUNT as Id).chain([LEARNER]);
+                    let trace = evolution.demand(&store, tick, shown)?;
+                    (work.ran, work.kept) = (work.ran + trace.ran(), work.kept + trace.reused());
+                }
                 let settled = evolution.settle(&store)?;
-                let work = Work { ran: evolved.trace.ran() + settled.ran(), kept: evolved.trace.reused() + settled.reused(), graphs: evolved.commits.len() };
-                (evolution, Some(work), evolved.commits)
+                (work.ran, work.kept) = (work.ran + settled.ran(), work.kept + settled.reused());
+                (evolution, Some(work))
             }
-            None => (Evolution::new(Rules, &Graph::open(&store, root)?, OPTIONS)?, None, vec![]),
+            None => (Evolution::new(Rules, &Graph::open(&store, first.pin())?, OPTIONS)?, None),
         };
         // The switches are in the evidence, so the worlds are read back from the graph.
         let mut worlds = vec![];
@@ -105,36 +134,45 @@ impl Learner {
             }
             worlds.push(World::of(on));
         }
-        let mut learner = Learner { store, evolution, worlds, kept: Some(Kept { repository, archive, learned }) };
-        // A stop between saving and publishing left learned graphs unpublished.
-        learner.publish()?;
+        let learner = Learner { store, evolution, worlds, kept: Some(Kept { repository, sessions, learned: 0 }) };
         Ok(Opened { learner, resumed })
     }
-    /// Publish the learned graphs that continue the branch.
-    fn publish(&mut self) -> Result<usize, Stop> {
-        let Some(kept) = &mut self.kept else { return Ok(0) };
-        let mut head = kept.repository.head(MAIN)?;
-        let mut published = 0;
-        for commit in kept.learned.drain(..) {
-            if commit.parents().first() == head.as_ref() {
-                head = Some(kept.repository.publish(MAIN, &commit, &[])?);
-                published += 1;
-            }
-        }
-        Ok(published)
-    }
-    pub(crate) fn learned(&mut self, commits: Vec<Commit>) {
+    pub(crate) fn learned(&mut self, graphs: usize) {
         if let Some(kept) = &mut self.kept {
-            kept.learned.extend(commits);
+            kept.learned += graphs;
         }
     }
-    /// Save the evolution, then publish what it learned. What the save wrote, and
-    /// how many graphs were published.
-    pub fn save(&mut self) -> Result<(Written, usize), Stop> {
-        let Some(kept) = &self.kept else { return Err(Stop("nowhere to save".into())) };
-        kept.archive.save_evolution(SAVED, &self.evolution)?;
-        let written = kept.archive.written();
-        Ok((written, self.publish()?))
+    /// Save the evolution, the graphs that it learned and the branch that names the
+    /// latest of them. All of it is one transaction.
+    pub fn save(&mut self) -> Result<Saved, Stop> {
+        let Some(kept) = &mut self.kept else { return Err(Stop("nowhere to save".into())) };
+        kept.sessions.save_evolution_on(&mut kept.repository, SAVED, Some(MAIN), &mut self.evolution)?;
+        let written = kept.sessions.written();
+        let graphs = std::mem::take(&mut kept.learned);
+        Ok(Saved { entries: written.entries, results: written.results, bytes: written.bytes, graphs })
+    }
+    /// Save a checkpoint. Then learn everything again from what the learner was told,
+    /// compare, and save the receipt. Only then does it count.
+    pub fn checkpoint(&mut self) -> Result<Checked, Stop> {
+        self.save()?;
+        let Some(kept) = &mut self.kept else { return Err(Stop("nowhere to save".into())) };
+        let made = self.evolution.checkpoint(&self.store, &Bits)?;
+        kept.sessions.save_evolution_checkpoint(&mut kept.repository, SAVED, &mut self.evolution, &made)?;
+        let log = kept.sessions.log(&kept.repository, SAVED)?.ok_or_else(|| Stop("there is no log".into()))?;
+        let entry = log.entries().last().ok_or_else(|| Stop("the log is empty".into()))?.number();
+        let mut again = kept.repository.load(Verify::Now)?;
+        let receipt = log.verify_evolution(entry, Rules, &Bits, &mut again, OPTIONS, Budget::UNLIMITED)?;
+        if !self.evolution.admit(&receipt)? {
+            return Err(Stop("the checkpoint differs from what was told".into()));
+        }
+        self.save()?;
+        Ok(Checked { ticks: made.ticks(), results: made.results() })
+    }
+    /// Drop every saved result from the file. What the learner was told stays, and so
+    /// do its graphs and checkpoints. The next one to open it works the results out.
+    pub fn forget(&mut self) -> Result<(), Stop> {
+        let Some(kept) = &mut self.kept else { return Err(Stop("nowhere to save".into())) };
+        Ok(kept.sessions.forget_results(&mut kept.repository)?)
     }
     /// What the visitor had set at each tick.
     pub fn worlds(&self) -> &[World] {

@@ -23,7 +23,8 @@ pub extern "C" fn input(length: usize) -> *mut u8 {
         page.input.as_mut_ptr()
     })
 }
-/// "n" starts again. "s" and a world runs one tick. "w", a tick, a comma and a
+/// "o" opens what is kept, or starts there. "v" saves, "c" saves with a checkpoint that
+/// is verified, and "f" drops the saved results. "n" starts again. "s" and a world runs one tick. "w", a tick, a comma and a
 /// switch from 0 to 4 asks what if that switch had been moved then. A world is
 /// its five switches as digits: changed, noisy, and each sensor off.
 #[no_mangle]
@@ -53,7 +54,6 @@ fn work(w: Work) -> String {
     format!("\"ran\":{},\"kept\":{},\"graphs\":{}", w.ran, w.kept, w.graphs)
 }
 fn reply(page: &mut Page) -> Result<String, Stop> {
-    // "o" opens what is kept, or starts there. "v" saves.
     if page.input.first() == Some(&b'o') {
         page.learner = None;
         let opened = Learner::open(Path::new(KEPT))?;
@@ -70,8 +70,16 @@ fn reply(page: &mut Page) -> Result<String, Stop> {
     match page.input.split_first() {
         Some((b'n', _)) => Ok("{\"ticks\":0}".into()),
         Some((b'v', _)) => {
-            let (written, published) = learner.save()?;
-            Ok(format!("{{\"saved\":{{\"ticks\":{},\"results\":{},\"bytes\":{},\"graphs\":{published}}}}}", written.ticks, written.results, written.bytes))
+            let saved = learner.save()?;
+            Ok(format!("{{\"saved\":{{\"entries\":{},\"results\":{},\"bytes\":{},\"graphs\":{}}}}}", saved.entries, saved.results, saved.bytes, saved.graphs))
+        }
+        Some((b'c', _)) => {
+            let made = learner.checkpoint()?;
+            Ok(format!("{{\"checkpoint\":{{\"ticks\":{},\"results\":{}}}}}", made.ticks, made.results))
+        }
+        Some((b'f', _)) => {
+            learner.forget()?;
+            Ok("{\"forgotten\":true}".into())
         }
         Some((b's', rest)) => {
             let (at, did) = learner.step(world(rest)?)?;

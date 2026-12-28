@@ -14,7 +14,9 @@ const NAMES = ["Temperature", "Pressure", "Speed"];
 export const MOST = 200;
 /** While it runs, what was learned is saved every so many ticks. */
 const EVERY = 25;
-const KEPT = "knotrail-learner";
+const KEPT = "knotrail-learner-2";
+/** Where the page kept it before v0.9. That version saved in two files that later ones do not read. It is left alone. */
+const OLDER = "knotrail-learner";
 const FIRST = "The model reads temperature only, and gives it a weight of zero. So its first guess is zero.";
 const W = 600, TOP = 100, BASE = 190;
 const n2 = (n: number) => (Math.abs(n) < 0.005 ? "0.00" : n.toFixed(2));
@@ -61,12 +63,13 @@ export function LearnPicture() {
 	useEffect(() => {
 		let gone = false;
 		(async () => {
-			const l = await learner(), bytes = await read(KEPT).catch(() => undefined);
+			const l = await learner(), bytes = await read(KEPT).catch(() => undefined), older = bytes ? undefined : await read(OLDER).catch(() => undefined);
 			let found: Opened, lost = false;
 			try { found = await l.open(bytes); } catch { found = await l.open(); lost = true; }
 			if (gone) return;
 			setPlay(l); show(found, resumed);
 			if (lost) setSaid("What was kept in this browser could not be read, so this is a new graph.");
+			else if (older) setSaid("This browser still has a learner that an older Knotrail saved. This version can't read it, and leaves it as it is. So this is a new graph.");
 		})().catch(() => !gone && setFailed(true));
 		// A page that is hidden may never come back.
 		const hidden = () => { if (document.visibilityState === "hidden") void save.current(); };
@@ -108,6 +111,19 @@ export function LearnPicture() {
 			show(await play.open(bytes), (n, did) => `That file held ${n} ticks. Knotrail read them back and ran ${did.ran === 0 ? "nothing" : did.ran + " steps"} again.`);
 			await write(KEPT, bytes).catch(() => setKept(null));
 		} catch { setSaid("That file is not a learner that Knotrail saved. Nothing was changed."); }
+	};
+	/** Close the engine and let a new one open the saved file. */
+	const restart = async () => {
+		if (!play) return;
+		await keep();
+		show(await play.open(play.snapshot()), (n, did) => `The engine was closed, and all it had in memory is gone. A new one opened the file with ${n} ticks and ran ${did.ran === 0 ? "nothing" : did.ran + " steps"} again. Go on from here.`);
+		swap();
+	};
+	const checkpoint = () => {
+		if (!play) return;
+		const [made, ms] = timed(() => play.checkpoint());
+		void keep();
+		setSaid(`A checkpoint at tick ${made.ticks}. Knotrail learned all ${made.ticks} ticks a second time from what it was told, in ${ms < 1 ? "under 1" : Math.round(ms)} ms, and got the same. Only then does a checkpoint count.`); swap();
 	};
 	const flip = (i: number) => { const on = switches(world); on[i] = !on[i]; setWorld({ changed: on[0], noisy: on[1], off: on.slice(2) }); swap(); };
 	const ask = (i: number) => {
@@ -173,6 +189,12 @@ export function LearnPicture() {
 				<button onClick={() => void download()} disabled={!ticks.length || running} className="voice-system text-base border-b pb-0.5 min-h-9" style={{ borderColor: A, opacity: !ticks.length || running ? 0.4 : 1 }}>Download what it learned</button>
 				<button onClick={() => file.current?.click()} disabled={!play || running} className="voice-system text-base border-b pb-0.5 min-h-9" style={{ borderColor: A, opacity: !play || running ? 0.4 : 1 }}>Open a download</button>
 				<input ref={file} type="file" accept=".bin,application/octet-stream" className="hidden" onChange={(e) => { void take(e.target.files?.[0]); e.target.value = ""; }} />
+			</div>
+			<h3 className="voice-editorial text-2xl mt-10">Stop it, and go on</h3>
+			<p className="voice-system text-base opacity-75 mt-2">Close Knotrail and open what it saved. Or write a checkpoint first: a point in the course that was worked out twice.</p>
+			<div className="flex flex-wrap gap-2 mt-4">
+				<button onClick={() => void restart()} disabled={!ticks.length || running} className="voice-system text-base min-h-12 px-4 border-2" style={{ borderColor: QUIET, opacity: !ticks.length || running ? 0.4 : 1 }}>Close it and open it again</button>
+				<button onClick={checkpoint} disabled={!ticks.length || running} className="voice-system text-base min-h-12 px-4 border-2" style={{ borderColor: QUIET, opacity: !ticks.length || running ? 0.4 : 1 }}>Write a checkpoint</button>
 			</div>
 			<h3 className="voice-editorial text-2xl mt-10">Make it harder</h3>
 			<p className="voice-system text-base opacity-75 mt-2">These hold from the next tick on. The machine feels a sensor that is switched off, but the model can&apos;t read it.</p>
