@@ -6,3 +6,5 @@ node_modules/
 next-env.d.ts
 __pycache__/
 playground/*/target
+AGENTS.md
+CLAUDE.md
