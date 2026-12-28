@@ -29,3 +29,14 @@ test("the promises about storage are in the words that were agreed, and the limi
 	for (const words of ["Durability::System", "Repository::recover", "simulated loss of power"]) assert.ok(guide.toLowerCase().includes(words.toLowerCase()), words);
 	assert.ok(doc("cli").markdown.includes("Saved sessions are not converted."), "sessions of v0.8 are not converted");
 });
+
+test("the figures under what got worse are the guide's", () => {
+	const guide = doc("compute").markdown, small = doc("performance").markdown;
+	const pages = ["new", "file-format"].map((p) => readFileSync(`src/app/${p}/page.tsx`, "utf8")).join("");
+	for (const [said, there] of [["7 to 14 seconds and 446 MB", "| 7 to 14 s |"], ["446 MB", "| 446 |"], ["2.8 MB", "| 2.8 |"], ["184 seconds", "| 184 s (43 to 341) | 0.37 s |"], ["0.11", "| 0.11 s |"], ["828 MB", "828 MB against 150"], ["8.4", "took 8.4 MB after 2,000 ticks"], ["318 MB", "read 47 MB after 200 ticks and 318 MB after 2,000"], ["4.23 GB", "wrote 4.23 GB without a limit, where v0.8.0 wrote 87.9 MB. With a limit of 3 MB it wrote 23 MB"]]) {
+		assert.ok(pages.includes(said), said);
+		assert.ok(guide.includes(there), there);
+	}
+	assert.match(pages, /After 20,000 small commits, one more cost 4\.6 million instructions, against 1\.3/);
+	assert.match(small, /\| 20,000 \|[^|]+\| 1\.3 \| 4\.6 \|/);
+});

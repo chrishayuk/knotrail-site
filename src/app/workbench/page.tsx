@@ -20,7 +20,7 @@ export default function Page() {
 			<section id="download" className="hause-grid gap-y-8 pb-16 scroll-mt-8">
 				<div className="col-span-12 lg:col-start-2 lg:col-span-4">
 					<a href={DOWNLOAD} className="inline-block px-7 py-4 voice-system text-lg" style={{ background: "var(--color-accent)", color: "#111" }}>Download for Mac</a>
-					<p className="voice-system text-base opacity-85 mt-4">Version {APP_VERSION}, 4 MB, free. For macOS 14 or later, on any Mac.</p>
+					<p className="voice-system text-base opacity-85 mt-4">Version {APP_VERSION}, 5 MB, free. For macOS 14 or later, on any Mac.</p>
 					<p className="voice-system text-base mt-4"><Link href="/playground" className="border-b">No Mac? Try it in your browser</Link></p>
 				</div>
 				<div className="col-span-12 lg:col-start-7 lg:col-span-5 border-l-2 pl-5" style={{ borderColor: "var(--color-accent)" }}>
@@ -37,7 +37,7 @@ export default function Page() {
 			<section className="hause-grid pb-20"><div className="col-span-12 lg:col-start-2 lg:col-span-10"><Video slug="move-a-wire" /></div></section>
 			<section className="hause-grid gap-y-14 py-20 border-t" style={{ borderColor: "var(--color-mist)" }}>
 				<h2 className="col-span-12 voice-editorial text-4xl sm:text-6xl leading-none">What it looks like.</h2>
-				<p className="col-span-12 md:col-span-8 voice-system text-base opacity-75 -mt-8">These pictures were made with version {SCREENS}. Some parts look different today. Where they say snapshot or journal, the app now has one kind of file, the repository.</p>
+				<p className="col-span-12 md:col-span-8 voice-system text-base opacity-75 -mt-8">These pictures were made with version {SCREENS}.</p>
 				<Screen wide file="move-1" title="The whole graph." text="Your graph is in the middle. Details of what you clicked are on the right." alt="Knotrail Workbench showing twelve connected parts of a power grid, with Generator 1 selected and its three wires highlighted" />
 				<Screen file="move-3" title="Move a wire." text="Press Repoint, type where it should go, then Apply." alt="The second of Generator 1's wires being changed, with 5 typed in the box beside an Apply button" />
 				<Screen file="move-6" title="Compare versions." text="Only what changed is listed." alt="A comparison of two versions listing one changed wire, from 4 to 5" />

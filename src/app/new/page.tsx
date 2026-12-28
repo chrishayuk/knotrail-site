@@ -45,10 +45,13 @@ export default function Page() {
 			<section className="hause-grid gap-y-10 py-20 border-t" style={LINE}>
 				<div className="col-span-12 lg:col-span-4"><h2 className="voice-editorial text-4xl sm:text-5xl leading-none">What got worse.</h2><p className="voice-system text-lg leading-relaxed opacity-85 mt-6">Every release should say this too.</p></div>
 				<div className="col-span-12 lg:col-span-8"><Terms items={[
-					["Opening", "Without a limit on kept results, a long session opens much more slowly than in v0.8.0, and takes much more memory. Set a limit."],
-					["Saving", "In the work that the guide compares, saving is slower than in v0.8.0, also with a limit. Save every so many steps, and not after each one."],
+					["Opening", "Without a limit on saved results, a long session opens much more slowly than in v0.8.0. In the guide's example it took 7 to 14 seconds and 446 MB of memory, against half a second and 2.8 MB. With a limit of 1.5 MB it was quicker than before."],
+					["Saving", "The first save of a long history took 184 seconds without a limit, and 0.37 with one. v0.8.0 needed 0.11. Save every so many steps, and not after each one."],
+					["Bigger files", "Without a limit, the files of one long session took 828 MB, against 150 in v0.8.0. With a limit of 3 MB they took 8.4."],
+					["Old mistakes", "Set a limit before you correct something far back. One such save wrote 4.23 GB without a limit, where v0.8.0 wrote 87.9 MB. With a limit of 3 MB it wrote 23."],
+					["Many small changes", "After 20,000 small commits, one more cost 4.6 million instructions, against 1.3 without the new check. Knotrail now looks for damage before it joins small pieces. Packing them with a compaction ends it."],
 					["Small questions", "A small question costs more work than on the old .ktr files, because it finds its way through a file that holds every version."],
-				]} /><p className="voice-system text-base mt-6"><Link href="/measurements#kept-results" className="underline underline-offset-4">The figures</Link>, from the project&apos;s own guide.</p></div>
+				]} /><p className="voice-system text-base mt-6"><Link href="/measurements#kept-results" className="underline underline-offset-4">The tables</Link> and <Link href="/docs/compute#what-long-sessions-cost" className="underline underline-offset-4">the guide</Link> that these figures come from. The machine was shared, so the times are rough.</p></div>
 			</section>
 			<section className="hause-grid gap-y-10 py-20 border-t" style={LINE}>
 				<div className="col-span-12 lg:col-span-4"><h2 className="voice-editorial text-4xl sm:text-5xl leading-none">What is gone.</h2></div>
