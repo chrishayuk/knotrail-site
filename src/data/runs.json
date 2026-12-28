@@ -1,15 +1,147 @@
 {
-	"commit": "da17de7f90a6431fc90a43d95a83e1405257ef31",
-	"version": "knotrail 0.8.0",
-	"recorded": "2026-12-27",
-	"base": "7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77",
-	"child": "96d91f2c397c56d1b40909d0fb4a28172ae4304de14ae735dd75e1a9fd2e92c6",
-	"grid": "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",
+	"commit": "5d38d78524a4f6b5365d9f05c7397b259c665563",
+	"tag": "v0.9.0",
+	"draft": false,
+	"version": "knotrail 0.9.0",
+	"recorded": "2026-12-28",
+	"base": "bf868066043d5d3aecc2e0987583e9463f8fc5ce7e036be860767fababc7382c",
+	"child": "c99a03c3083943021ae2d6e54da64b59f79aa176b38193cb2751ab041e1fd2c0",
+	"stored": {
+		"first": {
+			"file": 49152,
+			"objects": [
+				{
+					"pin": "bf868066043d5d3aecc2e0987583e9463f8fc5ce7e036be860767fababc7382c",
+					"kind": "C",
+					"bytes": 80
+				},
+				{
+					"pin": "2c6eb45452df60358e47a778555060e1777a7ed6482a6a5639740766b1591f83",
+					"kind": "S",
+					"bytes": 136
+				},
+				{
+					"pin": "5f57f4918cec9567144668766ecfb7abee14fd9a23582bc6e3ac6c1ea1817d84",
+					"kind": "X",
+					"bytes": 1584
+				},
+				{
+					"pin": "0b2047f754ad374162902e85ce192d527e41a162684ab805a0f2ae8d3bab6e41",
+					"kind": "T",
+					"map": "N",
+					"bytes": 420,
+					"entries": 12,
+					"hex": "4b545232544e00010c000000010000020100000000000000000102030405060708090a0b2100420061007f009d00ba00d700f40011012e014b01680101000000000000000947656e657261746f720576616c756501780000000000000002000000000000000947656e657261746f720576616c7565015000000000000000030000000000000007426174746572790576616c7565012d000000000000000400000000000000065377697463680576616c7565013c000000000000000500000000000000065377697463680576616c756501320000000000000006000000000000000552656c61790576616c756501280000000000000007000000000000000552656c61790576616c756501230000000000000008000000000000000552656c61790576616c7565011e000000000000000900000000000000054d657465720576616c75650112000000000000000a00000000000000054d657465720576616c75650116000000000000000b00000000000000054d657465720576616c7565010c000000000000000c00000000000000054d657465720576616c7565010900000000000000"
+				},
+				{
+					"pin": "7e4b17c077806218d84f3a3f5bda9ee3ab9cb7292e6f2c0fb9154b7212e80a71",
+					"kind": "T",
+					"map": "F",
+					"bytes": 736,
+					"entries": 16
+				},
+				{
+					"pin": "01bb7922384790f944a1217df84dc8c63e60a0ceedf718565ab7d426b84e5a69",
+					"kind": "T",
+					"map": "R",
+					"bytes": 88,
+					"entries": 16
+				},
+				{
+					"pin": "25a56613b23d3fee0935a882acea533cf7da0d1c88b6e14576e44504678aad96",
+					"kind": "T",
+					"map": "E",
+					"bytes": 168,
+					"entries": 16
+				}
+			]
+		},
+		"second": {
+			"file": 57344,
+			"objects": [
+				{
+					"pin": "bf868066043d5d3aecc2e0987583e9463f8fc5ce7e036be860767fababc7382c",
+					"kind": "C",
+					"bytes": 80
+				},
+				{
+					"pin": "c99a03c3083943021ae2d6e54da64b59f79aa176b38193cb2751ab041e1fd2c0",
+					"kind": "C",
+					"bytes": 112
+				},
+				{
+					"pin": "2c6eb45452df60358e47a778555060e1777a7ed6482a6a5639740766b1591f83",
+					"kind": "S",
+					"bytes": 136
+				},
+				{
+					"pin": "28a81744e794e2f9ff07c37c2101589fcc37020a00aef06011578d6acb955a44",
+					"kind": "S",
+					"bytes": 136
+				},
+				{
+					"pin": "5f57f4918cec9567144668766ecfb7abee14fd9a23582bc6e3ac6c1ea1817d84",
+					"kind": "X",
+					"bytes": 1584
+				},
+				{
+					"pin": "c0aebf03372a53968601bcceaf48469f67f94e32098eb83ebeb6144d0d6e11ec",
+					"kind": "X",
+					"bytes": 67
+				},
+				{
+					"pin": "0b2047f754ad374162902e85ce192d527e41a162684ab805a0f2ae8d3bab6e41",
+					"kind": "T",
+					"map": "N",
+					"bytes": 420,
+					"entries": 12,
+					"hex": "4b545232544e00010c000000010000020100000000000000000102030405060708090a0b2100420061007f009d00ba00d700f40011012e014b01680101000000000000000947656e657261746f720576616c756501780000000000000002000000000000000947656e657261746f720576616c7565015000000000000000030000000000000007426174746572790576616c7565012d000000000000000400000000000000065377697463680576616c7565013c000000000000000500000000000000065377697463680576616c756501320000000000000006000000000000000552656c61790576616c756501280000000000000007000000000000000552656c61790576616c756501230000000000000008000000000000000552656c61790576616c7565011e000000000000000900000000000000054d657465720576616c75650112000000000000000a00000000000000054d657465720576616c75650116000000000000000b00000000000000054d657465720576616c7565010c000000000000000c00000000000000054d657465720576616c7565010900000000000000"
+				},
+				{
+					"pin": "7e4b17c077806218d84f3a3f5bda9ee3ab9cb7292e6f2c0fb9154b7212e80a71",
+					"kind": "T",
+					"map": "F",
+					"bytes": 736,
+					"entries": 16
+				},
+				{
+					"pin": "ef8575e31bc936f853a8eb447eb82081b02386cac2d9851a53553e1d2e878b62",
+					"kind": "T",
+					"map": "F",
+					"bytes": 736,
+					"entries": 16
+				},
+				{
+					"pin": "01bb7922384790f944a1217df84dc8c63e60a0ceedf718565ab7d426b84e5a69",
+					"kind": "T",
+					"map": "R",
+					"bytes": 88,
+					"entries": 16
+				},
+				{
+					"pin": "a3e4c00ab90cedf2e704f176665698251d4d7cefa238bde4ab7d7077553b7c8a",
+					"kind": "T",
+					"map": "R",
+					"bytes": 88,
+					"entries": 16
+				},
+				{
+					"pin": "25a56613b23d3fee0935a882acea533cf7da0d1c88b6e14576e44504678aad96",
+					"kind": "T",
+					"map": "E",
+					"bytes": 168,
+					"entries": 16
+				}
+			]
+		}
+	},
 	"incremental": "     run  tick 0  town Some(129.60)  ran [[0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [0, 6]]\n  weight  tick 0  town Some(138.60)  ran [[0, 6]]\n    fail  tick 1  town None  ran []\n reserve  tick 1  town Some(92.70)  ran [[1, 1], [1, 2], [1, 3], [1, 4], [1, 6]]\n  resume  tick 1  town Some(92.70)  ran []\n correct  tick 1  town Some(99.90)  ran [[0, 5], [0, 6], [1, 2], [1, 5], [1, 6]]\n    undo  tick 1  town Some(92.70)  ran []\n    west  tick 0  town Some(132.80)  ran [[0, 5], [0, 6]]\n   merge  tick 0  town Some(141.80)  ran [[0, 6]]\n restore  tick 0  town Some(129.60)  ran []",
 	"branches": "changed nodes=309 edges=309\nnodes=1000 commits=12 all states reproduced after compaction and restore",
 	"live": [
 		{
 			"command": "knotrail live demo shop",
+			"commit": "eaded89d28cdcba36e652f1e13c433a7438269267685fd864669e9217e8081fb",
+			"format": 1,
 			"operations": [
 				{
 					"id": "1",
@@ -86,13 +218,14 @@
 					]
 				}
 			],
-			"root": "eaded89d28cdcba36e652f1e13c433a7438269267685fd864669e9217e8081fb",
 			"tick": null,
 			"ticks": 0
 		},
 		{
 			"command": "knotrail live observe shop ada=1 delivery=10 backup=4",
 			"changed_tick": 0,
+			"commit": "eaded89d28cdcba36e652f1e13c433a7438269267685fd864669e9217e8081fb",
+			"format": 1,
 			"graphs_derived": 0,
 			"kept_with_new_provenance": [],
 			"operations": [
@@ -255,7 +388,6 @@
 					"tick": 0
 				}
 			],
-			"root": "eaded89d28cdcba36e652f1e13c433a7438269267685fd864669e9217e8081fb",
 			"spent": {
 				"invalidated": 11,
 				"logical": {
@@ -275,6 +407,8 @@
 		{
 			"command": "knotrail live observe shop price=2.5",
 			"changed_tick": 1,
+			"commit": "eaded89d28cdcba36e652f1e13c433a7438269267685fd864669e9217e8081fb",
+			"format": 1,
 			"graphs_derived": 0,
 			"kept_with_new_provenance": [
 				{
@@ -433,7 +567,6 @@
 					"tick": 1
 				}
 			],
-			"root": "eaded89d28cdcba36e652f1e13c433a7438269267685fd864669e9217e8081fb",
 			"spent": {
 				"invalidated": 11,
 				"logical": {
@@ -453,6 +586,8 @@
 		{
 			"command": "knotrail live observe shop grace=1",
 			"changed_tick": 2,
+			"commit": "eaded89d28cdcba36e652f1e13c433a7438269267685fd864669e9217e8081fb",
+			"format": 1,
 			"graphs_derived": 0,
 			"kept_with_new_provenance": [
 				{
@@ -595,7 +730,6 @@
 					"tick": 2
 				}
 			],
-			"root": "eaded89d28cdcba36e652f1e13c433a7438269267685fd864669e9217e8081fb",
 			"spent": {
 				"invalidated": 11,
 				"logical": {
@@ -615,6 +749,8 @@
 		{
 			"command": "knotrail live withdraw shop 2 grace",
 			"changed_tick": 2,
+			"commit": "eaded89d28cdcba36e652f1e13c433a7438269267685fd864669e9217e8081fb",
+			"format": 1,
 			"graphs_derived": 0,
 			"kept_with_new_provenance": [],
 			"operations": [
@@ -739,7 +875,6 @@
 				}
 			],
 			"ran": [],
-			"root": "eaded89d28cdcba36e652f1e13c433a7438269267685fd864669e9217e8081fb",
 			"spent": {
 				"invalidated": 3,
 				"logical": {
@@ -759,6 +894,8 @@
 		{
 			"command": "knotrail live observe shop edsger=1",
 			"changed_tick": 3,
+			"commit": "eaded89d28cdcba36e652f1e13c433a7438269267685fd864669e9217e8081fb",
+			"format": 1,
 			"graphs_derived": 0,
 			"kept_with_new_provenance": [
 				{
@@ -897,7 +1034,6 @@
 					"tick": 3
 				}
 			],
-			"root": "eaded89d28cdcba36e652f1e13c433a7438269267685fd864669e9217e8081fb",
 			"spent": {
 				"invalidated": 11,
 				"logical": {
@@ -917,6 +1053,8 @@
 		{
 			"command": "knotrail live observe shop delivery=3",
 			"changed_tick": 4,
+			"commit": "eaded89d28cdcba36e652f1e13c433a7438269267685fd864669e9217e8081fb",
+			"format": 1,
 			"graphs_derived": 1,
 			"kept_with_new_provenance": [
 				{
@@ -1059,7 +1197,6 @@
 					"tick": 4
 				}
 			],
-			"root": "eaded89d28cdcba36e652f1e13c433a7438269267685fd864669e9217e8081fb",
 			"spent": {
 				"invalidated": 11,
 				"logical": {
@@ -1079,6 +1216,8 @@
 		{
 			"command": "knotrail live observe shop",
 			"changed_tick": 5,
+			"commit": "dc6f213684798dff724016984849b5506b33174212f4b5ff2b82ecf01abbb517",
+			"format": 1,
 			"graphs_derived": 0,
 			"kept_with_new_provenance": [
 				{
@@ -1222,7 +1361,6 @@
 					"tick": 5
 				}
 			],
-			"root": "dc6f213684798dff724016984849b5506b33174212f4b5ff2b82ecf01abbb517",
 			"spent": {
 				"invalidated": 11,
 				"logical": {
@@ -1233,7 +1371,7 @@
 				"physical": {
 					"edits": 0,
 					"operations": 3,
-					"reads": 120
+					"reads": 89
 				}
 			},
 			"tick": 5,
@@ -1242,6 +1380,8 @@
 		{
 			"command": "knotrail live correct shop 4 delivery 12",
 			"changed_tick": 4,
+			"commit": "eaded89d28cdcba36e652f1e13c433a7438269267685fd864669e9217e8081fb",
+			"format": 1,
 			"graphs_derived": 0,
 			"kept_with_new_provenance": [],
 			"operations": [
@@ -1351,7 +1491,6 @@
 					"tick": 5
 				}
 			],
-			"root": "eaded89d28cdcba36e652f1e13c433a7438269267685fd864669e9217e8081fb",
 			"spent": {
 				"invalidated": 6,
 				"logical": {
@@ -1424,7 +1563,7 @@
 					"reads": [
 						"3"
 					],
-					"value": 3633420110
+					"value": 879217332
 				}
 			],
 			"ran": [
@@ -1455,8 +1594,8 @@
 			"noticed": [
 				{
 					"first_difference": {
-						"after": 3028176765,
-						"before": 3633420110,
+						"after": 1208674366,
+						"before": 879217332,
 						"tick": 0
 					},
 					"id": "5",
@@ -1502,7 +1641,7 @@
 					"reads": [
 						"3"
 					],
-					"value": 3633420110
+					"value": 879217332
 				}
 			],
 			"ran": []
@@ -1547,7 +1686,7 @@
 					"reads": [
 						"3"
 					],
-					"value": 3028176765
+					"value": 1208674366
 				}
 			],
 			"ran": [
@@ -1607,7 +1746,7 @@
 					"reads": [
 						"3"
 					],
-					"value": 3633420110
+					"value": 879217332
 				}
 			],
 			"ran": [],
@@ -1624,438 +1763,653 @@
 	"clinics": "No clinic\n  Ashby    waits\n  Brook    waits\n  Corley   waits\n  Denham   waits\n  Elton    waits\n  Farley   waits\nA clinic opens in Ashby. At rest after step 4\n  Ashby     0 km\n  Brook     4 km\n  Corley   11 km\n  Denham   14 km\n  Elton    11 km\n  Farley    6 km\nAnother opens in Denham. At rest after step 5\n  Ashby     0 km\n  Brook     4 km\n  Corley    3 km\n  Denham    0 km\n  Elton     9 km\n  Farley    6 km\nThe one in Ashby closes. At rest after step 6\n  Ashby    14 km\n  Brook    10 km\n  Corley    3 km\n  Denham    0 km\n  Elton     9 km\n  Farley   14 km",
 	"vote": "Ada and Ben count, result 3\nBen is chosen and silent\n  1 ran, 2 values changed, result 5\nBen is not trusted\n  6 ran, 6 values changed, result -3\nBen is trusted more\n  2 ran, 2 values changed, result 3\nCleo thinks otherwise\n  0 ran, 1 values changed, result 3\nBen and Cleo exchange opinions\n  3 ran, 2 values changed, result -3\nAfter all that, result 3",
 	"swap": "only once, tried once: {3, 4} for {3, 4}, insufficient evidence: use 14 had a value in 1 of 3 ticks needed\nonly once: {3, 4} for {3, 4}, rejected, differs at tick 1\none cell: {4} for {3, 4}, accepted\none cell, tried again: {4} for {3, 4}, rejected, differs at tick 3\ntaken back: cell 4 is Sum again, cell 6 stays Twice",
+	"older": {
+		"grid": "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",
+		"refused": [
+			{
+				"args": [
+					"inspect",
+					"grid.ktr"
+				],
+				"code": 1,
+				"out": "knotrail: grid.ktr is an ordered1 snapshot and not a repository. Turn it into one with knotrail-convert"
+			},
+			{
+				"args": [
+					"inspect",
+					"history.db"
+				],
+				"code": 1,
+				"out": "knotrail: history.db is a SQLite database of something else and not a repository. If it is an ordered1 journal, turn it into a repository with knotrail-convert"
+			},
+			{
+				"args": [
+					"inspect",
+					"sessions.db"
+				],
+				"code": 1,
+				"out": "knotrail: sessions.db is a file of sessions saved by v0.4 to v0.8 and not a repository. This version does not read it. knotrail v0.7.7 does, and v0.8 too if v0.4.2 or later wrote it"
+			}
+		],
+		"convert": [
+			{
+				"args": [
+					"grid.ktr",
+					"from-snapshot.db"
+				],
+				"code": 0,
+				"out": "{\"branch\":\"main\",\"bytes\":2040,\"bytes_before\":1916,\"format\":1,\"revisions\":[{\"commit\":\"51a15d185709585ea1f1058f3e14c94bd47c3e290d032d6ec8afc9339ac0d118\",\"root\":\"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77\"}]}"
+			},
+			{
+				"args": [
+					"history.db",
+					"from-history.db"
+				],
+				"code": 0,
+				"out": "{\"branch\":\"main\",\"bytes\":7400,\"bytes_before\":5380,\"format\":1,\"part_left_in_old_file\":null,\"revisions\":[{\"commit\":\"5e1976d3106068c5d2799e90c7ddea8b6ffd9741ece574eb2f9bb86439566640\",\"root\":\"23c9fa7538d69c26b0606a3bcd3d741f8b8b09c7e913bf6611dae8a7529a101d\"},{\"commit\":\"0eb4a40824da3398715f10f9bceaf1c5fdb826c23078ec5afd34cebd6ccd631e\",\"root\":\"1f4114fe0a4154fef258e90117bac49528e44afefdbc083cd251a5471aff9a05\"},{\"commit\":\"bb6467e3de641b742fd7848260bbf237b1d81fce4e2017479f52a76cd0901864\",\"root\":\"d6e96efd900b97df1cb0a73fcdd80c254c68a148fa97da4cbbaefb13d8971547\"},{\"commit\":\"d133e1435ad23c4805bef9496f38ed0fc9c0682998bff1e490123993fddc19af\",\"root\":\"76836f9a40f4d856c5bf7b02bf3baf9d96802f1de842a7b4e94fc5450f88126e\"},{\"commit\":\"dc6121b10ccf9a81c345bec03aacab825c45c9219eeaa245403b39df3058a547\",\"root\":\"6c6403af5f9df0360f5ff3d495ff9b05602db3874f0a04656943cd9b6d0ef483\"},{\"commit\":\"c155abddfb15be9b2abca4f28985a424d559bb543ba31e5c6fab1089ffc2aa57\",\"root\":\"a5375e585706b4b545bce2fe893b2c2588d8b6a765583adb6e167f19136bc74d\"}],\"sessions_left_in_old_file\":[],\"tables_left_in_old_file\":[]}"
+			},
+			{
+				"args": [
+					"sessions.db",
+					"from-sessions.db"
+				],
+				"code": 1,
+				"out": "knotrail-convert: sessions.db is a file of sessions saved by v0.4 to v0.8, which are not converted. v0.7.7 reads it, and v0.8 too if v0.4.2 or later wrote it"
+			}
+		]
+	},
 	"cli": [
 		{
 			"args": [
 				"demo",
-				"grid.ktr"
+				"grid.db"
 			],
 			"code": 0,
-			"out": "{\"edges\":16,\"nodes\":12,\"parent\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"profile\":\"ordered1\",\"root\":\"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77\"}"
+			"out": "{\"branch\":\"main\",\"commit\":\"bf868066043d5d3aecc2e0987583e9463f8fc5ce7e036be860767fababc7382c\",\"format\":1,\"occurrences\":12,\"parents\":[],\"state\":\"2c6eb45452df60358e47a778555060e1777a7ed6482a6a5639740766b1591f83\",\"uses\":16}"
 		},
 		{
 			"args": [
 				"demo",
-				"grid.ktr"
+				"grid.db"
 			],
 			"code": 1,
-			"out": "knotrail: Os { code: 17, kind: AlreadyExists, message: \"File exists\" }"
+			"out": "knotrail: grid.db is there already"
 		},
 		{
 			"args": [
 				"inspect",
-				"grid.ktr"
+				"grid.db"
 			],
 			"code": 0,
-			"out": "{\"edges\":16,\"nodes\":12,\"parent\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"profile\":\"ordered1\",\"root\":\"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77\"}"
+			"out": "{\"branches\":[{\"commit\":\"bf868066043d5d3aecc2e0987583e9463f8fc5ce7e036be860767fababc7382c\",\"name\":\"main\",\"occurrences\":12,\"parents\":[],\"state\":\"2c6eb45452df60358e47a778555060e1777a7ed6482a6a5639740766b1591f83\",\"uses\":16}],\"bytes\":3584,\"format\":1,\"objects\":7,\"packs\":0,\"profile\":\"ordered2\"}"
 		},
 		{
 			"args": [
 				"inspect",
-				"absent.ktr"
-			],
-			"code": 1,
-			"out": "knotrail: there is no file absent.ktr"
-		},
-		{
-			"args": [
-				"verify",
-				"grid.ktr",
-				"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77"
-			],
-			"code": 0,
-			"out": "{\"edges\":16,\"nodes\":12,\"parent\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"profile\":\"ordered1\",\"root\":\"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77\"}"
-		},
-		{
-			"args": [
-				"verify",
-				"grid.ktr",
-				"96d91f2c397c56d1b40909d0fb4a28172ae4304de14ae735dd75e1a9fd2e92c6"
-			],
-			"code": 1,
-			"out": "knotrail: Stale"
-		},
-		{
-			"args": [
-				"verify",
-				"grid.ktr",
-				"abc"
-			],
-			"code": 1,
-			"out": "knotrail: expected a 64-digit hex root"
-		},
-		{
-			"args": [
-				"query",
-				"grid.ktr",
-				"4",
-				"MATCH (s {id:1})-[:FEEDS]->(t) RETURN t.id"
-			],
-			"code": 0,
-			"out": "{\"query\":\"MATCH (s {id:1})-[:FEEDS]->(t) RETURN t.id\",\"result\":[\"4\",\"4\",\"5\"],\"root\":\"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77\",\"visits\":4}"
-		},
-		{
-			"args": [
-				"query",
-				"grid.ktr",
-				"3",
-				"MATCH (s {id:1})-[:FEEDS]->(t) RETURN t.id"
-			],
-			"code": 1,
-			"out": "knotrail: Limit"
-		},
-		{
-			"args": [
-				"query",
-				"grid.ktr",
-				"0",
-				"MATCH (s {id:1})-[:FEEDS]->(t) RETURN t.id"
-			],
-			"code": 1,
-			"out": "knotrail: Limit"
-		},
-		{
-			"args": [
-				"query",
-				"grid.ktr",
-				"x",
-				"MATCH (s {id:1})-[:FEEDS]->(t) RETURN t.id"
-			],
-			"code": 1,
-			"out": "knotrail: ParseIntError { kind: InvalidDigit }"
-		},
-		{
-			"args": [
-				"query",
-				"grid.ktr",
-				"100001",
-				"MATCH (s {id:1})-[:FEEDS]->(t) RETURN t.id"
-			],
-			"code": 1,
-			"out": "knotrail: at most 100000 visits"
-		},
-		{
-			"args": [
-				"query",
-				"grid.ktr",
-				"4",
-				"MATCH (s {id:4})<-[:FEEDS]-(t) RETURN t.id"
-			],
-			"code": 0,
-			"out": "{\"query\":\"MATCH (s {id:4})<-[:FEEDS]-(t) RETURN t.id\",\"result\":[\"1\",\"1\",\"3\"],\"root\":\"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77\",\"visits\":4}"
-		},
-		{
-			"args": [
-				"query",
-				"grid.ktr",
-				"10",
-				"MATCH (s {id:1})-[:FEEDS*2..2]->(t) RETURN t.id"
-			],
-			"code": 0,
-			"out": "{\"query\":\"MATCH (s {id:1})-[:FEEDS*2..2]->(t) RETURN t.id\",\"result\":[\"6\",\"7\",\"6\",\"7\",\"7\",\"8\"],\"root\":\"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77\",\"visits\":10}"
-		},
-		{
-			"args": [
-				"query",
-				"grid.ktr",
-				"100",
-				"MATCH (s {id:1})-[:FEEDS*1..4]->(t) RETURN count(t)"
-			],
-			"code": 0,
-			"out": "{\"query\":\"MATCH (s {id:1})-[:FEEDS*1..4]->(t) RETURN count(t)\",\"result\":21,\"root\":\"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77\",\"visits\":22}"
-		},
-		{
-			"args": [
-				"query",
-				"grid.ktr",
-				"100",
-				"match (s:Generator)-[:FEEDS]->(t:Switch) where t.id = 5 return t"
-			],
-			"code": 0,
-			"out": "{\"query\":\"match (s:Generator)-[:FEEDS]->(t:Switch) where t.id = 5 return t\",\"result\":[{\"id\":\"5\",\"label\":\"Switch\",\"origin\":\"5\",\"value\":\"50\"},{\"id\":\"5\",\"label\":\"Switch\",\"origin\":\"5\",\"value\":\"50\"}],\"root\":\"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77\",\"visits\":16}"
-		},
-		{
-			"args": [
-				"query",
-				"grid.ktr",
-				"100",
-				"MATCH (s:Battery)-[:FEEDS]->(t) RETURN t"
-			],
-			"code": 0,
-			"out": "{\"query\":\"MATCH (s:Battery)-[:FEEDS]->(t) RETURN t\",\"result\":[{\"id\":\"4\",\"label\":\"Switch\",\"origin\":\"4\",\"value\":\"60\"},{\"id\":\"5\",\"label\":\"Switch\",\"origin\":\"5\",\"value\":\"50\"}],\"root\":\"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77\",\"visits\":14}"
-		},
-		{
-			"args": [
-				"query",
-				"grid.ktr",
-				"100",
-				"MATCH (s)-[:FEEDS]->(t) RETURN count(t)"
-			],
-			"code": 0,
-			"out": "{\"query\":\"MATCH (s)-[:FEEDS]->(t) RETURN count(t)\",\"result\":16,\"root\":\"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77\",\"visits\":28}"
-		},
-		{
-			"args": [
-				"query",
-				"grid.ktr",
-				"100",
-				"MATCH (s {id:99})-[:FEEDS]->(t) RETURN t.id"
-			],
-			"code": 0,
-			"out": "{\"query\":\"MATCH (s {id:99})-[:FEEDS]->(t) RETURN t.id\",\"result\":[],\"root\":\"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77\",\"visits\":1}"
-		},
-		{
-			"args": [
-				"query",
-				"grid.ktr",
-				"100",
-				"MATCH (s {id:1})-[:OTHER]->(t) RETURN t.id"
-			],
-			"code": 0,
-			"out": "{\"query\":\"MATCH (s {id:1})-[:OTHER]->(t) RETURN t.id\",\"result\":[],\"root\":\"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77\",\"visits\":4}"
-		},
-		{
-			"args": [
-				"query",
-				"grid.ktr",
-				"100",
-				"MATCH (m:Meter)<-[:FEEDS*1..3]-(s:Generator) RETURN s.id"
-			],
-			"code": 0,
-			"out": "{\"query\":\"MATCH (m:Meter)<-[:FEEDS*1..3]-(s:Generator) RETURN s.id\",\"result\":[\"1\",\"1\",\"1\",\"1\",\"1\",\"1\",\"1\",\"2\",\"1\",\"1\",\"1\",\"2\",\"1\",\"2\",\"1\",\"2\"],\"root\":\"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77\",\"visits\":50}"
-		},
-		{
-			"args": [
-				"query",
-				"grid.ktr",
-				"100",
-				"MATCH (s {id:1})-[:FEEDS*1..17]->(t) RETURN t.id"
-			],
-			"code": 1,
-			"out": "knotrail: Limit"
-		},
-		{
-			"args": [
-				"query",
-				"grid.ktr",
-				"100",
-				"MATCH (s {id:1})-[:FEEDS]->(t) DELETE t"
-			],
-			"code": 1,
-			"out": "knotrail: Syntax"
-		},
-		{
-			"args": [
-				"query",
-				"grid.ktr",
-				"100",
-				"MATCH (s)-[:FEEDS]-(t) RETURN t"
-			],
-			"code": 1,
-			"out": "knotrail: Syntax"
-		},
-		{
-			"args": [
-				"publish",
-				"grid.db",
-				"grid.ktr",
-				"genesis"
-			],
-			"code": 0,
-			"out": "{\"edges\":16,\"nodes\":12,\"parent\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"profile\":\"ordered1\",\"root\":\"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77\"}"
-		},
-		{
-			"args": [
-				"publish",
-				"grid.db",
-				"grid.ktr",
-				"genesis"
-			],
-			"code": 1,
-			"out": "knotrail: Graph(Stale)"
-		},
-		{
-			"args": [
-				"repoint",
-				"grid.ktr",
-				"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77",
-				"1",
-				"1",
-				"5",
-				"edited.ktr"
-			],
-			"code": 0,
-			"out": "{\"edges\":16,\"nodes\":12,\"parent\":\"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77\",\"profile\":\"ordered1\",\"root\":\"96d91f2c397c56d1b40909d0fb4a28172ae4304de14ae735dd75e1a9fd2e92c6\"}"
-		},
-		{
-			"args": [
-				"repoint",
-				"grid.ktr",
-				"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77",
-				"1",
-				"1",
-				"4",
-				"same.ktr"
-			],
-			"code": 1,
-			"out": "knotrail: Invalid"
-		},
-		{
-			"args": [
-				"repoint",
-				"grid.ktr",
-				"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77",
-				"1",
-				"7",
-				"5",
-				"slot.ktr"
-			],
-			"code": 1,
-			"out": "knotrail: Missing"
-		},
-		{
-			"args": [
-				"repoint",
-				"grid.ktr",
-				"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77",
-				"1",
-				"1",
-				"50",
-				"target.ktr"
-			],
-			"code": 1,
-			"out": "knotrail: Missing"
-		},
-		{
-			"args": [
-				"repoint",
-				"grid.ktr",
-				"96d91f2c397c56d1b40909d0fb4a28172ae4304de14ae735dd75e1a9fd2e92c6",
-				"1",
-				"1",
-				"5",
-				"root.ktr"
-			],
-			"code": 1,
-			"out": "knotrail: Stale"
-		},
-		{
-			"args": [
-				"query",
-				"edited.ktr",
-				"4",
-				"MATCH (s {id:1})-[:FEEDS]->(t) RETURN t.id"
-			],
-			"code": 0,
-			"out": "{\"query\":\"MATCH (s {id:1})-[:FEEDS]->(t) RETURN t.id\",\"result\":[\"4\",\"5\",\"5\"],\"root\":\"96d91f2c397c56d1b40909d0fb4a28172ae4304de14ae735dd75e1a9fd2e92c6\",\"visits\":4}"
-		},
-		{
-			"args": [
-				"publish",
-				"grid.db",
-				"edited.ktr",
-				"genesis"
-			],
-			"code": 1,
-			"out": "knotrail: parent mismatch"
-		},
-		{
-			"args": [
-				"publish",
-				"grid.db",
-				"edited.ktr",
-				"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77"
-			],
-			"code": 0,
-			"out": "{\"edges\":16,\"nodes\":12,\"parent\":\"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77\",\"profile\":\"ordered1\",\"root\":\"96d91f2c397c56d1b40909d0fb4a28172ae4304de14ae735dd75e1a9fd2e92c6\"}"
-		},
-		{
-			"args": [
-				"publish",
-				"grid.db",
-				"edited.ktr",
-				"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77"
-			],
-			"code": 1,
-			"out": "knotrail: Graph(Stale)"
-		},
-		{
-			"args": [
-				"audit",
-				"grid.db",
-				"96d91f2c397c56d1b40909d0fb4a28172ae4304de14ae735dd75e1a9fd2e92c6",
-				"2"
-			],
-			"code": 0,
-			"out": "{\"revisions\":2,\"root\":\"96d91f2c397c56d1b40909d0fb4a28172ae4304de14ae735dd75e1a9fd2e92c6\"}"
-		},
-		{
-			"args": [
-				"audit",
-				"grid.db",
-				"96d91f2c397c56d1b40909d0fb4a28172ae4304de14ae735dd75e1a9fd2e92c6",
-				"1"
-			],
-			"code": 1,
-			"out": "knotrail: Graph(Limit)"
-		},
-		{
-			"args": [
-				"audit",
-				"grid.db",
-				"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77",
-				"2"
-			],
-			"code": 1,
-			"out": "knotrail: Graph(Stale)"
-		},
-		{
-			"args": [
-				"audit",
-				"absent.db",
-				"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77",
-				"2"
+				"absent.db"
 			],
 			"code": 1,
 			"out": "knotrail: there is no file absent.db"
 		},
 		{
 			"args": [
-				"restore",
+				"inspect",
 				"grid.db",
-				"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77",
-				"original.ktr"
+				"main"
 			],
 			"code": 0,
-			"out": "{\"edges\":16,\"nodes\":12,\"parent\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"profile\":\"ordered1\",\"root\":\"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77\"}"
+			"out": "{\"commit\":\"bf868066043d5d3aecc2e0987583e9463f8fc5ce7e036be860767fababc7382c\",\"format\":1,\"occurrences\":12,\"parents\":[],\"state\":\"2c6eb45452df60358e47a778555060e1777a7ed6482a6a5639740766b1591f83\",\"uses\":16}"
 		},
 		{
 			"args": [
-				"restore",
+				"verify",
 				"grid.db",
-				"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77",
-				"original.ktr"
+				"bf868066043d5d3aecc2e0987583e9463f8fc5ce7e036be860767fababc7382c"
 			],
-			"code": 1,
-			"out": "knotrail: Os { code: 17, kind: AlreadyExists, message: \"File exists\" }"
+			"code": 0,
+			"out": "{\"commit\":\"bf868066043d5d3aecc2e0987583e9463f8fc5ce7e036be860767fababc7382c\",\"format\":1,\"occurrences\":12,\"parents\":[],\"state\":\"2c6eb45452df60358e47a778555060e1777a7ed6482a6a5639740766b1591f83\",\"uses\":16}"
 		},
 		{
 			"args": [
-				"restore",
+				"verify",
 				"grid.db",
-				"abababababababababababababababababababababababababababababababab",
-				"lost.ktr"
+				"c99a03c3083943021ae2d6e54da64b59f79aa176b38193cb2751ab041e1fd2c0"
 			],
 			"code": 1,
-			"out": "knotrail: Graph(Missing)"
+			"out": "knotrail: there is no branch or commit c99a03c3083943021ae2d6e54da64b59f79aa176b38193cb2751ab041e1fd2c0. A commit needs at least 4 digits"
+		},
+		{
+			"args": [
+				"verify",
+				"grid.db",
+				"main"
+			],
+			"code": 1,
+			"out": "knotrail: verify compares with a commit that you kept, so it needs all 64 digits and not main"
+		},
+		{
+			"args": [
+				"verify",
+				"grid.db",
+				"abc"
+			],
+			"code": 1,
+			"out": "knotrail: verify compares with a commit that you kept, so it needs all 64 digits and not abc"
+		},
+		{
+			"args": [
+				"query",
+				"grid.db",
+				"main",
+				"4",
+				"MATCH (s {id:1})-[:FEEDS]->(t) RETURN t.id"
+			],
+			"code": 0,
+			"out": "{\"commit\":\"bf868066043d5d3aecc2e0987583e9463f8fc5ce7e036be860767fababc7382c\",\"format\":1,\"query\":\"MATCH (s {id:1})-[:FEEDS]->(t) RETURN t.id\",\"reads\":3,\"result\":[\"4\",\"4\",\"5\"],\"visits\":4}"
+		},
+		{
+			"args": [
+				"query",
+				"grid.db",
+				"main",
+				"1",
+				"MATCH (s {id:1})-[:FEEDS]->(t) RETURN t.id"
+			],
+			"code": 1,
+			"out": "knotrail: the query needs more than 1 visits"
+		},
+		{
+			"args": [
+				"query",
+				"grid.db",
+				"main",
+				"2",
+				"MATCH (s {id:1})-[:FEEDS]->(t) RETURN t.id"
+			],
+			"code": 1,
+			"out": "knotrail: the query needs more than 2 visits"
+		},
+		{
+			"args": [
+				"query",
+				"grid.db",
+				"main",
+				"3",
+				"MATCH (s {id:1})-[:FEEDS]->(t) RETURN t.id"
+			],
+			"code": 1,
+			"out": "knotrail: the query needs more than 3 visits"
+		},
+		{
+			"args": [
+				"query",
+				"grid.db",
+				"main",
+				"5",
+				"MATCH (s {id:1})-[:FEEDS]->(t) RETURN t.id"
+			],
+			"code": 0,
+			"out": "{\"commit\":\"bf868066043d5d3aecc2e0987583e9463f8fc5ce7e036be860767fababc7382c\",\"format\":1,\"query\":\"MATCH (s {id:1})-[:FEEDS]->(t) RETURN t.id\",\"reads\":3,\"result\":[\"4\",\"4\",\"5\"],\"visits\":4}"
+		},
+		{
+			"args": [
+				"query",
+				"grid.db",
+				"main",
+				"0",
+				"MATCH (s {id:1})-[:FEEDS]->(t) RETURN t.id"
+			],
+			"code": 1,
+			"out": "knotrail: the query needs more than 0 visits"
+		},
+		{
+			"args": [
+				"query",
+				"grid.db",
+				"main",
+				"x",
+				"MATCH (s {id:1})-[:FEEDS]->(t) RETURN t.id"
+			],
+			"code": 1,
+			"out": "knotrail: expected a number of visits, not \"x\""
+		},
+		{
+			"args": [
+				"query",
+				"grid.db",
+				"main",
+				"100001",
+				"MATCH (s {id:1})-[:FEEDS]->(t) RETURN t.id"
+			],
+			"code": 1,
+			"out": "knotrail: a query may take at most 100000 visits"
+		},
+		{
+			"args": [
+				"query",
+				"grid.db",
+				"main",
+				"4",
+				"MATCH (s {id:4})<-[:FEEDS]-(t) RETURN t.id"
+			],
+			"code": 0,
+			"out": "{\"commit\":\"bf868066043d5d3aecc2e0987583e9463f8fc5ce7e036be860767fababc7382c\",\"format\":1,\"query\":\"MATCH (s {id:4})<-[:FEEDS]-(t) RETURN t.id\",\"reads\":5,\"result\":[\"1\",\"1\",\"3\"],\"visits\":4}"
+		},
+		{
+			"args": [
+				"query",
+				"grid.db",
+				"main",
+				"10",
+				"MATCH (s {id:1})-[:FEEDS*2..2]->(t) RETURN t.id"
+			],
+			"code": 0,
+			"out": "{\"commit\":\"bf868066043d5d3aecc2e0987583e9463f8fc5ce7e036be860767fababc7382c\",\"format\":1,\"query\":\"MATCH (s {id:1})-[:FEEDS*2..2]->(t) RETURN t.id\",\"reads\":9,\"result\":[\"6\",\"7\",\"6\",\"7\",\"7\",\"8\"],\"visits\":10}"
+		},
+		{
+			"args": [
+				"query",
+				"grid.db",
+				"main",
+				"100",
+				"MATCH (s {id:1})-[:FEEDS*1..4]->(t) RETURN count(t)"
+			],
+			"code": 0,
+			"out": "{\"commit\":\"bf868066043d5d3aecc2e0987583e9463f8fc5ce7e036be860767fababc7382c\",\"format\":1,\"query\":\"MATCH (s {id:1})-[:FEEDS*1..4]->(t) RETURN count(t)\",\"reads\":21,\"result\":21,\"visits\":22}"
+		},
+		{
+			"args": [
+				"query",
+				"grid.db",
+				"main",
+				"100",
+				"match (s:Generator)-[:FEEDS]->(t:Switch) where t.id = 5 return t"
+			],
+			"code": 0,
+			"out": "{\"commit\":\"bf868066043d5d3aecc2e0987583e9463f8fc5ce7e036be860767fababc7382c\",\"format\":1,\"query\":\"match (s:Generator)-[:FEEDS]->(t:Switch) where t.id = 5 return t\",\"reads\":4,\"result\":[{\"id\":\"5\",\"label\":\"Switch\",\"origin\":\"5\",\"properties\":[{\"name\":\"value\",\"type\":\"int\",\"value\":\"50\"}]},{\"id\":\"5\",\"label\":\"Switch\",\"origin\":\"5\",\"properties\":[{\"name\":\"value\",\"type\":\"int\",\"value\":\"50\"}]}],\"visits\":16}"
+		},
+		{
+			"args": [
+				"query",
+				"grid.db",
+				"main",
+				"100",
+				"MATCH (s:Battery)-[:FEEDS]->(t) RETURN t"
+			],
+			"code": 0,
+			"out": "{\"commit\":\"bf868066043d5d3aecc2e0987583e9463f8fc5ce7e036be860767fababc7382c\",\"format\":1,\"query\":\"MATCH (s:Battery)-[:FEEDS]->(t) RETURN t\",\"reads\":2,\"result\":[{\"id\":\"4\",\"label\":\"Switch\",\"origin\":\"4\",\"properties\":[{\"name\":\"value\",\"type\":\"int\",\"value\":\"60\"}]},{\"id\":\"5\",\"label\":\"Switch\",\"origin\":\"5\",\"properties\":[{\"name\":\"value\",\"type\":\"int\",\"value\":\"50\"}]}],\"visits\":14}"
+		},
+		{
+			"args": [
+				"query",
+				"grid.db",
+				"main",
+				"100",
+				"MATCH (s)-[:FEEDS]->(t) RETURN count(t)"
+			],
+			"code": 0,
+			"out": "{\"commit\":\"bf868066043d5d3aecc2e0987583e9463f8fc5ce7e036be860767fababc7382c\",\"format\":1,\"query\":\"MATCH (s)-[:FEEDS]->(t) RETURN count(t)\",\"reads\":16,\"result\":16,\"visits\":28}"
+		},
+		{
+			"args": [
+				"query",
+				"grid.db",
+				"main",
+				"100",
+				"MATCH (s {id:99})-[:FEEDS]->(t) RETURN t.id"
+			],
+			"code": 0,
+			"out": "{\"commit\":\"bf868066043d5d3aecc2e0987583e9463f8fc5ce7e036be860767fababc7382c\",\"format\":1,\"query\":\"MATCH (s {id:99})-[:FEEDS]->(t) RETURN t.id\",\"reads\":0,\"result\":[],\"visits\":1}"
+		},
+		{
+			"args": [
+				"query",
+				"grid.db",
+				"main",
+				"100",
+				"MATCH (s {id:1})-[:OTHER]->(t) RETURN t.id"
+			],
+			"code": 0,
+			"out": "{\"commit\":\"bf868066043d5d3aecc2e0987583e9463f8fc5ce7e036be860767fababc7382c\",\"format\":1,\"query\":\"MATCH (s {id:1})-[:OTHER]->(t) RETURN t.id\",\"reads\":3,\"result\":[],\"visits\":4}"
+		},
+		{
+			"args": [
+				"query",
+				"grid.db",
+				"main",
+				"100",
+				"MATCH (m:Meter)<-[:FEEDS*1..3]-(s:Generator) RETURN s.id"
+			],
+			"code": 0,
+			"out": "{\"commit\":\"bf868066043d5d3aecc2e0987583e9463f8fc5ce7e036be860767fababc7382c\",\"format\":1,\"query\":\"MATCH (m:Meter)<-[:FEEDS*1..3]-(s:Generator) RETURN s.id\",\"reads\":72,\"result\":[\"1\",\"1\",\"1\",\"1\",\"1\",\"1\",\"1\",\"2\",\"1\",\"1\",\"1\",\"2\",\"1\",\"2\",\"1\",\"2\"],\"visits\":50}"
+		},
+		{
+			"args": [
+				"query",
+				"grid.db",
+				"main",
+				"100",
+				"MATCH (s {id:1})-[:FEEDS*1..17]->(t) RETURN t.id"
+			],
+			"code": 1,
+			"out": "knotrail: the query asks for paths of more than 16 hops"
+		},
+		{
+			"args": [
+				"query",
+				"grid.db",
+				"main",
+				"100",
+				"MATCH (s {id:1})-[:FEEDS]->(t) DELETE t"
+			],
+			"code": 1,
+			"out": "knotrail: the query is not in the supported subset of Cypher"
+		},
+		{
+			"args": [
+				"query",
+				"grid.db",
+				"main",
+				"100",
+				"MATCH (s)-[:FEEDS]-(t) RETURN t"
+			],
+			"code": 1,
+			"out": "knotrail: the query is not in the supported subset of Cypher"
+		},
+		{
+			"args": [
+				"repoint",
+				"grid.db",
+				"main",
+				"1",
+				"1",
+				"4",
+				"main"
+			],
+			"code": 1,
+			"out": "knotrail: nothing would change, because slot 1 of 1 already leads to 4"
+		},
+		{
+			"args": [
+				"repoint",
+				"grid.db",
+				"main",
+				"1",
+				"7",
+				"5",
+				"main"
+			],
+			"code": 1,
+			"out": "knotrail: occurrence 1 has 3 uses, so there is no slot 7"
+		},
+		{
+			"args": [
+				"repoint",
+				"grid.db",
+				"main",
+				"1",
+				"1",
+				"50",
+				"main"
+			],
+			"code": 1,
+			"out": "knotrail: there is no occurrence 50 in commit bf868066043d5d3aecc2e0987583e9463f8fc5ce7e036be860767fababc7382c"
+		},
+		{
+			"args": [
+				"repoint",
+				"grid.db",
+				"main",
+				"1",
+				"1",
+				"5",
+				"main"
+			],
+			"code": 0,
+			"out": "{\"branch\":\"main\",\"commit\":\"c99a03c3083943021ae2d6e54da64b59f79aa176b38193cb2751ab041e1fd2c0\",\"format\":1,\"occurrences\":12,\"parents\":[\"bf868066043d5d3aecc2e0987583e9463f8fc5ce7e036be860767fababc7382c\"],\"state\":\"28a81744e794e2f9ff07c37c2101589fcc37020a00aef06011578d6acb955a44\",\"uses\":16}"
+		},
+		{
+			"args": [
+				"repoint",
+				"grid.db",
+				"bf868066043d5d3aecc2e0987583e9463f8fc5ce7e036be860767fababc7382c",
+				"1",
+				"1",
+				"5",
+				"main"
+			],
+			"code": 1,
+			"out": "knotrail: branch main is at commit c99a03c3083943021ae2d6e54da64b59f79aa176b38193cb2751ab041e1fd2c0 and not at bf868066043d5d3aecc2e0987583e9463f8fc5ce7e036be860767fababc7382c. Continue from there, or name a new branch"
+		},
+		{
+			"args": [
+				"query",
+				"grid.db",
+				"main",
+				"4",
+				"MATCH (s {id:1})-[:FEEDS]->(t) RETURN t.id"
+			],
+			"code": 0,
+			"out": "{\"commit\":\"c99a03c3083943021ae2d6e54da64b59f79aa176b38193cb2751ab041e1fd2c0\",\"format\":1,\"query\":\"MATCH (s {id:1})-[:FEEDS]->(t) RETURN t.id\",\"reads\":3,\"result\":[\"4\",\"5\",\"5\"],\"visits\":4}"
+		},
+		{
+			"args": [
+				"query",
+				"grid.db",
+				"bf868066043d5d3aecc2e0987583e9463f8fc5ce7e036be860767fababc7382c",
+				"4",
+				"MATCH (s {id:1})-[:FEEDS]->(t) RETURN t.id"
+			],
+			"code": 0,
+			"out": "{\"commit\":\"bf868066043d5d3aecc2e0987583e9463f8fc5ce7e036be860767fababc7382c\",\"format\":1,\"query\":\"MATCH (s {id:1})-[:FEEDS]->(t) RETURN t.id\",\"reads\":3,\"result\":[\"4\",\"4\",\"5\"],\"visits\":4}"
+		},
+		{
+			"args": [
+				"diff",
+				"grid.db",
+				"bf868066043d5d3aecc2e0987583e9463f8fc5ce7e036be860767fababc7382c",
+				"main"
+			],
+			"code": 0,
+			"out": "{\"edges\":[{\"after\":{\"id\":\"2\",\"label\":\"FEEDS\",\"origin\":\"1\",\"owner\":\"1\",\"port\":1,\"properties\":[],\"slot\":1,\"target\":\"5\",\"weight\":\"0.5\"},\"before\":{\"id\":\"2\",\"label\":\"FEEDS\",\"origin\":\"1\",\"owner\":\"1\",\"port\":1,\"properties\":[],\"slot\":1,\"target\":\"4\",\"weight\":\"0.5\"},\"id\":\"2\"}],\"format\":1,\"from\":\"bf868066043d5d3aecc2e0987583e9463f8fc5ce7e036be860767fababc7382c\",\"nodes\":[],\"to\":\"c99a03c3083943021ae2d6e54da64b59f79aa176b38193cb2751ab041e1fd2c0\"}"
+		},
+		{
+			"args": [
+				"log",
+				"grid.db",
+				"main"
+			],
+			"code": 0,
+			"out": "{\"commit\":\"c99a03c3083943021ae2d6e54da64b59f79aa176b38193cb2751ab041e1fd2c0\",\"format\":1,\"log\":[{\"commit\":\"c99a03c3083943021ae2d6e54da64b59f79aa176b38193cb2751ab041e1fd2c0\",\"occurrences\":12,\"parents\":[\"bf868066043d5d3aecc2e0987583e9463f8fc5ce7e036be860767fababc7382c\"],\"state\":\"28a81744e794e2f9ff07c37c2101589fcc37020a00aef06011578d6acb955a44\",\"uses\":16},{\"commit\":\"bf868066043d5d3aecc2e0987583e9463f8fc5ce7e036be860767fababc7382c\",\"occurrences\":12,\"parents\":[],\"state\":\"2c6eb45452df60358e47a778555060e1777a7ed6482a6a5639740766b1591f83\",\"uses\":16}],\"revisions\":2}"
+		},
+		{
+			"args": [
+				"repoint",
+				"grid.db",
+				"bf868066043d5d3aecc2e0987583e9463f8fc5ce7e036be860767fababc7382c",
+				"1",
+				"0",
+				"5",
+				"idea"
+			],
+			"code": 0,
+			"out": "{\"branch\":\"idea\",\"commit\":\"80c5ebe30086067c114cf1354b8a72ee454cc9be77dbef1424f31944e86b0353\",\"format\":1,\"occurrences\":12,\"parents\":[\"bf868066043d5d3aecc2e0987583e9463f8fc5ce7e036be860767fababc7382c\"],\"state\":\"6ea08fd8b42cc733aa0b7acdf8c6cc69709ed602e403c4da22342c2ddef770a3\",\"uses\":16}"
+		},
+		{
+			"args": [
+				"repoint",
+				"grid.db",
+				"bf868066043d5d3aecc2e0987583e9463f8fc5ce7e036be860767fababc7382c",
+				"1",
+				"1",
+				"6",
+				"six"
+			],
+			"code": 0,
+			"out": "{\"branch\":\"six\",\"commit\":\"34af635641fb127d824e747689ae9d13655901a813da6ea95ad60b1aeed8ff34\",\"format\":1,\"occurrences\":12,\"parents\":[\"bf868066043d5d3aecc2e0987583e9463f8fc5ce7e036be860767fababc7382c\"],\"state\":\"3020c8081400119f06e9c2abf8be79ca91e578dff7b14cdff0accc6093988a72\",\"uses\":16}"
+		},
+		{
+			"args": [
+				"repoint",
+				"grid.db",
+				"bf868066043d5d3aecc2e0987583e9463f8fc5ce7e036be860767fababc7382c",
+				"1",
+				"1",
+				"7",
+				"seven"
+			],
+			"code": 0,
+			"out": "{\"branch\":\"seven\",\"commit\":\"6a8c2083ea85ff9fa1049395a88232862e69f04e61378a45535dcf17166847fd\",\"format\":1,\"occurrences\":12,\"parents\":[\"bf868066043d5d3aecc2e0987583e9463f8fc5ce7e036be860767fababc7382c\"],\"state\":\"15840058b7acb1761d62bd3d413492eb1384c5e6f90b7e590d3ae654341e52b8\",\"uses\":16}"
+		},
+		{
+			"args": [
+				"query",
+				"grid.db",
+				"idea",
+				"4",
+				"MATCH (s {id:1})-[:FEEDS]->(t) RETURN t.id"
+			],
+			"code": 0,
+			"out": "{\"commit\":\"80c5ebe30086067c114cf1354b8a72ee454cc9be77dbef1424f31944e86b0353\",\"format\":1,\"query\":\"MATCH (s {id:1})-[:FEEDS]->(t) RETURN t.id\",\"reads\":3,\"result\":[\"5\",\"4\",\"5\"],\"visits\":4}"
+		},
+		{
+			"args": [
+				"query",
+				"grid.db",
+				"six",
+				"4",
+				"MATCH (s {id:1})-[:FEEDS]->(t) RETURN t.id"
+			],
+			"code": 0,
+			"out": "{\"commit\":\"34af635641fb127d824e747689ae9d13655901a813da6ea95ad60b1aeed8ff34\",\"format\":1,\"query\":\"MATCH (s {id:1})-[:FEEDS]->(t) RETURN t.id\",\"reads\":3,\"result\":[\"4\",\"6\",\"5\"],\"visits\":4}"
+		},
+		{
+			"args": [
+				"query",
+				"grid.db",
+				"seven",
+				"4",
+				"MATCH (s {id:1})-[:FEEDS]->(t) RETURN t.id"
+			],
+			"code": 0,
+			"out": "{\"commit\":\"6a8c2083ea85ff9fa1049395a88232862e69f04e61378a45535dcf17166847fd\",\"format\":1,\"query\":\"MATCH (s {id:1})-[:FEEDS]->(t) RETURN t.id\",\"reads\":3,\"result\":[\"4\",\"7\",\"5\"],\"visits\":4}"
 		},
 		{
 			"args": [
 				"inspect",
-				"original.ktr"
+				"grid.db"
 			],
 			"code": 0,
-			"out": "{\"edges\":16,\"nodes\":12,\"parent\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"profile\":\"ordered1\",\"root\":\"7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77\"}"
+			"out": "{\"branches\":[{\"commit\":\"80c5ebe30086067c114cf1354b8a72ee454cc9be77dbef1424f31944e86b0353\",\"name\":\"idea\",\"occurrences\":12,\"parents\":[\"bf868066043d5d3aecc2e0987583e9463f8fc5ce7e036be860767fababc7382c\"],\"state\":\"6ea08fd8b42cc733aa0b7acdf8c6cc69709ed602e403c4da22342c2ddef770a3\",\"uses\":16},{\"commit\":\"c99a03c3083943021ae2d6e54da64b59f79aa176b38193cb2751ab041e1fd2c0\",\"name\":\"main\",\"occurrences\":12,\"parents\":[\"bf868066043d5d3aecc2e0987583e9463f8fc5ce7e036be860767fababc7382c\"],\"state\":\"28a81744e794e2f9ff07c37c2101589fcc37020a00aef06011578d6acb955a44\",\"uses\":16},{\"commit\":\"6a8c2083ea85ff9fa1049395a88232862e69f04e61378a45535dcf17166847fd\",\"name\":\"seven\",\"occurrences\":12,\"parents\":[\"bf868066043d5d3aecc2e0987583e9463f8fc5ce7e036be860767fababc7382c\"],\"state\":\"15840058b7acb1761d62bd3d413492eb1384c5e6f90b7e590d3ae654341e52b8\",\"uses\":16},{\"commit\":\"34af635641fb127d824e747689ae9d13655901a813da6ea95ad60b1aeed8ff34\",\"name\":\"six\",\"occurrences\":12,\"parents\":[\"bf868066043d5d3aecc2e0987583e9463f8fc5ce7e036be860767fababc7382c\"],\"state\":\"3020c8081400119f06e9c2abf8be79ca91e578dff7b14cdff0accc6093988a72\",\"uses\":16}],\"bytes\":9520,\"format\":1,\"objects\":29,\"packs\":0,\"profile\":\"ordered2\"}"
+		},
+		{
+			"args": [
+				"show",
+				"grid.db",
+				"main",
+				"1"
+			],
+			"code": 0,
+			"out": "{\"commit\":\"c99a03c3083943021ae2d6e54da64b59f79aa176b38193cb2751ab041e1fd2c0\",\"format\":1,\"id\":\"1\",\"label\":\"Generator\",\"origin\":\"1\",\"properties\":[{\"name\":\"value\",\"type\":\"int\",\"value\":\"120\"}],\"read_by\":[],\"reads\":[{\"id\":\"1\",\"label\":\"FEEDS\",\"origin\":\"1\",\"owner\":\"1\",\"port\":0,\"properties\":[],\"slot\":0,\"target\":\"4\",\"weight\":\"1\"},{\"id\":\"2\",\"label\":\"FEEDS\",\"origin\":\"1\",\"owner\":\"1\",\"port\":1,\"properties\":[],\"slot\":1,\"target\":\"5\",\"weight\":\"0.5\"},{\"id\":\"3\",\"label\":\"FEEDS\",\"origin\":\"1\",\"owner\":\"1\",\"port\":2,\"properties\":[],\"slot\":2,\"target\":\"5\",\"weight\":\"1\"}]}"
+		},
+		{
+			"args": [
+				"reach",
+				"grid.db",
+				"main",
+				"1"
+			],
+			"code": 0,
+			"out": "{\"commit\":\"c99a03c3083943021ae2d6e54da64b59f79aa176b38193cb2751ab041e1fd2c0\",\"depends_on\":[{\"id\":\"4\",\"label\":\"Switch\"},{\"id\":\"5\",\"label\":\"Switch\"},{\"id\":\"6\",\"label\":\"Relay\"},{\"id\":\"7\",\"label\":\"Relay\"},{\"id\":\"8\",\"label\":\"Relay\"},{\"id\":\"9\",\"label\":\"Meter\"},{\"id\":\"10\",\"label\":\"Meter\"},{\"id\":\"11\",\"label\":\"Meter\"},{\"id\":\"12\",\"label\":\"Meter\"}],\"format\":1,\"id\":\"1\",\"label\":\"Generator\",\"needed_by\":[]}"
+		},
+		{
+			"args": [
+				"why",
+				"grid.db",
+				"main",
+				"12",
+				"1"
+			],
+			"code": 0,
+			"out": "{\"commit\":\"c99a03c3083943021ae2d6e54da64b59f79aa176b38193cb2751ab041e1fd2c0\",\"format\":1,\"id\":\"12\",\"is_dependent\":false,\"label\":\"Meter\",\"on\":{\"id\":\"1\",\"label\":\"Generator\"},\"path\":null}"
+		},
+		{
+			"args": [
+				"why",
+				"grid.db",
+				"main",
+				"1",
+				"12"
+			],
+			"code": 0,
+			"out": "{\"commit\":\"c99a03c3083943021ae2d6e54da64b59f79aa176b38193cb2751ab041e1fd2c0\",\"format\":1,\"id\":\"1\",\"is_dependent\":true,\"label\":\"Generator\",\"on\":{\"id\":\"12\",\"label\":\"Meter\"},\"path\":[{\"id\":\"1\",\"label\":\"Generator\",\"reads\":{\"id\":\"5\",\"label\":\"Switch\"},\"slot\":1},{\"id\":\"5\",\"label\":\"Switch\",\"reads\":{\"id\":\"8\",\"label\":\"Relay\"},\"slot\":1},{\"id\":\"8\",\"label\":\"Relay\",\"reads\":{\"id\":\"12\",\"label\":\"Meter\"},\"slot\":1}]}"
+		},
+		{
+			"args": [
+				"audit",
+				"grid.db",
+				"5"
+			],
+			"code": 0,
+			"out": "{\"branches\":4,\"format\":1,\"revisions\":5}"
+		},
+		{
+			"args": [
+				"audit",
+				"grid.db",
+				"4"
+			],
+			"code": 1,
+			"out": "knotrail: there are more than 4 commits"
+		},
+		{
+			"args": [
+				"audit",
+				"grid.db",
+				"main",
+				"2"
+			],
+			"code": 0,
+			"out": "{\"commit\":\"c99a03c3083943021ae2d6e54da64b59f79aa176b38193cb2751ab041e1fd2c0\",\"format\":1,\"revisions\":2}"
+		},
+		{
+			"args": [
+				"audit",
+				"grid.db",
+				"main",
+				"1"
+			],
+			"code": 1,
+			"out": "knotrail: there are more than 1 commits"
+		},
+		{
+			"args": [
+				"audit",
+				"absent.db",
+				"5"
+			],
+			"code": 1,
+			"out": "knotrail: there is no file absent.db"
+		},
+		{
+			"args": [
+				"view",
+				"grid.db",
+				"main",
+				"grid.html"
+			],
+			"code": 0,
+			"out": "{\"commit\":\"c99a03c3083943021ae2d6e54da64b59f79aa176b38193cb2751ab041e1fd2c0\",\"format\":1,\"occurrences\":12,\"parents\":[\"bf868066043d5d3aecc2e0987583e9463f8fc5ce7e036be860767fababc7382c\"],\"state\":\"28a81744e794e2f9ff07c37c2101589fcc37020a00aef06011578d6acb955a44\",\"uses\":16}"
+		},
+		{
+			"args": [
+				"view",
+				"grid.db",
+				"main",
+				"grid.html"
+			],
+			"code": 1,
+			"out": "knotrail: grid.html cannot be written: File exists (os error 17)"
 		}
 	]
 }

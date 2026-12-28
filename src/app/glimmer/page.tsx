@@ -16,7 +16,7 @@ export default function Page() {
 	return (
 		<main>
 			<header className="hause-grid pt-8 sm:pt-14 pb-14">
-				<p className="col-span-12 voice-evidence text-sm" style={{ color: "var(--color-accent)" }}>EXPLORE GLIMMER · EXPERIMENT</p>
+				<p className="col-span-12 voice-evidence text-sm" style={{ color: "var(--color-accent)" }}>EXPLORE GLIMMER</p>
 				<h1 className="col-span-12 lg:col-span-10 voice-editorial text-5xl sm:text-7xl leading-none">Change one step of an AI. Redo only what it affects.</h1>
 				<div className="col-span-12 md:col-span-8 voice-system text-lg sm:text-xl leading-relaxed opacity-85 space-y-4">
 					<p>An AI model answers in steps. Each one takes the results of earlier steps and passes on a new one. Glimmer, a model made by Meta, takes {n(GLIMMER.length)} steps to choose its next word.</p>

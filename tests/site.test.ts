@@ -10,12 +10,14 @@ import { load } from "../src/lib/sudoku";
 import { load as loadGames } from "../src/lib/games";
 import { load as loadStories } from "../src/lib/stories";
 import { CALM, load as loadLearner } from "../src/lib/learner";
+import { load as loadShop, STEP, STEPS_A_DAY as SHOP_STEPS, sum as worked, touched } from "../src/lib/restart";
 import { load as loadReplace, NEEDED, OFFERS, sum } from "../src/lib/replace";
 import { load as loadSteps } from "../src/lib/steps";
 import { idOf, load as loadInside, LONGEST, place, SCORES, STRIDE } from "../src/lib/inside";
 import { MISHEARD, PUMP, running, scaleName, spliced, STORY } from "../src/lib/reads";
 import { load as loadTimelines, STEPS_A_DAY } from "../src/lib/timelines";
 import { EARLY } from "../src/data/runs";
+import runs from "../src/data/runs.json";
 import { BLOCK, CLOSE, DRAWN, MAZE, wall, wayOut } from "../src/data/games";
 import { put, PUZZLE, RIGHT, SPOT, WRONG } from "../src/data/sudoku";
 import { VERSION } from "../src/data/version";
@@ -42,7 +44,7 @@ test("every quoted passage exists", () => {
 });
 
 test("a refusal shown on a page is a refusal, even when the command first succeeded", () => {
-	assert.equal(refusal("publish", "grid.db", "grid.ktr", "genesis"), "knotrail: Graph(Stale)");
+	assert.match(refusal("repoint", "grid.db", runs.base, "1", "1", "5", "main"), /^knotrail: branch main is at commit [0-9a-f]{64} and not at/);
 });
 
 test("every operation has a group on the page, and every group has an operation", () => {
@@ -52,7 +54,7 @@ test("every operation has a group on the page, and every group has an operation"
 
 test("every guide has a plain introduction, every command is explained, every tutorial has its files", () => {
 	assert.deepEqual(Object.keys(PLAIN).sort(), DOCS.map((d) => d.slug).sort());
-	const named = [...DOCS.find((d) => d.slug === "cli")!.markdown.matchAll(/^\| `(\w+) FILE|^\| `(\w+) DATABASE/gm)].map((m) => m[1] ?? m[2]);
+	const named = [...DOCS.find((d) => d.slug === "cli")!.markdown.matchAll(/^\| `(\w+) (?:NEW_)?REPOSITORY/gm)].map((m) => m[1]);
 	assert.deepEqual([...COMMANDS.map((c) => c.name)].sort(), named.sort());
 	for (const t of tutorials) for (const ext of ["mp4", "webp"]) assert.ok(existsSync(`public/tutorials/${t.slug}.${ext}`), t.slug + "." + ext);
 });
@@ -231,7 +233,7 @@ test("a learner that was kept goes on where it was saved, and nothing runs again
 	await first.open();
 	for (let tick = 0; tick < 70; tick++) first.step(world(tick));
 	const saved = first.save(), kept = first.snapshot();
-	assert.equal(saved.ticks, 70);
+	assert.equal(saved.graphs, 70);
 	// Ten more ticks that are never saved are lost, and only they.
 	for (let tick = 70; tick < 80; tick++) first.step(world(tick));
 	// Another visit has nothing but the bytes.
@@ -241,7 +243,54 @@ test("a learner that was kept goes on where it was saved, and nothing runs again
 	assert.deepEqual(second.whatIf(60, 0), whole.whatIf(60, 0));
 	// Bytes that are not a snapshot are refused, and what was open stays open.
 	await assert.rejects(second.open(new Uint8Array([9, 9, 9, 9, 1, 2, 3])));
-	assert.equal(second.save().ticks, 50);
+	assert.equal(second.save().graphs, 50);
+	// A checkpoint is worked out a second time before it counts, and the next one to open the file runs nothing.
+	assert.equal(second.checkpoint().ticks, 120);
+	const third = await loadLearner(module), after = await third.open(second.snapshot());
+	assert.deepEqual([after.ticks, after.resumed?.ran], [expected, 0]);
+});
+
+test("the shop is stopped, corrected and robbed of its results, as the pages about it say", async () => {
+	assert.match(readFileSync("playground/restart/Cargo.toml", "utf8"), new RegExp(`knotrail = \\{ (version = "=${VERSION}"|git = "https://github.com/chrishayuk/knotrail", rev = "[0-9a-f]{40}")`));
+	const module = await WebAssembly.compile(readFileSync("public/restart.wasm")), DAYS = 100;
+	const never = await loadShop(module), other = await loadShop(module);
+	const empty = await never.open();
+	assert.deepEqual([empty.days.length, empty.here, empty.lost], [0, 0, 0]);
+	never.days(DAYS);
+	// Pick up where you left off: opening runs nothing, and what was not saved is gone.
+	await other.open();
+	other.days(30); other.save();
+	const kept = other.files();
+	other.days(5);
+	const back = await other.open(kept);
+	assert.deepEqual([back.days.length, back.here, back.lost], [30, 30 * SHOP_STEPS, 0]);
+	other.days(DAYS - 30);
+	assert.deepEqual(other.ask(DAYS - 1).answer, never.ask(DAYS - 1).answer);
+	// Change the past: broken boxes matter until the shelf is filled again, and money on every day that follows.
+	other.save();
+	const whole = other.files();
+	await other.open(whole);
+	const near = other.correct(19, STEP.broken, 5);
+	assert.deepEqual([touched(near.work), near.work.restored], [[19, 20, 21], 0]);
+	const far = other.correct(19, STEP.taken, 10);
+	assert.deepEqual([touched(far.work).length, touched(far.work)[0], far.work.restored], [DAYS - 19, 19, 0]);
+	assert.ok(worked(far.work) > 10 * worked(near.work));
+	// Forget everything you can: nothing is there until somebody asks, and then the answer and its fingerprint are the same.
+	await other.open(whole);
+	assert.equal(other.forget().saved.held, 0);
+	const robbed = await other.open(other.files());
+	assert.deepEqual([robbed.here, robbed.lost, robbed.days.every((d) => d.total === null)], [0, DAYS * SHOP_STEPS, true]);
+	const cheap = never.ask(DAYS - 1), dear = other.ask(DAYS - 1);
+	assert.deepEqual([dear.answer, dear.graph], [cheap.answer, cheap.graph]);
+	assert.deepEqual([worked(cheap.work), worked(dear.work) > 0, dear.work.restored > 0], [0, true, true]);
+	// A checkpoint that was verified spares the days before it.
+	await other.open(); other.days(75);
+	assert.equal(other.checkpoint().checkpoint.day, 75);
+	other.days(DAYS - 75); other.save(); other.forget();
+	await other.open(other.files());
+	const spared = other.ask(DAYS - 1);
+	assert.deepEqual([spared.answer, touched(spared.work)[0]], [cheap.answer, 75]);
+	assert.ok(worked(spared.work) < worked(dear.work));
 });
 
 test("the language model runs as 68 operations a position, and changes to it are taken back to the bit", async () => {

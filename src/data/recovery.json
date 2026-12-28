@@ -1,0 +1,106 @@
+{
+	"commit": "5d38d78524a4f6b5365d9f05c7397b259c665563",
+	"tag": "v0.9.0",
+	"draft": false,
+	"version": "knotrail 0.9.0",
+	"recorded": "2026-12-28",
+	"days": 100,
+	"right": {
+		"shelf": 66,
+		"total": 8663,
+		"provenance": "6bdc13a48149b1f5ce9f5fb5f794ad23cdf5529844a3e9ef1bf701c0cebfdebd",
+		"ran": 0,
+		"restored": 0,
+		"days": 100,
+		"steps": 8
+	},
+	"scenarios": {
+		"killed": {
+			"reported": 40,
+			"found": 40,
+			"answer": {
+				"shelf": 66,
+				"total": 8663,
+				"provenance": "6bdc13a48149b1f5ce9f5fb5f794ad23cdf5529844a3e9ef1bf701c0cebfdebd",
+				"ran": 0,
+				"restored": 0,
+				"days": 100,
+				"steps": 8
+			}
+		},
+		"missing": {
+			"deleted": 426,
+			"found": {
+				"days": 100,
+				"here": 0,
+				"lost": 800
+			},
+			"answer": {
+				"shelf": 66,
+				"total": 8663,
+				"provenance": "6bdc13a48149b1f5ce9f5fb5f794ad23cdf5529844a3e9ef1bf701c0cebfdebd",
+				"ran": 701,
+				"restored": 701,
+				"days": 100,
+				"steps": 8
+			}
+		},
+		"inconsistent": {
+			"changed": 421,
+			"found": {
+				"days": 100,
+				"here": 5,
+				"lost": 795
+			},
+			"answer": {
+				"shelf": 66,
+				"total": 8663,
+				"provenance": "6bdc13a48149b1f5ce9f5fb5f794ad23cdf5529844a3e9ef1bf701c0cebfdebd",
+				"ran": 149,
+				"restored": 149,
+				"days": 100,
+				"steps": 8
+			},
+			"after": {
+				"days": 101,
+				"here": 161,
+				"lost": 647
+			}
+		},
+		"evidence": {
+			"log": "Saved(Unread(Damaged { entry: 20 }))",
+			"branch": "knotrail: name/shop.db cannot be read: the list of branches is damaged. The commits are not concerned, and can be opened by their pins"
+		},
+		"order": {
+			"audit": "knotrail: order/shop.db is damaged. SQLite finds:\n  Tree 9 page 9 cell 0: Rowid 2 out of order\nThe rest of the audit: order/shop.db cannot be read: the segments in the database are damaged or out of order. Take the last good backup. Without one, Repository::recover makes a new repository if only the order is wrong. Otherwise Repository::restore can save the branches that can still be read\nWrite nothing more to this file, and copy it with its log and packs before anything else. Then take the last good backup. Without one, Repository::recover makes a new repository if only the order of rows, an index or saved results are wrong. That includes rows missing from an index. It refuses if a page of an index or of saved results cannot be read. Otherwise open a copy with Repository::open, load with Verify::OnRead and give Repository::restore the branches that verify_history still accepts. That leaves out sessions, commits that no branch reaches and every other branch",
+			"write": "knotrail: the segments in the database are damaged or out of order. Take the last good backup. Without one, Repository::recover makes a new repository if only the order is wrong. Otherwise Repository::restore can save the branches that can still be read",
+			"done": {
+				"segments": 2,
+				"parts": 0,
+				"left_out": 1117
+			},
+			"checked": {
+				"branches": 3,
+				"format": 1,
+				"recovered": [
+					"knotrail.recovered 1\nlineage 30ef455d15a5cef5b0e436899ddb09339cfec3462607fc2f7d4bc32a6213f0cb\ncopy e6084bdb6bbdce12bb68e2d42525662a31a2a9190cf2aa3b4bf5cd9750eae731\ndigest 5a1e376a9b619bbf974738e9c1335abc6ddfb3aaf4ea36b0978241a6431b16fd\nlisting 81571dd9683859f9f00bc614d32ad08249d897021e5623556ce0d64d899d91d9\nsegments 2\nparts 0\nnotes 0\nsessions 0\nentries 0\nticks 0\ncheckpoints 0\nindexes 0\nleft_out 1117\nunfit_checkpoints 0\nseconds 1798483369\n"
+				],
+				"revisions": 3
+			},
+			"found": {
+				"days": 100,
+				"here": 0,
+				"lost": 800
+			},
+			"answer": {
+				"shelf": 66,
+				"total": 8663,
+				"provenance": "6bdc13a48149b1f5ce9f5fb5f794ad23cdf5529844a3e9ef1bf701c0cebfdebd",
+				"ran": 701,
+				"restored": 701,
+				"days": 100,
+				"steps": 8
+			}
+		}
+	}
+}

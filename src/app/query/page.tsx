@@ -8,7 +8,7 @@ import { Rewire } from "@/components/Rewire";
 import { refusal } from "@/data/runs";
 import { Chapter, chapterMeta } from "@/components/Chapter";
 export const metadata = chapterMeta("/query");
-const LIMIT = refusal("query", "grid.ktr", "3", "MATCH (s {id:1})-[:FEEDS]->(t) RETURN t.id");
+const LIMIT = refusal("query", "grid.db", "main", "3", "MATCH (s {id:1})-[:FEEDS]->(t) RETURN t.id");
 export default function Page() {
 	return (
 		<Chapter slug="/query">
@@ -19,7 +19,7 @@ export default function Page() {
 				{ id: "inspect", label: "INSPECT", hint: "work the real thing", content: <><Room kicker="THE SAME QUERY, WITH LESS TO SPEND" headline="Four visits answer it. Three do not."><Rewire budgeted /></Room></> },
 				{ id: "spec", label: "SPEC", hint: "the words that govern it", content: <Clause quotes={[["query-planning","One read-only plan"]]} /> },
 			]} />
-			<Refusal kicker="THE RELEASED CLI, ASKED FOR TOO MUCH" title={LIMIT} lines={["query grid.ktr 3 'MATCH (s {id:1})-[:FEEDS]->(t) RETURN t.id'", "exit status 1", "no rows printed"]} principle="A failed traversal supplies no trustworthy partial answer." />
+			<Refusal kicker="THE RELEASED CLI, ASKED FOR TOO MUCH" title={LIMIT} lines={["query grid.db main 3 'MATCH (s {id:1})-[:FEEDS]->(t) RETURN t.id'", "exit status 1", "no rows printed"]} principle="A failed traversal supplies no trustworthy partial answer." />
 			<Observation label="A QUERY IS NOT AN EXECUTION" text="Inspection follows each connection once per path. A computation may cross the same one many times. So a count from a query is a fact about the shape of the graph, and never evidence for what the computation did." />
 			<Connection text="To answer from a file, you have to know that the file is what it says it is." links={[{"href":"/bytes","label":"THE BYTES: A GRAPH YOU CAN MEASURE"},{"href":"/explorer","label":"THE EXPLORER: ASK YOUR OWN"}]} />
 		</Chapter>

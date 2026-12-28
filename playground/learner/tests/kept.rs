@@ -55,3 +55,32 @@ fn what_was_saved_is_resumed_and_nothing_runs_again() {
     let opened = Learner::open(&dir.0).unwrap();
     assert_eq!((opened.resumed.map(|did| did.ran), opened.learner.ticks().unwrap().len()), (Some(0), 120));
 }
+#[test]
+fn without_its_results_it_shows_the_same_again_with_a_checkpoint_or_without() {
+    let dir = Dir::new("forgotten");
+    let mut learner = Learner::open(&dir.0).unwrap().learner;
+    for tick in 0..100 {
+        learner.step(world(tick)).unwrap();
+    }
+    learner.save().unwrap();
+    let (expected, tip) = (learner.ticks().unwrap(), learner.tip());
+    learner.forget().unwrap();
+    drop(learner);
+    let opened = Learner::open(&dir.0).unwrap();
+    let all = opened.resumed.unwrap().ran;
+    assert!(all > 0);
+    let mut learner = opened.learner;
+    assert_eq!((learner.ticks().unwrap(), learner.tip()), (expected.clone(), tip));
+    // A checkpoint is worked out again from the beginning before it counts.
+    let made = learner.checkpoint().unwrap();
+    assert_eq!(made.ticks, 100);
+    assert!(made.results > 0);
+    drop(learner);
+    let mut opened = Learner::open(&dir.0).unwrap();
+    assert_eq!(opened.resumed.unwrap().ran, 0);
+    opened.learner.forget().unwrap();
+    drop(opened);
+    let opened = Learner::open(&dir.0).unwrap();
+    assert!(opened.resumed.unwrap().ran > 0);
+    assert_eq!(opened.learner.ticks().unwrap(), expected);
+}

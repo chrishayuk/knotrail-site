@@ -4,19 +4,19 @@ import { useRef, useState } from "react";
 import { swap } from "@chrishayuk/hause/sound";
 import runs from "@/data/runs.json";
 import { GUIDE } from "@/data/walkthrough";
-import { Shell, split } from "@/lib/shell";
+import { shell as load, split, type Shell } from "@/lib/shell";
 
 const ACCENT = "var(--color-accent)";
 const QUIET = "var(--color-mist)";
 const short = (s: string) => s.replace(/[0-9a-f]{64}/g, (h) => h.slice(0, 8) + "…");
 type Done = { lines: { command: string; reply: string }[]; answer?: string };
 
-/** The commands with one button. Each press runs the real grammar on the released tool's bytes. */
+/** The commands with one button. Each press runs the command line tool itself, compiled for the browser. */
 export function TryIt() {
 	const [done, setDone] = useState<Done[]>([]);
 	const [busy, setBusy] = useState(false);
 	const shell = useRef<Shell | null>(null);
-	const vars = useRef<Record<string, string>>({ base: runs.base });
+	const [failed, setFailed] = useState(false);
 	const n = done.length;
 	const now = GUIDE[n - 1];
 	const last = done[n - 1];
@@ -24,16 +24,15 @@ export function TryIt() {
 
 	async function press() {
 		if (busy) return;
-		if (!next) { shell.current = null; vars.current = { base: runs.base }; setDone([]); return; }
+		if (!next) { shell.current = null; setDone([]); return; }
 		setBusy(true);
-		if (!shell.current) { shell.current = new Shell(runs.grid, "unknown command"); await shell.current.run(["demo", "grid.ktr"]); }
+		try { if (!shell.current) { const made = await load(); await made.run(["demo", "grid.db"]); shell.current = made; } } catch { setFailed(true); setBusy(false); return; }
 		const out: Done = { lines: [] };
 		for (const line of next.run) {
-			const r = await shell.current.run(split(line, vars.current));
-			if (line.startsWith("repoint")) vars.current.child = String(r.value?.root);
+			const r = await shell.current.run(split(line, { base: runs.base }));
 			const result = r.value?.result;
 			if (Array.isArray(result)) out.answer = result.join(", ");
-			out.lines.push({ command: "knotrail " + line.replace(/\$(\w+)/g, (all, k) => vars.current[k] ?? all), reply: r.text });
+			out.lines.push({ command: "knotrail " + line.replace("$base", runs.base), reply: r.text });
 		}
 		setDone([...done, out]);
 		setBusy(false);
@@ -58,7 +57,8 @@ export function TryIt() {
 					<p className="voice-editorial text-4xl sm:text-5xl leading-none mt-3">{last?.answer ?? (now ? now.title : "Three wires.")}</p>
 					<p className="voice-system text-lg leading-relaxed opacity-85 mt-4">{now ? now.says : "Generator 1 sends power down three wires. Two go to Switch 4 and one to Switch 5."}</p>
 				</div>
-				<button onClick={press} aria-disabled={busy} className="voice-system text-lg font-medium min-h-14 px-8 mt-6 w-full sm:w-auto" style={{ background: ACCENT, color: "var(--color-ink)" }}>{next ? next.button : "Start again"}</button>
+				<button onClick={press} aria-disabled={busy} className="voice-system text-lg font-medium min-h-14 px-8 mt-6 w-full sm:w-auto" style={{ background: ACCENT, color: "var(--color-ink)" }}>{busy ? "One moment" : next ? next.button : "Start again"}</button>
+				{failed && <p role="alert" className="voice-system text-base mt-4">This browser couldn't load Knotrail. Try again, or try another browser.</p>}
 			</div>
 			{last && (
 				<details className="col-span-12 border-t pt-4" style={{ borderColor: QUIET }}>

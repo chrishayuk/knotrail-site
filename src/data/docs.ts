@@ -11,8 +11,9 @@ export const REPO = "https://github.com/chrishayuk/knotrail";
 /** The reference shelf, in reading order. The label is what the shelf calls a guide. */
 export const SHELVES: { label: string; docs: [slug: string, label: string][] }[] = [
 	{ label: "USE IT", docs: [["overview", "Overview"], ["getting-started", "Getting started"], ["cli", "CLI and revisions"], ["workbench", "Workbench"]] },
-	{ label: "THE CONTRACTS", docs: [["architecture", "Graph model"], ["adopting", "Use parts of Knotrail"], ["query-planning", "Queries"], ["storage-format", "File formats"], ["transactions-and-revisions", "Journal and recovery"]] },
-	{ label: "EXPERIMENTAL", docs: [["ordered2", "ordered2 storage"], ["ordered2-format", "ordered2 bytes"], ["compute", "Incremental execution"], ["substitution", "Swap a part"]] },
+	{ label: "THE CONTRACTS", docs: [["architecture", "Graph model"], ["adopting", "Use parts of Knotrail"], ["query-planning", "Queries"]] },
+	{ label: "STORAGE", docs: [["ordered2", "Storage"], ["ordered2-format", "Every byte of a repository"], ["session-format", "Every byte of a saved session"], ["storage-format", "The old files, up to v0.8"]] },
+	{ label: "COMPUTATION", docs: [["compute", "Incremental execution"], ["substitution", "Swap a part"], ["bindings", "Python and C"]] },
 	{ label: "THE EVIDENCE", docs: [["performance", "Measurements"], ["conformance", "Conformance"], ["roadmap", "Roadmap"], ["changelog", "Changelog"]] },
 ];
 

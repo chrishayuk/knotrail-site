@@ -1,0 +1,27 @@
+[package]
+name = "restart"
+version = "0.0.0"
+edition = "2021"
+publish = false
+description = "The shop on knotrail.org that is stopped and goes on: an ordinary consumer of Knotrail"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+# sqlite brings Knotrail's Repository and Sessions.
+# SQLite is C, so the build for the browser needs a C compiler for WASI: see the README.
+[dependencies]
+knotrail = { version = "=0.9.0", default-features = false, features = ["compute", "sqlite"] }
+
+[features]
+# Repository::recover came late in v0.9. Without this the recorder leaves its scenario out.
+recover = []
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[workspace]

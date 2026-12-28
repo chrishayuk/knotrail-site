@@ -10,10 +10,14 @@ The Knotrail website, built with HAUSE on the same stack as vindex3.org.
 - **The eleven chapters** explain one idea each, in three acts: the graph, the change, the evidence. They live in `src/data/chapters.ts`.
 - **Questions** give one short answer each, with the passage it rests on.
 - **Demos** puts every picture you can press on one page. New demos go there first. It says which ones are recorded and which are drawings.
+- **Stop and carry on, Change the past, Forget everything and What Knotrail remembers** run one small shop from `playground/restart` in the browser. What they do is Knotrail's own `Repository` and `Sessions`, and every count of steps comes from the engine. `src/lib/restart.ts` is the way in.
+- **When something goes wrong** replays recordings in `src/data/recovery.json`. Each scenario is one line in `src/data/scenarios.mjs`. Take the line out, record again, and the scenario is gone from the page.
+- **What is new** and **Move from v0.8** are about one release. Rewrite the first for the next one, and keep the second.
+- **What can be used** is one table, `src/data/status.ts`. The record and the conformance page show it, and the exact words about the stability of the format are there too.
 - **Graphs that wait** replays the recorded `knotrail live` session. The words are in `src/data/live.ts`, the values in `runs.json`.
 - **From VINDEX3** describes the importer in `importers/vindex3`, which is only in the source. Its sizes were recorded with the `inspect` example on real containers in `src/data/vindex3.json`. Update the page when the crate is published.
-- **File format** draws the real example file and explains its parts. The layout comes from `src/lib/snapshot.ts`, not from the page.
-- **Try it, Tutorials and Commands** show the same small change three ways: press a button, watch it, type it.
+- **File format and Inside the file** draw what a real repository holds, read from its tables by the recorder. The guide to the files of v0.8 and before is drawn from a real one through `src/lib/old-snapshot.ts`.
+- **Try it, Tutorials and Commands** show the same small change three ways: press a button, watch it, type it. Try it runs the real `knotrail` command line tool, built for the browser as `public/knotrail.wasm`.
 - **Docs** are the project's own guides, unedited, each with a plain introduction from `src/data/plain.ts`.
 
 ## Run it
@@ -32,9 +36,11 @@ npm run build
 | `src/data/docs.json` | The guides at one Knotrail commit | `npm run sync:docs -- ../../knotrail` |
 | `src/data/operations.json` | The 46 operation guides, at their own commit | `npm run sync:operations -- ../../knotrail` |
 | `src/data/runs.json` | Output of the released CLI and examples | `npm run record -- ../../knotrail` |
+| `src/data/recovery.json` | A saved shop that is killed, robbed and damaged, and what Knotrail does | `npm run record:recovery -- ../../knotrail` |
+| `public/*.wasm`, `src/data/wasm.json` | Every program in `playground`, and the command line tool. Runs their tests first | `node scripts/wasm.mjs ../../knotrail`, with zig and `rustup target add wasm32-wasip1` |
 | `src/fonts` | Fraunces, Inter and Geist Mono, Latin only, with their licence | Copied from the first Knotrail site |
-| `public/app` | Workbench v0.5.1, drawing its own windows | Replace by hand when the app changes |
-| `public/tutorials` | The app screens and live CLI replies, captioned from `src/data/tutorials.json` | `python3 scripts/tutorials.py path/to/knotrail` |
+| `public/app` | Workbench v0.9.0, drawing its own windows | `scripts/app-screens.sh /path/to/knotrail`, then `python3 scripts/tutorials.py` for the videos |
+| `public/tutorials` | The app screens, captioned from `src/data/tutorials.json` | `python3 scripts/tutorials.py` |
 | `src/data/glimmer.json` | The steps of Glimmer and one recorded change, without weights | `python3 scripts/glimmer.py`, with the four files it names |
 | `public/sudoku.wasm` | `cd playground/sudoku && cargo test --release && cargo build --release --lib --target wasm32-wasip1`, then copy `target/wasm32-wasip1/release/sudoku.wasm`. It pins the released crate, so change its version with `VERSION` |
 | `public/games.wasm` | The same in `playground/games`, for the adder and the maze |
@@ -44,28 +50,39 @@ npm run build
 | `public/tinystories-1m/` | What `/inside` fetches: `config.json` and `merges.txt` of TinyStories 1M as published, and `model.safetensors` with the numbers unchanged and the tensors that the graph does not read left out. `node scripts/trim-tinystories.mjs IN.safetensors OUT.safetensors` makes it from the model's safetensors file. The licence is in `public/tinystories-licence.txt` |
 | `public/timelines.wasm` | The same in `playground/timelines`, for the two timelines |
 | `public/replace.wasm` | The same in `playground/replace`, for the part that is replaced |
-| `src/lib/files.ts` | The files that `learner.wasm` asks its host for, held in memory. Knotrail's repository and archive are SQLite, so building the learner for the browser needs a C compiler for WASI. With zig installed: `CC_wasm32_wasip1=$PWD/playground/cc/zig-cc AR_wasm32_wasip1=$PWD/playground/cc/zig-ar cargo build --release --lib --target wasm32-wasip1` in `playground/learner` |
-| `public/learner.wasm` | The same in `playground/learner`, for the graph that learns. It pins the released crate, like the others |
+| `src/lib/files.ts` | The files that `learner.wasm` asks its host for, held in memory. Knotrail's repository is SQLite, so building the learner for the browser needs a C compiler for WASI. With zig installed: `CC_wasm32_wasip1=$PWD/playground/cc/zig-cc AR_wasm32_wasip1=$PWD/playground/cc/zig-ar cargo build --release --lib --target wasm32-wasip1` in `playground/learner`. `scripts/wasm.mjs` does this |
+| `public/learner.wasm`, `public/restart.wasm` | The same in `playground/learner`, for the graph that learns, and in `playground/restart`, for the shop that is stopped |
+| `public/knotrail.wasm` | The `knotrail` command line tool itself, built the same way from the engine's checkout |
 | `public/tinystories.bin`, `src/data/tinystories.json` | `scripts/tinystories.py`, from TinyStories 1M on Hugging Face. MIT, see `public/tinystories-licence.txt` |
 | `src/data/program.json` | `node scripts/first-program.mjs`, from `playground/start` |
 | `hause.lock.json` | HAUSE at one commit | See HAUSE's SYNC.md |
 
 ### For a new release
 
-The Docker build runs `npm run check:release`, so a site recorded from an unreleased version cannot be deployed. Once both crates are on crates.io:
+The Docker build runs `npm run check:release`. It refuses a site whose guides, recordings or programs come from anything but the tag of `VERSION`. Recordings made from another commit say `"draft": true` in their data.
 
-1. Check out the release tag in a clean folder and run the three refresh commands with it.
-2. Set `VERSION` in `src/data/version.ts`, and add the release with its date to `HISTORY` in `src/data/citation.ts`.
-3. Read the changelog again. Pages that say "new in" should name the right version.
-4. Run `npm run check:release`, the tests and the build. Then deploy.
+Write what is new for `HISTORY` in `scripts/release-notes.json` before the release. Once both crates are on crates.io and the Mac app is attached to the release:
 
-The app screens are from v0.5.1, and the app's screens have not been compared with v0.8.0. Take new ones if the app changes.
+```sh
+git clone --branch vX.Y.Z https://github.com/chrishayuk/knotrail /tmp/knotrail-release
+export CARGO_TARGET_DIR=/tmp/knotrail-release-target
+npm ci
+npm run release -- /tmp/knotrail-release
+```
+
+This sets `VERSION`, and `APP_VERSION` if the release has the app, pins every program in `playground` to the release, adds the entry to `HISTORY`, refreshes the guides, operations and recordings, builds every program for the browser, and runs the tests, the build and `check:release`. It changes nothing if the crates or the tag are missing. It needs zig and `rustup target add wasm32-wasip1`.
+
+Then read `git diff` and the changelog. Pages that say "new in" should name the right version. Look at the pages, commit and deploy.
+
+To rehearse before a release, do the same with a copy of this folder and any clean checkout, and add `--trial`. What a trial makes is refused by `check:release`.
+
+The app screens are from v0.9.0. If the app changes, run `scripts/app-screens.sh` with a clean checkout, then `python3 scripts/tutorials.py`, and set `SCREENS` in `src/components/Video.tsx`. No window appears on the screen. It needs Xcode, `cwebp` and FFmpeg.
 
 The Mac page links to `Knotrail-Workbench-VERSION-macos.zip` on a GitHub release. Not every release has it, so set `APP_VERSION` in `src/data/version.ts` to the newest one that does.
 
 Benchmark tables and quoted passages are read from `docs.json`. If a guide's heading changes, the build fails until the page that quotes it is updated.
 
-The browser examples use a small reader in `src/lib`. Tests replay every recorded CLI command through it and compare the text exactly. It covers the demo grid only.
+A test gives every recorded CLI command to the tool in `public/knotrail.wasm` and compares the text exactly.
 
 ## Deploy
 

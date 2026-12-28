@@ -14,7 +14,9 @@
     "sync:operations": "tsx scripts/ingest-operations.ts",
     "check:operations": "tsx scripts/ingest-operations.ts --check",
     "check:release": "tsx scripts/check-release.ts",
-    "record": "node scripts/record-runs.mjs"
+    "record": "node scripts/record-runs.mjs",
+    "record:recovery": "node scripts/record-recovery.mjs",
+    "release": "node scripts/release.mjs"
   },
   "dependencies": {
     "@chrishayuk/hause": "github:chrishayuk/hause#be124045c31d8b0419d584793f0c8b9ab05d34e3",

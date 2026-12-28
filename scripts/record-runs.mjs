@@ -1,28 +1,52 @@
-// Run the released CLI and the incremental example, and keep what they print.
-// node scripts/record-runs.mjs [/path/to/clean/knotrail]
+// Run the released CLI and examples, and keep what they print.
+// npm run record -- /path/to/clean/knotrail
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdtempSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { DatabaseSync } from "node:sqlite";
+import { source } from "./source.mjs";
 
 const repo = resolve(process.argv[2] ?? "../../knotrail");
-const git = (...args) => execFileSync("git", ["-C", repo, ...args], { encoding: "utf8" }).trim();
-if (git("status", "--porcelain")) throw new Error("Record from a clean checkout.");
-const commit = git("rev-parse", "HEAD");
+const from = source(repo, { clean: true });
 const target = process.env.CARGO_TARGET_DIR ?? join(repo, "target");
 const cargo = (...args) => execFileSync("cargo", args, { cwd: repo, encoding: "utf8", env: { ...process.env, CARGO_TARGET_DIR: target } });
 
 cargo("build", "--locked", "-q", "-p", "knotrail-cli");
-const tool = join(target, "debug/knotrail");
+cargo("build", "--locked", "-q", "--manifest-path", "convert/Cargo.toml");
+const tool = join(target, "debug/knotrail"), converter = join(target, "debug/knotrail-convert");
 const work = mkdtempSync(join(tmpdir(), "knotrail-site-"));
-const BASE = "7a39d372347530a61260636f63fe9b30c648cd2ba425171c66274313d4657a77";
-const CHILD = "96d91f2c397c56d1b40909d0fb4a28172ae4304de14ae735dd75e1a9fd2e92c6";
-const q = (budget, text, f = "grid.ktr") => ["query", f, String(budget), text];
+const run = (program, args) => { const r = spawnSync(program, args, { cwd: work, encoding: "utf8" }); return { args, code: r.status, out: (r.stdout + r.stderr).trimEnd() }; };
+const id = (reply) => { if (reply.code) throw new Error(reply.args.join(" ") + ": " + reply.out); return JSON.parse(reply.out).commit; };
+
+/** Every object that a repository keeps in its database, from the format guide: kind, map and bytes. */
+function objects(file) {
+	const db = new DatabaseSync(join(work, file), { readOnly: true }), found = [];
+	for (const s of db.prepare("SELECT part, length FROM knotrail_segment ORDER BY sequence").all()) {
+		const parts = db.prepare("SELECT data FROM knotrail_part WHERE part >= ? ORDER BY part LIMIT ?").all(s.part, Math.ceil(s.length / 4032));
+		const bytes = Buffer.concat(parts.map((p) => p.data));
+		if (bytes.length !== s.length || bytes.toString("latin1", 0, 8) !== "KTSEG003") throw new Error("The segment format has changed.");
+		for (let i = 0; i < Number(bytes.readBigUInt64LE(8)); i++) {
+			const at = 32 + 48 * i, start = Number(bytes.readBigUInt64LE(at + 32)), length = Number(bytes.readBigUInt64LE(at + 40));
+			if (bytes.toString("latin1", start, start + 4) !== "KTR2") throw new Error("The object format has changed.");
+			const kind = String.fromCharCode(bytes[start + 4]), map = kind === "T" ? String.fromCharCode(bytes[start + 5]) : undefined;
+			found.push({ pin: bytes.toString("hex", at, at + 32), kind, map, bytes: length, entries: map && bytes.readUInt32LE(start + 8), hex: map === "N" ? bytes.toString("hex", start, start + length) : undefined });
+		}
+	}
+	db.close();
+	return { file: statSync(join(work, file)).size, objects: found.sort((a, b) => ("CSXIT".indexOf(a.kind) - "CSXIT".indexOf(b.kind)) || "NFRE".indexOf(a.map) - "NFRE".indexOf(b.map)) };
+}
+
+// The two commits come first, because the refusals name them.
+const base = id(run(tool, ["demo", "first.db"])), child = id(run(tool, ["repoint", "first.db", "main", "1", "1", "5", "main"]));
 const one = "MATCH (s {id:1})-[:FEEDS]->(t) RETURN t.id";
+const q = (visits, text, at = "main") => ["query", "grid.db", at, String(visits), text];
+const move = (at, slot, to, branch) => ["repoint", "grid.db", at, "1", String(slot), String(to), branch];
+const stored = {};
 const session = [
-	["demo", "grid.ktr"], ["demo", "grid.ktr"], ["inspect", "grid.ktr"], ["inspect", "absent.ktr"],
-	["verify", "grid.ktr", BASE], ["verify", "grid.ktr", CHILD], ["verify", "grid.ktr", "abc"],
-	q(4, one), q(3, one), q(0, one), q("x", one), q(100001, one),
+	["demo", "grid.db"], ["demo", "grid.db"], ["inspect", "grid.db"], ["inspect", "absent.db"], ["inspect", "grid.db", "main"],
+	["verify", "grid.db", base], ["verify", "grid.db", child], ["verify", "grid.db", "main"], ["verify", "grid.db", "abc"],
+	q(4, one), q(1, one), q(2, one), q(3, one), q(5, one), q(0, one), q("x", one), q(100001, one),
 	q(4, "MATCH (s {id:4})<-[:FEEDS]-(t) RETURN t.id"),
 	q(10, "MATCH (s {id:1})-[:FEEDS*2..2]->(t) RETURN t.id"),
 	q(100, "MATCH (s {id:1})-[:FEEDS*1..4]->(t) RETURN count(t)"),
@@ -35,27 +59,33 @@ const session = [
 	q(100, "MATCH (s {id:1})-[:FEEDS*1..17]->(t) RETURN t.id"),
 	q(100, "MATCH (s {id:1})-[:FEEDS]->(t) DELETE t"),
 	q(100, "MATCH (s)-[:FEEDS]-(t) RETURN t"),
-	["publish", "grid.db", "grid.ktr", "genesis"],
-	["publish", "grid.db", "grid.ktr", "genesis"],
-	["repoint", "grid.ktr", BASE, "1", "1", "5", "edited.ktr"],
-	["repoint", "grid.ktr", BASE, "1", "1", "4", "same.ktr"],
-	["repoint", "grid.ktr", BASE, "1", "7", "5", "slot.ktr"],
-	["repoint", "grid.ktr", BASE, "1", "1", "50", "target.ktr"],
-	["repoint", "grid.ktr", CHILD, "1", "1", "5", "root.ktr"],
-	q(4, one, "edited.ktr"),
-	["publish", "grid.db", "edited.ktr", "genesis"],
-	["publish", "grid.db", "edited.ktr", BASE],
-	["publish", "grid.db", "edited.ktr", BASE],
-	["audit", "grid.db", CHILD, "2"], ["audit", "grid.db", CHILD, "1"], ["audit", "grid.db", BASE, "2"], ["audit", "absent.db", BASE, "2"],
-	["restore", "grid.db", BASE, "original.ktr"], ["restore", "grid.db", BASE, "original.ktr"],
-	["restore", "grid.db", "ab".repeat(32), "lost.ktr"],
-	["inspect", "original.ktr"],
+	move("main", 1, 4, "main"), move("main", 7, 5, "main"), move("main", 1, 50, "main"),
+	move("main", 1, 5, "main"), move(base, 1, 5, "main"),
+	q(4, one), q(4, one, base),
+	["diff", "grid.db", base, "main"], ["log", "grid.db", "main"],
+	move(base, 0, 5, "idea"), move(base, 1, 6, "six"), move(base, 1, 7, "seven"),
+	q(4, one, "idea"), q(4, one, "six"), q(4, one, "seven"),
+	["inspect", "grid.db"], ["show", "grid.db", "main", "1"], ["reach", "grid.db", "main", "1"], ["why", "grid.db", "main", "12", "1"], ["why", "grid.db", "main", "1", "12"],
+	["audit", "grid.db", "5"], ["audit", "grid.db", "4"], ["audit", "grid.db", "main", "2"], ["audit", "grid.db", "main", "1"], ["audit", "absent.db", "5"],
+	["view", "grid.db", "main", "grid.html"], ["view", "grid.db", "main", "grid.html"],
 ];
 const cli = session.map((args) => {
-	const run = spawnSync(tool, args, { cwd: work, encoding: "utf8" });
-	return { args, code: run.status, out: (run.stdout + run.stderr).trimEnd() };
+	const reply = run(tool, args), after = args.join(" ");
+	if (after === "demo grid.db" && !reply.code) stored.first = objects("grid.db");
+	if (after === move("main", 1, 5, "main").join(" ")) stored.second = objects("grid.db");
+	return reply;
 });
-// The experimental live graph, one process per step, from the CLI guide's walkthrough.
+if (id(cli[0]) !== base) throw new Error("The demo makes another graph each time.");
+
+// What earlier versions wrote, and what became of it.
+for (const [path, name] of [["workbench/Fixtures/grid.ktr", "grid.ktr"], ["convert/tests/data/journal-0.8.0.db", "history.db"], ["tests/data/saved-0.7.7.db", "sessions.db"]]) copyFileSync(join(repo, path), join(work, name));
+const older = {
+	grid: readFileSync(join(work, "grid.ktr")).toString("base64"),
+	refused: ["grid.ktr", "history.db", "sessions.db"].map((name) => run(tool, ["inspect", name])),
+	convert: [["grid.ktr", "from-snapshot.db"], ["history.db", "from-history.db"], ["sessions.db", "from-sessions.db"]].map((args) => run(converter, args)),
+};
+
+// The live graph, one process per step, from the CLI guide's walkthrough.
 const live = ["demo shop", "observe shop ada=1 delivery=10 backup=4", "observe shop price=2.5", "observe shop grace=1", "withdraw shop 2 grace", "observe shop edsger=1", "observe shop delivery=3", "observe shop", "correct shop 4 delivery 12"].map((line) => {
 	const run = spawnSync(tool, ["live", ...line.split(" ")], { cwd: work, encoding: "utf8" });
 	if (run.status) throw new Error(line + ": " + run.stderr);
@@ -85,16 +115,11 @@ const reason = ["observe sales left=3 right=4", "try sales audit-swapped.json", 
 // A million steps behind a total that stays the same. Keep the counts, and leave out the times.
 const early = cargo("run", "--release", "--locked", "-q", "-p", "knotrail", "--example", "propagation", "--features", "compute", "--", "1000000")
 	.split("\n").filter((line) => line.startsWith("Chain Value")).map((line) => line.replace(/ best_ms=.*$/, "")).join("\n");
-const round = cargo("run", "--locked", "-q", "-p", "knotrail", "--example", "round").trimEnd();
-const clinics = cargo("run", "--locked", "-q", "-p", "knotrail", "--example", "clinics", "--features", "compute").trimEnd();
-const vote = cargo("run", "--locked", "-q", "-p", "knotrail", "--example", "vote", "--features", "compute").trimEnd();
-const swap = cargo("run", "--locked", "-q", "-p", "knotrail", "--example", "substitute", "--all-features").trimEnd();
-const incremental = cargo("run", "--locked", "-q", "-p", "knotrail", "--example", "incremental", "--all-features").trimEnd();
+const example = (name, features, ...rest) => cargo("run", "--locked", "-q", "-p", "knotrail", "--example", name, ...(features ? ["--features", features] : []), ...rest).trimEnd();
+const round = example("round"), clinics = example("clinics", "compute"), vote = example("vote", "compute");
+const swap = example("substitute", "compute,sqlite,query"), incremental = example("incremental", "compute,sqlite,query");
 // Timings of a debug build are noise. Keep only what the example establishes.
-const branches = cargo("run", "--locked", "-q", "-p", "knotrail", "--example", "branches", "--all-features", "--", "1000")
-	.split("\n").filter((line) => line && !/_ms=/.test(line)).join("\n");
-const grid = readFileSync(join(work, "grid.ktr"));
-if (!grid.equals(readFileSync(join(work, "original.ktr")))) throw new Error("Restore did not return the original bytes.");
-const record = { commit, version: execFileSync(tool, ["--version"], { encoding: "utf8" }).trim(), recorded: new Date().toISOString().slice(0, 10), base: BASE, child: CHILD, grid: grid.toString("base64"), incremental, branches, live, limit, reason, early, round, clinics, vote, swap, cli };
+const branches = example("branches", "compute,sqlite,query", "--", "1000").split("\n").filter((line) => line && !/_ms=/.test(line)).join("\n");
+const record = { ...from, version: execFileSync(tool, ["--version"], { encoding: "utf8" }).trim(), recorded: new Date().toISOString().slice(0, 10), base, child, stored, incremental, branches, live, limit, reason, early, round, clinics, vote, swap, older, cli };
 writeFileSync("src/data/runs.json", JSON.stringify(record, null, "\t") + "\n");
-console.log(cli.length + " commands and 2 examples recorded at " + commit.slice(0, 7));
+console.log(cli.length + " commands recorded at " + from.commit.slice(0, 7) + (from.draft ? ", as a draft" : ""));

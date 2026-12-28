@@ -4,7 +4,7 @@ import { Connection } from "@chrishayuk/hause/components/forms/Connection";
 import { Hero } from "@chrishayuk/hause/components/forms/Hero";
 import { ANSWERS } from "@/data/answers";
 
-export const metadata: Metadata = { title: "Knotrail Questions and Answers", description: "Direct answers about Knotrail: what it is, how it names connections, why queries are refused, what survives a crash and what is still experimental.", alternates: { canonical: "/ask" } };
+export const metadata: Metadata = { title: "Knotrail Questions and Answers", description: "Direct answers about Knotrail: what it is, how it names connections, why queries are refused, what survives a crash and what may still change.", alternates: { canonical: "/ask" } };
 export default function Page() {
 	const groups = [...new Set(ANSWERS.map((a) => a.group))];
 	return (

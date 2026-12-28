@@ -1,7 +1,7 @@
 // @ts-nocheck
-// A file system for the engine, in the page's memory. Knotrail's Repository and Archive are SQLite files,
+// A file system for the engine, in the page's memory. Knotrail's Repository is a SQLite file,
 // and SQLite built for WASI asks its host for files through these calls.
-// These are the 25 wasi_snapshot_preview1 imports that the learner needs, over one flat directory.
+// These are the 26 wasi_snapshot_preview1 imports that a demo with a repository needs, over one flat directory.
 const OK = 0, EBADF = 8, EEXIST = 20, EINVAL = 28, EISDIR = 31, ENOENT = 44, ENOTDIR = 54, ENOTSUP = 58;
 const DIR = 3, FILE = 4, CHARACTER = 2;
 const O_CREAT = 1, O_DIRECTORY = 2, O_EXCL = 4, O_TRUNC = 8, APPEND = 1;
@@ -13,6 +13,7 @@ export class MemoryFiles {
 	names() { return [...this.files.keys()]; }
 	create(name) { this.files.set(name, { bytes: new Uint8Array(4096), size: 0 }); }
 	remove(name) { this.files.delete(name); }
+	rename(name, to) { this.files.set(to, this.files.get(name)); this.files.delete(name); }
 	size(name) { return this.files.get(name).size; }
 	truncate(name, size) {
 		const file = this.files.get(name);
@@ -177,6 +178,14 @@ export function wasi(files, { mount = "/knotrail", memory, watch = () => {} } = 
 			return OK;
 		},
 		path_remove_directory: (fd, path, length) => (locks.delete(named(path, length)) ? OK : ENOENT),
+		// A new repository is written beside its name and gets the name once it is complete.
+		path_rename: (_from, path, length, _to, next, nextLength) => {
+			const name = named(path, length), to = named(next, nextLength);
+			if (!files.exists(name)) return ENOENT;
+			files.rename(name, to); watch("rename", to);
+			for (const file of open.values()) if (file.name === name) file.name = to;
+			return OK;
+		},
 		path_unlink_file: (fd, path, length) => {
 			const name = named(path, length);
 			if (!files.exists(name)) return ENOENT;
@@ -234,6 +243,41 @@ export function wasi(files, { mount = "/knotrail", memory, watch = () => {} } = 
 			return OK;
 		},
 	};
+}
+/**
+ * Run a command-line program once over a backing, as a shell would: a new process each time, which
+ * knows nothing but its arguments and the files.
+ */
+export async function command(module, files, args): Promise<{ code: number; out: string; err: string }> {
+	let instance;
+	const memory = () => instance.exports.memory, view = () => new DataView(memory().buffer);
+	const words = args.map((word) => new TextEncoder().encode(word + "\0")), said = { 1: [], 2: [] };
+	const imports = wasi(files, { mount: "/", memory });
+	const write = imports.fd_write;
+	Object.assign(imports, {
+		args_sizes_get: (count, size) => (view().setUint32(count, words.length, true), view().setUint32(size, words.reduce((sum, w) => sum + w.length, 0), true), OK),
+		args_get: (list, at) => {
+			words.forEach((word, i) => { view().setUint32(list + 4 * i, at, true); new Uint8Array(memory().buffer, at, word.length).set(word); at += word.length; });
+			return OK;
+		},
+		proc_exit: (code) => { throw { exit: code }; },
+		fd_write: (fd, iovs, count, done) => {
+			if (fd !== 1 && fd !== 2) return write(fd, iovs, count, done);
+			let size = 0;
+			for (let i = 0; i < count; i++) {
+				const at = view().getUint32(iovs + 8 * i, true), length = view().getUint32(iovs + 8 * i + 4, true);
+				said[fd].push(new Uint8Array(memory().buffer, at, length).slice()); size += length;
+			}
+			view().setUint32(done, size, true);
+			return OK;
+		},
+	});
+	const made = await WebAssembly.instantiate(module, { wasi_snapshot_preview1: imports });
+	instance = made.instance ?? made;
+	let code = 0;
+	try { instance.exports._start(); } catch (stop) { if (stop?.exit === undefined) throw stop; code = stop.exit; }
+	const text = (parts) => { const decoder = new TextDecoder(); return parts.map((p) => decoder.decode(p, { stream: true })).join("") + decoder.decode(); };
+	return { code, out: text(said[1]), err: text(said[2]) };
 }
 /** Load the engine over a backing. Returns what the site's engine.ts returns. */
 export async function load(module, files, options = {}): Promise<(input: string) => unknown> {

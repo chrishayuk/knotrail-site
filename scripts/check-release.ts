@@ -1,14 +1,26 @@
 // Refuse to publish pages recorded from a version that people cannot install yet.
+import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import runs from "../src/data/runs.json";
 import docs from "../src/data/docs.json";
 import operations from "../src/data/operations.json";
+import recovery from "../src/data/recovery.json";
+import wasm from "../src/data/wasm.json";
 import { VERSION } from "../src/data/version";
 
 const faults: string[] = [];
-if (runs.version !== `knotrail ${VERSION}`) faults.push(`The recordings come from "${runs.version}", but the site says ${VERSION}.`);
-if (new Set([runs.commit, docs.commit, operations.commit]).size > 1) faults.push("The guides, operations and recordings come from different commits.");
+const made: Record<string, { commit: string; tag: string | null; draft: boolean }> = { "The guides": docs, "The operations": operations, "The recordings": runs, "The recordings of damage": recovery, "The programs in the browser": wasm };
+for (const { version } of [runs, recovery]) if (version !== `knotrail ${VERSION}`) faults.push(`Recordings come from "${version}", but the site says ${VERSION}.`);
+// A draft was made from a commit that is no release. It may show what nobody can install.
+for (const [what, { tag, draft }] of Object.entries(made)) if (draft || tag !== `v${VERSION}`) faults.push(`${what} are a draft: they come from ${tag ?? "a commit without a release tag"}, not from v${VERSION}.`);
+if (new Set(Object.values(made).map((m) => m.commit)).size > 1) faults.push("The guides, operations, recordings and programs come from different commits.");
 // A playground demo built from a commit runs an engine that nobody can install.
-for (const demo of readdirSync("playground")) if (existsSync(`playground/${demo}/Cargo.toml`) && /^knotrail = .*\bgit = /m.test(readFileSync(`playground/${demo}/Cargo.toml`, "utf8"))) faults.push(`playground/${demo} is built from a commit of Knotrail, not from a release.`);
+for (const demo of readdirSync("playground")) {
+	if (!existsSync(`playground/${demo}/Cargo.toml`)) continue;
+	const pin = readFileSync(`playground/${demo}/Cargo.toml`, "utf8").match(/^knotrail = .*$/m)?.[0] ?? "";
+	if (/\b(git|path) = /.test(pin)) faults.push(`playground/${demo} is built from a commit of Knotrail, not from a release.`);
+	else if (!pin.includes(`version = "=${VERSION}"`)) faults.push(`playground/${demo} is pinned to another version than ${VERSION}.`);
+}
+for (const name of readdirSync("public")) if (name.endsWith(".wasm") && (wasm.files as Record<string, string>)[name] !== createHash("sha256").update(readFileSync("public/" + name)).digest("hex")) faults.push(`public/${name} is not the file that scripts/wasm.mjs built.`);
 if (faults.length) { console.error(faults.join("\n") + "\nSee \"For a new release\" in README.md."); process.exit(1); }
 console.log(`Everything comes from ${VERSION}.`);

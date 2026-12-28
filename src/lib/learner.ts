@@ -9,16 +9,18 @@ export type World = { changed: boolean; noisy: boolean; off: boolean[] };
 export const SWITCHES = ["changed", "noisy", "off0", "off1", "off2"] as const;
 /** What opening found: the ticks that were kept and what was set at each, and what resuming cost. resumed is null for a new graph. */
 export type Opened = { ticks: Tick[]; worlds: World[]; resumed: Work | null };
-/** What one save added: Knotrail's own count of ticks, results and their bytes, and the learned graphs it published. */
-export type Saved = { ticks: number; results: number; bytes: number; graphs: number };
+/** What one save added: Knotrail's own count of entries in the log, results and their bytes, and the learned graphs. */
+export type Saved = { entries: number; results: number; bytes: number; graphs: number };
 export type Learner = {
-	/** Start over with nothing kept, or go on from a snapshot. */
+	/** Start over with nothing kept, or go on from the files of a save. Every call makes a new engine. */
 	open(snapshot?: Uint8Array): Promise<Opened>;
 	step(world: World): { at: Tick } & Work;
 	whatIf(from: number, moved: number): { ticks: Tick[] } & Work;
-	/** Save into Knotrail's repository and archive. Ticks after the last save are lost with the page. */
+	/** Save into Knotrail's repository. Ticks after the last save are lost with the page. */
 	save(): Saved;
-	/** Every file of the repository and the archive as one piece, as of the last save. */
+	/** Save with a checkpoint: Knotrail learns everything again from what it was told, compares, and keeps the receipt. */
+	checkpoint(): { ticks: number; results: number };
+	/** Every file of the repository as one piece, as of the last save. */
 	snapshot(): Uint8Array;
 };
 
@@ -50,6 +52,7 @@ export async function load(bytes: BufferSource | WebAssembly.Module): Promise<Le
 		step: (w) => ask("s" + text(w)),
 		whatIf: (from, moved) => ask(`w${from},${moved}`),
 		save: () => ask<{ saved: Saved }>("v").saved,
+		checkpoint: () => ask<{ checkpoint: { ticks: number; results: number } }>("c").checkpoint,
 		snapshot: () => files.snapshot(),
 	};
 }

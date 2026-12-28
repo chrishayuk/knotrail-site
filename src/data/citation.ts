@@ -20,7 +20,7 @@ export const SOFTWARE: CitationRecord = {
 	publisher: "Knotrail",
 	kind: "software",
 	license: "Apache-2.0",
-	abstract: "An embedded computational graph engine in Rust. Ordered uses, immutable snapshots, a linear journal, and experimental branching storage and incremental execution.",
+	abstract: "An embedded computational graph engine in Rust. Ordered uses, versioned storage with branches and merges, incremental execution, and calculations that are saved, continued and corrected.",
 	about: ["computational graphs", "graph storage", "incremental computation"],
 	identifiers: [
 		{ label: "crate", value: `knotrail ${VERSION}`, href: `https://crates.io/crates/knotrail/${VERSION}` },
@@ -30,6 +30,7 @@ export const SOFTWARE: CitationRecord = {
 };
 
 export const HISTORY: ProvenanceEvent[] = [
+	{ date: "2026-12-28", text: "v0.9.0. A running calculation can have a history, survive a restart, and have its past corrected. One file holds a graph, its versions and its saved sessions. New: checkpoints that were worked out twice before they count, a limit on saved results, commands for branches and old versions, an audit of the whole file, and damage that is refused by name. Gone: the .ktr files, the histories made of them, and Archive. A program converts graphs, histories and repositories of earlier versions. Sessions and archives saved by v0.8 are not converted. Without a limit on saved results, long sessions open and save more slowly than in v0.8.0 and take larger files. Many small commits cost more until they are packed. A call in the library recovers a file that is only out of order. The API and the format on disk may still change before 1.0." },
 	{ date: "2026-12-27", text: "v0.8.0. A smaller engine with one way to do each thing, and storage that was tested against failure. Code written for v0.7 needs changes, and the guide to the API of v0.8 shows them side by side. Upgrade if you use a repository or an archive: several faults that are fixed here could lose data. Files that v0.7.7 wrote go on without conversion, except packs of a repository that was opened through a file: URI. New: the command line tool reads experimental repositories, Knotrail can be used from Python, and a published replacement can be asked again after later edits." },
 	{ date: "2026-12-27", text: "v0.7.8. The fixes to storage of v0.8.0 for code that still uses the API of v0.7.7. Upgrade if you use a repository or an archive and cannot move to v0.8.0 yet." },
 	{ date: "2026-12-27", text: "v0.7.7. A review of the whole engine found mistakes in the experimental parts, and this fixes them. Upgrade if you stop early where answers stay the same, publish or compact experimental graphs, or save into an archive that is full. New pieces keep both directions of a graph, its labels and its names in step. Files move between v0.7.6 and v0.7.7 both ways. The supported files are unchanged. The five settled pieces are now promised for every 0.7 release, not every 0.x." },

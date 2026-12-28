@@ -11,7 +11,7 @@ export default function Page() {
 		<main>
 			<header className="hause-grid pt-10 pb-14 sm:pt-16">
 				<div className="col-span-12 lg:col-span-9">
-					<p className="voice-evidence text-sm" style={{ color: "var(--color-accent)" }}>PLAYGROUND · EXPERIMENT</p>
+					<p className="voice-evidence text-sm" style={{ color: "var(--color-accent)" }}>PLAYGROUND</p>
 					<h1 className="voice-editorial text-5xl sm:text-7xl leading-none mt-5">Take a small AI apart.</h1>
 					<p className="voice-system text-xl leading-relaxed opacity-85 mt-6 max-w-3xl">This AI writes stories for small children, one word at a time. It has 16 parts that work one after another. Switch one off and see what it says instead. Knotrail runs again only what comes after it.</p>
 				</div>
@@ -23,7 +23,7 @@ export default function Page() {
 			</section>
 			<section className="hause-grid py-16 border-t" style={LINE}>
 				<h2 className="col-span-12 voice-editorial text-3xl sm:text-4xl">What is real here?</h2>
-				<p className="col-span-12 md:col-span-9 voice-system text-base leading-relaxed opacity-80 mt-4">The model is <a className="border-b" href="https://huggingface.co/roneneldan/TinyStories-1M">TinyStories 1M</a>, made by Ronen Eldan and Yuanzhi Li to see <a className="border-b" href="https://arxiv.org/abs/2305.07759">how small a story writer can be</a>. It is under the <a className="border-b" href="/tinystories-licence.txt">MIT licence</a>, as Ronen Eldan <a className="border-b" href="https://huggingface.co/roneneldan/TinyStories-1M/discussions/15">confirmed</a>. It runs in your browser, on Knotrail {VERSION}, and nothing you do is sent anywhere. Its numbers are rounded to make the file smaller. With 120 recorded inputs this page made the same first guess as the original code with the same rounding. Without rounding, one of the three stories turns out differently. The arithmetic is <a className="border-b" href="https://github.com/chrishayuk/knotrail-site/tree/main/playground/stories">a small Rust program</a> written for this page. Knotrail decides which steps run. The part of Knotrail used here is still an experiment.</p>
+				<p className="col-span-12 md:col-span-9 voice-system text-base leading-relaxed opacity-80 mt-4">The model is <a className="border-b" href="https://huggingface.co/roneneldan/TinyStories-1M">TinyStories 1M</a>, made by Ronen Eldan and Yuanzhi Li to see <a className="border-b" href="https://arxiv.org/abs/2305.07759">how small a story writer can be</a>. It is under the <a className="border-b" href="/tinystories-licence.txt">MIT licence</a>, as Ronen Eldan <a className="border-b" href="https://huggingface.co/roneneldan/TinyStories-1M/discussions/15">confirmed</a>. It runs in your browser, on Knotrail {VERSION}, and nothing you do is sent anywhere. Its numbers are rounded to make the file smaller. With 120 recorded inputs this page made the same first guess as the original code with the same rounding. Without rounding, one of the three stories turns out differently. The arithmetic is <a className="border-b" href="https://github.com/chrishayuk/knotrail-site/tree/main/playground/stories">a small Rust program</a> written for this page. Knotrail decides which steps run. Its calls may still change before version 1.0.</p>
 			</section>
 			<Connection text="Want to see a model thousands of times larger?" links={[{ href: "/glimmer", label: "EXPLORE GLIMMER" }, { href: "/playground", label: "THE PLAYGROUND" }, { href: "/get-started", label: "GET STARTED" }]} />
 		</main>

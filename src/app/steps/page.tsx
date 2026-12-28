@@ -18,7 +18,7 @@ export default function Page() {
 		<main>
 			<header className="hause-grid pt-10 pb-12 sm:pt-16">
 				<div className="col-span-12 lg:col-span-9">
-					<p className="voice-evidence text-sm" style={{ color: "var(--color-accent)" }}>PLAYGROUND · EXPERIMENT</p>
+					<p className="voice-evidence text-sm" style={{ color: "var(--color-accent)" }}>PLAYGROUND</p>
 					<h1 className="voice-editorial text-5xl sm:text-7xl leading-none mt-5">Change something. Compute only what matters.</h1>
 					<p className="voice-system text-xl leading-relaxed opacity-85 mt-6 max-w-3xl">Swap 1 + 2 for 2 + 1. The total is still 3, so nothing that rests on it can be different. How much work is it to be sure?</p>
 				</div>

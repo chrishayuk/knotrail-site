@@ -6,8 +6,15 @@ import { Hero } from "@chrishayuk/hause/components/forms/Hero";
 import { Drawing, GROUP_ART, USE_ART } from "@/components/Drawings";
 import { availability, GROUPS, OPERATIONS } from "@/data/operations";
 
-export const metadata: Metadata = { title: "What Knotrail Can Do", description: "Every Knotrail operation with a picture: build a graph, follow connections, ask questions, change it, keep versions and redo only what changed.", alternates: { canonical: "/what-it-can-do" } };
+export const metadata: Metadata = { title: "What Knotrail Can Do", description: "Every Knotrail operation with a picture: build a graph, follow connections, ask questions, change it, keep versions, redo only what changed, and save it all and go on.", alternates: { canonical: "/what-it-can-do" } };
 const line = { borderColor: "var(--color-mist)" };
+const KEEP: [name: string, text: string, href: string, more: string][] = [
+	["Save and go on", "Keep a running calculation in one file with its graph. Open it in another program and go on.", "/carry-on", "Try it"],
+	["Correct the past", "Change something it was told long ago. Only what rests on it runs again.", "/change-the-past", "Try it"],
+	["Write a checkpoint", "Mark a point to go on from. It is worked out twice before it counts.", "/evidence", "See what is kept"],
+	["Keep less", "Set a limit on saved results. What isn't there is worked out when you ask for it.", "/forget", "Try it"],
+	["Get over damage", "Check the whole file, make a backup, and see what Knotrail does when something is wrong.", "/recovery", "Break it and see"],
+];
 
 function Cell({ art, title, text, children }: { art: ReactNode; title: string; text: string; children?: ReactNode }) {
 	return (
@@ -40,7 +47,17 @@ export default function Page() {
 						);
 					})}
 				</div>
-				<p className="col-span-12 md:col-span-8 voice-system text-base opacity-75 leading-relaxed mt-8">These guides save and compare versions with experimental storage. You can already <Link href="/revisions" className="underline underline-offset-4">keep versions and go back</Link> without it.</p>
+			</section>
+			<section id="keep" className="hause-grid gap-y-10 py-20 border-t scroll-mt-24" style={line}>
+				<div className="col-span-12 lg:col-span-4"><h2 className="voice-editorial text-4xl sm:text-5xl leading-none">Stop, and go on.</h2><p className="voice-system text-lg leading-relaxed opacity-85 mt-6">A calculation is worth more if it outlives the program that runs it.</p></div>
+				<ul className="col-span-12 lg:col-span-8 border-t" style={line}>
+					{KEEP.map(([name, text, href, more]) => (
+						<li key={name} className="grid sm:grid-cols-[14rem_1fr] gap-x-6 gap-y-2 py-5 border-b" style={line}>
+							<h3 className="voice-editorial text-2xl">{name}</h3>
+							<p className="voice-system text-lg leading-relaxed">{text} <Link href={href} className="underline underline-offset-4 decoration-[var(--color-accent)]">{more}</Link></p>
+						</li>
+					))}
+				</ul>
 			</section>
 			<section className="hause-grid py-20 border-t" style={line}>
 				<h2 className="col-span-12 voice-editorial text-4xl sm:text-6xl leading-none mb-10">What you could build.</h2>
