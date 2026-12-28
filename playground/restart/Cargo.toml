@@ -13,6 +13,10 @@ crate-type = ["cdylib", "rlib"]
 [dependencies]
 knotrail = { git = "https://github.com/chrishayuk/knotrail", rev = "4f9450c701f52b634d26e51330498bbc0948eb69", default-features = false, features = ["compute", "sqlite"] }
 
+[features]
+# Repository::recover came late in v0.9. Without this the recorder leaves its scenario out.
+recover = []
+
 [profile.release]
 opt-level = "s"
 lto = true

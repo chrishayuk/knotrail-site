@@ -1,0 +1,17 @@
+{
+	"commit": "77b25f4d74f0055310179cdc6b377556f0b568f1",
+	"tag": null,
+	"draft": true,
+	"files": {
+		"games.wasm": "ae76e096ece1e256a04b91193e8ff588f0b34faf4382bd773793c4600c6fad95",
+		"inside.wasm": "2a71db6076884fee608daf98a1c88be5581988c4cac801f7d1959b958f36ab8e",
+		"knotrail.wasm": "9f955ac8a3fa2a72c0fa97917b1153805dd944eac1bf1b5046d4bbd3ef4822d0",
+		"learner.wasm": "39a7c9d2cd3b9ddbc5ba0bd3759015c336545f9f09b147409b03140efbe02309",
+		"replace.wasm": "15432ddabea839c6512d2dd9a5019622b565176f535d4e917c2f721cb4a92547",
+		"restart.wasm": "a41cfa1477035cfef8d466997117d1e63850239d3157fbc54cf8a60d5fe3582a",
+		"steps.wasm": "a24818614b38fd10d0dd28bd9dfc56e0bbffa77a59b53af209dba9d7456d23f5",
+		"stories.wasm": "70fdcf08b91bfa9169f60513d91afce8e5a00504bebae1c359d35f9e9f4e08d9",
+		"sudoku.wasm": "1c532c52cb1655777e73383bb8fc494aef202af377d94b392204f43982337dcd",
+		"timelines.wasm": "d56bab7b6b006c080b76e1f18e5694059f6e37b1c512457fd254450d4f8a1206"
+	}
+}

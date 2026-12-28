@@ -27,7 +27,7 @@ export default function Page() {
 					</div>
 				))}
 			</section>
-			<Connection text="Rather see it move?" links={[{ href: "/explorer", label: "TRY IT" }, { href: "/file-format", label: "LOOK INSIDE A FILE" }, { href: "/workbench", label: "THE MAC APP" }]} />
+			<Connection text="Rather see it move?" links={[{ href: "/evidence", label: "WHAT KNOTRAIL REMEMBERS" }, { href: "/recovery", label: "WHEN SOMETHING GOES WRONG" }, { href: "/explorer", label: "TRY IT" }, { href: "/file-format", label: "LOOK INSIDE A FILE" }, { href: "/workbench", label: "THE MAC APP" }]} />
 		</main>
 	);
 }

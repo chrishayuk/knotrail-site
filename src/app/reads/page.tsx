@@ -17,7 +17,7 @@ export default function Page() {
 		<main>
 			<header className="hause-grid pt-10 pb-12 sm:pt-16">
 				<div className="col-span-12 lg:col-span-9">
-					<p className="voice-evidence text-sm" style={{ color: "var(--color-accent)" }}>PLAYGROUND · EXPERIMENT</p>
+					<p className="voice-evidence text-sm" style={{ color: "var(--color-accent)" }}>PLAYGROUND</p>
 					<h1 className="voice-editorial text-5xl sm:text-7xl leading-none mt-5">A language model that learns while it reads.</h1>
 					<p className="voice-system text-xl leading-relaxed opacity-85 mt-6 max-w-3xl">This model was trained on stories for small children, and its trained numbers stay as they are. Here it reads instructions for a pump, which it has never seen the like of. A learner inside its graph adjusts it after every word, and Knotrail keeps every graph it had on the way.</p>
 				</div>

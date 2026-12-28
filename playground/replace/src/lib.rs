@@ -119,7 +119,7 @@ pub struct Sheet {
     pub kept: usize,
 }
 fn panel(inputs: &[i64]) -> Panel<Sums, impl Fn() -> Sums> {
-    Panel { operations: || Sums, options: OPTIONS, observations: inputs.iter().map(|x| vec![(X, *x)]).collect(), scope: Scope::Graph, watched: BTreeSet::new(), needed: NEEDED }
+    Panel { operations: || Sums, options: OPTIONS, observations: inputs.iter().map(|x| vec![(X, *x)]).collect(), scope: Scope::Graph, watched: BTreeSet::new(), needed: NEEDED, from: 0 }
 }
 impl Sheet {
     pub fn new() -> Result<Self, Stop> {

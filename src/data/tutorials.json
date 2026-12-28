@@ -1,18 +1,5 @@
 [
 	{
-		"slug": "first-graph",
-		"title": "Your first graph",
-		"where": "In the terminal",
-		"text": "Make a graph, ask it a question and move a wire.",
-		"steps": [
-			"Make an example power grid. It is one small file.",
-			"Ask what generator 1 feeds. The answer is 4, 4 and 5.",
-			"Move the second wire to switch 5. This makes a new file.",
-			"Ask the new file. Now the answer is 4, 5 and 5.",
-			"The first file is just as it was."
-		]
-	},
-	{
 		"slug": "move-a-wire",
 		"title": "Move a wire",
 		"where": "In the Mac app",
@@ -98,18 +85,6 @@
 			"Only the audit would change. The bill would not. Nothing is saved.",
 			"Press Follow This Plan to make it real. The bill is kept.",
 			"One button checks every answer against starting from nothing."
-		]
-	},
-	{
-		"slug": "copy-a-history",
-		"title": "Save only what changed",
-		"where": "In the terminal",
-		"text": "An experiment. Copy a saved history into a new format that keeps one full copy, then only the changes.",
-		"steps": [
-			"A history of 200 versions. Each one is a full copy.",
-			"Copy it to the new format. Every version is checked on the way.",
-			"Now compare the two files.",
-			"The old file is just as it was. Keep it until you are sure."
 		]
 	}
 ]
