@@ -3,8 +3,8 @@
   python3 scripts/tutorials.py [slug ...]
 
 Needs Pillow, fontTools, Brotli and FFmpeg. Captions come from src/data/tutorials.json.
-The Mac screens in public/app were drawn by Workbench v0.5.1 itself. Nothing on
-screen is mocked up. Two videos of commands that went with v0.9 are no longer made:
+The Mac screens in public/app were drawn by Workbench v0.9.0 itself, with
+scripts/app-screens.sh. Nothing on screen is mocked up. Two videos of commands that went with v0.9 are no longer made:
 the history of this file has their code, and their addresses still work.
 """
 import io, json, subprocess, sys
@@ -89,8 +89,8 @@ JOBS = {
     "power-grid": lambda: screens("power-grid", [("tour-%02d" % (i + 1), FULL if i == 0 else GRID, None) for i in range(10)], 4),
     "waiting": lambda: screens("waiting", [("shop-%02d" % (i + 1), (0.27, 0.25, 1, 0.8), None) for i in range(8)], 4),
     "reason": lambda: screens("reason", [("reason-%02d" % (i + 1), (0.27, 0.32, 1, 0.74), None) for i in range(4)], 5),
-    "try-a-change": lambda: screens("try-a-change", [("try-01", FULL, (0.803, 0.572)), ("try-02", FULL, None), ("try-02", (0.55, 0.4, 1, 0.84), (0.796, 0.790)), ("try-03", FULL, (0.851, 0.529)), ("try-04", (0, 0.3, 0.73, 1), None)], 5),
-    "run-it": lambda: screens("run-it", [("live-01", FULL, (0.779, 0.436)), ("live-02", FULL, None), ("live-03", FULL, None), ("live-04", FULL, None), ("live-05", FULL, None), ("live-06", FULL, None)], 5),
+    "try-a-change": lambda: screens("try-a-change", [("try-01", FULL, (0.803, 0.547)), ("try-02", FULL, None), ("try-02", (0.55, 0.38, 1, 0.8), (0.796, 0.755)), ("try-03", FULL, (0.851, 0.506)), ("try-04", (0, 0.3, 0.73, 1), None)], 5),
+    "run-it": lambda: screens("run-it", [("live-01", FULL, (0.779, 0.417)), ("live-02", FULL, None), ("live-03", FULL, None), ("live-04", FULL, None), ("live-05", FULL, None), ("live-06", FULL, None)], 5),
 }
 POSTERS = {"move-a-wire": 60, "power-grid": 420, "waiting": 320, "reason": 220, "run-it": 400, "try-a-change": 400}
 for slug in sys.argv[1:] or TUTORIALS: write(slug, JOBS[slug](), POSTERS[slug])
