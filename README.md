@@ -82,7 +82,7 @@ The Mac page links to `Knotrail-Workbench-VERSION-macos.zip` on a GitHub release
 
 Benchmark tables and quoted passages are read from `docs.json`. If a guide's heading changes, the build fails until the page that quotes it is updated.
 
-The browser examples use a small reader in `src/lib`. Tests replay every recorded CLI command through it and compare the text exactly. It covers the demo grid only.
+A test gives every recorded CLI command to the tool in `public/knotrail.wasm` and compares the text exactly.
 
 ## Deploy
 

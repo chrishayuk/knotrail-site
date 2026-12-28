@@ -15,7 +15,7 @@ export const COMMANDS: { name: string; does: string; type: string; note?: string
 	{ name: "demo", does: "Make an example graph to play with.", type: "knotrail demo grid.db" },
 	{ name: "view", does: "Turn a graph into a page you can open in your browser.", type: "knotrail view grid.db main grid.html", note: "main is the branch: the line of versions you are working on." },
 	{ name: "query", does: "Ask what something is connected to.", type: "knotrail query grid.db main 4 'MATCH (s {id:1})-[:FEEDS]->(t) RETURN t.id'", note: "The 4 is how much looking it may do. If that is too little, it says so instead of giving half an answer." },
-	{ name: "repoint", does: "Move one wire and save that as a new version.", type: "knotrail repoint grid.db main 1 1 5 main", note: "In order: start from main, thing 1, its wire 1, now goes to thing 5, save on main. Wires count from 0, so wire 1 is the second." },
+	{ name: "repoint", does: "Move one wire and save that as a new version.", type: "knotrail repoint grid.db main 1 1 5 main", note: "In order: start from main, thing 1, its wire 1, now goes to thing 5, save on main. Wires count from 0, so wire 1 is the second. If you name a new branch and saving fails, the branch may be there without the change. Then type the same again." },
 	{ name: "log", does: "List the versions, newest first.", type: "knotrail log grid.db main", note: "Each has an ID, called the commit. Give its first digits in place of main to use an old version in any command." },
 	{ name: "diff", does: "See what is different between two versions.", type: "knotrail diff grid.db OLD_COMMIT main" },
 	{ name: "inspect", does: "See every branch, and how much is stored.", type: "knotrail inspect grid.db" },

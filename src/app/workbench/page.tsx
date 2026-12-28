@@ -37,7 +37,7 @@ export default function Page() {
 			<section className="hause-grid pb-20"><div className="col-span-12 lg:col-start-2 lg:col-span-10"><Video slug="move-a-wire" /></div></section>
 			<section className="hause-grid gap-y-14 py-20 border-t" style={{ borderColor: "var(--color-mist)" }}>
 				<h2 className="col-span-12 voice-editorial text-4xl sm:text-6xl leading-none">What it looks like.</h2>
-				<p className="col-span-12 md:col-span-8 voice-system text-base opacity-75 -mt-8">These pictures were made with version {SCREENS}. The buttons have the same names today, but some of them may look different.</p>
+				<p className="col-span-12 md:col-span-8 voice-system text-base opacity-75 -mt-8">These pictures were made with version {SCREENS}. Some parts look different today. Where they say snapshot or journal, the app now has one kind of file, the repository.</p>
 				<Screen wide file="move-1" title="The whole graph." text="Your graph is in the middle. Details of what you clicked are on the right." alt="Knotrail Workbench showing twelve connected parts of a power grid, with Generator 1 selected and its three wires highlighted" />
 				<Screen file="move-3" title="Move a wire." text="Press Repoint, type where it should go, then Apply." alt="The second of Generator 1's wires being changed, with 5 typed in the box beside an Apply button" />
 				<Screen file="move-6" title="Compare versions." text="Only what changed is listed." alt="A comparison of two versions listing one changed wire, from 4 to 5" />

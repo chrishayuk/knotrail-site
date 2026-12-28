@@ -53,7 +53,7 @@ export default function Page() {
 			<section id="limits" className="hause-grid gap-y-8 py-20 border-t scroll-mt-24" style={LINE}>
 				<h2 className="col-span-12 lg:col-span-4 voice-editorial text-4xl sm:text-5xl leading-none">What it can&apos;t promise.</h2>
 				<div className="col-span-12 lg:col-span-8"><Terms items={[
-					["A power cut", "A program that is killed is not the same as a computer that loses power. The disk may still hold back what it said it had written. This was simulated, and every state that such a disk could be left in was opened and checked. Nobody has tried it on a real device. The full simulation was last run on an earlier commit of v0.9."],
+					["A power cut", "A program that is killed is not the same as a computer that loses power. The disk may still hold back what it said it had written. This was simulated, and thousands of states that such a disk could be left in were opened and checked. Nobody has tried it on a real device. The guide says which commit the full simulation was last run on."],
 					["The two settings", "Durability::Device asks the disk to finish before a save counts. Durability::System doesn't, and is quicker. With it, a power cut on a Mac can take the newest saves away without an error."],
 					["An older copy", "If somebody puts last week's file in place of today's, nothing in it is wrong. The same goes for a lost end of the -wal file. Only a commit that you wrote down somewhere else tells you."],
 					["Unread damage", "Damage on a page of the file that SQLite has not noticed is found by an audit, not by ordinary work."],
