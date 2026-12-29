@@ -42,6 +42,7 @@ npm run build
 | File | Source | Refresh |
 |---|---|---|
 | `src/data/docs.json` | The guides at one Knotrail commit | `npm run sync:docs -- ../../knotrail` |
+| `src/data/later.json` | The roadmap from a later commit on Knotrail's main, or `null`. Only `/docs/roadmap` shows it, with the commit and its date above it. Quotes stay with the release | `npm run sync:roadmap -- ../../knotrail COMMIT`. The guides of the next release take it away |
 | `src/data/operations.json` | The 46 operation guides, at their own commit | `npm run sync:operations -- ../../knotrail` |
 | `src/data/runs.json` | Output of the released CLI and examples | `npm run record -- ../../knotrail` |
 | `src/data/recovery.json` | A saved shop that is killed, robbed and damaged, and what Knotrail does | `npm run record:recovery -- ../../knotrail` |

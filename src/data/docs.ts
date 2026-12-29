@@ -1,4 +1,5 @@
 import docsJson from "./docs.json";
+import laterJson from "./later.json";
 import type { EvidenceTableData } from "@chrishayuk/hause/evidence";
 
 /** The guides, exactly as committed at one Knotrail revision. */
@@ -7,6 +8,9 @@ export const DOCS: Doc[] = docsJson.docs;
 export const PIN = docsJson.commit;
 export const PIN_DATE = docsJson.date;
 export const REPO = "https://github.com/chrishayuk/knotrail";
+/** The roadmap from a commit after the release, if there is a newer one. Only its own page shows it: quotes stay with the release. */
+export type Later = Doc & { commit: string; date: string };
+export const LATER: Later | null = laterJson.guide;
 
 /** The reference shelf, in reading order. The label is what the shelf calls a guide. */
 export const SHELVES: { label: string; docs: [slug: string, label: string][] }[] = [
@@ -22,7 +26,7 @@ export function doc(slug: string): Doc {
 	if (!d) throw new Error(`No guide called ${slug}`);
 	return d;
 }
-export const sourceLink = (path: string) => `${REPO}/blob/${PIN}/${path}`;
+export const sourceLink = (path: string, commit = PIN) => `${REPO}/blob/${commit}/${path}`;
 
 /** GitHub's heading anchors. */
 export const anchor = (heading: string) => heading.toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, "").trim().replace(/\s/g, "-");

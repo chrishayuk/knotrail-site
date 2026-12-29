@@ -19,7 +19,7 @@ export function Words({ doc, markdown, source }: { doc: Doc; markdown: string; s
 	return groups.map((g, i) => (g[0].type === "code" ? <CodeBlock key={i} code={g[0].text} /> : <Fragment key={i}><div dangerouslySetInnerHTML={{ __html: scrolling(md.parser(g)) }} />{figure(g[g.length - 1])}</Fragment>));
 }
 
-export function Guide({ doc, children }: { doc: Doc; children?: ReactNode }) {
+export function Guide({ doc, source, children }: { doc: Doc; source?: Source; children?: ReactNode }) {
 	const parts = doc.markdown.split(/```mermaid[\s\S]*?```/);
-	return <article className="guide voice-system col-span-12 lg:col-span-9 min-w-0">{children}{parts.map((p, i) => <div key={i} className="contents-part">{i > 0 && <Views />}<Words doc={doc} markdown={p} /></div>)}</article>;
+	return <article className="guide voice-system col-span-12 lg:col-span-9 min-w-0">{children}{parts.map((p, i) => <div key={i} className="contents-part">{i > 0 && <Views />}<Words doc={doc} markdown={p} source={source} /></div>)}</article>;
 }
