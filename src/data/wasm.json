@@ -1,20 +1,20 @@
 {
-	"commit": "d1821c251354ce03e744e39b2f647a2563f4d6ee",
-	"tag": "v0.10.0",
+	"commit": "e819b2e5c6bb0d1a2ee11ebdccf5745d5cdd54c4",
+	"tag": "v0.10.1",
 	"draft": false,
 	"files": {
-		"doubt.wasm": "b6a6b0afb785091ef433e424a9d03d3f741f4d5fb8a31391fb3e917591076f6a",
-		"games.wasm": "b8ad59842db55e37ff29ab29cd9aac23c8396d839d828b8d7a57b3f4ea846265",
-		"held.wasm": "c327f9c0a5614472178f7c52507ad470bab13141dbcdffa2eeb33937528d76ab",
-		"inside.wasm": "e283443d2c66bd4beb3deba64dd061ae3e03a279f68797d8d2256bc83ddde210",
-		"learner.wasm": "685b77944f58a1ecec4310fb2ef191f5f3da042265f7d2e260b706d21260f35b",
-		"remains.wasm": "8dd7c3d17fa0df9e712b5dac66d7dc195dc7c6c43bbe722ea6b77f035f9cdaab",
-		"replace.wasm": "1b466cd7ef7a46f47c72c717d5e4dba4296e5257acbbb63fb842a6fcc254722f",
-		"restart.wasm": "794eee5861259bdaca0b254c06c2784f3df04dfcc1109f1c1ef13651bca18ec5",
-		"steps.wasm": "9fb139faae1031cbd21212d4a44b64fa6c15b9f736f07a8e02da58646fdf1487",
-		"stories.wasm": "393ac18f75ec2b429f539d9a6bb4fb1c4da1e9861a1e850805376a6ba21ae254",
-		"sudoku.wasm": "a0b07e9127b304ff3111056b62861463e6cdd30d06b9cc4fbb2901c741124032",
-		"timelines.wasm": "e1dc7c68112c3c6390c65b50ee004d0f8f99083df2609ff910b8d9463a90d569",
-		"knotrail.wasm": "30883ce7c99778c4e923e2a4414a5cc6a7c6b036c6423b5dc946bedbd307b031"
+		"doubt.wasm": "97c3fb91da08dc83e443a89b1b46ae67124c3705b02e9ef50ea0a3708eb76255",
+		"games.wasm": "e10ffd38e54582ffda06c90492b673811fddf9de6f8286a94fb58d220545af3e",
+		"held.wasm": "456d71363d908a952a7007daf6cd2d87b442ad12d8c9fbf7dcf173379545b8e2",
+		"inside.wasm": "f5794e0a41fad79a15fd9e809ff2f79f38baf8cde3439d2a4777dc424bd7cb4f",
+		"learner.wasm": "4c1ce25726615bbf9b0a061b1168b3e6322f6361696c452594a986930ea68ee3",
+		"remains.wasm": "b611e0d588a115b2681ebbff63238f0019d6af836b854c8313f4d08a98fbfeab",
+		"replace.wasm": "e2ddd2e7c31a52c3a5b98fc75f1acf52fd9b3b5eded2153d95dae5326d0a4a87",
+		"restart.wasm": "77dadb2e6b88c47ddc263e27af9e10a2fa48d8d258c477f428ae7b64ec9b6f9c",
+		"steps.wasm": "201fe5e94e8309d0d936311cc0e016f9cd0719b58177f01b213452bfd83f1297",
+		"stories.wasm": "a578ae3062adc83bb68589f0875f583fb9de98c1bbe275f5054670c6ef5277af",
+		"sudoku.wasm": "08597d62077c382fd605bb7e0a71e2dea701d4d976ab165e3b7e80aee3f85b67",
+		"timelines.wasm": "4fa8c47a11cfa53b1d7b7b4be93d97ab4004800bb2fcf1a0e75b8d6fe6df28a3",
+		"knotrail.wasm": "7bd3590fab21dddb3ae0661f3da6740e36db5804da583367de97b0fb59c654af"
 	}
 }
