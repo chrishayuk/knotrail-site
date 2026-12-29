@@ -56,7 +56,7 @@ export default function Page() {
 			<section className="hause-grid py-16 border-t" style={LINE}>
 				<h2 className="col-span-12 voice-editorial text-3xl sm:text-4xl">What is real here?</h2>
 				<div className="col-span-12 md:col-span-9 voice-system text-base leading-relaxed opacity-80 mt-4 space-y-4">
-					<p>The two runs with the button are Knotrail {VERSION} in your browser, and nothing you do is sent anywhere. The meters are made up: <a className="border-b" href="https://github.com/chrishayuk/knotrail-site/tree/main/playground/held">a small Rust program</a> written for this site. Its only limit is on results, <code>held_ticks</code>. The times are your computer&apos;s.</p>
+					<p>The two runs with the button are Knotrail {VERSION} in your browser, and nothing you do is sent anywhere. The meters are made up: <a className="border-b" href="https://github.com/chrishayuk/knotrail-site/tree/main/playground/held">a small Rust program</a> written for this site. Its only limit is on results, <code>held_ticks</code>. In a program of your own, use it with v0.10.1 or later. <Link href="/memory#repair" className="border-b">Why</Link>. The times are your computer&apos;s.</p>
 					<p>In memory means the bytes that the program has asked for and not given back. The table counts the whole process, so don&apos;t compare the two.</p>
 				</div>
 			</section>
