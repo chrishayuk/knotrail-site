@@ -39,7 +39,7 @@ npm run build
 | `src/data/operations.json` | The 46 operation guides, at their own commit | `npm run sync:operations -- ../../knotrail` |
 | `src/data/runs.json` | Output of the released CLI and examples | `npm run record -- ../../knotrail` |
 | `src/data/recovery.json` | A saved shop that is killed, robbed and damaged, and what Knotrail does | `npm run record:recovery -- ../../knotrail` |
-| `src/data/million.json` | Knotrail's example `memory` with 100000, built against each released crate | By hand, for `/compare-0-9` |
+| `src/data/million.json` | The memory of the process from the release measurement, and Knotrail's example `memory` with 100000, built against each released crate | By hand, for `/compare-0-9` |
 | `public/*.wasm`, `src/data/wasm.json` | Every program in `playground`, and the command line tool. Runs their tests first | `node scripts/wasm.mjs ../../knotrail`, with zig and `rustup target add wasm32-wasip1` |
 | `src/fonts` | Fraunces, Inter and Geist Mono, Latin only, with their licence | Copied from the first Knotrail site |
 | `public/app` | Workbench v0.9.0, drawing its own windows | `scripts/app-screens.sh /path/to/knotrail`, then `python3 scripts/tutorials.py` for the videos |

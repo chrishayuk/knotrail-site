@@ -64,8 +64,10 @@ export default function Page() {
 			<section id="million" className="hause-grid gap-y-10 py-20 border-t scroll-mt-24" style={LINE}>
 				<h2 className="col-span-12 lg:col-span-5 voice-editorial text-4xl sm:text-5xl leading-none">A million steps at once.</h2>
 				<div className="col-span-12 lg:col-start-7 lg:col-span-6 voice-system text-lg leading-relaxed opacity-85 space-y-4">
-					<p>A graph with a million steps needs a little more memory while it runs for the first time: {million["v0.10.0"].peak} bytes for each step at the highest, against {million["v0.9.0"].peak} in v0.9.0. What stays afterwards is the same in both, {million["v0.10.0"].kept} bytes.</p>
-					<p>This one is not from the guide. It was measured for this page on {million.recorded}, without limits, with Knotrail&apos;s own example <code>{million.example}</code> and both released versions. Two runs of each gave the same figures. They count what the program asked for, so the whole process takes more.</p>
+					<p>With a graph of a million steps, v0.10.0 takes clearly more memory. After opening, one tick and a save, the whole process held {million.process["v0.10.0"].toLocaleString("en")} MB. With v0.9.0 it held {million.process["v0.9.0"]} MB. Neither had limits.</p>
+					<p>That was one run each, and one run differs from another. v0.9.0 with at most 64 MB of saved results held {million.process["v0.9.0 with 64 MB of saved results"].toLocaleString("en")} MB.</p>
+					<p>What the program itself asks for is a smaller part of it. At the first tick that was {million.asked["v0.10.0"].peak} bytes for each step at the highest, against {million.asked["v0.9.0"].peak}. What stayed afterwards was the same in both, {million.asked["v0.10.0"].kept} bytes. This is from Knotrail&apos;s example <code>{million.asked.example}</code>, run twice with each version, with the same figures both times.</p>
+					<p>None of these figures is in the guide. They were measured on {million.recorded}, those of the process with the last commit before the release, which has the same code.</p>
 				</div>
 			</section>
 			<section id="later" className="hause-grid gap-y-10 py-20 border-t scroll-mt-24" style={LINE}>
@@ -80,7 +82,7 @@ export default function Page() {
 				<h2 className="col-span-12 lg:col-span-5 voice-editorial text-4xl sm:text-5xl leading-none">What did not get better.</h2>
 				<div className="col-span-12 lg:col-start-7 lg:col-span-6 voice-system text-lg leading-relaxed opacity-85 space-y-4">
 					<p>Memory still grows with the ticks, also with every limit set. <Link href="/memory#grows" className="border-b" style={ACCENT}>How much</Link>.</p>
-					<p>A checkpoint every 100 ticks took nearly all the work of a run of 100,000, in both versions. The cause is not known yet.</p>
+					<p>A checkpoint every 100 ticks took nearly all the work of a run of 100,000, in both versions. The cause has been found since. When a calculation is loaded, each checkpoint is looked for from the end of the log. v0.10.0 does not have the repair.</p>
 				</div>
 			</section>
 			<Measured doc="performance" heading={HEADING} nth={2} caption="All the seconds" note="One run of each, on a quiet Mac. Dense is the one that is told everything at every tick." />
