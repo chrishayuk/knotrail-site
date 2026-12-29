@@ -35,3 +35,10 @@ test("the discovery explains its last step and shows the diagonal both ways", ()
 	assert.match(finder, /and its mirror image/);
 	assert.ok(ZERO_PAGES.some((p) => p.href === "/zero/doubts"));
 });
+test("the plain search result is given with its size, and not as a tie", () => {
+	const doubts = read("src/app/zero/doubts/page.tsx");
+	assert.match(doubts, /\["Zero III", 58\.33\], \["Ordinary search", 55\.3\]/);
+	assert.match(doubts, /66 games each, far too few/);
+	assert.match(doubts, /does not show that they are equal either/);
+	assert.doesNotMatch(doubts, /It is being run/);
+});
