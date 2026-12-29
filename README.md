@@ -14,6 +14,7 @@ The Knotrail website, built with HAUSE on the same stack as vindex3.org.
 - **When something goes wrong** replays recordings in `src/data/recovery.json`. Each scenario is one line in `src/data/scenarios.mjs`. Take the line out, record again, and the scenario is gone from the page.
 - **What is new** is about the newest release. For the next one, move it to an address with its version, as `/new-in-0-9`, and write a new one. **Move from v0.9** and **Move from v0.8** stay.
 - **Hold less in memory** explains the three limits on memory for someone who doesn't know Knotrail, and **Learned from a mistake** what doubt is. Both quote the guides, so check their figures against `docs/performance.md` and `docs/compute.md` at each release.
+- **v0.10 against v0.9** gives both sides of the measurements at the same size. `src/data/compare.ts` picks the rows and reads every figure from the guide.
 - **What can be used** is one table, `src/data/status.ts`. The record and the conformance page show it, and the exact words about the stability of the format are there too.
 - **Graphs that wait** replays the recorded `knotrail live` session. The words are in `src/data/live.ts`, the values in `runs.json`.
 - **From VINDEX3** describes the importer in `importers/vindex3`, which is only in the source. Its sizes were recorded with the `inspect` example on real containers in `src/data/vindex3.json`. Update the page when the crate is published.
@@ -38,6 +39,7 @@ npm run build
 | `src/data/operations.json` | The 46 operation guides, at their own commit | `npm run sync:operations -- ../../knotrail` |
 | `src/data/runs.json` | Output of the released CLI and examples | `npm run record -- ../../knotrail` |
 | `src/data/recovery.json` | A saved shop that is killed, robbed and damaged, and what Knotrail does | `npm run record:recovery -- ../../knotrail` |
+| `src/data/million.json` | Knotrail's example `memory` with 100000, built against each released crate | By hand, for `/compare-0-9` |
 | `public/*.wasm`, `src/data/wasm.json` | Every program in `playground`, and the command line tool. Runs their tests first | `node scripts/wasm.mjs ../../knotrail`, with zig and `rustup target add wasm32-wasip1` |
 | `src/fonts` | Fraunces, Inter and Geist Mono, Latin only, with their licence | Copied from the first Knotrail site |
 | `public/app` | Workbench v0.9.0, drawing its own windows | `scripts/app-screens.sh /path/to/knotrail`, then `python3 scripts/tutorials.py` for the videos |

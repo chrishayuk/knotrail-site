@@ -15,6 +15,7 @@ const LINKS: NavLink[] = [
 	{ href: "/tutorials", label: "Tutorials", panelOnly: true, group: "EXPLORE" },
 	{ href: "/commands", label: "Commands", panelOnly: true, group: "EXPLORE" },
 	{ href: "/new", label: "What is new", panelOnly: true, group: "EXPLORE" },
+	{ href: "/compare-0-9", label: "v0.10 against v0.9", panelOnly: true, group: "EXPLORE" },
 	{ href: "/from-0-9", label: "Move from v0.9", panelOnly: true, group: "EXPLORE" },
 	{ href: "/from-0-8", label: "Move from v0.8", panelOnly: true, group: "EXPLORE" },
 	{ href: "/evidence", label: "What Knotrail remembers", panelOnly: true, group: "EXPLORE" },

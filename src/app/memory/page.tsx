@@ -69,7 +69,7 @@ export default function Page() {
 					["Checkpoints", "In a very long run, make them seldom. One every 100 ticks took nearly all the work of a run of 100,000, with limits and without."],
 				]} /><p className="voice-system text-base leading-relaxed opacity-85 mt-8">These limits are about memory while it runs. How many results stay in the file is <Link href="/evidence#limits" className="border-b" style={ACCENT}>another limit</Link>. <Link href="/docs/compute#limits-on-memory" className="border-b" style={ACCENT}>The guide</Link> has every detail, also the one case that gets very slow.</p></div>
 			</section>
-			<Connection text="Why can so much be let go at all?" links={[{ href: "/evidence", label: "WHAT KNOTRAIL REMEMBERS" }, { href: "/forget", label: "FORGET EVERYTHING YOU CAN" }, { href: "/measurements#memory-limits", label: "ALL THE TABLES" }]} />
+			<Connection text="Why can so much be let go at all?" links={[{ href: "/evidence", label: "WHAT KNOTRAIL REMEMBERS" }, { href: "/forget", label: "FORGET EVERYTHING YOU CAN" }, { href: "/compare-0-9", label: "V0.10 AGAINST V0.9.0" }]} />
 		</main>
 	);
 }

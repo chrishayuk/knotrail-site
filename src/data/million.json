@@ -1,0 +1,16 @@
+{
+	"recorded": "2026-12-29",
+	"machine": "Apple M3 Max, macOS 27.0.1, Rust 1.98.0",
+	"example": "memory",
+	"arguments": "100000",
+	"operations": 1000000,
+	"unit": "bytes for each operation",
+	"v0.9.0": {
+		"kept": 493,
+		"peak": 808
+	},
+	"v0.10.0": {
+		"kept": 493,
+		"peak": 825
+	}
+}

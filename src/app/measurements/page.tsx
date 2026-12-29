@@ -48,7 +48,7 @@ export default function Page() {
 			<div id="ordered1" className="scroll-mt-24" />
 			<Observation label="THE OLD STORAGE, AS A RECORD" text="Up to v0.8 a revision wrote and checked the whole graph again, so ten times the nodes was close to ten times the wait. These figures were taken between v0.1.0 and v0.2.0. The engine no longer has that storage." />
 			<Measured doc="performance" heading="Measuring the grid" caption="Up to v0.8: the whole graph for each revision" note="Times in milliseconds, sizes in bytes. Medians of 15 fresh processes, or 7 at one million nodes. Every walk starts at the same node, so walk times say nothing about cold or scattered rows." />
-			<Connection text="Speed is only interesting if the answer is right. What would it take to believe that?" links={[{"href":"/conformance","label":"CONFORMANCE: KNOWN BY ITS REFUSALS"},{"href":"/docs/performance","label":"THE GUIDE: RUN THE BENCHMARK YOURSELF"}]} />
+			<Connection text="Speed is only interesting if the answer is right. What would it take to believe that?" links={[{"href":"/compare-0-9","label":"V0.10 AGAINST V0.9.0"},{"href":"/conformance","label":"CONFORMANCE: KNOWN BY ITS REFUSALS"},{"href":"/docs/performance","label":"THE GUIDE: RUN THE BENCHMARK YOURSELF"}]} />
 		</Chapter>
 	);
 }

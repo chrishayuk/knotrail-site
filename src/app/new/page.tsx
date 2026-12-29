@@ -53,7 +53,7 @@ export default function Page() {
 					["The first save after opening", "It takes about twice the work, with and without limits."],
 					["Old damage is found later", "A save no longer reads the whole record of a calculation each time. That is quicker. But damage that was there before can go unseen for longer than in v0.9.0. Run an audit from time to time, and keep a backup."],
 					["Backups of many small rows", "The check before a backup reads the whole file. A file of about 1 GB with small rows took 69 seconds, against 35 without the check."],
-				]} /><p className="voice-system text-base mt-6"><Link href="/measurements#memory-limits" className="underline underline-offset-4">All the tables</Link> and <Link href="/docs/performance#a-hundred-thousand-ticks-with-limits-on-memory" className="underline underline-offset-4">the guide</Link> that these figures come from.</p></div>
+				]} /><p className="voice-system text-base mt-6"><Link href="/compare-0-9" className="underline underline-offset-4">Both versions side by side</Link> and <Link href="/docs/performance#a-hundred-thousand-ticks-with-limits-on-memory" className="underline underline-offset-4">the guide</Link> that these figures come from.</p></div>
 			</section>
 			<section className="hause-grid gap-y-10 py-20 border-t" style={LINE}>
 				<div className="col-span-12 lg:col-span-4"><h2 className="voice-editorial text-4xl sm:text-5xl leading-none">What breaks.</h2></div>
