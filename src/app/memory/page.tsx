@@ -53,7 +53,7 @@ export default function Page() {
 					<h3 id="recover" className="voice-editorial text-2xl sm:text-3xl mt-12 scroll-mt-24">If you don&apos;t trust what is saved.</h3><div className="voice-system text-base leading-relaxed opacity-85 mt-4 space-y-4">
 						<p>This is for you if the fault above can have hit you, or if an operation gave wrong results for any other reason, also if nothing was ever refuted.</p>
 						<p>Verifying the checkpoints that are there is not enough. They can all be from before the wrong result. Dropping the saved results is not enough either. It doesn&apos;t undo what was learned from them.</p>
-						<p>It takes all of the steps, for every evolution and every session of the repository, because they share results. You have to know their names, since no call lists them. Make a copy of the repository first, with its packs.</p>
+						<p>It takes all of the steps, for every evolution and every session of the repository, because they share results. You have to know their names, since no call lists them. If you can&apos;t name them all, the recovery may not be complete. Make a copy of the repository first, with its packs. Use no evolution and no session again before all steps of all of them are through.</p>
 						<p><Link href="/docs/compute#if-you-do-not-trust-the-saved-results" className="border-b" style={ACCENT}>All the steps, in the guide</Link>.</p>
 					</div></div>
 			</section>
