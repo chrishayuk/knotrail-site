@@ -28,6 +28,15 @@ export default function Page() {
 				<h1 className="col-span-12 voice-editorial text-5xl sm:text-7xl leading-none mt-4">Long runs in less memory.</h1>
 				<p className="col-span-12 md:col-span-8 voice-system text-lg sm:text-xl leading-relaxed opacity-85">You can now say how much a running calculation holds in memory. And if a result turns out to be wrong, Knotrail no longer forgets that something was learned from it.</p>
 			</header>
+			<section id="repair" className="hause-grid gap-y-6 py-16 border-t scroll-mt-24" style={LINE}>
+				<h2 className="col-span-12 lg:col-span-4 voice-editorial text-4xl sm:text-5xl leading-none">v0.10.1 is a repair.</h2>
+				<div className="col-span-12 lg:col-span-8 voice-system text-lg leading-relaxed opacity-85 space-y-4">
+					<p>With a limit called <code>held_ticks</code>, v0.10.0 could learn wrong graphs without a word. By default the limit is not set, and then nothing was wrong.</p>
+					<p>It needed two more things: steps that choose what they read, and a correction further back than the results that were held. <code>knotrail audit</code> does not find such graphs. If all three are true for you, install v0.10.1 and look at what was learned.</p>
+					<p>Nothing else in the engine has changed, and files stay as they are.</p>
+					<p><Link href="/memory#repair" className="underline underline-offset-4">Were you hit, and what to do</Link></p>
+				</div>
+			</section>
 			<section id="try" className="hause-grid gap-y-10 py-16 border-t" style={LINE}>
 				<h2 className="col-span-12 voice-editorial text-4xl sm:text-6xl leading-none">Try it first.</h2>
 				<News title="A hundred thousand steps" text="Run 20,000 readings twice, with every result in memory and with only the latest. See what 100,000 steps took." href="/long-run" more="Run it" />
@@ -48,9 +57,9 @@ export default function Page() {
 			</section>
 			<section className="hause-grid gap-y-8 pt-20 border-t" style={LINE}>
 				<h2 className="col-span-12 lg:col-span-5 voice-editorial text-4xl sm:text-5xl leading-none">What it saves, and what it costs.</h2>
-				<p className="col-span-12 lg:col-start-7 lg:col-span-6 voice-system text-lg leading-relaxed opacity-85">These are two runs of 100,000 steps, made up for the measurement, with v0.9.0 and with limits. The training got quicker. Opening the one that learns, and correcting something far back, got much slower. Each was run once.</p>
+				<p className="col-span-12 lg:col-start-7 lg:col-span-6 voice-system text-lg leading-relaxed opacity-85">These are two runs of 100,000 steps, made up for the measurement, with v0.9.0 and with limits in v0.10.0. The training got quicker. Opening the one that learns, and correcting something far back, got much slower. Each was run once.</p>
 			</section>
-			<Measured doc="performance" heading="A hundred thousand ticks with limits on memory" nth={2} caption="Seconds, with v0.9.0 and with limits in v0.10" note="One run of each, on a quiet Mac. A tick is one step in time. Dense is a run in which everything is observed at every tick, and nothing is learned." />
+			<Measured doc="performance" heading="A hundred thousand ticks with limits on memory" nth={2} caption="Seconds, with v0.9.0 and with limits in v0.10.0" note="One run of each, on a quiet Mac. A tick is one step in time. Dense is a run in which everything is observed at every tick, and nothing is learned." />
 			<section className="hause-grid gap-y-10 py-20 border-t" style={LINE}>
 				<div className="col-span-12 lg:col-span-4"><h2 className="voice-editorial text-4xl sm:text-5xl leading-none">What got worse.</h2><p className="voice-system text-lg leading-relaxed opacity-85 mt-6">Every release should say this too.</p></div>
 				<div className="col-span-12 lg:col-span-8"><Terms items={[

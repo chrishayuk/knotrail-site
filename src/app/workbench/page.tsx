@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { REPO } from "@/data/docs";
-import { APP_VERSION, VERSION } from "@/data/version";
+import { APP_SHA256, APP_VERSION, VERSION } from "@/data/version";
 import { Connection } from "@chrishayuk/hause/components/forms/Connection";
 import { Hero } from "@chrishayuk/hause/components/forms/Hero";
 import { Snippet } from "@chrishayuk/hause/components/forms/Snippet";
@@ -20,7 +20,8 @@ export default function Page() {
 			<section id="download" className="hause-grid gap-y-8 pb-16 scroll-mt-8">
 				<div className="col-span-12 lg:col-start-2 lg:col-span-4">
 					<a href={DOWNLOAD} className="inline-block px-7 py-4 voice-system text-lg" style={{ background: "var(--color-accent)", color: "#111" }}>Download for Mac</a>
-					<p className="voice-system text-base opacity-85 mt-4">Version {APP_VERSION}, 5 MB, free. For macOS 14 or later, on any Mac.</p>
+					<p className="voice-system text-base opacity-85 mt-4">Version {APP_VERSION}, 6 MB, free. For macOS 14 or later, on any Mac.</p>
+					<p className="voice-system text-base opacity-85 mt-4">SHA-256: <code className="voice-evidence text-xs break-all">{APP_SHA256}</code></p>
 					<p className="voice-system text-base mt-4"><Link href="/playground" className="border-b">No Mac? Try it in your browser</Link></p>
 				</div>
 				<div className="col-span-12 lg:col-start-7 lg:col-span-5 border-l-2 pl-5" style={{ borderColor: "var(--color-accent)" }}>
@@ -31,7 +32,7 @@ export default function Page() {
 						<li>Open it. Your Mac refuses.</li>
 						<li>Go to System Settings, then Privacy &amp; Security, and choose Open Anyway. You do this once.</li>
 					</ol>
-					<p className="voice-system text-base mt-4"><a href={RELEASE} className="border-b">Release notes and checksum</a> · <a href="#build" className="border-b">Build it yourself instead</a></p>
+					<p className="voice-system text-base mt-4"><a href={RELEASE} className="border-b">Release notes</a> · <a href="#build" className="border-b">Build it yourself instead</a></p>
 				</div>
 			</section>
 			<section className="hause-grid pb-20"><div className="col-span-12 lg:col-start-2 lg:col-span-10"><Video slug="move-a-wire" /></div></section>

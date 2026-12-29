@@ -41,7 +41,7 @@ export default function Page() {
 				<Step n={2} title="Let it learn again" why="It goes over all ticks, in as many calls as the limits need. None of it counts before the save. If the program stops halfway, it is still in doubt and begins again." />
 				<section className="hause-grid pb-6"><div className="col-span-12 md:col-start-2 md:col-span-9 sm:pl-20 min-w-0"><CodeBlock kind="code" code={LOOP} name="learning again, from the guide" /></div></section>
 				<Step n={3} title="Check it" why="Learned again doesn't mean right. If the operation is still broken, the graph is wrong again. Have a checkpoint worked out in another process." />
-				<Step n={4} title="Move every program to v0.10" why="v0.9.0 doesn't know of the doubt. It opens such a file and goes on learning from the graphs in question. v0.10 finds them in doubt again afterwards." />
+				<Step n={4} title="Move every program to v0.10.1" why="v0.9.0 doesn't know of the doubt. It opens such a file and goes on learning from the graphs in question. v0.10 finds them in doubt again afterwards." />
 			</div>
 			<section id="others" className="hause-grid gap-y-10 py-20 border-t scroll-mt-24" style={LINE}>
 				<h2 className="col-span-12 lg:col-span-5 voice-editorial text-4xl sm:text-5xl leading-none">Who else used that graph?</h2>

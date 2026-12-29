@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Connection } from "@chrishayuk/hause/components/forms/Connection";
 import { RemainsPicture } from "@/components/RemainsPicture";
 import { VERSION } from "@/data/version";
@@ -30,7 +31,7 @@ export default function Page() {
 				<h2 className="col-span-12 voice-editorial text-3xl sm:text-4xl">What is real here?</h2>
 				<div className="col-span-12 md:col-span-9 voice-system text-base leading-relaxed opacity-80 mt-4 space-y-4">
 					<p>This is Knotrail {VERSION} running in your browser, and nothing you do is sent anywhere. The graphs, the counts, both histories and the comparison come from the engine. The deliveries are made up: <a className="border-b" href="https://github.com/chrishayuk/knotrail-site/tree/main/playground/remains">a small Rust program</a> written for this site. A test compares every weight with the same rule on plain numbers.</p>
-					<p>You let the results go by a press, which calls <code>release</code>. With the limit <code>held_ticks</code> Knotrail does it by itself while a run goes on. The two histories are branches called <code>as-told</code> and <code>corrected</code>. The number that was told first is kept too.</p>
+					<p>You let the results go by a press, which calls <code>release</code>. With the limit <code>held_ticks</code> Knotrail does it by itself while a run goes on. Use that with v0.10.1 or later. <Link href="/memory#repair" className="border-b">Why</Link>. The two histories are branches called <code>as-told</code> and <code>corrected</code>. The number that was told first is kept too.</p>
 					<p>Second scales run beside these and let nothing go. They show what the correction takes without forgetting. All of it is in your browser&apos;s memory and is gone when you leave the page.</p>
 				</div>
 			</section>
