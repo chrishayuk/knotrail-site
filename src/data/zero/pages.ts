@@ -6,6 +6,7 @@ export const ZERO_PAGES = [
 	{ href: "/zero/championship", name: "Championship", title: "The championships", text: "Two matches against a neural network that somebody else trained. Replay any of the games, and see what a second of thinking changes." },
 	{ href: "/zero/leaderboard", name: "Leaderboard", title: "Leaderboard", text: "The other controlled measurements: a round robin of eighteen, matched comparisons, and the first tournament." },
 	{ href: "/zero/research", name: "Research", title: "Research", text: "What was tried, what worked, what did not, and how it was measured." },
+	{ href: "/zero/doubts", name: "Doubts", title: "Why you might not be impressed", text: "The best objections, how far each one is right, and what we can answer." },
 ];
 /** Pages with an address of their own that the menu does not name. */
-export const ZERO_MORE = ["/zero/championship/i", "/zero/doubts"];
+export const ZERO_MORE = ["/zero/championship/i"];

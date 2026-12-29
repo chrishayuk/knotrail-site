@@ -29,3 +29,9 @@ test("the 61 positions are not all called defeats: the earlier player drew 16 of
 });
 test("the live game is never offered as the championship", () => assert.match(read("src/components/zero/Hero.tsx"), /Live demonstration[\s\S]*Not the championship opponent/));
 test("the source is linked only at a real address", () => assert.ok(SOURCE === null || /^https:\/\/github\.com\//.test(SOURCE)));
+test("the discovery explains its last step and shows the diagonal both ways", () => {
+	const finder = read("src/components/zero/Finder.tsx");
+	assert.match(finder, /They should have turned up, and never did/);
+	assert.match(finder, /and its mirror image/);
+	assert.ok(ZERO_PAGES.some((p) => p.href === "/zero/doubts"));
+});

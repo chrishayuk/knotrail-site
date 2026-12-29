@@ -182,6 +182,7 @@
 .z-proof { font: 480 clamp(1.3rem, 2.4vw, 1.8rem)/1.25 var(--font-display); color: var(--z-green); margin-top: .5rem; }
 @media (min-width: 60rem) { .z-chapter .z-stage { max-width: max(24rem, calc((100vh - 27rem) * 1.16)); } }
 .z-reveal .z-score small { font: 480 1.3rem/1.2 var(--font-display); color: var(--z-dim); } .z-reveal .z-progress { margin-top: 1rem; } .z-reveal .z-large { margin-top: .4rem; } .z-survivors { display: flex; flex-wrap: wrap; gap: .8rem 1.6rem; margin: 1rem 0; } .z-survivors li { text-align: center; display: grid; justify-items: center; gap: .3rem; }
+.z-survivors li > span { display: flex; gap: .7rem; align-items: center; min-height: 5.4rem; }
 .z-choices button[aria-pressed="true"] { border-color: var(--z-amber); background: #f2b04b14; }
 .z-facts { display: grid; gap: 1.2rem 2.5rem; margin: 1rem 0 1.8rem; } .z-facts b { display: block; font: 480 1.9rem/1.2 var(--font-display); } .z-facts span { color: var(--z-dim); } @media (min-width: 48rem) { .z-facts { grid-template-columns: repeat(3, 1fr); } }
 .z-live { font-size: .9rem; color: var(--z-dim); margin-bottom: .8rem; } .z-live b { color: var(--z-text); border: 1px solid var(--z-edge); border-radius: 5px; padding: .15rem .5rem; margin-right: .4rem; font-weight: 500; } .z-hero .z-lede + .z-lede { margin-top: -1rem; }
