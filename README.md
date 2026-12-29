@@ -26,6 +26,8 @@ The Knotrail website, built with HAUSE on the same stack as vindex3.org.
 - **Try it, Tutorials and Commands** show the same small change three ways: press a button, watch it, type it. Try it runs the real `knotrail` command line tool, built for the browser as `public/knotrail.wasm`.
 - **Docs** are the project's own guides, unedited, each with a plain introduction from `src/data/plain.ts`.
 
+- **Knotrail Zero** (`/zero`) is a place of its own, dark in both modes. Its pages play the frozen players of the experiments in the browser. Anything played there is live and is never added to a recorded result. Recorded results say how many games they rest on, and that the players were chosen.
+
 ## Run it
 
 ```sh
@@ -65,6 +67,7 @@ npm run build
 | `public/knotrail.wasm` | The `knotrail` command line tool itself, built the same way from the engine's checkout |
 | `public/tinystories.bin`, `src/data/tinystories.json` | `scripts/tinystories.py`, from TinyStories 1M on Hugging Face. MIT, see `public/tinystories-licence.txt` |
 | `src/data/program.json` | `node scripts/first-program.mjs`, from `playground/start` |
+| `public/zero`, `src/data/zero/*.json` | Zero's engine, players, history and recorded results, from the Zero repository: `web/build.sh SITE HISTORY_DIR`. It runs the engine's tests first. The championship's games are copied as they were recorded, and the site's test plays all of them again. Zero is built on Knotrail v0.8.0, the version of its experiments, so `check:release` leaves it alone and `tests/zero.test.ts` checks it instead. `LICENSE.txt` and `NOTICE.txt` are kept by hand |
 | `hause.lock.json` | HAUSE at one commit | See HAUSE's SYNC.md |
 
 ### For a new release

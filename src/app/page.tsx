@@ -9,6 +9,7 @@ import { EarlyPicture } from "@/components/EarlyPicture";
 import { LookAround } from "@/components/LookAround";
 import { MatterCards } from "@/components/MatterCards";
 import { Video } from "@/components/Video";
+import { Door } from "@/components/zero/Door";
 import { REPO } from "@/data/docs";
 import { EARLY, STEPS } from "@/data/runs";
 
@@ -54,6 +55,7 @@ export default function Home() {
 			<Idea title="Prefer to click?" text="Knotrail Workbench is a Mac app. See the graph, move a wire and compare versions." more={["/workbench", "See the Mac app"]}>
 				<Video slug="move-a-wire" steps={false} />
 			</Idea>
+			<Idea title="Meet an intelligence built with it." text="Can intelligence be built without neural networks? Knotrail Zero taught itself Connect Four. Play it, replay its championship, and take its decisions apart." more={["/zero", "Go to Knotrail Zero"]}><Door /></Idea>
 			<LookAround />
 			<Idea title="Try it on your computer." text="It runs inside your own program. No server and no account.">
 				<CodeBlock kind="shell" code="cargo install --locked knotrail-cli" name="the install command" />
