@@ -1,0 +1,1240 @@
+{
+	"players": [
+		{
+			"id": "mirror-ema",
+			"name": "Reflected consolidation",
+			"source": "Seed 101 \u00b7 G100 \u00b7 Window 6",
+			"track": "Guided",
+			"events": {
+				"0": {
+					"score": 100.0,
+					"low": 100.0,
+					"high": 100,
+					"games": 384
+				},
+				"100": {
+					"score": 84.51,
+					"low": 81.1,
+					"high": 87.9,
+					"games": 384
+				},
+				"1000": {
+					"score": 57.03,
+					"low": 52.2,
+					"high": 61.8,
+					"games": 384
+				},
+				"10000": {
+					"score": 39.71,
+					"low": 35.4,
+					"high": 44.0,
+					"games": 384
+				},
+				"30": {
+					"score": 96.09,
+					"low": 94.2,
+					"high": 98.0,
+					"games": 384
+				},
+				"300": {
+					"score": 75.13,
+					"low": 71.3,
+					"high": 79.0,
+					"games": 384
+				},
+				"3000": {
+					"score": 44.4,
+					"low": 39.8,
+					"high": 49.0,
+					"games": 384
+				},
+				"ab6": {
+					"score": 52.34,
+					"low": 48.0,
+					"high": 56.7,
+					"games": 384
+				},
+				"clock": {
+					"score": 60.42,
+					"low": 55.5,
+					"high": 65.3,
+					"games": 384
+				},
+				"confirm": {
+					"score": 85.04,
+					"low": 84.4,
+					"high": 85.7,
+					"games": 14406
+				},
+				"league": {
+					"score": 67.52,
+					"low": 64.6,
+					"high": 70.5,
+					"games": 1792
+				},
+				"perfect": {
+					"score": 44.27,
+					"low": 42.4,
+					"high": 46.2,
+					"games": 384
+				}
+			}
+		},
+		{
+			"id": "joint-mirror",
+			"name": "Reflected combination",
+			"source": "G15 repair (3) + G100 value (101)",
+			"track": "Guided",
+			"events": {
+				"0": {
+					"score": 100.0,
+					"low": 100.0,
+					"high": 100,
+					"games": 384
+				},
+				"100": {
+					"score": 88.28,
+					"low": 85.4,
+					"high": 91.2,
+					"games": 384
+				},
+				"1000": {
+					"score": 57.81,
+					"low": 53.6,
+					"high": 62.0,
+					"games": 384
+				},
+				"10000": {
+					"score": 38.41,
+					"low": 33.8,
+					"high": 43.0,
+					"games": 384
+				},
+				"30": {
+					"score": 96.74,
+					"low": 95.0,
+					"high": 98.5,
+					"games": 384
+				},
+				"300": {
+					"score": 72.92,
+					"low": 68.8,
+					"high": 77.0,
+					"games": 384
+				},
+				"3000": {
+					"score": 46.88,
+					"low": 42.1,
+					"high": 51.7,
+					"games": 384
+				},
+				"ab6": {
+					"score": 51.43,
+					"low": 47.2,
+					"high": 55.7,
+					"games": 384
+				},
+				"clock": {
+					"score": 57.81,
+					"low": 53.6,
+					"high": 62.0,
+					"games": 384
+				},
+				"confirm": {
+					"score": 86.8,
+					"low": 86.2,
+					"high": 87.4,
+					"games": 14406
+				},
+				"league": {
+					"score": 65.6,
+					"low": 63.1,
+					"high": 68.1,
+					"games": 1792
+				},
+				"perfect": {
+					"score": 44.92,
+					"low": 43.1,
+					"high": 46.8,
+					"games": 384
+				}
+			}
+		},
+		{
+			"id": "joint-prove",
+			"name": "Reflected + proofs",
+			"source": "G15 repair (3) + G100 value (101)",
+			"track": "Guided",
+			"events": {
+				"0": {
+					"score": 99.74,
+					"low": 99.2,
+					"high": 100,
+					"games": 384
+				},
+				"100": {
+					"score": 88.02,
+					"low": 85.0,
+					"high": 91.0,
+					"games": 384
+				},
+				"1000": {
+					"score": 58.07,
+					"low": 53.9,
+					"high": 62.3,
+					"games": 384
+				},
+				"10000": {
+					"score": 38.54,
+					"low": 34.0,
+					"high": 43.1,
+					"games": 384
+				},
+				"30": {
+					"score": 96.74,
+					"low": 95.0,
+					"high": 98.5,
+					"games": 384
+				},
+				"300": {
+					"score": 72.4,
+					"low": 68.2,
+					"high": 76.6,
+					"games": 384
+				},
+				"3000": {
+					"score": 47.14,
+					"low": 42.4,
+					"high": 51.9,
+					"games": 384
+				},
+				"ab6": {
+					"score": 50.91,
+					"low": 46.6,
+					"high": 55.2,
+					"games": 384
+				},
+				"clock": {
+					"score": 58.85,
+					"low": 54.5,
+					"high": 63.2,
+					"games": 384
+				},
+				"confirm": {
+					"score": 86.56,
+					"low": 86.0,
+					"high": 87.1,
+					"games": 14406
+				},
+				"league": {
+					"score": 65.04,
+					"low": 62.5,
+					"high": 67.6,
+					"games": 1792
+				},
+				"perfect": {
+					"score": 45.05,
+					"low": 43.2,
+					"high": 46.9,
+					"games": 384
+				}
+			}
+		},
+		{
+			"id": "joint",
+			"name": "Repair + value",
+			"source": "G15 repair (3) + G100 value (101)",
+			"track": "Guided",
+			"events": {
+				"0": {
+					"score": 100.0,
+					"low": 100.0,
+					"high": 100,
+					"games": 384
+				},
+				"100": {
+					"score": 85.29,
+					"low": 81.9,
+					"high": 88.7,
+					"games": 384
+				},
+				"1000": {
+					"score": 56.25,
+					"low": 51.6,
+					"high": 60.9,
+					"games": 384
+				},
+				"10000": {
+					"score": 41.02,
+					"low": 36.7,
+					"high": 45.3,
+					"games": 384
+				},
+				"30": {
+					"score": 96.48,
+					"low": 94.7,
+					"high": 98.2,
+					"games": 384
+				},
+				"300": {
+					"score": 70.18,
+					"low": 65.9,
+					"high": 74.4,
+					"games": 384
+				},
+				"3000": {
+					"score": 45.31,
+					"low": 41.0,
+					"high": 49.7,
+					"games": 384
+				},
+				"ab6": {
+					"score": 52.73,
+					"low": 48.3,
+					"high": 57.1,
+					"games": 384
+				},
+				"clock": {
+					"score": 58.98,
+					"low": 54.5,
+					"high": 63.5,
+					"games": 384
+				},
+				"confirm": {
+					"score": 85.92,
+					"low": 85.3,
+					"high": 86.5,
+					"games": 14406
+				},
+				"league": {
+					"score": 64.9,
+					"low": 62.2,
+					"high": 67.6,
+					"games": 1792
+				},
+				"perfect": {
+					"score": 45.44,
+					"low": 43.7,
+					"high": 47.2,
+					"games": 384
+				}
+			}
+		},
+		{
+			"id": "ema-6-101",
+			"name": "Consolidated",
+			"source": "Seed 101 \u00b7 G100 \u00b7 Window 6",
+			"track": "Guided",
+			"events": {
+				"0": {
+					"score": 99.61,
+					"low": 99.0,
+					"high": 100,
+					"games": 384
+				},
+				"100": {
+					"score": 83.46,
+					"low": 80.0,
+					"high": 86.9,
+					"games": 384
+				},
+				"1000": {
+					"score": 54.82,
+					"low": 50.1,
+					"high": 59.6,
+					"games": 384
+				},
+				"10000": {
+					"score": 35.94,
+					"low": 31.5,
+					"high": 40.4,
+					"games": 384
+				},
+				"30": {
+					"score": 95.57,
+					"low": 93.6,
+					"high": 97.6,
+					"games": 384
+				},
+				"300": {
+					"score": 67.06,
+					"low": 62.7,
+					"high": 71.4,
+					"games": 384
+				},
+				"3000": {
+					"score": 43.1,
+					"low": 38.4,
+					"high": 47.8,
+					"games": 384
+				},
+				"ab6": {
+					"score": 52.6,
+					"low": 48.4,
+					"high": 56.9,
+					"games": 384
+				},
+				"clock": {
+					"score": 60.81,
+					"low": 56.2,
+					"high": 65.4,
+					"games": 384
+				},
+				"confirm": {
+					"score": 83.36,
+					"low": 82.7,
+					"high": 84.0,
+					"games": 14406
+				},
+				"league": {
+					"score": 63.06,
+					"low": 60.5,
+					"high": 65.6,
+					"games": 1792
+				},
+				"perfect": {
+					"score": 44.79,
+					"low": 43.0,
+					"high": 46.6,
+					"games": 384
+				}
+			}
+		},
+		{
+			"id": "guided-2",
+			"name": "Arena policy + value",
+			"source": "Seed 2 \u00b7 Final policy",
+			"track": "Guided",
+			"events": {
+				"0": {
+					"score": 100.0,
+					"low": 100.0,
+					"high": 100,
+					"games": 384
+				},
+				"100": {
+					"score": 83.98,
+					"low": 80.7,
+					"high": 87.3,
+					"games": 384
+				},
+				"1000": {
+					"score": 50.13,
+					"low": 45.4,
+					"high": 54.9,
+					"games": 384
+				},
+				"10000": {
+					"score": 34.38,
+					"low": 30.2,
+					"high": 38.5,
+					"games": 384
+				},
+				"30": {
+					"score": 95.05,
+					"low": 93.0,
+					"high": 97.1,
+					"games": 384
+				},
+				"300": {
+					"score": 65.1,
+					"low": 60.9,
+					"high": 69.3,
+					"games": 384
+				},
+				"3000": {
+					"score": 38.93,
+					"low": 34.5,
+					"high": 43.4,
+					"games": 384
+				},
+				"ab6": {
+					"score": 47.4,
+					"low": 43.1,
+					"high": 51.6,
+					"games": 384
+				},
+				"clock": {
+					"score": 58.59,
+					"low": 53.6,
+					"high": 63.5,
+					"games": 384
+				},
+				"confirm": {
+					"score": 82.45,
+					"low": 81.8,
+					"high": 83.1,
+					"games": 14406
+				},
+				"league": {
+					"score": 60.18,
+					"low": 57.1,
+					"high": 63.3,
+					"games": 1792
+				},
+				"perfect": {
+					"score": 44.01,
+					"low": 42.1,
+					"high": 45.9,
+					"games": 384
+				}
+			}
+		},
+		{
+			"id": "joint-fast",
+			"name": "Reflected single leaf",
+			"source": "G15 repair (3) + G100 value (101)",
+			"track": "Guided",
+			"events": {
+				"0": {
+					"score": 99.48,
+					"low": 98.8,
+					"high": 100,
+					"games": 384
+				},
+				"100": {
+					"score": 76.95,
+					"low": 72.9,
+					"high": 81.0,
+					"games": 384
+				},
+				"1000": {
+					"score": 48.57,
+					"low": 43.9,
+					"high": 53.2,
+					"games": 384
+				},
+				"10000": {
+					"score": 34.38,
+					"low": 30.0,
+					"high": 38.7,
+					"games": 384
+				},
+				"30": {
+					"score": 93.23,
+					"low": 90.8,
+					"high": 95.7,
+					"games": 384
+				},
+				"300": {
+					"score": 61.85,
+					"low": 57.4,
+					"high": 66.3,
+					"games": 384
+				},
+				"3000": {
+					"score": 40.36,
+					"low": 36.0,
+					"high": 44.7,
+					"games": 384
+				},
+				"ab6": {
+					"score": 46.88,
+					"low": 42.7,
+					"high": 51.1,
+					"games": 384
+				},
+				"clock": {
+					"score": 52.6,
+					"low": 48.0,
+					"high": 57.2,
+					"games": 384
+				},
+				"confirm": {
+					"score": 79.1,
+					"low": 78.4,
+					"high": 79.8,
+					"games": 14406
+				},
+				"league": {
+					"score": 58.15,
+					"low": 55.9,
+					"high": 60.4,
+					"games": 1792
+				},
+				"perfect": {
+					"score": 43.1,
+					"low": 41.0,
+					"high": 45.2,
+					"games": 384
+				}
+			}
+		},
+		{
+			"id": "guided-1",
+			"name": "Arena policy + value",
+			"source": "Seed 1 \u00b7 Final policy",
+			"track": "Guided",
+			"events": {
+				"0": {
+					"score": 99.61,
+					"low": 99.0,
+					"high": 100,
+					"games": 384
+				},
+				"100": {
+					"score": 80.86,
+					"low": 77.1,
+					"high": 84.6,
+					"games": 384
+				},
+				"1000": {
+					"score": 48.31,
+					"low": 43.7,
+					"high": 52.9,
+					"games": 384
+				},
+				"10000": {
+					"score": 36.98,
+					"low": 32.9,
+					"high": 41.1,
+					"games": 384
+				},
+				"30": {
+					"score": 95.57,
+					"low": 93.6,
+					"high": 97.6,
+					"games": 384
+				},
+				"300": {
+					"score": 65.62,
+					"low": 61.4,
+					"high": 69.8,
+					"games": 384
+				},
+				"3000": {
+					"score": 41.8,
+					"low": 37.5,
+					"high": 46.1,
+					"games": 384
+				},
+				"ab6": {
+					"score": 43.62,
+					"low": 39.2,
+					"high": 48.0,
+					"games": 384
+				},
+				"clock": {
+					"score": 59.51,
+					"low": 54.6,
+					"high": 64.4,
+					"games": 384
+				},
+				"confirm": {
+					"score": 81.07,
+					"low": 80.4,
+					"high": 81.7,
+					"games": 14406
+				},
+				"league": {
+					"score": 55.19,
+					"low": 51.8,
+					"high": 58.5,
+					"games": 1792
+				},
+				"perfect": {
+					"score": 44.79,
+					"low": 43.0,
+					"high": 46.6,
+					"games": 384
+				}
+			}
+		},
+		{
+			"id": "arena-2-10",
+			"name": "Arena value",
+			"source": "Seed 2 \u00b7 Generation 10",
+			"track": "Guided",
+			"events": {
+				"0": {
+					"score": 100.0,
+					"low": 100.0,
+					"high": 100,
+					"games": 384
+				},
+				"100": {
+					"score": 77.86,
+					"low": 73.9,
+					"high": 81.8,
+					"games": 384
+				},
+				"1000": {
+					"score": 43.49,
+					"low": 38.8,
+					"high": 48.2,
+					"games": 384
+				},
+				"10000": {
+					"score": 28.39,
+					"low": 24.3,
+					"high": 32.5,
+					"games": 384
+				},
+				"30": {
+					"score": 97.01,
+					"low": 95.3,
+					"high": 98.7,
+					"games": 384
+				},
+				"300": {
+					"score": 64.32,
+					"low": 59.9,
+					"high": 68.7,
+					"games": 384
+				},
+				"3000": {
+					"score": 35.68,
+					"low": 31.0,
+					"high": 40.3,
+					"games": 384
+				},
+				"ab6": {
+					"score": 44.14,
+					"low": 39.2,
+					"high": 49.1,
+					"games": 384
+				},
+				"clock": {
+					"score": 50.13,
+					"low": 45.2,
+					"high": 55.1,
+					"games": 384
+				},
+				"confirm": {
+					"score": 81.3,
+					"low": 80.7,
+					"high": 81.9,
+					"games": 14406
+				},
+				"league": {
+					"score": 54.94,
+					"low": 51.5,
+					"high": 58.3,
+					"games": 1792
+				},
+				"perfect": {
+					"score": 45.31,
+					"low": 43.7,
+					"high": 47.0,
+					"games": 384
+				}
+			}
+		},
+		{
+			"id": "pooled-3",
+			"name": "Reflected repair",
+			"source": "Seed 3 \u00b7 Generation 15 refit",
+			"track": "Direct",
+			"events": {
+				"0": {
+					"score": 98.96,
+					"low": 97.9,
+					"high": 100.0,
+					"games": 384
+				},
+				"100": {
+					"score": 64.71,
+					"low": 60.2,
+					"high": 69.3,
+					"games": 384
+				},
+				"1000": {
+					"score": 30.08,
+					"low": 25.6,
+					"high": 34.6,
+					"games": 384
+				},
+				"10000": {
+					"score": 22.14,
+					"low": 18.3,
+					"high": 26.0,
+					"games": 384
+				},
+				"30": {
+					"score": 84.11,
+					"low": 80.7,
+					"high": 87.6,
+					"games": 384
+				},
+				"300": {
+					"score": 41.41,
+					"low": 36.7,
+					"high": 46.1,
+					"games": 384
+				},
+				"3000": {
+					"score": 24.48,
+					"low": 20.7,
+					"high": 28.3,
+					"games": 384
+				},
+				"ab6": {
+					"score": 30.47,
+					"low": 26.4,
+					"high": 34.6,
+					"games": 384
+				},
+				"calibrated": {
+					"score": 97.14,
+					"low": 95.6,
+					"high": 98.7,
+					"games": 384
+				},
+				"clock": {
+					"score": 32.81,
+					"low": 28.2,
+					"high": 37.4,
+					"games": 384
+				},
+				"confirm": {
+					"score": 61.65,
+					"low": 60.9,
+					"high": 62.4,
+					"games": 14406
+				},
+				"league": {
+					"score": 38.09,
+					"low": 35.1,
+					"high": 41.0,
+					"games": 1792
+				},
+				"perfect": {
+					"score": 31.9,
+					"low": 28.8,
+					"high": 35.0,
+					"games": 384
+				}
+			}
+		},
+		{
+			"id": "shared-3",
+			"name": "Shared scores",
+			"source": "History 3 \u00b7 Five specialists",
+			"track": "Direct",
+			"events": {
+				"0": {
+					"score": 98.44,
+					"low": 97.2,
+					"high": 99.7,
+					"games": 384
+				},
+				"100": {
+					"score": 62.5,
+					"low": 58.0,
+					"high": 67.0,
+					"games": 384
+				},
+				"1000": {
+					"score": 28.65,
+					"low": 24.2,
+					"high": 33.0,
+					"games": 384
+				},
+				"10000": {
+					"score": 22.66,
+					"low": 18.5,
+					"high": 26.8,
+					"games": 384
+				},
+				"30": {
+					"score": 81.25,
+					"low": 77.6,
+					"high": 84.9,
+					"games": 384
+				},
+				"300": {
+					"score": 39.45,
+					"low": 34.8,
+					"high": 44.1,
+					"games": 384
+				},
+				"3000": {
+					"score": 24.22,
+					"low": 20.2,
+					"high": 28.2,
+					"games": 384
+				},
+				"ab6": {
+					"score": 29.82,
+					"low": 25.6,
+					"high": 34.0,
+					"games": 384
+				},
+				"calibrated": {
+					"score": 88.8,
+					"low": 85.7,
+					"high": 91.9,
+					"games": 384
+				},
+				"clock": {
+					"score": 32.16,
+					"low": 27.7,
+					"high": 36.6,
+					"games": 384
+				},
+				"confirm": {
+					"score": 59.99,
+					"low": 59.2,
+					"high": 60.8,
+					"games": 14406
+				},
+				"league": {
+					"score": 34.85,
+					"low": 31.9,
+					"high": 37.8,
+					"games": 1792
+				},
+				"perfect": {
+					"score": 33.2,
+					"low": 30.2,
+					"high": 36.2,
+					"games": 384
+				}
+			}
+		},
+		{
+			"id": "frame-3",
+			"name": "Fixed orientation",
+			"source": "History 3 \u00b7 Five specialists",
+			"track": "Direct",
+			"events": {
+				"0": {
+					"score": 97.92,
+					"low": 96.5,
+					"high": 99.3,
+					"games": 384
+				},
+				"100": {
+					"score": 62.89,
+					"low": 58.4,
+					"high": 67.4,
+					"games": 384
+				},
+				"1000": {
+					"score": 31.77,
+					"low": 27.3,
+					"high": 36.2,
+					"games": 384
+				},
+				"10000": {
+					"score": 23.05,
+					"low": 19.0,
+					"high": 27.1,
+					"games": 384
+				},
+				"30": {
+					"score": 82.03,
+					"low": 78.4,
+					"high": 85.7,
+					"games": 384
+				},
+				"300": {
+					"score": 39.84,
+					"low": 35.5,
+					"high": 44.2,
+					"games": 384
+				},
+				"3000": {
+					"score": 24.22,
+					"low": 20.1,
+					"high": 28.3,
+					"games": 384
+				},
+				"ab6": {
+					"score": 29.56,
+					"low": 25.5,
+					"high": 33.6,
+					"games": 384
+				},
+				"calibrated": {
+					"score": 90.76,
+					"low": 87.9,
+					"high": 93.6,
+					"games": 384
+				},
+				"clock": {
+					"score": 31.64,
+					"low": 27.3,
+					"high": 36.0,
+					"games": 384
+				},
+				"confirm": {
+					"score": 59.95,
+					"low": 59.2,
+					"high": 60.7,
+					"games": 14406
+				},
+				"league": {
+					"score": 34.77,
+					"low": 31.9,
+					"high": 37.7,
+					"games": 1792
+				},
+				"perfect": {
+					"score": 33.2,
+					"low": 30.2,
+					"high": 36.2,
+					"games": 384
+				}
+			}
+		},
+		{
+			"id": "ema-direct",
+			"name": "Consolidated policy",
+			"source": "Seed 101 \u00b7 G100 \u00b7 Window 6",
+			"track": "Direct",
+			"events": {
+				"0": {
+					"score": 90.49,
+					"low": 87.5,
+					"high": 93.5,
+					"games": 384
+				},
+				"100": {
+					"score": 39.19,
+					"low": 34.4,
+					"high": 44.0,
+					"games": 384
+				},
+				"1000": {
+					"score": 18.1,
+					"low": 14.4,
+					"high": 21.8,
+					"games": 384
+				},
+				"10000": {
+					"score": 13.15,
+					"low": 10.0,
+					"high": 16.3,
+					"games": 384
+				},
+				"30": {
+					"score": 60.03,
+					"low": 55.5,
+					"high": 64.6,
+					"games": 384
+				},
+				"300": {
+					"score": 20.96,
+					"low": 17.2,
+					"high": 24.8,
+					"games": 384
+				},
+				"3000": {
+					"score": 14.45,
+					"low": 11.2,
+					"high": 17.7,
+					"games": 384
+				},
+				"ab6": {
+					"score": 18.1,
+					"low": 14.9,
+					"high": 21.3,
+					"games": 384
+				},
+				"calibrated": {
+					"score": 82.68,
+					"low": 79.1,
+					"high": 86.3,
+					"games": 384
+				},
+				"clock": {
+					"score": 16.41,
+					"low": 12.6,
+					"high": 20.2,
+					"games": 384
+				},
+				"confirm": {
+					"score": 37.45,
+					"low": 36.6,
+					"high": 38.3,
+					"games": 14406
+				},
+				"league": {
+					"score": 31.28,
+					"low": 27.8,
+					"high": 34.7,
+					"games": 1792
+				},
+				"perfect": {
+					"score": 28.12,
+					"low": 24.9,
+					"high": 31.4,
+					"games": 384
+				}
+			}
+		},
+		{
+			"id": "confirmed-3",
+			"name": "Replay repair",
+			"source": "Seed 3 \u00b7 Generation 15 refit",
+			"track": "Direct",
+			"events": {
+				"0": {
+					"score": 97.79,
+					"low": 96.4,
+					"high": 99.2,
+					"games": 384
+				},
+				"100": {
+					"score": 59.24,
+					"low": 54.7,
+					"high": 63.8,
+					"games": 384
+				},
+				"1000": {
+					"score": 26.3,
+					"low": 22.0,
+					"high": 30.6,
+					"games": 384
+				},
+				"10000": {
+					"score": 17.06,
+					"low": 13.5,
+					"high": 20.7,
+					"games": 384
+				},
+				"30": {
+					"score": 78.39,
+					"low": 74.2,
+					"high": 82.5,
+					"games": 384
+				},
+				"300": {
+					"score": 37.89,
+					"low": 33.2,
+					"high": 42.6,
+					"games": 384
+				},
+				"3000": {
+					"score": 21.22,
+					"low": 17.5,
+					"high": 24.9,
+					"games": 384
+				},
+				"ab6": {
+					"score": 24.61,
+					"low": 20.7,
+					"high": 28.5,
+					"games": 384
+				},
+				"calibrated": {
+					"score": 96.35,
+					"low": 94.5,
+					"high": 98.2,
+					"games": 384
+				},
+				"clock": {
+					"score": 29.17,
+					"low": 24.9,
+					"high": 33.5,
+					"games": 384
+				},
+				"confirm": {
+					"score": 55.46,
+					"low": 54.6,
+					"high": 56.3,
+					"games": 14406
+				},
+				"league": {
+					"score": 30.92,
+					"low": 27.8,
+					"high": 34.1,
+					"games": 1792
+				},
+				"perfect": {
+					"score": 30.08,
+					"low": 27.0,
+					"high": 33.2,
+					"games": 384
+				}
+			}
+		},
+		{
+			"id": "early-3",
+			"name": "Early policy",
+			"source": "Seed 3 \u00b7 Generation 5",
+			"track": "Direct",
+			"events": {
+				"0": {
+					"score": 98.18,
+					"low": 96.8,
+					"high": 99.5,
+					"games": 384
+				},
+				"100": {
+					"score": 48.18,
+					"low": 43.1,
+					"high": 53.2,
+					"games": 384
+				},
+				"1000": {
+					"score": 19.14,
+					"low": 15.4,
+					"high": 22.8,
+					"games": 384
+				},
+				"10000": {
+					"score": 13.8,
+					"low": 10.6,
+					"high": 17.1,
+					"games": 384
+				},
+				"30": {
+					"score": 76.17,
+					"low": 72.1,
+					"high": 80.3,
+					"games": 384
+				},
+				"300": {
+					"score": 30.73,
+					"low": 26.4,
+					"high": 35.1,
+					"games": 384
+				},
+				"3000": {
+					"score": 18.23,
+					"low": 14.7,
+					"high": 21.7,
+					"games": 384
+				},
+				"ab6": {
+					"score": 22.01,
+					"low": 18.3,
+					"high": 25.7,
+					"games": 384
+				},
+				"calibrated": {
+					"score": 97.01,
+					"low": 95.4,
+					"high": 98.6,
+					"games": 384
+				},
+				"clock": {
+					"score": 21.35,
+					"low": 17.2,
+					"high": 25.5,
+					"games": 384
+				},
+				"confirm": {
+					"score": 50.81,
+					"low": 50.0,
+					"high": 51.6,
+					"games": 14406
+				},
+				"league": {
+					"score": 25.53,
+					"low": 22.4,
+					"high": 28.6,
+					"games": 1792
+				},
+				"perfect": {
+					"score": 29.3,
+					"low": 26.1,
+					"high": 32.4,
+					"games": 384
+				}
+			}
+		}
+	]
+}

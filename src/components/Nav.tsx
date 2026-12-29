@@ -2,12 +2,14 @@ import { ModeToggle } from "@chrishayuk/hause/components/ModeToggle";
 import { NavShell, type NavLink } from "@chrishayuk/hause/components/NavShell";
 import { ACTS, CHAPTERS } from "@/data/chapters";
 import { REPO } from "@/data/docs";
+import { ZERO_PAGES } from "@/data/zero/pages";
 
 /** The main sections are in the bar. The menu lists every page, so nothing has to be hunted for. */
 const LINKS: NavLink[] = [
 	{ href: "/how-it-works", label: "How it works", group: "EXPLORE" },
 	{ href: "/what-it-can-do", label: "What it can do", hide: "lg", group: "EXPLORE" },
 	{ href: "/playground", label: "Playground", group: "EXPLORE" },
+	{ href: "/zero", label: "Zero", group: "EXPLORE" },
 	{ href: "/workbench", label: "Mac app", hide: "md", group: "EXPLORE" },
 	{ href: "/docs", label: "Docs", group: "EXPLORE" },
 	{ href: "/get-started", label: "Get started", boxed: true, group: "EXPLORE" },
@@ -47,6 +49,7 @@ const LINKS: NavLink[] = [
 	{ href: "/stories", label: "A small AI", panelOnly: true, group: "PLAYGROUND" },
 	{ href: "/glimmer", label: "Explore Glimmer", panelOnly: true, group: "PLAYGROUND" },
 	{ href: "/explorer", label: "Follow a graph", panelOnly: true, group: "PLAYGROUND" },
+	...ZERO_PAGES.map((p): NavLink => ({ href: p.href, label: p.title, panelOnly: true, group: "ZERO" })),
 	...ACTS.flatMap((act) => CHAPTERS.filter((c) => c.act === act.n).map((c): NavLink => ({ href: c.slug, label: c.name, panelOnly: true, group: act.title }))),
 ];
 export function Nav() {

@@ -1,0 +1,31 @@
+{
+	"commit": "e16ac229675b06488081eb738465ddf3d345bd95",
+	"clean": false,
+	"knotrail": "0.8.0",
+	"files": {
+		"LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+		"NOTICE.txt": "da20f3c69d711c1a03852b6a7797abb1fbf48816d09fd5f9faff0f012e6354a9",
+		"championship/changes.csv": "3c21ffc0f264607a4996e7d60168124bbd0da70774f20ee500ad400fccfaa720",
+		"championship/games-100.txt": "1f268193c1392650b5f520348652de5c47c221039f463257d2bbd9fb07fd57c2",
+		"championship/games-1000.txt": "0b8b8c485e541590ab253a6b527b06aa66ba7a8740ee629487c70399dad96c6b",
+		"championship/games-25.txt": "974cfdf8fdf782acaa562074915caab6769959988c72adea53e963b5ca24e8c9",
+		"championship/games-250.txt": "4381e9446aa7b6a1c86e8332b807cf2f9426d732a973f3d2903f0c182698ac72",
+		"championship/games-500.txt": "5c4b2b407128ce260c658cd2a5c2ffaa72c961b52388997330a0dacbd2319a1b",
+		"championship/games-direct.txt": "b02279e3369566fccdc2eeda19a30de98adc1e108798b50ef2d2f58a9c06ea04",
+		"championship/openings.txt": "fd043b07834b4252818f70f16e77d7dccb7f90921f2e36ad816bf0ffc9494962",
+		"championship/paired.csv": "261f8adff3fc7b7c8c5fe9195a8bd4477956fb9dfb9daae1bf4682bf11b54c72",
+		"championship/protocol.md": "0da26434bff2266e6bb774647cfc4b03432137e940097ab503fa4260af85ea67",
+		"championship/scores.csv": "e181a99616bc9e26512f2f296ad7d552d3bffd24b581b7d2786309844a0f5287",
+		"championship/timing.csv": "66d527af416a5cbdf98dc09f2306a1bf5849d1fb5e1d37a8cff00b978ee5c462",
+		"generations/0.txt": "519c5335609a143f73293bc0d1c0d2776e40f10886f2d47d44ee40f5a65fcd23",
+		"generations/100.txt": "10c53c20fbf5e5762e586bdc95a6ec06ab9a766a861805b4541abc222e035922",
+		"generations/5.txt": "e1f66d1ad8b9788c45d095d69a2006a77ce909c3d04b1c2474114edf47a95745",
+		"players/S.net": "3dae0ddcb2df6056c6b31f3e88259f066f1a075b7af40779f8730d00529dfe33",
+		"players/XS.net": "607ce8b1c2af84b3dc73d05f1439b76fa11639e6e8a4600af0ba54897ea708e7",
+		"players/champion.txt": "14a881a195d5bb435f85b6882562704b5e92e60aa305d2feb1686b60f80be3d9",
+		"players/direct.txt": "19d1032fca1adc5491c136fab3690b5330301db3f1be422f8fa757ddce7ef95e",
+		"players/guided.txt": "8e5517b1138e1fdc5372a7cb96c46117b9a0fd245fb0e3e439b00dffbc020c2b",
+		"players/studied.txt": "f742fc3ce5e8cf0d113f6ea3d5508ef3b4ffc23d1cd5be01c2186b1f09df280c",
+		"zero.wasm": "6208e058469361acd7ddaee74d0a96b44934fa2890084fed9b883086cdc06aa7"
+	}
+}

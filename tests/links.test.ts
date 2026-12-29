@@ -36,7 +36,9 @@ test("no page links to a page or a place that is not there", () => {
 
 test("the sitemap has every page, and every redirect ends at one", async () => {
 	const listed = new Set(sitemap().map((s) => s.url.slice(SITE.length) || "/"));
-	assert.deepEqual([...routes].filter((r) => !listed.has(r)), []);
+	// A page that asks not to be indexed stays out.
+	const quiet = (r: string) => pages.includes(r) && readFileSync(join("src/app", r, "page.tsx"), "utf8").includes("robots: { index: false }");
+	assert.deepEqual([...routes].filter((r) => listed.has(r) === quiet(r)), []);
 	assert.deepEqual([...listed].filter((r) => !routes.has(r)), []);
 	for (const r of await config.redirects!()) if (r.destination.startsWith("/") && !r.destination.includes(":")) assert.ok(routes.has(r.destination), r.destination);
 });
