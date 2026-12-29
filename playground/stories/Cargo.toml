@@ -9,7 +9,7 @@ description = "The story demo on knotrail.org: an ordinary consumer of the relea
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-knotrail = { version = "=0.10.0", default-features = false, features = ["compute"] }
+knotrail = { version = "=0.10.1", default-features = false, features = ["compute"] }
 
 [dev-dependencies]
 serde_json = "1"

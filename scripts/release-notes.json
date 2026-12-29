@@ -1,4 +1,4 @@
 {
-	"version": "0.10.0",
-	"text": "v0.10.0. A long run needs much less memory if you set limits on what a session holds. Nothing is limited unless you ask, and no answer depends on it. Memory still grows with the ticks. With limits, a session that learned opened more slowly, and a correction far back cost more. What was learned from a result that is later found wrong stays in doubt until it is learned again, also after a restart. Two faults of v0.9.0 are fixed: a save that could leave out commits, and one running session saved into two copies of a file. Files of v0.9.0 open, and v0.9.0 opens files of this version. The first save to an old file checks the whole file once. Some calls in the library changed. The API and the format on disk may still change before 1.0."
+	"version": "0.10.1",
+	"text": "v0.10.1. A repair. In v0.10.0 a calculation that learns could learn wrong graphs without a word. That needs three things together: a limit on the results that are held, called held_ticks, steps that choose what they read, and a correction further back than what is held. By default the limit is not set, and then nothing was wrong. Upgrade if you set it, and look at what was learned with it: an audit does not notice such graphs. Nothing else in the engine has changed, and files stay as they are."
 }
