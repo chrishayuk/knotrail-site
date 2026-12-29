@@ -11,6 +11,8 @@ import { load as loadGames } from "../src/lib/games";
 import { load as loadStories } from "../src/lib/stories";
 import { CALM, load as loadLearner } from "../src/lib/learner";
 import { load as loadShop, STEP, STEPS_A_DAY as SHOP_STEPS, sum as worked, touched } from "../src/lib/restart";
+import { load as loadScales } from "../src/lib/doubt";
+import { load as loadHeld } from "../src/lib/held";
 import { load as loadReplace, NEEDED, OFFERS, sum } from "../src/lib/replace";
 import { load as loadSteps } from "../src/lib/steps";
 import { idOf, load as loadInside, LONGEST, place, SCORES, STRIDE } from "../src/lib/inside";
@@ -282,7 +284,7 @@ test("the shop is stopped, corrected and robbed of its results, as the pages abo
 	assert.deepEqual([robbed.here, robbed.lost, robbed.days.every((d) => d.total === null)], [0, DAYS * SHOP_STEPS, true]);
 	const cheap = never.ask(DAYS - 1), dear = other.ask(DAYS - 1);
 	assert.deepEqual([dear.answer, dear.graph], [cheap.answer, cheap.graph]);
-	assert.deepEqual([worked(cheap.work), worked(dear.work) > 0, dear.work.restored > 0], [0, true, true]);
+	assert.deepEqual([worked(cheap.work), worked(dear.work) > 0, dear.work.restored], [0, true, 0]);
 	// A checkpoint that was verified spares the days before it.
 	await other.open(); other.days(75);
 	assert.equal(other.checkpoint().checkpoint.day, 75);
@@ -291,6 +293,61 @@ test("the shop is stopped, corrected and robbed of its results, as the pages abo
 	const spared = other.ask(DAYS - 1);
 	assert.deepEqual([spared.answer, touched(spared.work)[0]], [cheap.answer, 75]);
 	assert.ok(worked(spared.work) < worked(dear.work));
+});
+
+test("a run that holds few results says the same as one that holds all, in less memory", async () => {
+	assert.match(readFileSync("playground/held/Cargo.toml", "utf8"), new RegExp(`version = "=${VERSION}"`));
+	const bytes = readFileSync("public/held.wasm"), all = await loadHeld(bytes), few = await loadHeld(bytes);
+	all.start(); few.start(50);
+	const one = all.read(4000), two = few.read(4000);
+	assert.deepEqual(one.answer, two.answer);
+	assert.deepEqual([one.ticks, one.from, two.ticks, two.from], [4000, 0, 4000, 3950]);
+	assert.ok(two.bytes * 4 < one.bytes, `${two.bytes} against ${one.bytes}`);
+	// It still grows, as the page says.
+	assert.ok(few.read(4000).bytes > two.bytes);
+});
+
+test("a correction gives one answer whatever is held, and costs more when it goes back further than that", async () => {
+	const bytes = readFileSync("public/held.wasm"), ALL = 6000, holds = [undefined, 1000, 100, 10], backs = [1, 50, 500, 5000];
+	const rows = await Promise.all(holds.map(async (held) => {
+		const run = await loadHeld(bytes);
+		run.start(held);
+		const before = run.read(ALL).answer;
+		return backs.map((back) => { const did = run.correct(back, 5); assert.deepEqual(run.back().answer, before); return did; });
+	}));
+	for (const [i, held] of holds.entries()) for (const [j, back] of backs.entries()) {
+		const did = rows[i][j];
+		assert.deepEqual(did.answer, rows[0][j].answer);
+		// The meter, what was used, and two steps for each reading from there on.
+		assert.equal(did.asked, 2 + 2 * back);
+		if (held === undefined || back < held) assert.equal(did.restored, 0);
+		else assert.ok(did.restored > 9 * (ALL - back), `${held}, ${back}: ${did.restored}`);
+	}
+});
+
+test("scales that learned something wrong stay in doubt until they learn again, as the page says", async () => {
+	assert.match(readFileSync("playground/doubt/Cargo.toml", "utf8"), new RegExp(`version = "=${VERSION}"`));
+	const module = await WebAssembly.compile(readFileSync("public/doubt.wasm")), wrong = await loadScales(module), right = await loadScales(module);
+	const off = (grams: number) => Math.abs(grams - 8.75);
+	await right.open("good"); right.weigh(12);
+	const never = right.check();
+	assert.deepEqual([never.same, never.trust, off(never.learned[12][1]) < 0.01], [true, "unquestioned", true]);
+	await wrong.open("bad");
+	const taught = wrong.weigh(12);
+	assert.deepEqual([taught.trust, off(taught.learned[12][1]) > 1], ["unquestioned", true]);
+	const found = wrong.check();
+	assert.deepEqual([found.same, found.trust], [false, "doubtful"]);
+	// A repaired program and a restart don't end it.
+	wrong.save();
+	assert.equal((await wrong.open("good", wrong.files())).trust, "doubtful");
+	const no = wrong.weigh(1);
+	assert.deepEqual([no.refused, no.taken, no.baskets.length], [true, 0, 12]);
+	const again = wrong.again();
+	assert.deepEqual([again.again, again.trust, again.learned], [12, "unquestioned", never.learned]);
+	// Both histories are in the file, and it goes on.
+	const end = await wrong.open("good", wrong.files());
+	assert.deepEqual([end.trust, end.learned, end.replaced.map((r) => r.learned)], ["unquestioned", never.learned, [taught.learned]]);
+	assert.equal(wrong.weigh(1).refused, false);
 });
 
 test("the language model runs as 68 operations a position, and changes to it are taken back to the bit", async () => {

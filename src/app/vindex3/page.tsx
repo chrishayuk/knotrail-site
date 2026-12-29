@@ -12,7 +12,7 @@ export default function Page() {
 		<main>
 			<section className="hause-grid items-center gap-y-10 pt-8 sm:pt-14 pb-20">
 				<div className="col-span-12 lg:col-span-5">
-					<p className="voice-evidence text-sm" style={{ color: "var(--color-accent)" }}>EXPERIMENT · ONLY IN THE SOURCE</p>
+					<p className="voice-evidence text-sm" style={{ color: "var(--color-accent)" }}>ONLY IN THE SOURCE</p>
 					<h1 className="voice-editorial text-5xl sm:text-7xl leading-none mt-4">Map an AI model.</h1>
 					<p className="voice-system text-lg sm:text-xl leading-relaxed opacity-85 mt-6"><a className="underline underline-offset-4" href="https://vindex3.org">VINDEX3</a> stores an AI model as a folder of files, called a container. Knotrail can make a small map of it.</p>
 				</div>

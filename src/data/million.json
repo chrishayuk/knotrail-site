@@ -1,0 +1,30 @@
+{
+	"recorded": "2026-12-29",
+	"machine": "Apple M3 Max",
+	"steps": 1000000,
+	"process": {
+		"unit": "MB",
+		"commit": "caa28c22",
+		"when": "after opening, one tick and a save",
+		"limits": "none",
+		"runs": 1,
+		"v0.9.0": 924,
+		"v0.10.0": 1097,
+		"v0.9.0 with 64 MB of saved results": 1015
+	},
+	"asked": {
+		"unit": "bytes for each step",
+		"example": "memory",
+		"arguments": "100000",
+		"toolchain": "macOS 27.0.1, Rust 1.98.0",
+		"runs": 2,
+		"v0.9.0": {
+			"kept": 493,
+			"peak": 808
+		},
+		"v0.10.0": {
+			"kept": 493,
+			"peak": 825
+		}
+	}
+}

@@ -13,6 +13,7 @@ const KEEP: [name: string, text: string, href: string, more: string][] = [
 	["Correct the past", "Change something it was told long ago. Only what rests on it runs again.", "/change-the-past", "Try it"],
 	["Write a checkpoint", "Mark a point to go on from. It is worked out twice before it counts.", "/evidence", "See what is kept"],
 	["Keep less", "Set a limit on saved results. What isn't there is worked out when you ask for it.", "/forget", "Try it"],
+	["Hold less in memory", "Limit what a long run holds while it works. The rest is read from the file or worked out again.", "/memory", "What it saves and costs"],
 	["Get over damage", "Check the whole file, make a backup, and see what Knotrail does when something is wrong.", "/recovery", "Break it and see"],
 ];
 
@@ -42,7 +43,7 @@ export default function Page() {
 								<ul className="flex flex-wrap gap-x-5 gap-y-1 mt-5">
 									{items.map((o) => <li key={o.slug}><Link href={`/what-it-can-do/${o.slug}`} className="voice-system text-base inline-block py-1.5 underline underline-offset-4 decoration-[var(--color-accent)]">{o.name}</Link></li>)}
 								</ul>
-								<p className="voice-system text-sm opacity-60 mt-4">{kinds.length > 1 ? "Partly experimental" : kinds[0]}</p>
+								<p className="voice-system text-sm opacity-60 mt-4">{kinds.join(" · ")}</p>
 							</Cell>
 						);
 					})}

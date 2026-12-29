@@ -12,11 +12,16 @@ The Knotrail website, built with HAUSE on the same stack as vindex3.org.
 - **Demos** puts every picture you can press on one page. New demos go there first. It says which ones are recorded and which are drawings.
 - **Stop and carry on, Change the past, Forget everything and What Knotrail remembers** run one small shop from `playground/restart` in the browser. What they do is Knotrail's own `Repository` and `Sessions`, and every count of steps comes from the engine. `src/lib/restart.ts` is the way in.
 - **When something goes wrong** replays recordings in `src/data/recovery.json`. Each scenario is one line in `src/data/scenarios.mjs`. Take the line out, record again, and the scenario is gone from the page.
-- **What is new** and **Move from v0.8** are about one release. Rewrite the first for the next one, and keep the second.
+- **What is new** is about the newest release. For the next one, move it to an address with its version, as `/new-in-0-9`, and write a new one. **Move from v0.9** and **Move from v0.8** stay.
+- **Hold less in memory** explains the three limits on memory for someone who doesn't know Knotrail, and **Learned from a mistake** what doubt is. Both quote the guides, so check their figures against `docs/performance.md` and `docs/compute.md` at each release.
+- **v0.10 against v0.9** gives both sides of the measurements at the same size. `src/data/compare.ts` picks the rows and reads every figure from the guide.
 - **What can be used** is one table, `src/data/status.ts`. The record and the conformance page show it, and the exact words about the stability of the format are there too.
 - **Graphs that wait** replays the recorded `knotrail live` session. The words are in `src/data/live.ts`, the values in `runs.json`.
 - **From VINDEX3** describes the importer in `importers/vindex3`, which is only in the source. Its sizes were recorded with the `inspect` example on real containers in `src/data/vindex3.json`. Update the page when the crate is published.
 - **File format and Inside the file** draw what a real repository holds, read from its tables by the recorder. The guide to the files of v0.8 and before is drawn from a real one through `src/lib/old-snapshot.ts`.
+- **A hundred thousand steps** runs `playground/held` twice in the browser, with and without a limit on results in memory. The figures for 100,000 steps are recorded and come from the guide through `src/data/compare.ts`. `src/lib/held.ts` is the way in.
+- **How much should I remember?** corrects one mistake in the same `playground/held`. The visitor chooses the limit and how far back it was, and every count comes from the engine.
+- **When learning goes wrong** runs `playground/doubt`: two builds of one program with the same version, one of them wrong. Doubt, refusal and learning again are Knotrail's own. `src/lib/doubt.ts` is the way in.
 - **Try it, Tutorials and Commands** show the same small change three ways: press a button, watch it, type it. Try it runs the real `knotrail` command line tool, built for the browser as `public/knotrail.wasm`.
 - **Docs** are the project's own guides, unedited, each with a plain introduction from `src/data/plain.ts`.
 
@@ -37,9 +42,10 @@ npm run build
 | `src/data/operations.json` | The 46 operation guides, at their own commit | `npm run sync:operations -- ../../knotrail` |
 | `src/data/runs.json` | Output of the released CLI and examples | `npm run record -- ../../knotrail` |
 | `src/data/recovery.json` | A saved shop that is killed, robbed and damaged, and what Knotrail does | `npm run record:recovery -- ../../knotrail` |
+| `src/data/million.json` | The memory of the process from the release measurement, and Knotrail's example `memory` with 100000, built against each released crate | By hand, for `/compare-0-9` |
 | `public/*.wasm`, `src/data/wasm.json` | Every program in `playground`, and the command line tool. Runs their tests first | `node scripts/wasm.mjs ../../knotrail`, with zig and `rustup target add wasm32-wasip1` |
 | `src/fonts` | Fraunces, Inter and Geist Mono, Latin only, with their licence | Copied from the first Knotrail site |
-| `public/app` | Workbench v0.9.0, drawing its own windows | `scripts/app-screens.sh /path/to/knotrail`, then `python3 scripts/tutorials.py` for the videos |
+| `public/app` | Workbench v0.10.0, drawing its own windows | `scripts/app-screens.sh /path/to/knotrail`, then `python3 scripts/tutorials.py` for the videos |
 | `public/tutorials` | The app screens, captioned from `src/data/tutorials.json` | `python3 scripts/tutorials.py` |
 | `src/data/glimmer.json` | The steps of Glimmer and one recorded change, without weights | `python3 scripts/glimmer.py`, with the four files it names |
 | `public/sudoku.wasm` | `cd playground/sudoku && cargo test --release && cargo build --release --lib --target wasm32-wasip1`, then copy `target/wasm32-wasip1/release/sudoku.wasm`. It pins the released crate, so change its version with `VERSION` |
@@ -48,6 +54,8 @@ npm run build
 | `public/steps.wasm` | The same in `playground/steps`, for the steps that are left alone. The page runs 100,000 steps and quotes the million from `runs.json` |
 | `public/inside.wasm` | The same in `playground/inside`, for the language model as a graph, and in `src/learn` for the same model learning while it reads (`/reads`), which is Knotrail's example `trained_learner`. Its arithmetic is a copy of LARQL's reference backend, written out in `src/model.rs` |
 | `public/tinystories-1m/` | What `/inside` fetches: `config.json` and `merges.txt` of TinyStories 1M as published, and `model.safetensors` with the numbers unchanged and the tensors that the graph does not read left out. `node scripts/trim-tinystories.mjs IN.safetensors OUT.safetensors` makes it from the model's safetensors file. The licence is in `public/tinystories-licence.txt` |
+| `public/held.wasm` | The same in `playground/held`, for the meters with a limit on memory. It counts the bytes that it asks for |
+| `public/doubt.wasm` | The same in `playground/doubt`, for the scales that learn something wrong. It has a repository, so it is built like `learner.wasm` |
 | `public/timelines.wasm` | The same in `playground/timelines`, for the two timelines |
 | `public/replace.wasm` | The same in `playground/replace`, for the part that is replaced |
 | `src/lib/files.ts` | The files that `learner.wasm` asks its host for, held in memory. Knotrail's repository is SQLite, so building the learner for the browser needs a C compiler for WASI. With zig installed: `CC_wasm32_wasip1=$PWD/playground/cc/zig-cc AR_wasm32_wasip1=$PWD/playground/cc/zig-ar cargo build --release --lib --target wasm32-wasip1` in `playground/learner`. `scripts/wasm.mjs` does this |
@@ -76,7 +84,7 @@ Then read `git diff` and the changelog. Pages that say "new in" should name the 
 
 To rehearse before a release, do the same with a copy of this folder and any clean checkout, and add `--trial`. What a trial makes is refused by `check:release`.
 
-The app screens are from v0.9.0. If the app changes, run `scripts/app-screens.sh` with a clean checkout, then `python3 scripts/tutorials.py`, and set `SCREENS` in `src/components/Video.tsx`. No window appears on the screen. It needs Xcode, `cwebp` and FFmpeg.
+The app screens are from v0.10.0. If the app changes, run `scripts/app-screens.sh` with a clean checkout, then `python3 scripts/tutorials.py`, and set `SCREENS` in `src/components/Video.tsx`. No window appears on the screen. It needs Xcode, `cwebp` and FFmpeg.
 
 The Mac page links to `Knotrail-Workbench-VERSION-macos.zip` on a GitHub release. Not every release has it, so set `APP_VERSION` in `src/data/version.ts` to the newest one that does.
 

@@ -33,14 +33,14 @@ export default function Page() {
 					<p className="voice-system text-lg leading-relaxed opacity-85 mt-6">A calculation that runs for months makes more results than you want to keep. So you say how many bytes of them the file may hold.</p>
 				</div>
 				<div className="col-span-12 md:col-span-6"><h3 className="voice-editorial text-2xl">Results in the file</h3><p className="voice-system text-base leading-relaxed opacity-85 mt-3">You set this when you open the saved sessions. It decides how large the results in the file get, how long opening takes and how much memory opening needs. A small limit opens a long history much faster. If a correction then goes far back, what was dropped is worked out again. Below what one step in time needs, that happens every time you open it.</p></div>
-				<div className="col-span-12 md:col-span-6"><h3 className="voice-editorial text-2xl">Memory while it runs</h3><p className="voice-system text-base leading-relaxed opacity-85 mt-3">The first limit does not bound this. A running session keeps what it works out, also what it had to bring back. Your program lets go of old results with a call of its own, or by saving and opening again.</p></div>
+				<div className="col-span-12 md:col-span-6"><h3 className="voice-editorial text-2xl">Memory while it runs</h3><p className="voice-system text-base leading-relaxed opacity-85 mt-3">The first limit does not bound this. Unless you say otherwise, a running calculation holds all that it works out, was told and learned. Since v0.10 there are three limits for that. <Link href="/memory" className="border-b" style={ACCENT}>Hold less in memory</Link> explains them, and what they cost.</p></div>
 				<p className="col-span-12 md:col-span-9 voice-system text-base leading-relaxed opacity-85">Neither one changes an answer. <Link href="/measurements#kept-results" className="border-b" style={ACCENT}>The measurements</Link> show what a limit costs and saves, and <Link href="/docs/performance#how-large-the-limit-on-saved-results-should-be" className="border-b" style={ACCENT}>the guide</Link> says how to choose one.</p>
 			</section>
 			<section className="hause-grid py-16 border-t" style={LINE}>
 				<h2 className="col-span-12 voice-editorial text-3xl sm:text-4xl">What is real here?</h2>
 				<p className="col-span-12 md:col-span-9 voice-system text-base leading-relaxed opacity-80 mt-4">The picture is Knotrail {VERSION} running in your browser. Throwing away, building again and correcting are the engine&apos;s own calls, and so are the counts. The shop is made up. In this shop the graph stays the same. <Link href="/learns" className="border-b" style={ACCENT}>A graph that learns</Link> has a new version for every moment.</p>
 			</section>
-			<Connection text="What if the file itself is damaged?" links={[{ href: "/recovery", label: "WHEN SOMETHING GOES WRONG" }, { href: "/file-format", label: "WHAT IS IN THE FILE" }, { href: "/forget", label: "FORGET EVERYTHING YOU CAN" }]} />
+			<Connection text="What if the file itself is damaged?" links={[{ href: "/recovery", label: "WHEN SOMETHING GOES WRONG" }, { href: "/doubt", label: "WHEN A GRAPH LEARNED FROM A MISTAKE" }, { href: "/file-format", label: "WHAT IS IN THE FILE" }, { href: "/forget", label: "FORGET EVERYTHING YOU CAN" }]} />
 		</main>
 	);
 }

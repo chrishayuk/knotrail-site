@@ -3,7 +3,7 @@
   python3 scripts/tutorials.py [slug ...]
 
 Needs Pillow, fontTools, Brotli and FFmpeg. Captions come from src/data/tutorials.json.
-The Mac screens in public/app were drawn by Workbench v0.9.0 itself, with
+The Mac screens in public/app were drawn by Workbench v0.10.0 itself, with
 scripts/app-screens.sh. Nothing on screen is mocked up. Two videos of commands that went with v0.9 are no longer made:
 the history of this file has their code, and their addresses still work.
 """

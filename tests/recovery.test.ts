@@ -31,9 +31,9 @@ test("the promises about storage are in the words that were agreed, and the limi
 });
 
 test("the figures under what got worse are the guide's", () => {
-	const guide = doc("compute").markdown, small = doc("performance").markdown;
-	const pages = ["new", "file-format"].map((p) => readFileSync(`src/app/${p}/page.tsx`, "utf8")).join("");
-	for (const [said, there] of [["7 to 14 seconds and 446 MB", "| 7 to 14 s |"], ["446 MB", "| 446 |"], ["2.8 MB", "| 2.8 |"], ["184 seconds", "| 184 s (43 to 341) | 0.37 s |"], ["0.11", "| 0.11 s |"], ["828 MB", "828 MB against 150"], ["8.4", "took 8.4 MB after 2,000 ticks"], ["318 MB", "read 47 MB after 200 ticks and 318 MB after 2,000"], ["4.23 GB", "wrote 4.23 GB without a limit, where v0.8.0 wrote 87.9 MB. With a limit of 3 MB it wrote 23 MB"]]) {
+	const small = doc("performance").markdown, guide = doc("compute").markdown + small;
+	const pages = ["new-in-0-9", "file-format"].map((p) => readFileSync(`src/app/${p}/page.tsx`, "utf8")).join("");
+	for (const [said, there] of [["7 to 14 seconds and 446 MB", "| 7 to 14 s |"], ["446 MB", "| 446 |"], ["2.8 MB", "| 2.8 |"], ["184 seconds", "| 184 s (43 to 341) | 0.37 s |"], ["0.11", "| 0.11 s |"], ["828 MB", "828 MB against 150"], ["8.4", "took 8.4 MB after 2,000 ticks"], ["318 MB", "| 47 MB | 318 MB |"], ["4.23 GB", "4.23 GB, against 87.9 MB"]]) {
 		assert.ok(pages.includes(said), said);
 		assert.ok(guide.includes(there), there);
 	}

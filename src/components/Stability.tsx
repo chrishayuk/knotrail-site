@@ -8,7 +8,7 @@ export function Stability({ guide = true }: { guide?: boolean }) {
 			<div className="col-span-12 md:col-span-9 border-l-4 pl-6 py-2" style={{ borderColor: "var(--color-accent)" }}>
 				<h2 className="voice-editorial text-3xl sm:text-4xl leading-none">{STABILITY.title}</h2>
 				<p className="voice-system text-lg leading-relaxed mt-4">{STABILITY.text}</p>
-				{guide && <Link href="/from-0-8" className="voice-system text-base inline-block border-b pb-1 mt-5" style={{ borderColor: "var(--color-accent)" }}>The migration guide from v0.8 →</Link>}
+				{guide && <p className="flex flex-wrap gap-x-8 gap-y-3 mt-5">{[["/from-0-9", "The migration guide from v0.9"], ["/from-0-8", "And from v0.8"]].map(([href, label]) => <Link key={href} href={href} className="voice-system text-base inline-block border-b pb-1" style={{ borderColor: "var(--color-accent)" }}>{label} →</Link>)}</p>}
 			</div>
 		</section>
 	);

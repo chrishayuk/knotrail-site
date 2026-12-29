@@ -22,6 +22,6 @@ export const COMMANDS: { name: string; does: string; type: string; note?: string
 	{ name: "show", does: "Look at one thing: what it holds, what it reads and what reads it.", type: "knotrail show grid.db main 1" },
 	{ name: "reach", does: "List everything that depends on a thing, and everything it depends on.", type: "knotrail reach grid.db main 5" },
 	{ name: "why", does: "Find the shortest way from one thing to another that it depends on.", type: "knotrail why grid.db main 1 12" },
-	{ name: "audit", does: "Check a whole file for damage.", type: "knotrail audit grid.db 100", note: "The 100 is the most versions it may check. If there are more, it says so and checks nothing. It also lets SQLite check every page of the file." },
+	{ name: "audit", does: "Check a whole file for damage.", type: "knotrail audit grid.db 100", note: "The 100 is the most versions it may check. If there are more, it says so and checks nothing. It also lets SQLite check every page of the file. If a result was found to be wrong, it lists which saved calculations run on a graph that may come from it." },
 	{ name: "verify", does: "Check that a version is exactly the one you expect.", type: "knotrail verify grid.db COMMIT", note: "Write a commit down somewhere safe, all 64 digits, and check it later." },
 ];

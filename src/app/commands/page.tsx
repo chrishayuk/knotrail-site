@@ -26,7 +26,7 @@ export default function Page() {
 					<div className="col-span-12 lg:col-span-7 min-w-0"><CodeBlock kind="shell" code="knotrail live demo shop" name="the live command" /><p className="voice-system text-base opacity-75 mt-3"><Link href="/live" className="underline underline-offset-4">See what it does</Link>. It has a few commands of its own.</p></div>
 				</section>
 				<section id="old-files" className="hause-grid gap-y-4 py-8 border-t scroll-mt-24" style={{ borderColor: "var(--color-mist)" }}>
-					<div className="col-span-12 lg:col-span-5"><h2 className="voice-editorial text-3xl">An old file?</h2><p className="voice-system text-lg opacity-85 mt-2">Knotrail v0.9 doesn&apos;t read what v0.8 and earlier wrote. It says so by name, and leaves the file alone.</p></div>
+					<div className="col-span-12 lg:col-span-5"><h2 className="voice-editorial text-3xl">An old file?</h2><p className="voice-system text-lg opacity-85 mt-2">Since v0.9 Knotrail doesn&apos;t read what v0.8 and earlier wrote. It says so by name, and leaves the file alone.</p></div>
 					<div className="col-span-12 lg:col-span-7 min-w-0"><CodeBlock kind="shell" code={"knotrail inspect grid.ktr"} output={runs.older.refused[0].out} name="an old file is refused" /><p className="voice-system text-base opacity-75 mt-3"><Link href="/from-0-8" className="underline underline-offset-4">How to convert it, and what became of the old commands</Link>.</p></div>
 				</section>
 				<section id="backup" className="hause-grid gap-y-4 py-8 border-t scroll-mt-24" style={{ borderColor: "var(--color-mist)" }}>
