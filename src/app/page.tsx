@@ -7,6 +7,7 @@ import { ProblemPicture } from "@/components/Problem";
 import { CarryOnPicture } from "@/components/CarryOnPicture";
 import { EarlyPicture } from "@/components/EarlyPicture";
 import { LookAround } from "@/components/LookAround";
+import { MatterCards } from "@/components/MatterCards";
 import { Video } from "@/components/Video";
 import { REPO } from "@/data/docs";
 import { EARLY, STEPS } from "@/data/runs";
@@ -38,6 +39,14 @@ export default function Home() {
 	return (
 		<main>
 			<Idea first title="Change one thing. See what it affects." text="Knotrail is a free, open-source engine for calculations where one step feeds the next. It redoes only what a change affects, keeps every version, and can tell you why a result is what it is." more={["/execution", "How it knows what to redo"]}><ChangePicture steps={STEPS} /></Idea>
+			<section id="remember" className="hause-grid gap-y-8 py-20 sm:py-28 border-t" style={{ borderColor: "var(--color-mist)" }}>
+				<h2 className="col-span-12 lg:col-span-6 voice-editorial text-4xl sm:text-6xl leading-[1]">Remember everything that matters.</h2>
+				<div className="col-span-12 lg:col-start-7 lg:col-span-6 voice-system text-lg sm:text-xl leading-relaxed opacity-85 space-y-4">
+					<p>Run for thousands of steps. Choose how much to keep in memory. Discover when something was learned incorrectly, put it right, and keep the history of both.</p>
+					<p>What matters is what Knotrail was told. That stays. A result may go, because it can be worked out again.</p>
+				</div>
+				<MatterCards />
+			</section>
 			<Idea title="The problem it solves." text="Spreadsheets, software builds and AI models are all computational graphs. Change one step and you need to know three things. What is out of date? What is still good? What was it before? Knotrail is built to answer them." more={["/how-it-works", "How it works"]}><ProblemPicture /></Idea>
 			<Idea title="Go back any time." text="Every change is a new version. The old one is never lost." more={["/demos", "More demos to press"]}><BackPicture /></Idea>
 			<Idea title="Stop today. Carry on tomorrow." text="Save a running calculation. Close the program. Come back later and carry on. Even change something that happened before you stopped." more={["/carry-on", "Try it"]}><CarryOnPicture short /></Idea>

@@ -1,0 +1,23 @@
+[package]
+name = "remains"
+version = "0.0.0"
+edition = "2021"
+publish = false
+description = "The greengrocer's scales on knotrail.org, which forget their results and keep what they learned: an ordinary consumer of Knotrail"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+# sqlite brings Knotrail's Repository, which keeps the graphs.
+# SQLite is C, so the build for the browser needs a C compiler for WASI: see the README.
+[dependencies]
+knotrail = { version = "=0.10.0", default-features = false, features = ["compute", "sqlite"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[workspace]

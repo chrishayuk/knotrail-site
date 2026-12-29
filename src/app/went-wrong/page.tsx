@@ -34,7 +34,7 @@ export default function Page() {
 					<p>Learned again doesn&apos;t mean right. If the program were still wrong, the scales would learn the same wrong thing again.</p>
 				</div>
 			</section>
-			<Connection text="What should you do when it happens?" links={[{ href: "/doubt", label: "LEARNED FROM A MISTAKE" }, { href: "/learns", label: "A GRAPH THAT LEARNS" }, { href: "/recovery", label: "WHEN SOMETHING GOES WRONG" }]} />
+			<Connection text="What should you do when it happens?" links={[{ href: "/doubt", label: "LEARNED FROM A MISTAKE" }, { href: "/what-remains", label: "WHAT HAPPENS WHEN YOU FORGET?" }, { href: "/learns", label: "A GRAPH THAT LEARNS" }, { href: "/recovery", label: "WHEN SOMETHING GOES WRONG" }]} />
 		</main>
 	);
 }

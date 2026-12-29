@@ -22,6 +22,7 @@ The Knotrail website, built with HAUSE on the same stack as vindex3.org.
 - **A hundred thousand steps** runs `playground/held` twice in the browser, with and without a limit on results in memory. The figures for 100,000 steps are recorded and come from the guide through `src/data/compare.ts`. `src/lib/held.ts` is the way in.
 - **How much should I remember?** corrects one mistake in the same `playground/held`. The visitor chooses the limit and how far back it was, and every count comes from the engine.
 - **When learning goes wrong** runs `playground/doubt`: two builds of one program with the same version, one of them wrong. Doubt, refusal and learning again are Knotrail's own. `src/lib/doubt.ts` is the way in.
+- **What happens when you forget?** runs `playground/remains` twice: scales that learn, let their results go, are corrected and keep both histories, and second ones that let nothing go. The page shows how many steps ran only because their results were gone. `src/lib/remains.ts` is the way in.
 - **Try it, Tutorials and Commands** show the same small change three ways: press a button, watch it, type it. Try it runs the real `knotrail` command line tool, built for the browser as `public/knotrail.wasm`.
 - **Docs** are the project's own guides, unedited, each with a plain introduction from `src/data/plain.ts`.
 
@@ -56,6 +57,7 @@ npm run build
 | `public/tinystories-1m/` | What `/inside` fetches: `config.json` and `merges.txt` of TinyStories 1M as published, and `model.safetensors` with the numbers unchanged and the tensors that the graph does not read left out. `node scripts/trim-tinystories.mjs IN.safetensors OUT.safetensors` makes it from the model's safetensors file. The licence is in `public/tinystories-licence.txt` |
 | `public/held.wasm` | The same in `playground/held`, for the meters with a limit on memory. It counts the bytes that it asks for |
 | `public/doubt.wasm` | The same in `playground/doubt`, for the scales that learn something wrong. It has a repository, so it is built like `learner.wasm` |
+| `public/remains.wasm` | The same in `playground/remains`, for the scales that forget. It has a repository, so it is built like `learner.wasm` |
 | `public/timelines.wasm` | The same in `playground/timelines`, for the two timelines |
 | `public/replace.wasm` | The same in `playground/replace`, for the part that is replaced |
 | `src/lib/files.ts` | The files that `learner.wasm` asks its host for, held in memory. Knotrail's repository is SQLite, so building the learner for the browser needs a C compiler for WASI. With zig installed: `CC_wasm32_wasip1=$PWD/playground/cc/zig-cc AR_wasm32_wasip1=$PWD/playground/cc/zig-ar cargo build --release --lib --target wasm32-wasip1` in `playground/learner`. `scripts/wasm.mjs` does this |
@@ -80,7 +82,15 @@ npm run release -- /tmp/knotrail-release
 
 This sets `VERSION`, and `APP_VERSION` if the release has the app, pins every program in `playground` to the release, adds the entry to `HISTORY`, refreshes the guides, operations and recordings, builds every program for the browser, and runs the tests, the build and `check:release`. It changes nothing if the crates or the tag are missing. It needs zig and `rustup target add wasm32-wasip1`.
 
-Then read `git diff` and the changelog. Pages that say "new in" should name the right version. Look at the pages, commit and deploy.
+Then read `git diff` and the changelog. Pages that say "new in" should name the right version. Before a release of the site, and again on the live site after it:
+
+- Look at every changed page at the width of a desktop and of a phone, dark and light.
+- Press through the demos in Chromium, Firefox and WebKit, which is the engine of Safari: `python3 scripts/press.py http://localhost:3000`, then with `https://knotrail.org`. It needs `pip install playwright` and `playwright install chromium firefox webkit`. A browser that does not start counts as a fault, so open the site there by hand.
+- Follow the links to other sites. The tests only know our own.
+
+Then commit and deploy.
+
+A panic message in a program names its source file. `scripts/wasm.mjs` leaves out where that file was on your computer, and a test looks for such places in every file of `public`. So build with the script, also a single program.
 
 To rehearse before a release, do the same with a copy of this folder and any clean checkout, and add `--trial`. What a trial makes is refused by `check:release`.
 

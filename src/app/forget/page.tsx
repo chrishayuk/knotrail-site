@@ -34,7 +34,7 @@ export default function Page() {
 					<p>It doesn&apos;t hold for what the calculation was told. If that is damaged, nobody can work it out again. Knotrail then refuses and says what is wrong. <a className="border-b" href="/recovery">See what happens when something goes wrong</a>.</p>
 				</div>
 			</section>
-			<Connection text="So what does it have to remember?" links={[{ href: "/evidence", label: "WHAT KNOTRAIL REMEMBERS" }, { href: "/recovery", label: "WHEN SOMETHING GOES WRONG" }, { href: "/measurements", label: "WHAT IT COSTS" }]} />
+			<Connection text="So what does it have to remember?" links={[{ href: "/what-remains", label: "AND WHAT WAS LEARNED?" }, { href: "/evidence", label: "WHAT KNOTRAIL REMEMBERS" }, { href: "/recovery", label: "WHEN SOMETHING GOES WRONG" }, { href: "/measurements", label: "WHAT IT COSTS" }]} />
 		</main>
 	);
 }
