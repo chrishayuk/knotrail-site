@@ -31,6 +31,7 @@ const LINKS: NavLink[] = [
 	{ href: "/carry-on", label: "Stop and carry on", panelOnly: true, group: "PLAYGROUND" },
 	{ href: "/change-the-past", label: "Change the past", panelOnly: true, group: "PLAYGROUND" },
 	{ href: "/forget", label: "Forget everything", panelOnly: true, group: "PLAYGROUND" },
+	{ href: "/long-run", label: "A hundred thousand steps", panelOnly: true, group: "PLAYGROUND" },
 	{ href: "/learns", label: "A graph that learns", panelOnly: true, group: "PLAYGROUND" },
 	{ href: "/replace", label: "Replace a computation", panelOnly: true, group: "PLAYGROUND" },
 	{ href: "/steps", label: "Steps left alone", panelOnly: true, group: "PLAYGROUND" },

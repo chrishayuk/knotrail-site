@@ -11,6 +11,7 @@ import { load as loadGames } from "../src/lib/games";
 import { load as loadStories } from "../src/lib/stories";
 import { CALM, load as loadLearner } from "../src/lib/learner";
 import { load as loadShop, STEP, STEPS_A_DAY as SHOP_STEPS, sum as worked, touched } from "../src/lib/restart";
+import { load as loadHeld } from "../src/lib/held";
 import { load as loadReplace, NEEDED, OFFERS, sum } from "../src/lib/replace";
 import { load as loadSteps } from "../src/lib/steps";
 import { idOf, load as loadInside, LONGEST, place, SCORES, STRIDE } from "../src/lib/inside";
@@ -291,6 +292,18 @@ test("the shop is stopped, corrected and robbed of its results, as the pages abo
 	const spared = other.ask(DAYS - 1);
 	assert.deepEqual([spared.answer, touched(spared.work)[0]], [cheap.answer, 75]);
 	assert.ok(worked(spared.work) < worked(dear.work));
+});
+
+test("a run that holds few results says the same as one that holds all, in less memory", async () => {
+	assert.match(readFileSync("playground/held/Cargo.toml", "utf8"), new RegExp(`version = "=${VERSION}"`));
+	const bytes = readFileSync("public/held.wasm"), all = await loadHeld(bytes), few = await loadHeld(bytes);
+	all.start(); few.start(50);
+	const one = all.read(4000), two = few.read(4000);
+	assert.deepEqual(one.answer, two.answer);
+	assert.deepEqual([one.ticks, one.from, two.ticks, two.from], [4000, 0, 4000, 3950]);
+	assert.ok(two.bytes * 4 < one.bytes, `${two.bytes} against ${one.bytes}`);
+	// It still grows, as the page says.
+	assert.ok(few.read(4000).bytes > two.bytes);
 });
 
 test("the language model runs as 68 operations a position, and changes to it are taken back to the bit", async () => {

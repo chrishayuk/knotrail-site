@@ -4,6 +4,7 @@
 	"draft": false,
 	"files": {
 		"games.wasm": "8d397228563664b3b6919225d8b6d83d930c06ed7afb6267fd119e1d7b009e36",
+		"held.wasm": "18a7bebe0b2cdad5223abb431a78a06365beb7f7693c3003c3787798b72327c0",
 		"inside.wasm": "8e15b439dc1314c71abf06d190c73f4acebd6972e6970400f9237ed651e8596c",
 		"learner.wasm": "19b346ceaeb735f9f0103cd0fe26427643dc7dc0158dbab3cfa50ca05443d639",
 		"replace.wasm": "db892657d29328af9cb31ecdd246407423462450a51c03022ee4d7e624fb70d9",

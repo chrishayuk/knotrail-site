@@ -1,0 +1,21 @@
+[package]
+name = "held"
+version = "0.0.0"
+edition = "2021"
+publish = false
+description = "The long run on knotrail.org that holds only some results in memory: an ordinary consumer of Knotrail"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+knotrail = { version = "=0.10.0", default-features = false, features = ["compute"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[workspace]
