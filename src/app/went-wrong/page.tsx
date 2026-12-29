@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Connection } from "@chrishayuk/hause/components/forms/Connection";
 import { WentWrongPicture } from "@/components/WentWrongPicture";
 import { VERSION } from "@/data/version";
@@ -32,6 +33,7 @@ export default function Page() {
 					<p>This is Knotrail {VERSION} running in your browser, and nothing you do is sent anywhere. The graphs, the doubt, the refusal and both histories come from the engine. The baskets are made up: <a className="border-b" href="https://github.com/chrishayuk/knotrail-site/tree/main/playground/doubt">a small Rust program</a> written for this site.</p>
 					<p>Opening it again starts a new engine that knows only the saved files. They are in your browser&apos;s memory and are gone when you leave the page. In real use, do the check in another process, or on another machine. Here one engine does both.</p>
 					<p>Learned again doesn&apos;t mean right. If the program were still wrong, the scales would learn the same wrong thing again.</p>
+					<p>There is only one learner in this file, and the check covers all that it learned. A real file can have several that share results. Then one check is not enough. <Link href="/memory#recover" className="border-b">What it takes</Link>.</p>
 				</div>
 			</section>
 			<Connection text="What should you do when it happens?" links={[{ href: "/doubt", label: "LEARNED FROM A MISTAKE" }, { href: "/what-remains", label: "WHAT HAPPENS WHEN YOU FORGET?" }, { href: "/learns", label: "A GRAPH THAT LEARNS" }, { href: "/recovery", label: "WHEN SOMETHING GOES WRONG" }]} />

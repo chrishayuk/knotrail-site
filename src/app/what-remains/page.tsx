@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "What Happens When You Forget? Knotra
 const LINE = { borderColor: "var(--color-mist)" };
 const FACTS: [string, string][] = [
 	["What stays.", "What the scales were told, and every version of the graph. A weight that was learned is part of the graph. That is why it is still there. Knotrail doesn't remember anything that it did not keep."],
-	["What goes.", "What each step worked out for the older deliveries. It can be worked out again from what stays. That takes work, and you see how much."],
+	["What goes.", "What each step worked out for the older deliveries. It can be worked out again from what stays. That takes work, and you see how much. But letting a result go doesn't undo what was learned from it."],
 	["What a correction reaches.", "The pears and the total. Every later version of the graph is a new one, since the weight of a pear is in it. The apples and plums keep their weights, because each crate is weighed by itself. If all the fruit were weighed together, they could change too."],
 ];
 

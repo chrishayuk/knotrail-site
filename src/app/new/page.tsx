@@ -35,6 +35,11 @@ export default function Page() {
 					<p>It needed two more things: steps that choose what they read, and a correction further back than the results that were held. <code>knotrail audit</code> does not find such graphs. If all three are true for you, install v0.10.1 and look at what was learned.</p>
 					<p>Nothing else in the engine has changed, and files stay as they are.</p>
 					<p><Link href="/memory#repair" className="underline underline-offset-4">Were you hit, and what to do</Link></p>
+					<h3 className="voice-editorial text-2xl sm:text-3xl pt-6">A known fault in v0.10.0 and v0.10.1.</h3>
+					<p>Results of a calculation in doubt can reach others. It is silent, and <code>knotrail audit</code> does not find it. The repair comes with v0.10.2.</p>
+					<p>You can be hit only if something was refuted in the repository, and after that a calculation that learns is saved for the first time, with operations that give wrong results under the name of right ones. Another one in the same repository that uses these results can then learn wrong graphs, although it reports nothing.</p>
+					<p>To avoid it, give an operation a new version whenever its result could change. Try operations that you are not sure of in a repository of their own.</p>
+					<p><Link href="/memory#known-fault" className="underline underline-offset-4">When you can be hit, and how to recover</Link></p>
 				</div>
 			</section>
 			<section id="try" className="hause-grid gap-y-10 py-16 border-t" style={LINE}>

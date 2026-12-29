@@ -53,7 +53,7 @@ export default function Page() {
 					<h3 className="voice-editorial text-3xl sm:text-4xl leading-tight">One session, saved into two copies.</h3>
 					<p className="opacity-85 mt-5"><strong>When.</strong> A program worked out results only on demand. Its file was copied while it ran, and the same running session was then saved into both. The second copy could lack results without saying so, and the next value could be wrong.</p>
 					<p className="opacity-85 mt-4"><strong>How to tell.</strong> No check finds it. You have to know whether it was done.</p>
-					<p className="opacity-85 mt-4"><strong>What to do.</strong> Call <code>Sessions::forget_results</code> for that file and open the session again. It works everything out from what it was told. A graph that has learned since may be wrong, and has to learn again.</p>
+					<p className="opacity-85 mt-4"><strong>What to do.</strong> Close the running session first. If the graph always stays the same, call <code>Sessions::forget_results</code> for that file and open the session again. It works everything out from what it was told. If it has a checkpoint, have that checked again too. If the graph learns, this is not enough. Take <Link href="/docs/compute#if-you-do-not-trust-the-saved-results" className="border-b" style={ACCENT}>all of these steps</Link>.</p>
 					<Link href="/docs/compute#one-session-saved-into-two-copies" className="inline-block border-b pb-1 mt-5" style={ACCENT}>All the conditions, in the guide →</Link>
 				</div>
 			</section>

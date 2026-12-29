@@ -22,8 +22,8 @@ export default function Page() {
 				<h2 className="col-span-12 lg:col-span-5 voice-editorial text-4xl sm:text-5xl leading-none">Working it out again is not enough.</h2>
 				<div className="col-span-12 lg:col-start-7 lg:col-span-6 voice-system text-lg leading-relaxed opacity-85 space-y-4">
 					<p>Say a program was built badly, or a machine made an error, and one step gave a wrong number. Knotrail can&apos;t see that by itself. It is found when somebody has a checkpoint worked out a second time, and the two differ.</p>
-					<p>If the graph always stays the same, the cure is easy. The saved results are given up and worked out again.</p>
-					<p>A graph that learns is different. It took the wrong number and changed its own connections. Work everything out again on that graph, and the same wrong thing comes back. So the graph itself is in doubt.</p>
+					<p>If the graph always stays the same, the cure is easy. The saved results are given up and worked out again. Checkpoints that were made with them have to be checked again too.</p>
+					<p>A graph that learns is different. It took the wrong number and changed its own connections. Work everything out again on that graph, and the same wrong thing comes back. Giving up a result doesn&apos;t undo what was learned from it. So the graph itself is in doubt.</p>
 				</div>
 			</section>
 			<section id="state" className="hause-grid gap-y-10 py-20 border-t scroll-mt-24" style={LINE}>
@@ -40,9 +40,16 @@ export default function Page() {
 				<Step n={1} title="Repair what was wrong" why="If the rule was right and only one run of it was bad, use the good program again. If the rule itself has to change, give it a new version and begin a new calculation from the same evidence. The guide says how." />
 				<Step n={2} title="Let it learn again" why="It goes over all ticks, in as many calls as the limits need. None of it counts before the save. If the program stops halfway, it is still in doubt and begins again." />
 				<section className="hause-grid pb-6"><div className="col-span-12 md:col-start-2 md:col-span-9 sm:pl-20 min-w-0"><CodeBlock kind="code" code={LOOP} name="learning again, from the guide" /></div></section>
-				<Step n={3} title="Check it" why="Learned again doesn't mean right. If the operation is still broken, the graph is wrong again. Have a checkpoint worked out in another process." />
+				<Step n={3} title="Check it" why="Learned again doesn't mean right. If the operation is still broken, the graph is wrong again. Make a new checkpoint and have it worked out in another process. An older one says nothing about what came after it." />
 				<Step n={4} title="Move every program to v0.10.1" why="v0.9.0 doesn't know of the doubt. It opens such a file and goes on learning from the graphs in question. v0.10 finds them in doubt again afterwards." />
 			</div>
+			<section id="not-sure" className="hause-grid gap-y-10 py-20 border-t scroll-mt-24" style={LINE}>
+				<h2 className="col-span-12 lg:col-span-5 voice-editorial text-4xl sm:text-5xl leading-none">Nothing was found, but you&apos;re not sure?</h2>
+				<div className="col-span-12 lg:col-start-7 lg:col-span-6 voice-system text-lg leading-relaxed opacity-85 space-y-4">
+					<p>If no doubt is reported, that doesn&apos;t show that nothing is wrong. Calculations in one file share their results, and in v0.10.0 and v0.10.1 wrong ones can reach others without a word.</p>
+					<p>Checking the old checkpoints is not enough, and neither is giving up the saved results. It takes more steps, for every calculation in the file. <Link href="/memory#recover" className="border-b" style={ACCENT}>Who needs them, and what they are</Link>.</p>
+				</div>
+			</section>
 			<section id="others" className="hause-grid gap-y-10 py-20 border-t scroll-mt-24" style={LINE}>
 				<h2 className="col-span-12 lg:col-span-5 voice-editorial text-4xl sm:text-5xl leading-none">Who else used that graph?</h2>
 				<div className="col-span-12 lg:col-start-7 lg:col-span-6 voice-system text-lg leading-relaxed opacity-85 space-y-4">

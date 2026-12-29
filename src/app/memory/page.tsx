@@ -43,11 +43,19 @@ export default function Page() {
 					["The limit was set", "You set held_ticks. By default it is not set."],
 					["Steps choose what they read", "Your operations use is_candidate and select."],
 					["You corrected far back", "You changed a tick further back than those that were held, with intervene, withdraw or reinstate."],
-				]} /><h3 className="voice-editorial text-2xl sm:text-3xl mt-12">How to find out, and mend it.</h3><ol className="voice-system text-base leading-relaxed opacity-85 list-decimal pl-5 mt-4 space-y-2">
-					<li>Install v0.10.1. Work on a copy of the file, and leave <code>held_ticks</code> unset until you are done.</li>
-					<li>Have every checkpoint that still counts verified again, the oldest first. Then make a new one and verify that too. A new one alone is not enough.</li>
-					<li>If none has a finding, the graphs are right. If one has, stop there and let the graph learn again. What it was told, and your corrections, are right in the file.</li>
-				</ol><p className="voice-system text-base leading-relaxed opacity-85 mt-6"><code>knotrail audit</code> does not find such graphs, and neither does opening the file. If somebody else took over a wrong graph, it stays wrong there, so tell them. <Link href="/docs/compute#graphs-that-v0100-learned-wrongly-under-a-limit" className="border-b" style={ACCENT}>All the steps, in the guide</Link>.</p></div>
+				]} /><h3 className="voice-editorial text-2xl sm:text-3xl mt-12">How to find out, and mend it.</h3><p className="voice-system text-base leading-relaxed opacity-85 mt-4">Install v0.10.1, work on a copy of the file, and take <Link href="/docs/compute#graphs-that-v0100-learned-wrongly-under-a-limit" className="border-b" style={ACCENT}>the steps for this fault</Link> in the guide. <code>knotrail audit</code> does not find such graphs, and neither does opening the file. If somebody else took over a wrong graph, it stays wrong there, so tell them.</p></div>
+				<div id="known-fault" className="col-span-12 lg:col-span-4 border-t pt-10 scroll-mt-24" style={LINE}><h2 className="voice-editorial text-4xl sm:text-5xl leading-none">A known fault in v0.10.0 and v0.10.1.</h2><p className="voice-system text-lg leading-relaxed opacity-85 mt-6">Results of a calculation in doubt can reach others. It has nothing to do with the limits. It is silent, and <code>knotrail audit</code> does not find it. The repair comes with v0.10.2.</p></div>
+				<div className="col-span-12 lg:col-span-8 lg:border-t lg:pt-10" style={LINE}><p className="voice-system text-lg leading-relaxed opacity-85 mb-6">You can be hit only if all three of these are true. Knotrail calls a saved calculation that learns an evolution.</p><Terms items={[
+					["Something was refuted", "In this repository, a result was found to be wrong."],
+					["A new evolution was saved after that", "It was saved for the first time, and its operations gave wrong results under the name of right ones. For example, an operation was changed but kept its version. begin_evolution does not always prevent this."],
+					["Another one uses the same results", "It is in the same repository. It can then learn wrong graphs, although it reports nothing."],
+				]} /><p className="voice-system text-base leading-relaxed opacity-85 mt-6"><strong>To avoid it,</strong> give an operation a new version whenever its result could change. This matters without any refutation too, since results are shared by that name. Try operations that you are not sure of in a repository of their own.</p>
+					<h3 id="recover" className="voice-editorial text-2xl sm:text-3xl mt-12 scroll-mt-24">If you don&apos;t trust what is saved.</h3><div className="voice-system text-base leading-relaxed opacity-85 mt-4 space-y-4">
+						<p>This is for you if the fault above can have hit you, or if an operation gave wrong results for any other reason, also if nothing was ever refuted.</p>
+						<p>Verifying the checkpoints that are there is not enough. They can all be from before the wrong result. Dropping the saved results is not enough either. It doesn&apos;t undo what was learned from them.</p>
+						<p>It takes all of the steps, for every evolution and every session of the repository, because they share results. You have to know their names, since no call lists them. Make a copy of the repository first, with its packs.</p>
+						<p><Link href="/docs/compute#if-you-do-not-trust-the-saved-results" className="border-b" style={ACCENT}>All the steps, in the guide</Link>.</p>
+					</div></div>
 			</section>
 			<section id="saves" className="hause-grid gap-y-8 pt-20 border-t scroll-mt-24" style={LINE}>
 				<h2 className="col-span-12 lg:col-span-5 voice-editorial text-4xl sm:text-5xl leading-none">What they save.</h2>
