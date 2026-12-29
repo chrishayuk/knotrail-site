@@ -1,9 +1,9 @@
 {
-	"commit": "5d38d78524a4f6b5365d9f05c7397b259c665563",
-	"tag": "v0.9.0",
+	"commit": "d1821c251354ce03e744e39b2f647a2563f4d6ee",
+	"tag": "v0.10.0",
 	"draft": false,
-	"version": "knotrail 0.9.0",
-	"recorded": "2026-12-28",
+	"version": "knotrail 0.10.0",
+	"recorded": "2026-12-29",
 	"days": 100,
 	"right": {
 		"shelf": 66,
@@ -69,7 +69,7 @@
 		},
 		"evidence": {
 			"log": "Saved(Unread(Damaged { entry: 20 }))",
-			"branch": "knotrail: name/shop.db cannot be read: the list of branches is damaged. The commits are not concerned, and can be opened by their pins"
+			"branch": "knotrail: name/shop.db cannot be read: the list of branches is damaged. The commits are not concerned, and can be opened by their pins. To keep what is there, copy the file itself with its log and its packs while nothing has it open"
 		},
 		"order": {
 			"audit": "knotrail: order/shop.db is damaged. SQLite finds:\n  Tree 9 page 9 cell 0: Rowid 2 out of order\nThe rest of the audit: order/shop.db cannot be read: the segments in the database are damaged or out of order. Take the last good backup. Without one, Repository::recover makes a new repository if only the order is wrong. Otherwise Repository::restore can save the branches that can still be read\nWrite nothing more to this file, and copy it with its log and packs before anything else. Then take the last good backup. Without one, Repository::recover makes a new repository if only the order of rows, an index or saved results are wrong. That includes rows missing from an index. It refuses if a page of an index or of saved results cannot be read. Otherwise open a copy with Repository::open, load with Verify::OnRead and give Repository::restore the branches that verify_history still accepts. That leaves out sessions, commits that no branch reaches and every other branch",
@@ -83,7 +83,7 @@
 				"branches": 3,
 				"format": 1,
 				"recovered": [
-					"knotrail.recovered 1\nlineage 30ef455d15a5cef5b0e436899ddb09339cfec3462607fc2f7d4bc32a6213f0cb\ncopy e6084bdb6bbdce12bb68e2d42525662a31a2a9190cf2aa3b4bf5cd9750eae731\ndigest 5a1e376a9b619bbf974738e9c1335abc6ddfb3aaf4ea36b0978241a6431b16fd\nlisting 81571dd9683859f9f00bc614d32ad08249d897021e5623556ce0d64d899d91d9\nsegments 2\nparts 0\nnotes 0\nsessions 0\nentries 0\nticks 0\ncheckpoints 0\nindexes 0\nleft_out 1117\nunfit_checkpoints 0\nseconds 1798483369\n"
+					"knotrail.recovered 1\nlineage d9efefd504c36eafb407b9e3fc484fb77f590c7c00e60e6873fef13383f3e81c\ncopy 346def266b0019433c3e348791f256ae63c7b4ef1a3ea6b40ea97c945d4368f5\ndigest a80a458d67e0ea6ba41de7dcd557a46dcd8a091e454c51d7d53ee4144863621a\nlisting 81571dd9683859f9f00bc614d32ad08249d897021e5623556ce0d64d899d91d9\nsegments 2\nparts 0\nnotes 0\nsessions 0\nentries 0\nticks 0\ncheckpoints 0\nindexes 0\nleft_out 1117\nunfit_checkpoints 0\nseconds 1798539644\n"
 				],
 				"revisions": 3
 			},
@@ -97,7 +97,7 @@
 				"total": 8663,
 				"provenance": "6bdc13a48149b1f5ce9f5fb5f794ad23cdf5529844a3e9ef1bf701c0cebfdebd",
 				"ran": 701,
-				"restored": 701,
+				"restored": 0,
 				"days": 100,
 				"steps": 8
 			}

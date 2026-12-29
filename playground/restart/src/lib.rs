@@ -36,7 +36,8 @@ told!(&str, Error, Failure, Failed, Refusal<String>, Unopened<String>, Unmade<St
 pub struct Work {
     /// Operations that ran, by day.
     pub ran: Vec<usize>,
-    /// Of all that ran, how many brought back what was lost.
+    /// Of all that ran, how many the engine counts as bringing back what a limit had
+    /// dropped. What `forget_results` dropped counts as ordinary work since v0.10.0.
     pub restored: u64,
 }
 /// An answer with what tells it apart from any other.

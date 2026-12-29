@@ -6,7 +6,7 @@ export const STEP = { broken: 3, taken: 4 } as const;
 export const STEPS_A_DAY = 8;
 /** One evening. A number is null while its result is not here. */
 export type Day = { sold: number | null; broken: number | null; taken: number | null; arriving: number | null; shelf: number | null; total: number | null; report: boolean };
-/** What a call did, as the engine counts it: steps that ran, by day, and how many of them brought back what was lost. */
+/** What a call did, as the engine counts it: steps that ran, by day, and how many of them the engine counts as bringing back what a limit had dropped. What was forgotten on purpose counts as ordinary work since v0.10.0. */
 export type Work = { ran: number[]; restored: number };
 export type Answer = { shelf: number; total: number; provenance: string };
 export type Saved = { entries: number; results: number; bytes: number; held: number };

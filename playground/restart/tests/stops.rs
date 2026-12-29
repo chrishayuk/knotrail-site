@@ -108,7 +108,8 @@ fn without_its_results_it_gives_the_same_answer_for_more_work() {
     let (found, work) = till.ask(99).unwrap();
     assert_eq!((found, till.graph()), (expected, never.graph()));
     assert_eq!((sum(&free.ran), free.restored), (0, 0));
-    assert!(sum(&work.ran) > 400 && work.restored > 0, "{} {work:?}", sum(&work.ran));
+    // Since v0.10.0 results that were dropped on purpose are charged as ordinary work.
+    assert!(sum(&work.ran) > 400 && work.restored == 0, "{} {work:?}", sum(&work.ran));
     same(&mut till, &plain(100, None, None));
 }
 #[test]

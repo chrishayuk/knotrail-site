@@ -282,7 +282,7 @@ test("the shop is stopped, corrected and robbed of its results, as the pages abo
 	assert.deepEqual([robbed.here, robbed.lost, robbed.days.every((d) => d.total === null)], [0, DAYS * SHOP_STEPS, true]);
 	const cheap = never.ask(DAYS - 1), dear = other.ask(DAYS - 1);
 	assert.deepEqual([dear.answer, dear.graph], [cheap.answer, cheap.graph]);
-	assert.deepEqual([worked(cheap.work), worked(dear.work) > 0, dear.work.restored > 0], [0, true, true]);
+	assert.deepEqual([worked(cheap.work), worked(dear.work) > 0, dear.work.restored], [0, true, 0]);
 	// A checkpoint that was verified spares the days before it.
 	await other.open(); other.days(75);
 	assert.equal(other.checkpoint().checkpoint.day, 75);
