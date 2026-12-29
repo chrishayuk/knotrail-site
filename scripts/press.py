@@ -13,6 +13,11 @@ LONG = 60_000
 WIDTHS = {"desktop": (1280, 900, "dark"), "phone": (390, 844, "light")}
 # Per page: a button to press, or None, and the words that then have to be there.
 DEMOS = {
+    # Drawings. The engine must not be loaded for them.
+    "/": [
+        ("Let the old ones go", "Only the latest eight are in memory."), ("Hold 8", "only the last 5 are worked out again"),
+        ("Check it", "Now it is in doubt"), ("Learn it again", "The wrong history is still there"),
+    ],
     "/long-run": [("Run both", "The same answer, in less memory.")],
     "/remember": [
         (None, "Correct a mistake."), ("Correct it", "Everything it needed was there."),
@@ -53,6 +58,8 @@ def visit(browser, base, page, steps, width):
     tab.on("console", lambda m: wrong.append("console: " + m.text) if m.type == "error" else None)
     tab.on("pageerror", lambda e: wrong.append(f"error: {e}"))
     tab.on("response", lambda r: wrong.append(f"{r.status} {r.url}") if r.status >= 400 else None)
+    if page == "/":
+        tab.on("request", lambda r: wrong.append("loaded " + r.url) if r.url.endswith(".wasm") else None)
     try:
         tab.goto(base + page, wait_until="load", timeout=LONG)
         for button, words in steps:

@@ -28,6 +28,12 @@ export default function Page() {
 				<h1 className="col-span-12 voice-editorial text-5xl sm:text-7xl leading-none mt-4">Long runs in less memory.</h1>
 				<p className="col-span-12 md:col-span-8 voice-system text-lg sm:text-xl leading-relaxed opacity-85">You can now say how much a running calculation holds in memory. And if a result turns out to be wrong, Knotrail no longer forgets that something was learned from it.</p>
 			</header>
+			<section id="try" className="hause-grid gap-y-10 py-16 border-t" style={LINE}>
+				<h2 className="col-span-12 voice-editorial text-4xl sm:text-6xl leading-none">Try it first.</h2>
+				<News title="A hundred thousand steps" text="Run 20,000 readings twice, with every result in memory and with only the latest. See what 100,000 steps took." href="/long-run" more="Run it" />
+				<News title="How much should I remember?" text="A reading was wrong. Choose how many results stay in memory, correct it, and see what that costs." href="/remember" more="Choose and correct" />
+				<News title="When learning goes wrong" text="Some scales learn something wrong. Find it, close everything, open it again and put it right." href="/went-wrong" more="Go wrong" />
+			</section>
 			<section className="hause-grid gap-y-12 py-20 border-t" style={LINE}>
 				<h2 className="col-span-12 voice-editorial text-4xl sm:text-6xl leading-none">What you can do now.</h2>
 				<News title="Hold less in memory" text="Set a limit for results, for what was observed, and for versions of the graph. What goes is read again from the file, or worked out again. No answer depends on it." href="/memory" more="How it works" />
