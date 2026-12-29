@@ -29,6 +29,11 @@ DEMOS = {
         ("Weigh one more basket", "It takes nothing in."), ("Repair it, and open it again", "Still in doubt."),
         ("Let it learn again", "Learned again."), ("Close it and open it again", "Both histories are there."),
     ],
+    "/what-remains": [
+        ("Learn from 12 deliveries", "It has learned."), ("Let the old results go", "The results are gone."),
+        ("What does a pear weigh?", "No step ran for that."), ("Show me delivery 4", "Delivery 4: 6 pears"),
+        ("It was 5 pears, not 6", "Learned again, from there."), ("Compare the two", "one connection that differs"),
+    ],
     "/forget": [
         ("Run both for 100 days", "So far they are the same."), ("Make the second one forget", "Everything is gone."),
         ("Ask both the same question", "The same answer. It cost more."),

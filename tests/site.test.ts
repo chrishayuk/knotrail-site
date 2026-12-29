@@ -12,6 +12,7 @@ import { load as loadStories } from "../src/lib/stories";
 import { CALM, load as loadLearner } from "../src/lib/learner";
 import { load as loadShop, STEP, STEPS_A_DAY as SHOP_STEPS, sum as worked, touched } from "../src/lib/restart";
 import { load as loadScales } from "../src/lib/doubt";
+import { load as loadFruit, row, WRONG as MISCOUNTED } from "../src/lib/remains";
 import { load as loadHeld } from "../src/lib/held";
 import { load as loadReplace, NEEDED, OFFERS, sum } from "../src/lib/replace";
 import { load as loadSteps } from "../src/lib/steps";
@@ -323,6 +324,30 @@ test("a correction gives one answer whatever is held, and costs more when it goe
 		if (held === undefined || back < held) assert.equal(did.restored, 0);
 		else assert.ok(did.restored > 9 * (ALL - back), `${held}, ${back}: ${did.restored}`);
 	}
+});
+
+test("scales that forget keep what they learned, and a correction reaches the pears alone, as the page says", async () => {
+	assert.match(readFileSync("playground/remains/Cargo.toml", "utf8"), new RegExp(`version = "=${VERSION}"`));
+	const module = await WebAssembly.compile(readFileSync("public/remains.wasm")), mine = await loadFruit(module), other = await loadFruit(module);
+	const { delivery, fruit, count } = MISCOUNTED;
+	other.learn(12);
+	const taught = mine.learn(12), left = mine.forget();
+	assert.deepEqual([taught.here, left.here], [Array(12).fill(13), [...Array(11).fill(0), 13]]);
+	assert.deepEqual([left.knows, left.told, left.told.length], [taught.knows, taught.told, 13]);
+	const back = mine.recall(delivery);
+	assert.deepEqual([back.recalled.told, back.recalled.told[fruit][0]], [back.deliveries[delivery], count + 1]);
+	assert.ok(back.work.ran.length > 0 && back.work.ran.every(([d]) => d === delivery));
+	// By what it knew then, the crate is nearer to one pear fewer.
+	assert.ok(Math.abs(back.recalled.guessed[fruit] / (count + 1) * count - back.recalled.told[fruit][1]) < 30);
+	const did = mine.correct(delivery, fruit, count), least = other.correct(delivery, fruit, count);
+	// The pears and the total, and after forgetting the others as well.
+	assert.deepEqual([...new Set(least.work.ran.map(([, step]) => row(step)))].sort(), [fruit, 3]);
+	assert.deepEqual([...new Set(did.work.ran.map(([, step]) => row(step)))].sort(), [0, 1, 2, 3]);
+	assert.deepEqual([least.work.ran.length, did.work.graphs, did.corrected], [27, 9, least.corrected]);
+	const both = mine.compare();
+	assert.deepEqual([both.differ, both.told], [[fruit], taught.told]);
+	assert.equal(both.corrected.filter((one, i) => one.graph === both.told[i].graph).length, delivery + 1);
+	for (const kind of [0, 2]) assert.deepEqual(both.corrected.map((one) => one.grams[kind]), both.told.map((one) => one.grams[kind]));
 });
 
 test("scales that learned something wrong stay in doubt until they learn again, as the page says", async () => {
