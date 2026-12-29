@@ -9,7 +9,7 @@ description = "Inside a language model on knotrail.org: TinyStories 1M as a grap
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-knotrail = { version = "=0.10.0", default-features = false, features = ["compute"] }
+knotrail = { version = "=0.10.1", default-features = false, features = ["compute"] }
 safetensors = "0.7"
 serde_json = "1"
 

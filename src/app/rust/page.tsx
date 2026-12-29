@@ -8,7 +8,6 @@ import { VERSION } from "@/data/version";
 
 export const metadata: Metadata = { title: "Use Knotrail in a Rust or Python Program", description: "A complete first Rust program with Knotrail. It works out a small bill, changes one number, redoes only what that affects, and goes back. And a small one in Python.", alternates: { canonical: "/rust" } };
 const LINE = { borderColor: "var(--color-mist)" };
-const MINOR = VERSION.split(".").slice(0, 2).join(".");
 
 /** Part of the program, from one text to just before another. A changed program stops the build here. */
 function part(from: string, to: string): string {
@@ -37,7 +36,7 @@ export default function Page() {
 				</div>
 			</header>
 			<section className="hause-grid gap-y-12 py-16 border-t" style={LINE}>
-				<div className="col-span-12 lg:col-span-6 min-w-0"><h2 className="voice-editorial text-3xl sm:text-4xl mb-6">Set it up</h2><CodeBlock kind="shell" name="the setup commands" code={`cargo new shop\ncd shop\ncargo add knotrail@${MINOR} --features compute`} /><p className="voice-system text-lg leading-relaxed opacity-85 mt-6">Put the <a href="#program" className="border-b" style={{ borderColor: "var(--color-accent)" }}>whole program</a> in src/main.rs, then type <code>cargo run</code>.</p></div>
+				<div className="col-span-12 lg:col-span-6 min-w-0"><h2 className="voice-editorial text-3xl sm:text-4xl mb-6">Set it up</h2><CodeBlock kind="shell" name="the setup commands" code={`cargo new shop\ncd shop\ncargo add knotrail@${VERSION} --features compute`} /><p className="voice-system text-lg leading-relaxed opacity-85 mt-6">Put the <a href="#program" className="border-b" style={{ borderColor: "var(--color-accent)" }}>whole program</a> in src/main.rs, then type <code>cargo run</code>.</p></div>
 				<div className="col-span-12 lg:col-span-6 min-w-0"><h2 className="voice-editorial text-3xl sm:text-4xl mb-6">What it prints</h2><CodeBlock kind="shell" name="the command" code="cargo run" output={PROGRAM.output.trimEnd()} /></div>
 			</section>
 			{PARTS.map((p) => (

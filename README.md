@@ -84,7 +84,7 @@ npm ci
 npm run release -- /tmp/knotrail-release
 ```
 
-This sets `VERSION`, and `APP_VERSION` if the release has the app, pins every program in `playground` to the release, adds the entry to `HISTORY`, refreshes the guides, operations and recordings, builds every program for the browser, and runs the tests, the build and `check:release`. It changes nothing if the crates or the tag are missing. It needs zig and `rustup target add wasm32-wasip1`.
+This sets `VERSION`, and `APP_VERSION` with the SHA-256 of its download if the release has the app, pins every program in `playground` to the release, adds the entry to `HISTORY`, refreshes the guides, operations and recordings, builds every program for the browser, and runs the tests, the build and `check:release`. It changes nothing if the crates or the tag are missing. It needs zig and `rustup target add wasm32-wasip1`.
 
 Then read `git diff` and the changelog. Pages that say "new in" should name the right version. Before a release of the site, and again on the live site after it:
 
