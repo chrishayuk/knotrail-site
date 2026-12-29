@@ -24,7 +24,7 @@ export function Review({ match, seats, tints }: { match: Match; seats: [Seat, Se
 			</div>
 			<h3>Move {ply + 1}. {nameOf(seat)} played column {Number(line[ply]) + 1}.</h3>
 			{thought ? <>
-				<p>{thought.simulations > 1 ? <>It ran {count(thought.simulations)} simulations {thought.positions > 0 && <>over {count(thought.positions)} positions </>}in {time(thought.microseconds)}. {thought.value !== null && <>It expected {signed(thought.value)}, where +1 is a win. </>}{thought.line.length > 1 && <>The line it expected was {columns(thought.line)}.</>}</> : <>It looked at this board only, and took the move that scored highest.</>}</p>
+				<p>{thought.simulations > 1 ? <>It ran {count(thought.simulations)} simulations{thought.positions > 0 && <> over {count(thought.positions)} positions</>} in {time(thought.microseconds)}. {thought.value !== null && <>It expected {signed(thought.value)}, where +1 is a win. </>}{thought.line.length > 1 && <>The line it expected was {columns(thought.line)}.</>}</> : <>It looked at this board only, and took the move that scored highest.</>}</p>
 				<Attention thought={thought} tint={tints[ply % 2]} />
 			</> : <p className="z-dim">{seat === "human" ? "Your move, so there is no computation to show." : "This move was part of the opening."}</p>}
 			{verdict && <p className={verdict.after < verdict.before ? "z-lost" : ""}>{verdict.after < verdict.before ? `With perfect play this was ${RESULT(verdict.before)}. After the move it was ${RESULT(verdict.after)}. Column ${verdict.best.map((c) => c + 1).join(" or ")} kept it.` : `With perfect play this was ${RESULT(verdict.before)}, and the move kept it.`}</p>}
