@@ -53,5 +53,5 @@ const LINKS: NavLink[] = [
 	...ACTS.flatMap((act) => CHAPTERS.filter((c) => c.act === act.n).map((c): NavLink => ({ href: c.slug, label: c.name, panelOnly: true, group: act.title }))),
 ];
 export function Nav() {
-	return <NavShell brand={{ href: "/", label: "KNOTRAIL" }} links={LINKS} controls={<ModeToggle />} />;
+	return <NavShell brand={{ href: "/", label: "KNOTRAIL" }} links={LINKS} controls={<ModeToggle key="mode" />} />;
 }
