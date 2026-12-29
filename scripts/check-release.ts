@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import runs from "../src/data/runs.json";
 import docs from "../src/data/docs.json";
+import { LATER } from "../src/data/docs";
 import operations from "../src/data/operations.json";
 import recovery from "../src/data/recovery.json";
 import wasm from "../src/data/wasm.json";
@@ -14,6 +15,8 @@ for (const { version } of [runs, recovery]) if (version !== `knotrail ${VERSION}
 // A draft was made from a commit that is no release. It may show what nobody can install.
 for (const [what, { tag, draft }] of Object.entries(made)) if (draft || tag !== `v${VERSION}`) faults.push(`${what} are a draft: they come from ${tag ?? "a commit without a release tag"}, not from v${VERSION}.`);
 if (new Set(Object.values(made).map((m) => m.commit)).size > 1) faults.push("The guides, operations, recordings and programs come from different commits.");
+// Only the roadmap may be newer than the release, and it has to say from when.
+if (LATER && (LATER.slug !== "roadmap" || LATER.commit === docs.commit || !/^[0-9a-f]{40}$/.test(LATER.commit) || !/^\d{4}-\d\d-\d\d$/.test(LATER.date))) faults.push("src/data/later.json is no roadmap from a named commit after the release.");
 // A playground demo built from a commit runs an engine that nobody can install.
 for (const demo of readdirSync("playground")) {
 	if (!existsSync(`playground/${demo}/Cargo.toml`)) continue;
