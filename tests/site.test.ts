@@ -306,6 +306,24 @@ test("a run that holds few results says the same as one that holds all, in less 
 	assert.ok(few.read(4000).bytes > two.bytes);
 });
 
+test("a correction gives one answer whatever is held, and costs more when it goes back further than that", async () => {
+	const bytes = readFileSync("public/held.wasm"), ALL = 6000, holds = [undefined, 1000, 100, 10], backs = [1, 50, 500, 5000];
+	const rows = await Promise.all(holds.map(async (held) => {
+		const run = await loadHeld(bytes);
+		run.start(held);
+		const before = run.read(ALL).answer;
+		return backs.map((back) => { const did = run.correct(back, 5); assert.deepEqual(run.back().answer, before); return did; });
+	}));
+	for (const [i, held] of holds.entries()) for (const [j, back] of backs.entries()) {
+		const did = rows[i][j];
+		assert.deepEqual(did.answer, rows[0][j].answer);
+		// The meter, what was used, and two steps for each reading from there on.
+		assert.equal(did.asked, 2 + 2 * back);
+		if (held === undefined || back < held) assert.equal(did.restored, 0);
+		else assert.ok(did.restored > 9 * (ALL - back), `${held}, ${back}: ${did.restored}`);
+	}
+});
+
 test("the language model runs as 68 operations a position, and changes to it are taken back to the bit", async () => {
 	assert.match(readFileSync("playground/inside/Cargo.toml", "utf8"), new RegExp(`knotrail = \\{ (version = "=${VERSION}"|git = "https://github.com/chrishayuk/knotrail", rev = "[0-9a-f]{40}")`));
 	const model = await loadInside(readFileSync("public/inside.wasm"), readFileSync("public/tinystories-1m/config.json"), readFileSync("public/tinystories-1m/model.safetensors"), readFileSync("public/tinystories-1m/merges.txt", "utf8"));

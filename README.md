@@ -20,6 +20,7 @@ The Knotrail website, built with HAUSE on the same stack as vindex3.org.
 - **From VINDEX3** describes the importer in `importers/vindex3`, which is only in the source. Its sizes were recorded with the `inspect` example on real containers in `src/data/vindex3.json`. Update the page when the crate is published.
 - **File format and Inside the file** draw what a real repository holds, read from its tables by the recorder. The guide to the files of v0.8 and before is drawn from a real one through `src/lib/old-snapshot.ts`.
 - **A hundred thousand steps** runs `playground/held` twice in the browser, with and without a limit on results in memory. The figures for 100,000 steps are recorded and come from the guide through `src/data/compare.ts`. `src/lib/held.ts` is the way in.
+- **How much should I remember?** corrects one mistake in the same `playground/held`. The visitor chooses the limit and how far back it was, and every count comes from the engine.
 - **Try it, Tutorials and Commands** show the same small change three ways: press a button, watch it, type it. Try it runs the real `knotrail` command line tool, built for the browser as `public/knotrail.wasm`.
 - **Docs** are the project's own guides, unedited, each with a plain introduction from `src/data/plain.ts`.
 

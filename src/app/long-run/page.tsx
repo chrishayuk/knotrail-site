@@ -60,7 +60,7 @@ export default function Page() {
 					<p>In memory means the bytes that the program has asked for and not given back. The table counts the whole process, so don&apos;t compare the two.</p>
 				</div>
 			</section>
-			<Connection text="How do you set this?" links={[{ href: "/memory", label: "HOLD LESS IN MEMORY" }, { href: "/compare-0-9", label: "V0.10 AGAINST V0.9.0" }, { href: "/playground", label: "MORE TO PRESS" }]} />
+			<Connection text="How do you set this?" links={[{ href: "/remember", label: "HOW MUCH SHOULD I REMEMBER?" }, { href: "/memory", label: "HOLD LESS IN MEMORY" }, { href: "/compare-0-9", label: "V0.10 AGAINST V0.9.0" }, { href: "/playground", label: "MORE TO PRESS" }]} />
 		</main>
 	);
 }
