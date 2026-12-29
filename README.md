@@ -80,7 +80,15 @@ npm run release -- /tmp/knotrail-release
 
 This sets `VERSION`, and `APP_VERSION` if the release has the app, pins every program in `playground` to the release, adds the entry to `HISTORY`, refreshes the guides, operations and recordings, builds every program for the browser, and runs the tests, the build and `check:release`. It changes nothing if the crates or the tag are missing. It needs zig and `rustup target add wasm32-wasip1`.
 
-Then read `git diff` and the changelog. Pages that say "new in" should name the right version. Look at the pages, commit and deploy.
+Then read `git diff` and the changelog. Pages that say "new in" should name the right version. Before a release of the site, and again on the live site after it:
+
+- Look at every changed page at the width of a desktop and of a phone, dark and light.
+- Press through the demos in Chromium, Firefox and WebKit, which is the engine of Safari: `python3 scripts/press.py http://localhost:3000`, then with `https://knotrail.org`. It needs `pip install playwright` and `playwright install chromium firefox webkit`. A browser that does not start counts as a fault, so open the site there by hand.
+- Follow the links to other sites. The tests only know our own.
+
+Then commit and deploy.
+
+A panic message in a program names its source file. `scripts/wasm.mjs` leaves out where that file was on your computer, and a test looks for such places in every file of `public`. So build with the script, also a single program.
 
 To rehearse before a release, do the same with a copy of this folder and any clean checkout, and add `--trial`. What a trial makes is refused by `check:release`.
 
