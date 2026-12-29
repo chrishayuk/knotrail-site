@@ -3,6 +3,7 @@
 	"tag": "v0.10.0",
 	"draft": false,
 	"files": {
+		"doubt.wasm": "adebd34d7b7a74d955bc5160ee376e6c7a1bb363a8a3f063eaae84539d39b3e1",
 		"games.wasm": "8d397228563664b3b6919225d8b6d83d930c06ed7afb6267fd119e1d7b009e36",
 		"held.wasm": "18a7bebe0b2cdad5223abb431a78a06365beb7f7693c3003c3787798b72327c0",
 		"inside.wasm": "8e15b439dc1314c71abf06d190c73f4acebd6972e6970400f9237ed651e8596c",

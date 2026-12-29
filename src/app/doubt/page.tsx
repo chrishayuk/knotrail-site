@@ -51,7 +51,7 @@ export default function Page() {
 					<p>And sometimes a correct graph has no place for something that the wrong one was told. Then you can begin a corrected calculation without it. Nothing is left out that you didn&apos;t name. <Link href="/docs/compute#when-evidence-has-no-place-any-more" className="border-b" style={ACCENT}>How that works</Link>.</p>
 				</div>
 			</section>
-			<Connection text="How is a wrong result found at all?" links={[{ href: "/evidence", label: "CHECKPOINTS, AND WHAT KNOTRAIL REMEMBERS" }, { href: "/learns", label: "A GRAPH THAT LEARNS" }, { href: "/docs/compute#when-a-result-was-found-to-be-wrong", label: "THE GUIDE: WHEN A RESULT WAS WRONG" }]} />
+			<Connection text="How is a wrong result found at all?" links={[{ href: "/went-wrong", label: "TRY IT: WHEN LEARNING GOES WRONG" }, { href: "/evidence", label: "CHECKPOINTS, AND WHAT KNOTRAIL REMEMBERS" }, { href: "/learns", label: "A GRAPH THAT LEARNS" }, { href: "/docs/compute#when-a-result-was-found-to-be-wrong", label: "THE GUIDE: WHEN A RESULT WAS WRONG" }]} />
 		</main>
 	);
 }
