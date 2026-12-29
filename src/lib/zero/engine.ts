@@ -49,6 +49,11 @@ let searches = 0;
 export async function think(mind: Mind, line: string, budget: Budget, options: Partial<typeof NOTHING> = {}): Promise<Thought> {
 	const { signal, onProgress, branches } = { ...NOTHING, ...options };
 	const { file, gone = "-" } = mind, net = file.endsWith(".net");
+	if (file.startsWith("iii-")) {
+		const reply = await ask<Thought>(`iii ${file.slice(4)} ${line}`);
+		signal?.throwIfAborted();
+		return reply;
+	}
 	if (file !== "playouts") await load(net ? "net" : "load", file);
 	if (mind.direct && !net) return ask<Thought>(`direct ${file} ${gone} ${at(line)}`);
 	const id = "s" + ++searches;

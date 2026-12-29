@@ -7,9 +7,9 @@ import { Attention, colours, Failed, lean, nameOf, Panel, SeatCard } from "./Par
 import { Review } from "./Review";
 import { type Seat, useMatch } from "./useMatch";
 
-const OPPONENTS = ["gen-0", "gen-5", "gen-100", "direct", "guided", "champion"];
+const OPPONENTS = ["gen-0", "gen-5", "gen-100", "direct", "guided", "champion", "iii-direct", "iii-guided", "iii-champion"];
 export function Play() {
-	const [rival, setRival] = useState("direct"), [first, setFirst] = useState(true), [thoughtsOn, setThoughtsOn] = useState(false), [explain, setExplain] = useState(false);
+	const [rival, setRival] = useState("iii-direct"), [first, setFirst] = useState(true), [thoughtsOn, setThoughtsOn] = useState(false), [explain, setExplain] = useState(false);
 	const seats: [Seat, Seat] = first ? ["human", rival] : [rival, "human"], match = useMatch({ seats, running: true });
 	const { board, line, at, thoughts, live, ready, latest, restart, play } = match, tints = colours(seats), zero = first ? 1 : 0, over = Boolean(ready?.over);
 	const begin = (who: string, start: boolean) => { setRival(who); setFirst(start); setExplain(false); restart(); };
