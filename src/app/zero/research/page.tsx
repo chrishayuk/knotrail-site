@@ -7,6 +7,14 @@ export default function Page() {
 	return (
 		<main className="z-page">
 			<header><h1>What was tried, and what happened</h1><p className="z-lede">Knotrail Zero is an experiment that began in December 2026. Most of what it found out is about forgetting.</p></header>
+            <section className="z-panel">
+                <h2>Zero III · Counting the places to play</h2>
+                <p>We gave Zero a way to describe arrangements of cells. It found three shapes that were absent from unfinished games. With translation and reflection those shapes cover all 69 winning lines on a standard board. The environment always enforced the rules.</p>
+                <p>Two lines can end in the same square. In three training runs Zero learned to count distinct playable squares. <Link href="/zero/discovery">Try blocking the earlier and later players</Link> from the same position.</p>
+                <p>On the same 512 openings played both ways against ARENA without search, Direct improved from 23.24% to 35.55%. On 6,705 independently scored boards its accuracy rose from 73.44% to 89.08%. ARENA scored 89.87% there. Correct decisions on this collection still leave a large gap in actual play.</p>
+                <p>The competitive players learned from autonomous experience. Separate diagnostics used solver supervision. Those weights stayed out of the championship.</p>
+                <p><a href="/zero/iii/solver.csv">Decision accuracy</a> · <a href="/zero/iii/controls.csv">Matched games</a> · <Link href="/zero/championship">Championship II</Link></p>
+            </section>
 			<ul className="z-studies">{STUDIES.map(([q, a]) => <li key={q}><h2>{q}</h2><p>{a}</p></li>)}</ul>
 			<section className="z-wide-section">
 				<h2>How Zero works</h2>

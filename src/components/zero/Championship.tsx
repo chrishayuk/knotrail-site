@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
-import matches from "@/data/zero/championship.json";
+import secondCup from "@/data/zero/championship2.json";
+import firstCup from "@/data/zero/championship.json";
 import { budget, type Game, games, OPENING, replay } from "@/lib/zero/replay";
 import { Board } from "./Board";
 import { count, Failed } from "./Parts";
@@ -15,7 +16,8 @@ const FIRST = 6;
 
 /** The recorded games, one move at a time. Nothing here is computed again except the solver's opinion.
  * A presentation keeps every total to itself until it is asked, one clock at a time. */
-export function Championship({ present = false }: { present?: boolean }) {
+export function Championship({ present = false, second = false }: { present?: boolean; second?: boolean }) {
+	const matches = second ? secondCup : firstCup;
 	const [shown, setShown] = useState<string[]>([]), stage = useRef<HTMLDivElement>(null);
 	const [id, setId] = useState("1000"), [result, setResult] = useState<Game["result"]>("won"), [pick, setPick] = useState(present ? FIRST : 0), [at, setAt] = useState(OPENING), [playing, setPlaying] = useState(false);
 	const [files, setFiles] = useState<Record<string, Game[]>>({}), [error, setError] = useState(""), [verdicts, setVerdicts] = useState<Verdict[] | null>(null), [solving, setSolving] = useState(false);
@@ -23,7 +25,7 @@ export function Championship({ present = false }: { present?: boolean }) {
 	useEffect(() => {
 		if (files[id]) return;
 		let on = true;
-		fetch(`/zero/championship/games-${id}.txt`).then((r) => { if (!r.ok) throw new Error("The games could not be fetched."); return r.text(); }).then((t) => {
+		fetch(`/zero/${second ? "iii" : "championship"}/games-${id}.txt`).then((r) => { if (!r.ok) throw new Error("The games could not be fetched."); return r.text(); }).then((t) => {
 			if (!on) return;
 			const read = games(t, id === "direct");
 			// Some openings hand the game to whoever moves first, so begin with one that Zero won from the other side.
@@ -31,7 +33,7 @@ export function Championship({ present = false }: { present?: boolean }) {
 			setFiles((f) => ({ ...f, [id]: read }));
 		}, (e) => on && setError(e.message));
 		return () => { on = false; };
-	}, [id, files, present]);
+	}, [id, files, present, second]);
 	const show = (n: number) => { setPick(n); setAt(OPENING); setPlaying(false); setVerdicts(null); };
 	const end = game?.moves.length ?? OPENING, over = Boolean(game) && at >= end, spent = game?.spent[at - OPENING], wait = spent ? Math.max(350, spent[1] / 1000) : 700;
 	useEffect(() => {
