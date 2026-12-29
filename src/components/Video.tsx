@@ -2,7 +2,7 @@ import tutorials from "@/data/tutorials.json";
 
 export const TUTORIALS = tutorials;
 /** The version of the Mac app on the screens and in the videos. scripts/tutorials.py draws them from these. */
-export const SCREENS = "0.9.0";
+export const SCREENS = "0.10.0";
 /** A silent, captioned tutorial. The same captions are written out below it. */
 export function Video({ slug, steps = true }: { slug: string; steps?: boolean }) {
 	const t = tutorials.find((x) => x.slug === slug)!;

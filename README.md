@@ -45,7 +45,7 @@ npm run build
 | `src/data/million.json` | The memory of the process from the release measurement, and Knotrail's example `memory` with 100000, built against each released crate | By hand, for `/compare-0-9` |
 | `public/*.wasm`, `src/data/wasm.json` | Every program in `playground`, and the command line tool. Runs their tests first | `node scripts/wasm.mjs ../../knotrail`, with zig and `rustup target add wasm32-wasip1` |
 | `src/fonts` | Fraunces, Inter and Geist Mono, Latin only, with their licence | Copied from the first Knotrail site |
-| `public/app` | Workbench v0.9.0, drawing its own windows | `scripts/app-screens.sh /path/to/knotrail`, then `python3 scripts/tutorials.py` for the videos |
+| `public/app` | Workbench v0.10.0, drawing its own windows | `scripts/app-screens.sh /path/to/knotrail`, then `python3 scripts/tutorials.py` for the videos |
 | `public/tutorials` | The app screens, captioned from `src/data/tutorials.json` | `python3 scripts/tutorials.py` |
 | `src/data/glimmer.json` | The steps of Glimmer and one recorded change, without weights | `python3 scripts/glimmer.py`, with the four files it names |
 | `public/sudoku.wasm` | `cd playground/sudoku && cargo test --release && cargo build --release --lib --target wasm32-wasip1`, then copy `target/wasm32-wasip1/release/sudoku.wasm`. It pins the released crate, so change its version with `VERSION` |
@@ -84,7 +84,7 @@ Then read `git diff` and the changelog. Pages that say "new in" should name the 
 
 To rehearse before a release, do the same with a copy of this folder and any clean checkout, and add `--trial`. What a trial makes is refused by `check:release`.
 
-The app screens are from v0.9.0. The app looks the same in v0.10.0. If it changes, run `scripts/app-screens.sh` with a clean checkout, then `python3 scripts/tutorials.py`, and set `SCREENS` in `src/components/Video.tsx`. No window appears on the screen. It needs Xcode, `cwebp` and FFmpeg.
+The app screens are from v0.10.0. If the app changes, run `scripts/app-screens.sh` with a clean checkout, then `python3 scripts/tutorials.py`, and set `SCREENS` in `src/components/Video.tsx`. No window appears on the screen. It needs Xcode, `cwebp` and FFmpeg.
 
 The Mac page links to `Knotrail-Workbench-VERSION-macos.zip` on a GitHub release. Not every release has it, so set `APP_VERSION` in `src/data/version.ts` to the newest one that does.
 
