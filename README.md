@@ -12,7 +12,8 @@ The Knotrail website, built with HAUSE on the same stack as vindex3.org.
 - **Demos** puts every picture you can press on one page. New demos go there first. It says which ones are recorded and which are drawings.
 - **Stop and carry on, Change the past, Forget everything and What Knotrail remembers** run one small shop from `playground/restart` in the browser. What they do is Knotrail's own `Repository` and `Sessions`, and every count of steps comes from the engine. `src/lib/restart.ts` is the way in.
 - **When something goes wrong** replays recordings in `src/data/recovery.json`. Each scenario is one line in `src/data/scenarios.mjs`. Take the line out, record again, and the scenario is gone from the page.
-- **What is new** and **Move from v0.8** are about one release. Rewrite the first for the next one, and keep the second.
+- **What is new** is about the newest release. For the next one, move it to an address with its version, as `/new-in-0-9`, and write a new one. **Move from v0.9** and **Move from v0.8** stay.
+- **Hold less in memory** explains the three limits on memory for someone who doesn't know Knotrail, and **Learned from a mistake** what doubt is. Both quote the guides, so check their figures against `docs/performance.md` and `docs/compute.md` at each release.
 - **What can be used** is one table, `src/data/status.ts`. The record and the conformance page show it, and the exact words about the stability of the format are there too.
 - **Graphs that wait** replays the recorded `knotrail live` session. The words are in `src/data/live.ts`, the values in `runs.json`.
 - **From VINDEX3** describes the importer in `importers/vindex3`, which is only in the source. Its sizes were recorded with the `inspect` example on real containers in `src/data/vindex3.json`. Update the page when the crate is published.
@@ -76,7 +77,7 @@ Then read `git diff` and the changelog. Pages that say "new in" should name the 
 
 To rehearse before a release, do the same with a copy of this folder and any clean checkout, and add `--trial`. What a trial makes is refused by `check:release`.
 
-The app screens are from v0.9.0. If the app changes, run `scripts/app-screens.sh` with a clean checkout, then `python3 scripts/tutorials.py`, and set `SCREENS` in `src/components/Video.tsx`. No window appears on the screen. It needs Xcode, `cwebp` and FFmpeg.
+The app screens are from v0.9.0. The app looks the same in v0.10.0. If it changes, run `scripts/app-screens.sh` with a clean checkout, then `python3 scripts/tutorials.py`, and set `SCREENS` in `src/components/Video.tsx`. No window appears on the screen. It needs Xcode, `cwebp` and FFmpeg.
 
 The Mac page links to `Knotrail-Workbench-VERSION-macos.zip` on a GitHub release. Not every release has it, so set `APP_VERSION` in `src/data/version.ts` to the newest one that does.
 

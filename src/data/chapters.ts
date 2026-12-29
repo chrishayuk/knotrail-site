@@ -95,7 +95,7 @@ export const CHAPTERS: Chapter[] = [
 	},
 	{
 		slug: "/equivalence", plain: "Two sums can give the same answer today and different answers tomorrow. So Knotrail does not trust a swap just because they match once. It keeps the test, and you can take the swap back.", act: "II", name: "Equivalence", hook: "Why the same answer isn't always enough.",
-		kicker: "II · THE CHANGE · EXPERIMENTAL · SUBSTITUTION", title: "EQUAL IS NOT THE SAME",
+		kicker: "II · THE CHANGE · SUBSTITUTION", title: "EQUAL IS NOT THE SAME",
 		dek: "Two formulas can agree today and part company on the next edit. The rule that runs through Knotrail is that one matching answer proves very little.",
 		metaTitle: "Equal Outputs Are Not Equivalent Computation", description: "Why matching results do not make two computations interchangeable, shown with a one-cell spreadsheet and two candidate formulas.",
 		question: "If two computations give the same answer, can one replace the other?",
@@ -108,7 +108,7 @@ export const CHAPTERS: Chapter[] = [
 		dek: "Every table here is read from the project's own guides. The machine was shared, some targets were missed, and both facts are kept beside the numbers.",
 		metaTitle: "Knotrail Benchmarks: Revisions, Walks and Storage", description: "Measured costs for Knotrail revisions, walks, incremental runs and saved sessions up to 100 million nodes, with the machine, the method and the missed targets.",
 		question: "How fast is Knotrail?",
-		answer: "A one-edge revision of a million-node graph takes about 0.12 milliseconds without a device flush, or 4.6 with one, and at 100 million nodes hardly more. Changing one connection in a computation of a million operations took 0.081 milliseconds. The first run does everything and takes seconds. Opening a long saved session is slower than in v0.8.0 unless you limit how much of its results is kept. These are measurements on a shared macOS arm64 machine.",
+		answer: "A one-edge revision of a million-node graph takes about 0.12 milliseconds without a device flush, or 4.6 with one, and at 100 million nodes hardly more. Changing one connection in a computation of a million operations took 0.081 milliseconds. The first run does everything and takes seconds. Opening a long saved session is slower than in v0.8.0 unless you limit how much of its results is kept. Limits on memory make long runs smaller, and some corrections much slower. These are measurements on a shared macOS arm64 machine.",
 		sources: ["docs/ordered2.md: measurements", "docs/performance.md: changes, memory and saved sessions", "docs/compute.md: evidence"],
 	},
 	{
@@ -121,10 +121,10 @@ export const CHAPTERS: Chapter[] = [
 		sources: ["docs/conformance.md: obligations and controls", "scripts/check.sh: the whole matrix", "This site's own replay of the recorded CLI commands"],
 	},
 	{
-		slug: "/record", plain: "An honest list of what you can use today, what is still an experiment and what has not been tested.", act: "III", name: "The Record", hook: "What works today, and what doesn't yet.",
+		slug: "/record", plain: "An honest list of what you can use today, what may still change and what has not been tested.", act: "III", name: "The Record", hook: "What works today, and what doesn't yet.",
 		kicker: "III · THE EVIDENCE · STATUS", title: "THE RECORD",
 		dek: "Knotrail is an engineering preview. This page separates what you can use, what may still change and what nobody has shown yet.",
-		metaTitle: "Knotrail Status, Roadmap and Open Questions", description: "What Knotrail supports, which features are experimental, the gate each release must pass and the questions still open.",
+		metaTitle: "Knotrail Status, Roadmap and Open Questions", description: "What Knotrail supports, what may still change, the gate each release must pass and the questions still open.",
 		question: "Is Knotrail ready for production?",
 		answer: "It is an engineering preview. The graph engine, incremental computation, saved sessions, checkpoints and recovery are available. The API is pre-1.0 and the format on disk is experimental, so either may change between releases. Keep backups of important work. Recovery after a killed process is tested. A loss of power was only simulated. There is no server, no distributed execution and no protection against an untrusted SQLite file.",
 		sources: ["roadmap.md: goals and acceptance tests", "docs/ordered2.md: what faults do, and what is still open", "CHANGELOG.md: release history"],

@@ -12,7 +12,7 @@ const PLACES: { href: string; title: string; text: string; art: keyof typeof PLA
 	{ href: "/commands", title: "Commands", text: "All of them, in plain words.", art: "list" },
 	{ href: "/file-format", title: "File format", text: "What is inside a Knotrail file.", art: "file" },
 	{ href: "/glimmer", title: "Explore Glimmer", text: "Look inside an AI model.", art: "model" },
-	{ href: "/ask", title: "Questions", text: "Eighteen short answers.", art: "questions" },
+	{ href: "/ask", title: "Questions", text: "Twenty short answers.", art: "questions" },
 	{ href: "/measurements", title: "How fast is it?", text: "Real timings, small to huge.", art: "fast" },
 	{ href: "/evidence", title: "What it remembers", text: "And what it can work out again.", art: "remember" },
 	{ href: "/recovery", title: "When it breaks", text: "Break it and see.", art: "broken" },

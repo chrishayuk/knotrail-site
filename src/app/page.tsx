@@ -50,7 +50,7 @@ export default function Home() {
 				<CodeBlock kind="shell" code="cargo install --locked knotrail-cli" name="the install command" />
 				<div className="flex flex-wrap items-center gap-x-6 gap-y-4 mt-6">
 					<Link href="/get-started" className="voice-system text-base font-medium min-h-12 px-6 inline-flex items-center" style={{ background: "var(--color-accent)", color: "var(--color-ink)" }}>Get started</Link>
-					<p className="voice-system text-base opacity-70 flex-1 basis-56">Free and open source. Coming from v0.8? <Link href="/from-0-8" className="underline underline-offset-4">Read this first</Link>.</p>
+					<p className="voice-system text-base opacity-70 flex-1 basis-56">Free and open source. Coming from <Link href="/from-0-9" className="underline underline-offset-4">v0.9</Link> or <Link href="/from-0-8" className="underline underline-offset-4">v0.8</Link>? Read that first.</p>
 				</div>
 			</Idea>
 		</main>

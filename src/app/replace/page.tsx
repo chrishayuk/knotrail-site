@@ -16,7 +16,7 @@ export default function Page() {
 		<main>
 			<header className="hause-grid pt-10 pb-12 sm:pt-16">
 				<div className="col-span-12 lg:col-span-9">
-					<p className="voice-evidence text-sm" style={{ color: "var(--color-accent)" }}>PLAYGROUND · EXPERIMENT</p>
+					<p className="voice-evidence text-sm" style={{ color: "var(--color-accent)" }}>PLAYGROUND</p>
 					<h1 className="voice-editorial text-5xl sm:text-7xl leading-none mt-5">Replace part of a running computation. Test it. Roll it back.</h1>
 					<p className="voice-system text-xl leading-relaxed opacity-85 mt-6 max-w-3xl">This graph works out (x + 2)² − x² in four steps. One step could do it: 4x + 4. Another one looks just as good when x is 2: 6x. Which one would you let in?</p>
 				</div>
@@ -31,7 +31,7 @@ export default function Page() {
 				<div className="col-span-12 md:col-span-9 voice-system text-base leading-relaxed opacity-80 mt-4 space-y-4">
 					<p>This is Knotrail {VERSION} running in your browser, and nothing you do is sent anywhere. Knotrail finds the part between the result and x, checks that the replacement touches nothing else, runs both versions on your inputs and compares what the reader of the result sees. A test checks every number on this page against plain arithmetic.</p>
 					<p><strong>Being accepted means that it agreed on the inputs that were tried, and nothing more.</strong> Asking the same thing three times is repeated evidence. Asking three different things is diverse evidence. Knotrail counts both the same way, because it does not know algebra and cannot tell which inputs would differ. The page counts them apart for you, next to the inputs. That is also why Knotrail keeps the trial, so that you can ask again when you know more.</p>
-					<p>A browser has no disk, so nothing is published to a repository here, and no receipt is stored. On your computer both happen in one step. The part of Knotrail used here is still an experiment.</p>
+					<p>A browser has no disk, so nothing is published to a repository here, and no receipt is stored. On your computer both happen in one step. The calls used here may still change before version 1.0.</p>
 				</div>
 			</section>
 			<Connection text="How does it decide what fits?" links={[{ href: "/docs/substitution", label: "REPLACING PART OF A GRAPH" }, { href: "/demos#swap", label: "THE SAME IDEA, DRAWN" }, { href: "/playground", label: "MORE TO PRESS" }]} />

@@ -23,8 +23,8 @@ export const GROUPS: { id: Group; title: string; text: string }[] = [
 	{ id: "Inspect", title: "See what happened", text: "Find out what ran, and why." },
 ];
 /** What a guide's status line means to a reader. */
-export function availability(o: Operation): "Works today" | "Experimental" | "Research, not released" {
+export function availability(o: Operation): "Works today" | "Research, not released" {
 	if (o.status.startsWith("Experimental branch")) return "Research, not released";
-	// Replacing a part of a computation keeps its mark. The rest is available, though the format on disk may change.
-	return o.group === "Substitute" ? "Experimental" : "Works today";
+	// Only the format on disk is called experimental on this site. The guide itself keeps its own words.
+	return "Works today";
 }
