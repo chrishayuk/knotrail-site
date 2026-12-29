@@ -30,6 +30,64 @@ export const STUDIES: [question: string, answer: string][] = [
 	],
 	[
 		"Can it beat a neural network?",
-		"It beat the small networks trained here on the same number of games. Those are beginners. Averaged over three training runs with 1,024 games each, the networks scored about 37% against Zero without search. The real test was a much better network from outside. Without search it won 76.17% of the points. With one second of processor time a move for both, Zero won 57.91%, over 1,024 games and by rules fixed before the first one. That is one network, inside this project's own search, on one computer."
+		"It beat the small networks trained here on the same number of games. Those are beginners. Averaged over three training runs with 1,024 games each, the networks scored about 37% against Zero without search. The real test was a much better network from outside. Without search it won 76.17% of the points. With one second of processor time a move for both, the original Zero won 57.91%, over 1,024 games and by rules fixed before the first one. That is one network, inside this project's own search, on one computer."
 	]
+];
+
+/** How a piece of evidence was come by. Results of one kind are never offered as results of another. */
+export type Kind = "own" | "taught" | "network" | "test";
+export const KINDS: Record<Kind, [name: string, about: string]> = {
+	own: ["Zero on its own", "It learned from its own games and searches. Every Zero that you can play here is of this kind."],
+	taught: ["With a perfect teacher", "A diagnostic. A solver supplied the answers, to find out what the learner could do with them. These players are not published."],
+	network: ["Neural control", "A small network given the same material, for comparison."],
+	test: ["Independent test", "Openings and positions kept aside, and opponents from outside."],
+};
+/** The road to Zero III, in order. */
+export const CHAPTERS: { title: string; text: string[]; results: [kind: Kind, what: string, result: string][]; open: string; link?: [href: string, text: string] }[] = [
+	{
+		title: "Better evidence was not enough",
+		text: ["The first idea was that Zero learned from bad advice. So it was allowed to leave a comparison open when its searches disagreed, and to learn only from what held up.", "The evidence did get better. The play did not, by any clear margin, and the player kept fewer of its guaranteed wins in all three training runs."],
+		results: [["own", "Comparisons right and reversed, taking everything", "26,140 and 2,037"], ["own", "The same, taking only what held up", "31,756 and 1,683"]],
+		open: "Cleaner lessons are worth little to a learner that cannot express what they say.",
+	},
+	{
+		title: "So it was given a perfect teacher",
+		text: ["To see how much the advice mattered, a solver told a copy of the learner every right answer. This was a test of the learner and not a way to make a player.", "Against ARENA without search it scored less than the copy that had only imitated Zero's own searches, though the difference could be chance. The patterns seemed to hold it back more than the teacher did."],
+		results: [["taught", "Perfect answers, against ARENA without search", "23.61%"], ["own", "Zero's own searches, same patterns", "25.27%"]],
+		open: "One way of learning was tested on one kind of pattern. This is no limit on what a player without search can do.",
+	},
+	{
+		title: "A richer way to describe a position",
+		text: ["The first richer design, which reused its own computations in layers, did worse: 11.13% against ARENA, where plain tables made 18.60%. It had fitted its lessons and could not use them elsewhere.", "What helped was to describe the board by the shapes that never appear in unfinished games. With a perfect teacher, that player reached 41.70%. Learning on its own, a smaller one reached 33.94% on the same openings."],
+		results: [["taught", "New description, perfect answers", "41.70%"], ["own", "New description, its own games", "33.94%"], ["network", "Small network, perfect answers", "38.53%"]],
+		open: "The gap between 33.94% and 41.70% has more than one cause: the teacher, the size and the training all differ.",
+	},
+	{
+		title: "Finding the winning lines of other games",
+		text: ["The same search for missing shapes was run on seven other games and boards. With 512 games it found every winning line of ordinary Connect Four and of six others, in three streams out of three. On Connect Seven it found nothing, because seven cells are more than it can think of at once."],
+		results: [["test", "Legal moves judged, over seven games", "522,351, none wrong"], ["test", "Connect Seven, winning moves missed", "10 of 10"]],
+		open: "The kinds of shape it may consider are still supplied. Finding a new kind is another problem.",
+		link: ["/zero/discovery#games", "Try all eight"],
+	},
+	{
+		title: "Building on what it had found",
+		text: ["From those shapes, Zero built a new computation: prefer a move that leaves two different cells to finish in. Three training streams arrived at the same rule. Counting open lines, the obvious idea, explained almost none of the same positions."],
+		results: [["test", "Decisions changed, of 27,784 positions kept aside", "206"], ["test", "Better and worse, three moves ahead", "128 and 0"], ["test", "Against ARENA without search", "38.18% to 38.77%"]],
+		open: "The last gain is 0.59 points, with a range of −0.07 to 1.25. It is weak evidence of stronger play in whole games.",
+		link: ["/zero/discovery#cells", "Try the rule"],
+	},
+	{
+		title: "Learning it without losing the rest",
+		text: ["Earlier in this project, learning something usually cost something. Here each step kept every guaranteed win of the step before, on 908 late positions. The version that counted lines did not: it lost two."],
+		results: [["test", "Guaranteed wins, step by step", "196, 202, 203"], ["test", "Positions where the earlier player was beaten and the new one always wins", "61"], ["test", "Still unknown for the earlier player", "29"]],
+		open: "This is one computation, added with care. That a player can go on like this for long has not been shown.",
+		link: ["/zero/discovery#beat", "Play the position"],
+	},
+	{
+		title: "Championship II, and what is still missing",
+		text: ["The new player, trained without a solver, sat down against ARENA on 512 new openings. Without search it went from 23.24% to 35.55% on the same openings. With one second a move it scored 58.45%, which is a win by the rules set beforehand, and no clear change from the first championship.", "Without search the network still wins. That is the open problem."],
+		results: [["test", "One second a move", "58.45%"], ["test", "Without search", "35.55%"], ["test", "Without search, right answers on solved positions", "89.08%, and ARENA 89.87%"]],
+		open: "Zero III answers solved positions about as well as the network and still loses to it. Why right answers do not add up to won games is not known.",
+		link: ["/zero/championship", "See every game"],
+	},
 ];
