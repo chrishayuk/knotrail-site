@@ -42,6 +42,7 @@ export default function Page() {
 					<h2>Can it build on what it learned?</h2>
 					<p className="z-lede">First it found the winning patterns. Then it used them to find something better: a move that leaves two places to win.</p>
 					<CellRule />
+					<div className="z-row"><Link className="z-button" href="/zero/inside">Take it apart in Knotrail</Link></div>
 					<More title="How we know">
 						<div className="z-columns">
 							<div><h3>What it was given</h3><p>General operators: count things, and join sets so that nothing is counted twice.</p></div>

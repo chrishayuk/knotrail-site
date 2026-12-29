@@ -50,7 +50,7 @@ export default function Page() {
 				<More title="What is running on these pages?">
 					<p>The frozen players from the experiments, in your browser, in the Rust code that was measured. There is no account and no server that thinks for them.</p>
 					<p>The opponent in the live game above is a small network that this project trained on 256 games. It is weak, and beating it proves little. The <Link href="/zero/championship">championship</Link> was against a much better network from outside the project.</p>
-					<p>Zero is built with <Link href="/">Knotrail</Link>. What the original player learned is a graph of small operations, and every generation is a version that can be opened, changed and run again. The discovery and the new tactic of Zero III run as ordinary Rust, and are not stored in Knotrail yet.</p>
+					<p>Zero is built with <Link href="/">Knotrail</Link>. What the original player learned is a graph of small operations, and every generation is a version that can be opened, changed and run again. The three patterns and the tactic of Zero III are a graph too, and you can <Link href="/zero/inside">take it apart</Link>. The search that found them, and the fast program that plays, are ordinary Rust.</p>
 				</More>
 			</section>
 		</main>
