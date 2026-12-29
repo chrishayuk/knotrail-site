@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
-import secondCup from "@/data/zero/championship2.json";
-import firstCup from "@/data/zero/championship.json";
+import { type Edition, EDITIONS, match as entry } from "@/data/zero/editions";
 import { budget, type Game, games, OPENING, replay } from "@/lib/zero/replay";
 import { Board } from "./Board";
 import { count, Failed } from "./Parts";
@@ -16,8 +15,8 @@ const FIRST = 6;
 
 /** The recorded games, one move at a time. Nothing here is computed again except the solver's opinion.
  * A presentation keeps every total to itself until it is asked, one clock at a time. */
-export function Championship({ present = false, second = false }: { present?: boolean; second?: boolean }) {
-	const matches = second ? secondCup : firstCup;
+export function Championship({ edition, present = false }: { edition: Edition; present?: boolean }) {
+	const { matches, files: folder, player } = EDITIONS[edition];
 	const [shown, setShown] = useState<string[]>([]), stage = useRef<HTMLDivElement>(null);
 	const [id, setId] = useState("1000"), [result, setResult] = useState<Game["result"]>("won"), [pick, setPick] = useState(present ? FIRST : 0), [at, setAt] = useState(OPENING), [playing, setPlaying] = useState(false);
 	const [files, setFiles] = useState<Record<string, Game[]>>({}), [error, setError] = useState(""), [verdicts, setVerdicts] = useState<Verdict[] | null>(null), [solving, setSolving] = useState(false);
@@ -25,7 +24,7 @@ export function Championship({ present = false, second = false }: { present?: bo
 	useEffect(() => {
 		if (files[id]) return;
 		let on = true;
-		fetch(`/zero/${second ? "iii" : "championship"}/games-${id}.txt`).then((r) => { if (!r.ok) throw new Error("The games could not be fetched."); return r.text(); }).then((t) => {
+		fetch(`${folder}games-${id}.txt`).then((r) => { if (!r.ok) throw new Error("The games could not be fetched."); return r.text(); }).then((t) => {
 			if (!on) return;
 			const read = games(t, id === "direct");
 			// Some openings hand the game to whoever moves first, so begin with one that Zero won from the other side.
@@ -33,7 +32,7 @@ export function Championship({ present = false, second = false }: { present?: bo
 			setFiles((f) => ({ ...f, [id]: read }));
 		}, (e) => on && setError(e.message));
 		return () => { on = false; };
-	}, [id, files, present, second]);
+	}, [id, files, present, folder]);
 	const show = (n: number) => { setPick(n); setAt(OPENING); setPlaying(false); setVerdicts(null); };
 	const end = game?.moves.length ?? OPENING, over = Boolean(game) && at >= end, spent = game?.spent[at - OPENING], wait = spent ? Math.max(350, spent[1] / 1000) : 700;
 	useEffect(() => {
@@ -49,9 +48,15 @@ export function Championship({ present = false, second = false }: { present?: bo
 		return () => { stop = true; };
 	}, [solving, game]);
 	useEffect(() => setSolving(false), [game]);
+	// Full screen is one picture at every size: text and board grow with the screen.
+	useEffect(() => {
+		const fit = () => stage.current?.style.setProperty("--k", document.fullscreenElement ? Math.min(innerHeight / 980, innerWidth / 1540).toFixed(3) : "1");
+		document.addEventListener("fullscreenchange", fit); addEventListener("resize", fit);
+		return () => { document.removeEventListener("fullscreenchange", fit); removeEventListener("resize", fit); };
+	}, []);
 	const board = useMemo(() => replay(game?.moves.slice(0, at) ?? ""), [game, at]);
 	const zero = game?.zero ?? 0, tints: [string, string] = zero ? ["var(--z-blue)", "var(--z-amber)"] : ["var(--z-amber)", "var(--z-blue)"], turn = over ? -1 : at % 2;
-	const direct = id === "direct", match = matches.find((m) => m.id === id) as (typeof matches)[number];
+	const direct = id === "direct", match = entry(edition, id);
 	const last = (seat: number) => { for (let p = at - 1; p >= OPENING; p--) if (p % 2 === seat) return game?.spent[p - OPENING]; };
 	const total = (seat: number) => (game?.spent ?? []).reduce((n, [, us], i) => n + (i + OPENING < at && (i + OPENING) % 2 === seat ? us : 0), 0);
 	const slips = (verdicts ?? []).filter((v) => v.after < v.before && v.ply >= OPENING).sort((a, b) => a.ply - b.ply), who = (ply: number) => (ply % 2 === zero ? "Zero" : "ARENA");
@@ -84,7 +89,7 @@ export function Championship({ present = false, second = false }: { present?: bo
 					const mine = last(seat);
 					return (
 						<div key={seat} className="z-seat" data-turn={turn === seat || undefined} style={{ ["--seat" as string]: tints[seat] }}>
-							<p className="z-seat-name"><i aria-hidden="true" />{seat === zero ? (direct ? "Zero Direct" : "Zero Guided") : "ARENA"}</p>
+							<p className="z-seat-name"><i aria-hidden="true" />{seat === zero ? player + (direct ? " Direct" : " Guided") : "ARENA"}</p>
 							<dl className="z-telemetry">
 								<div><dt>Simulations</dt><dd>{direct ? "none" : mine ? count(mine[0]) : "–"}</dd></div>
 								<div><dt>Last move</dt><dd>{mine ? took(mine[1]) : "–"}</dd></div>
