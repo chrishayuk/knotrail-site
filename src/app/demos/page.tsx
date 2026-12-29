@@ -15,7 +15,7 @@ import { SwapPicture } from "@/components/SwapPicture";
 import { WhatIfPicture } from "@/components/WhatIfPicture";
 import { CLINICS, counted, EARLY, WHAT_IF, LIMIT, LIVE, REASON, ROADS, STEPS } from "@/data/runs";
 
-export const metadata: Metadata = { title: "Knotrail Demos", description: "Run for thousands of steps, choose how much to remember, and put wrong learning right. And eleven small demos to press: change a power grid, follow a connection, go back, run a shop that waits, set a limit, swap a sum, plan a delivery round, replace a part, find the nearest clinic, ask what if and stop early.", alternates: { canonical: "/demos" } };
+export const metadata: Metadata = { title: "Knotrail Demos", description: "Run for thousands of steps, choose how much to remember, put wrong learning right, and see what stays when you forget. And eleven small demos to press: change a power grid, follow a connection, go back, run a shop that waits, set a limit, swap a sum, plan a delivery round, replace a part, find the nearest clinic, ask what if and stop early.", alternates: { canonical: "/demos" } };
 const LINE = { borderColor: "var(--color-mist)" };
 const LINK = "voice-system text-base inline-block border-b pb-1 mt-6";
 
@@ -36,11 +36,12 @@ function Demo({ id, n, title, text, more, children }: { id: string; n: number; t
 export default function Page() {
 	return (
 		<main>
-			<Hero kicker="DEMOS" title="PRESS SOMETHING" dek="Three new demos and eleven small ones. Nothing to install, nothing to break." />
+			<Hero kicker="DEMOS" title="PRESS SOMETHING" dek="Four new demos and eleven small ones. Nothing to install, nothing to break." />
 			<section id="new" className="hause-grid gap-y-8 py-16 sm:py-20 border-t" style={LINE}>
 				<h2 className="col-span-12 lg:col-span-6 voice-editorial text-4xl sm:text-5xl leading-none">New in v0.10.</h2>
 				<p className="col-span-12 lg:col-start-7 lg:col-span-6 voice-system text-lg leading-relaxed opacity-85">Long runs that hold less in memory, and learning that can be put right. Press the drawings here, or go straight to the demos.</p>
 				<MatterCards />
+				<p className="col-span-12 lg:col-span-9 voice-system text-lg leading-relaxed opacity-85">There is one more new demo: <Link href="/what-remains" className="underline underline-offset-4">What happens when you forget?</Link> Some scales learn, let their old results go, and are corrected. The demo is new. What it shows is not a new feature of v0.10.</p>
 			</section>
 			<section className="hause-grid py-14 border-t" style={LINE}><div className="col-span-12 lg:col-span-9"><h2 className="voice-editorial text-4xl sm:text-5xl leading-none">More in the playground.</h2><p className="voice-system text-lg leading-relaxed opacity-85 mt-5">A shop that is stopped and goes on, a Sudoku, a maze and more. Each one runs real Knotrail in your browser.</p><Link href="/playground" className={LINK} style={{ borderColor: "var(--color-accent)" }}>Open the playground →</Link></div></section>
 			<Demo id="change" n={1} title="Change a power grid." text="Improve a line, then break a plant. The parts that light up are the only ones worked out again." more={["/execution", "How it knows"]}><ChangePicture steps={STEPS} /></Demo>

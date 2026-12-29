@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Connection } from "@chrishayuk/hause/components/forms/Connection";
 import { Hero } from "@chrishayuk/hause/components/forms/Hero";
 import { PLAIN } from "@/data/plain";
-import { PIN, REPO, SHELVES } from "@/data/docs";
+import { LATER, PIN, REPO, SHELVES } from "@/data/docs";
 
 export const metadata: Metadata = { title: "Knotrail Documentation", description: "The complete Knotrail guides: getting started, the CLI, the graph model, storage, every byte of the file, incremental execution, saved sessions, and benchmarks.", alternates: { canonical: "/docs" } };
 export default function Page() {
@@ -19,7 +19,7 @@ export default function Page() {
 							{s.docs.map(([slug, label]) => <Link key={slug} href={`/docs/${slug}`} className="row"><span className="voice-editorial text-xl">{label}</span><span className="voice-system text-base opacity-80">{PLAIN[slug].text}</span></Link>)}
 						</section>
 					))}
-					<p className="voice-evidence text-xs opacity-60 mt-12">Read from <a className="underline underline-offset-4" href={`${REPO}/commit/${PIN}`}>commit {PIN.slice(0, 12)}</a>.</p>
+					<p className="voice-evidence text-xs opacity-60 mt-12">Read from <a className="underline underline-offset-4" href={`${REPO}/commit/${PIN}`}>commit {PIN.slice(0, 12)}</a>.{LATER && <> The roadmap is newer, from <a className="underline underline-offset-4" href={`${REPO}/commit/${LATER.commit}`}>commit {LATER.commit.slice(0, 12)}</a>.</>}</p>
 				</div>
 			</section>
 			<Connection text="Looking for a type or a function?" links={[{ href: "/how-it-works", label: "HOW IT WORKS" }, { href: "/ask", label: "QUESTIONS" }, { href: `https://docs.rs/knotrail/${VERSION}/knotrail/`, label: "THE RUST API ON DOCS.RS" }]} />

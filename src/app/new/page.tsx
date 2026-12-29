@@ -33,6 +33,7 @@ export default function Page() {
 				<News title="A hundred thousand steps" text="Run 20,000 readings twice, with every result in memory and with only the latest. See what 100,000 steps took." href="/long-run" more="Run it" />
 				<News title="How much should I remember?" text="A reading was wrong. Choose how many results stay in memory, correct it, and see what that costs." href="/remember" more="Choose and correct" />
 				<News title="When learning goes wrong" text="Some scales learn something wrong. Find it, close everything, open it again and put it right." href="/went-wrong" more="Go wrong" />
+				<p className="col-span-12 lg:col-span-9 voice-system text-lg leading-relaxed opacity-85">There is one more new demo: <Link href="/what-remains" className="underline underline-offset-4">What happens when you forget?</Link> It shows what stays when results are let go, and what a correction reaches. The demo is new. What it shows is not a new feature of v0.10.</p>
 			</section>
 			<section className="hause-grid gap-y-12 py-20 border-t" style={LINE}>
 				<h2 className="col-span-12 voice-editorial text-4xl sm:text-6xl leading-none">What you can do now.</h2>
