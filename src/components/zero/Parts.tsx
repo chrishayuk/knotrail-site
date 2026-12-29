@@ -18,11 +18,11 @@ export function SeatCard({ seat, colour, thought, thinking, turn }: { seat: Seat
 	return (
 		<div className="z-seat" data-turn={turn || undefined} style={{ ["--seat" as string]: colour }}>
 			<p className="z-seat-name"><i aria-hidden="true" />{nameOf(seat)}</p>
-			{seat === "human" ? <p className="z-dim">{turn ? "Your move. Pick a column." : "Waiting."}</p> : (
+			{seat === "human" ? <p className="z-dim">{turn ? "Your move. Pick a column." : "Waiting."}</p> : !thought ? <p className="z-dim">{thinking ? "Thinking." : "Has not moved yet."}</p> : (
 				<dl className="z-telemetry">
-					<div><dt>{direct ? "Looks ahead" : "Simulations"}</dt><dd>{direct ? "never" : thought ? count(thought.simulations) : "–"}</dd></div>
-					<div><dt>{thinking ? "Thinking" : "Thought for"}</dt><dd>{thought ? time(thought.microseconds) : "–"}</dd></div>
-					<div><dt>Expects</dt><dd>{thought && thought.value !== null ? signed(thought.value) : "–"}</dd></div>
+					<div><dt>{direct ? "Looks ahead" : "Simulations"}</dt><dd>{direct ? "never" : count(thought.simulations)}</dd></div>
+					<div><dt>{thinking ? "Thinking" : "Thought for"}</dt><dd>{time(thought.microseconds)}</dd></div>
+					{thought.value !== null && <div><dt>Expects</dt><dd>{signed(thought.value)}</dd></div>}
 				</dl>
 			)}
 		</div>

@@ -27,11 +27,12 @@ export function Hero() {
 	const last = (seat: number) => { for (let p = line.length - 1; p >= 0; p--) if (p % 2 === seat && thoughts[p]) return thoughts[p]; };
 	return (
 		<div ref={box} className="z-hero-match">
+			<p className="z-live"><b>Live demonstration</b> Zero III against Neural S, a small network trained here. Not the championship opponent.</p>
 			<Board cells={board?.cells ?? Array(42).fill(0)} colours={tints} line={board?.line} legal={board?.legal} last={board && line ? landed(board.cells, Number(line.at(-1))) : undefined} lean={turn >= 0 ? lean(live) : undefined} best={turn >= 0 ? live?.best : undefined} tint={tints[Math.max(0, turn)]} label="A live game between Zero III Guided and a neural network" />
 			<div className="z-seats">{seats.map((s, i) => <SeatCard key={i} seat={s} colour={tints[i]} turn={turn === i} thinking={turn === i && running} thought={(turn === i && live) || last(i)} />)}</div>
 			<div className="z-row">
 				<button type="button" className="z-button" onClick={() => setWanted(!wanted)}>{wanted ? "Pause" : "Play"}</button>
-				<p className="z-dim" aria-live="polite">{over && board ? (board.winner ? `${nameOf(seats[board.winner - 1])} wins.` : "A draw.") : "Live. Both are thinking in your browser, 100 simulations a move."}</p>
+				<p className="z-dim" aria-live="polite">{over && board ? (board.winner ? `${nameOf(seats[board.winner - 1])} wins.` : "A draw.") : "Both are thinking in your browser, 100 simulations a move."}</p>
 			</div>
 			<Failed why={match.error} />
 		</div>

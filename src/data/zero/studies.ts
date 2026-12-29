@@ -91,3 +91,24 @@ export const CHAPTERS: { title: string; text: string[]; results: [kind: Kind, wh
 		link: ["/zero/championship", "See every game"],
 	},
 ];
+/** The three chapters of the research page. The numbers in `studies` are places in STUDIES; the third chapter is CHAPTERS. */
+export const PARTS: { name: string; title: string; text: string; result: string; meaning: string; link: [href: string, text: string]; studies?: number[] }[] = [
+	{
+		name: "Zero I", title: "Learning without neural networks",
+		text: "Zero plays itself, looks for patterns that help, and keeps the ones that hold up. Could that be enough to stand up to a neural network?",
+		result: "57.91%", meaning: "of the points against a network from outside, over 1,024 games with one second a move. Without search it lost clearly.",
+		link: ["/zero/championship/i", "Replay the first championship"], studies: [0, 1, 6, 7],
+	},
+	{
+		name: "Zero II", title: "Forgetting, recovery and composition",
+		text: "More training made it worse at things it could already do. So its computations were taken out one at a time, to see what each was for.",
+		result: "18 lost, 3 won back", meaning: "guaranteed wins, when a single computation was removed. The same knowledge helped in one place and got in the way in another.",
+		link: ["/zero/inside", "Remove that computation"], studies: [2, 3, 4, 5],
+	},
+	{
+		name: "Zero III", title: "Discovering new computations",
+		text: "Better lessons did not help a player that could not describe what it saw. So it was given a way to find descriptions of its own.",
+		result: "3 of 1,296,603", meaning: "possible patterns survived, and they are the winning lines of Connect Four. Then it built a new strategy from them.",
+		link: ["/zero/discovery", "Run the discovery"],
+	},
+];

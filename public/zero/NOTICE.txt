@@ -1,5 +1,4 @@
 Knotrail Zero
-Copyright 2026 Chris Hay
 
 The files published under https://knotrail.org/zero/ are licensed under the
 Apache License, Version 2.0. See LICENSE.txt. They are the players, the
@@ -7,8 +6,8 @@ generations, the two small neural networks (XS.net and S.net), the compiled
 engine (zero.wasm), Zero III (zero-iii.wasm, one program with its three
 players inside), and the records of both championships and of the discovery.
 
-The source code of Knotrail Zero is not published, and this license does not
-cover it. ARENA Education's network is not among these files. It has its own
+The source code is at https://github.com/chrishayuk/knotrail-zero under the same
+license. ARENA Education's network is not among these files. It has its own
 terms: https://huggingface.co/arena-education/2.5-alphazero-connect4-weights
 
 zero-iii.wasm also contains the Rust standard library and the libc crate, under
