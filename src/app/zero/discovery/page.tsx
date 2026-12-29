@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: "Discovery: How Zero Found Out What W
 export default function Page() {
 	return (
 		<main className="z-page">
-			<header><h1>Nobody told this learner that four in a row wins.</h1><p className="z-lede">We showed it unfinished games and gave it a way to investigate patterns. Out of {(1296603).toLocaleString("en-GB")} possibilities, it kept three. Then it used them to learn a new strategy.</p><p className="z-note">The game engine knows the rules and stops each game when somebody wins. The learner sees only the boards.</p></header>
+			<header><h1>Nobody told this learner that four in a row wins.</h1><p className="z-lede">We showed it unfinished games and gave it a way to investigate patterns. Out of {(1296603).toLocaleString("en-GB")} possibilities, it kept three. Then it used them to learn a new tactic.</p><p className="z-note">The game engine knows the rules and stops each game when somebody wins. The learner sees only the boards.</p></header>
 			<Stages steps={STEPS}>
 				<section id="four" className="z-chapter">
 					<h2 className="sr-only">Can AI discover how to win?</h2>

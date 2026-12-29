@@ -36,7 +36,7 @@ export default function Page() {
 				<div className="z-row"><Link className="z-button z-primary" href="/zero/discovery#cells">See what it built from this</Link><Link className="z-button" href="/zero/discovery#beat">Try to beat it</Link></div>
 			</section>
 			<section className="z-wide-section">
-				<p className="z-lede">Not convinced? Here is <Link href="/zero/doubts">why you might not be impressed</Link>, and what we can answer.{SOURCE && <> Or <a href={SOURCE}>read the source</a>.</>}</p>
+				{SOURCE && <p className="z-lede">You need not take our word for it. <a href={SOURCE}>The source is public</a>, with one command for each claim.</p>}
 				<ul className="z-index">{ZERO_PAGES.map((p) => <li key={p.href}><Link href={p.href}><b>{p.title}</b><span>{p.text}</span></Link></li>)}</ul>
 			</section>
 			<section className="z-wide-section">
@@ -50,7 +50,7 @@ export default function Page() {
 				<More title="What is running on these pages?">
 					<p>The frozen players from the experiments, in your browser, in the Rust code that was measured. There is no account and no server that thinks for them.</p>
 					<p>The opponent in the live game above is a small network that this project trained on 256 games. It is weak, and beating it proves little. The <Link href="/zero/championship">championship</Link> was against a much better network from outside the project.</p>
-					<p>Zero is built with <Link href="/">Knotrail</Link>. What it learns is a graph of small operations, and every generation is a version that can be opened, changed and run again.</p>
+					<p>Zero is built with <Link href="/">Knotrail</Link>. What the original player learned is a graph of small operations, and every generation is a version that can be opened, changed and run again. The discovery and the new tactic of Zero III run as ordinary Rust, and are not stored in Knotrail yet.</p>
 				</More>
 			</section>
 		</main>

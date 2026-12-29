@@ -15,6 +15,8 @@ const KEPT = RECORD.runs[RECORD.runs.length - 1].shapes;
 const W = 6, H = 5, TINTS: [string, string] = ["var(--z-amber)", "var(--z-rival)"];
 
 const direction = (s: Cells) => (s.every((p) => p[1] === s[0][1]) ? "Horizontal" : s.every((p) => p[0] === s[0][0]) ? "Vertical" : s.every((p) => Math.abs(p[0] - s[0][0]) === Math.abs(p[1] - s[0][1])) ? "Diagonal" : "Not a line");
+/** The learner counts a pattern and its mirror image as one. */
+const mirror = (s: Cells): Cells => { const far = Math.max(...s.map((p) => p[0])); return s.map(([x, y]) => [far - x, y]); };
 
 /** Look at unfinished games the way the learner did, and run its search over all of its candidates. */
 export function Finder({ small = false }: { small?: boolean }) {
@@ -55,9 +57,9 @@ export function Finder({ small = false }: { small?: boolean }) {
 						<div className="z-row"><button type="button" className="z-button z-primary" disabled={miner.busy} onClick={() => { setShape([]); room.current?.scrollIntoView({ block: "nearest" }); miner.run(GAME, games, seed); }}>{miner.busy ? "Searching…" : "Find the patterns"}</button></div>
 					</> : <>
 						<p className="z-score">{found!.kept.length}<small> of {count(found!.total)} survived</small></p>
-						{found!.kept.length > 0 && <ul className="z-survivors">{found!.kept.slice(0, 6).map((s) => <li key={JSON.stringify(s)}><Shape cells={s} size={small ? 76 : 92} />{direction(s)}</li>)}</ul>}
+						{found!.kept.length > 0 && <ul className="z-survivors">{found!.kept.slice(0, 6).map((s) => <li key={JSON.stringify(s)}><span><Shape cells={s} size={small ? 76 : 84} />{direction(s) === "Diagonal" && <Shape cells={mirror(s)} size={small ? 76 : 84} />}</span>{direction(s)}{direction(s) === "Diagonal" && ", and its mirror image"}</li>)}</ul>}
 						<p className="z-large">{right ? "Every way to win at Connect Four." : "Not the right answer yet."}</p>
-						<p>{right ? `Nobody supplied these. The search began with ${count(found!.absent)} patterns that were never seen complete, and kept the ones whose parts were common.` : "With this few games, chance hides patterns or invents them. Give it more."}</p>
+						<p>{right ? `${count(found!.absent)} patterns never turned up. Most were missing because they are rare: even their parts hardly appear. The parts of these three are common. They should have turned up, and never did.` : "With this few games, chance hides patterns or invents them. Give it more."}</p>
 						<div className="z-row"><button type="button" className="z-button" onClick={() => again(right ? games : 512, seed + 1)}>{right ? "Again, on new games" : "Try 512 new games"}</button></div>
 					</>}
 					<Failed why={miner.error} />

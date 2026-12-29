@@ -108,7 +108,7 @@ export const PARTS: { name: string; title: string; text: string; result: string;
 	{
 		name: "Zero III", title: "Discovering new computations",
 		text: "Better lessons did not help a player that could not describe what it saw. So it was given a way to find descriptions of its own.",
-		result: "3 of 1,296,603", meaning: "possible patterns survived, and they are the winning lines of Connect Four. Then it built a new strategy from them.",
+		result: "3 of 1,296,603", meaning: "possible patterns survived, and they are the winning lines of Connect Four. Then it built a new tactic from them.",
 		link: ["/zero/discovery", "Run the discovery"],
 	},
 ];
