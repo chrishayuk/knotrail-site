@@ -8,9 +8,15 @@ export const DOCS: Doc[] = docsJson.docs;
 export const PIN = docsJson.commit;
 export const PIN_DATE = docsJson.date;
 export const REPO = "https://github.com/chrishayuk/knotrail";
-/** The roadmap from a commit after the release, if there is a newer one. Only its own page shows it: quotes stay with the release. */
-export type Later = Doc & { commit: string; date: string };
-export const LATER: Later | null = laterJson.guide;
+/** Guides that were corrected after the release. Their pages show the new text, and quotes are taken from it. */
+export const LATER: { commit: string | null; date: string | null; guides: Doc[] } = laterJson;
+/** The only guides that may be newer than the release, and the one commit they may come from. `check:release` refuses any other. */
+export const CORRECTED = { version: "0.10.1", commit: "115b2894b4e8fae5e3be4e47f38ac42809f0ce73", guides: ["compute", "cli", "session-format", "changelog"] };
+/** A guide as the site shows it, and the commit it comes from. */
+export function shown(slug: string): { guide: Doc; commit: string; correctedOn: string | null } {
+	const later = LATER.guides.find((x) => x.slug === slug);
+	return later ? { guide: later, commit: LATER.commit!, correctedOn: LATER.date } : { guide: doc(slug), commit: PIN, correctedOn: null };
+}
 
 /** The reference shelf, in reading order. The label is what the shelf calls a guide. */
 export const SHELVES: { label: string; docs: [slug: string, label: string][] }[] = [
@@ -32,7 +38,7 @@ export const sourceLink = (path: string, commit = PIN) => `${REPO}/blob/${commit
 export const anchor = (heading: string) => heading.toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, "").trim().replace(/\s/g, "-");
 
 function body(slug: string, heading: string): string {
-	const lines = doc(slug).markdown.split("\n");
+	const lines = shown(slug).guide.markdown.split("\n");
 	let fenced = false;
 	let level = 0;
 	const out: string[] = [];

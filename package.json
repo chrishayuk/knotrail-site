@@ -10,7 +10,7 @@
     "test": "npm run check:hause && tsx --test tests/*.test.ts",
     "check:hause": "node node_modules/@chrishayuk/hause/scripts/consumer-sync.mjs",
     "sync:docs": "tsx scripts/ingest-docs.ts",
-    "sync:roadmap": "tsx scripts/later-roadmap.ts",
+    "sync:later": "tsx scripts/later-guides.ts",
     "check:docs": "tsx scripts/ingest-docs.ts --check",
     "sync:operations": "tsx scripts/ingest-operations.ts",
     "check:operations": "tsx scripts/ingest-operations.ts --check",

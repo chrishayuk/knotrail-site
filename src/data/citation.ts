@@ -2,7 +2,7 @@ import { citationMeta, type CitationRecord } from "@chrishayuk/hause/cite";
 import type { ProvenanceEvent } from "@chrishayuk/hause/components/forms/Provenance";
 import { buildIdentifiers } from "./build";
 import { chapter } from "./chapters";
-import { PIN, REPO } from "./docs";
+import { LATER, PIN, REPO } from "./docs";
 import { VERSION } from "./version";
 
 /** Publication records. No DOI is listed because none is registered. */
@@ -25,11 +25,13 @@ export const SOFTWARE: CitationRecord = {
 	identifiers: [
 		{ label: "crate", value: `knotrail ${VERSION}`, href: `https://crates.io/crates/knotrail/${VERSION}` },
 		{ label: "guides quoted from", value: PIN.slice(0, 12), href: `${REPO}/commit/${PIN}` },
+		...(LATER.commit ? [{ label: "corrected guides from", value: LATER.commit.slice(0, 12), href: `${REPO}/commit/${LATER.commit}` }] : []),
 		...buildIdentifiers(),
 	],
 };
 
 export const HISTORY: ProvenanceEvent[] = [
+	{ date: "2026-12-29", text: "Corrected guides for v0.10.1. They said to verify checkpoints if you do not trust what is saved. That is not enough, and neither is dropping the saved results. The guide now has all the steps. It also names a known fault in v0.10.0 and v0.10.1, in which results of a calculation in doubt can reach others. The program itself is the same." },
 	{ date: "2026-12-29", text: "v0.10.1. A repair. In v0.10.0 a calculation that learns could learn wrong graphs without a word. That needs three things together: a limit on the results that are held, called held_ticks, steps that choose what they read, and a correction further back than what is held. By default the limit is not set, and then nothing was wrong. Upgrade if you set it, and look at what was learned with it: an audit does not notice such graphs. Nothing else in the engine has changed, and files stay as they are." },
 	{ date: "2026-12-29", text: "v0.10.0. A long run needs much less memory if you set limits on what a session holds. Nothing is limited unless you ask, and no answer depends on it. Memory still grows with the ticks. With limits, a session that learned opened more slowly, and a correction far back cost more. What was learned from a result that is later found wrong stays in doubt until it is learned again, also after a restart. Two faults of v0.9.0 are fixed: a save that could leave out commits, and one running session saved into two copies of a file. Files of v0.9.0 open, and v0.9.0 opens files of this version. The first save to an old file checks the whole file once. Some calls in the library changed. The API and the format on disk may still change before 1.0." },
 	{ date: "2026-12-28", text: "v0.9.0. A running calculation can have a history, survive a restart, and have its past corrected. One file holds a graph, its versions and its saved sessions. New: checkpoints that were worked out twice before they count, a limit on saved results, commands for branches and old versions, an audit of the whole file, and damage that is refused by name. Gone: the .ktr files, the histories made of them, and Archive. A program converts graphs, histories and repositories of earlier versions. Sessions and archives saved by v0.8 are not converted. Without a limit on saved results, long sessions open and save more slowly than in v0.8.0 and take larger files. Many small commits cost more until they are packed. A call in the library recovers a file that is only out of order. The API and the format on disk may still change before 1.0." },
