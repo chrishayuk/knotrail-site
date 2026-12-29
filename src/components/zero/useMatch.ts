@@ -4,10 +4,10 @@ import { contender } from "@/data/zero/players";
 import { ask, board, type Board, type Budget, think, type Thought } from "@/lib/zero/engine";
 
 export type Seat = "human" | (string & {});
-type Options = { seats: [Seat, Seat]; /** One clock for both, or each player's own simulations. */ ms?: number; pace?: number; start?: string; running?: boolean };
+type Options = { seats: [Seat, Seat]; /** One clock for both, one number of simulations for both, or each player's own simulations. */ ms?: number; sims?: number; pace?: number; start?: string; running?: boolean };
 
 /** A match as a line of columns. What is shown can be an earlier moment of it. */
-export function useMatch({ seats, ms, pace = 650, start = "", running: begin = false }: Options) {
+export function useMatch({ seats, ms, sims, pace = 650, start = "", running: begin = false }: Options) {
 	const [line, setLine] = useState(start), [at, setAt] = useState(start.length), [running, setRunning] = useState(begin);
 	const [shown, setShown] = useState<{ line: string; board: Board } | null>(null);
 	const [thoughts, setThoughts] = useState<Record<number, Thought>>({}), [live, setLive] = useState<Thought | null>(null), [error, setError] = useState("");
@@ -24,7 +24,7 @@ export function useMatch({ seats, ms, pace = 650, start = "", running: begin = f
 	useEffect(() => {
 		if (!running || !ready || ready.over || mover === "human") return;
 		const stop = new AbortController(), who = contender(mover), began = performance.now(), mine = game.current;
-		const budget: Budget = ms ? { ms } : { sims: who.sims ?? 1 };
+		const budget: Budget = ms ? { ms } : { sims: sims ?? who.sims ?? 1 };
 		(async () => {
 			const thought = await think(who.mind, line, budget, { signal: stop.signal, onProgress: (t) => !stop.signal.aborted && setLive(t) });
 			await new Promise((r) => setTimeout(r, Math.max(0, pace - (performance.now() - began))));
@@ -34,7 +34,7 @@ export function useMatch({ seats, ms, pace = 650, start = "", running: begin = f
 			setLine(line + thought.best); setAt(line.length + 1);
 		})().catch((e) => { if (!stop.signal.aborted) { setError(String(e.message)); setRunning(false); } });
 		return () => { stop.abort(); setLive(null); };
-	}, [running, ready, mover, line, ms, pace]);
+	}, [running, ready, mover, line, ms, sims, pace]);
 
 	const play = useCallback((column: number) => { setLine(line + column); setAt(line.length + 1); setRunning(true); }, [line]);
 	const restart = useCallback((from = "", go = true) => { game.current++; setLine(from); setAt(from.length); setThoughts({}); setLive(null); setError(""); setRunning(go); }, []);
