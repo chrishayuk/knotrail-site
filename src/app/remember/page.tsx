@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Connection } from "@chrishayuk/hause/components/forms/Connection";
 import { RememberPicture } from "@/components/RememberPicture";
 import { VERSION } from "@/data/version";
@@ -30,7 +31,7 @@ export default function Page() {
 				<h2 className="col-span-12 voice-editorial text-3xl sm:text-4xl">What is real here?</h2>
 				<div className="col-span-12 md:col-span-9 voice-system text-base leading-relaxed opacity-80 mt-4 space-y-4">
 					<p>This is Knotrail {VERSION} running in your browser, and nothing you do is sent anywhere. The operations are the engine&apos;s own count, and the times are your computer&apos;s. The meters are made up: <a className="border-b" href="https://github.com/chrishayuk/knotrail-site/tree/main/playground/held">a small Rust program</a> written for this site. After each try the correction is taken back, so that every try begins at the same place. That work is not counted.</p>
-					<p>The limit is <code>held_ticks</code>. What the meters said stays in memory here, so memory doesn&apos;t go to nothing. This run has no file. With one, Knotrail first looks there for a saved result.</p>
+					<p>The limit is <code>held_ticks</code>. If you set it in a program of your own, use v0.10.1 or later. <Link href="/memory#repair" className="border-b">Why</Link>. What the meters said stays in memory here, so memory doesn&apos;t go to nothing. This run has no file. With one, Knotrail first looks there for a saved result.</p>
 				</div>
 			</section>
 			<Connection text="And in a long run?" links={[{ href: "/long-run", label: "A HUNDRED THOUSAND STEPS" }, { href: "/memory#choose", label: "HOW TO CHOOSE" }, { href: "/change-the-past", label: "CHANGE THE PAST" }]} />

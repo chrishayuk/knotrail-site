@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Limits on Memory for Long Runs", des
 const LINE = { borderColor: "var(--color-mist)" };
 const ACCENT = { borderColor: "var(--color-accent)" };
 const LIMITS = `let options = Options {
-    // Results of the latest 50 ticks.
+    // Results of the latest 50 ticks. Needs v0.10.1 or later.
     held_ticks: 50,
     // Bytes of what was observed.
     held_evidence: 4_000_000,
@@ -34,13 +34,25 @@ export default function Page() {
 				]} /></div>
 			</section>
 			<section className="hause-grid gap-y-10 py-20 border-t" style={LINE}>
-				<div className="col-span-12 lg:col-span-5"><h2 className="voice-editorial text-4xl sm:text-5xl leading-none">Nothing is limited unless you ask.</h2><p className="voice-system text-lg leading-relaxed opacity-85 mt-6">You set the limits in your program. There is no command for them. They change time and memory, and never an answer.</p><p className="voice-system text-lg leading-relaxed opacity-85 mt-4">These are the limits of the measurements below. They are an example, not advice.</p></div>
+				<div className="col-span-12 lg:col-span-5"><h2 className="voice-editorial text-4xl sm:text-5xl leading-none">Nothing is limited unless you ask.</h2><p className="voice-system text-lg leading-relaxed opacity-85 mt-6">You set the limits in your program. There is no command for them. They change time and memory, and never an answer. For <code>held_ticks</code> that needs v0.10.1 or later. <a href="#repair" className="border-b" style={ACCENT}>Why</a>.</p><p className="voice-system text-lg leading-relaxed opacity-85 mt-4">These are the limits of the measurements below. They are an example, not advice.</p></div>
 				<div className="col-span-12 lg:col-start-7 lg:col-span-6 min-w-0"><CodeBlock kind="code" code={LIMITS} name="the three limits in Rust" /></div>
+			</section>
+			<section id="repair" className="hause-grid gap-y-10 py-20 border-t scroll-mt-24" style={LINE}>
+				<div className="col-span-12 lg:col-span-4"><h2 className="voice-editorial text-4xl sm:text-5xl leading-none">Did you use held_ticks in v0.10.0?</h2><p className="voice-system text-lg leading-relaxed opacity-85 mt-6">That version could learn wrong graphs under this limit, and save them without a word. v0.10.1 repairs it. Upgrade before you set the limit.</p></div>
+				<div className="col-span-12 lg:col-span-8"><p className="voice-system text-lg leading-relaxed opacity-85 mb-6">You can have been hit only if all three of these are true for a graph that learns.</p><Terms items={[
+					["The limit was set", "You set held_ticks. By default it is not set."],
+					["Steps choose what they read", "Your operations use is_candidate and select."],
+					["You corrected far back", "You changed a tick further back than those that were held, with intervene, withdraw or reinstate."],
+				]} /><h3 className="voice-editorial text-2xl sm:text-3xl mt-12">How to find out, and mend it.</h3><ol className="voice-system text-base leading-relaxed opacity-85 list-decimal pl-5 mt-4 space-y-2">
+					<li>Install v0.10.1. Work on a copy of the file, and leave <code>held_ticks</code> unset until you are done.</li>
+					<li>Have every checkpoint that still counts verified again, the oldest first. Then make a new one and verify that too. A new one alone is not enough.</li>
+					<li>If none has a finding, the graphs are right. If one has, stop there and let the graph learn again. What it was told, and your corrections, are right in the file.</li>
+				</ol><p className="voice-system text-base leading-relaxed opacity-85 mt-6"><code>knotrail audit</code> does not find such graphs, and neither does opening the file. If somebody else took over a wrong graph, it stays wrong there, so tell them. <Link href="/docs/compute#graphs-that-v0100-learned-wrongly-under-a-limit" className="border-b" style={ACCENT}>All the steps, in the guide</Link>.</p></div>
 			</section>
 			<section id="saves" className="hause-grid gap-y-8 pt-20 border-t scroll-mt-24" style={LINE}>
 				<h2 className="col-span-12 lg:col-span-5 voice-editorial text-4xl sm:text-5xl leading-none">What they save.</h2>
 				<div className="col-span-12 lg:col-start-7 lg:col-span-6 voice-system text-lg leading-relaxed opacity-85 space-y-4">
-					<p>Two calculations ran for 100,000 ticks, in v0.9.0 and with these limits in v0.10. Both are made up for the measurement. All values that the program compares were the same.</p>
+					<p>Two calculations ran for 100,000 ticks, in v0.9.0 and with these limits in v0.10.0. Both are made up for the measurement. All values that the program compares were the same.</p>
 					<p>One is told everything anew at every tick. Its training went from 346 to 202 seconds, and its highest memory from 2,283 to 32 MB.</p>
 					<p>The other one learns, so it makes a new version of its graph at every tick. It went from 92 to 78 seconds, and from 643 to 105 MB. In other runs it was 704 MB before, and 100 to 105 with limits.</p>
 				</div>

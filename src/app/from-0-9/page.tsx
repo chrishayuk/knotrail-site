@@ -16,7 +16,7 @@ const FILES: [string, string][] = [
 	["Files from before v0.9", "They still need the converter."],
 ];
 const CODE: [string, string][] = [
-	["Options", "Has two new fields, held_ticks and held_evidence. If your code names every field, end it with ..Options::DEFAULT."],
+	["Options", "Has two new fields, held_ticks and held_evidence. Set held_ticks only with v0.10.1 or later, because v0.10.0 could learn wrong graphs with it. If your code names every field, end it with ..Options::DEFAULT."],
 	["Session::observed", "Each item is a Result now, because what was observed may have to be read from the file again."],
 	["Refusal::Doubtful", "Every change to a graph that learned is refused once a result in the file was found wrong. Evolution::learn_again is the way out."],
 	["Refusal::NoProgress", "A limit is too small for even the next step. It says what that step needs. Before, this was Refusal::Budget, and trying again did not help."],
@@ -35,10 +35,10 @@ export default function Page() {
 			</header>
 			<section id="files" className="hause-grid gap-y-8 py-20 border-t scroll-mt-24" style={LINE}><h2 className="col-span-12 lg:col-span-4 voice-editorial text-4xl sm:text-5xl leading-none">Your files.</h2><div className="col-span-12 lg:col-span-8"><Terms items={FILES} /></div></section>
 			<div className="py-12 border-t" style={LINE}>
-				<Step n={1} title="Install v0.10" why="This replaces the command line tool. It doesn't touch your files." code="cargo install --locked knotrail-cli" />
+				<Step n={1} title="Install v0.10.1" why="This replaces the command line tool. It doesn't touch your files." code="cargo install --locked knotrail-cli" />
 				<Step n={2} title="Check each file" why="Close every program that uses it. The audit reads all of the file and writes nothing. The 1000 is the most versions it may check." code="knotrail audit shop.db 1000" />
-				<Step n={3} title="Make a backup" why={<>Do it with v0.10, before the first save. It checks the original first. v0.9.0 could copy a damaged file and say that all was well. <Link href="/recovery#backup" className="underline underline-offset-4">How to make one</Link>.</>} />
-				<Step n={4} title="Move your program" why="Then change the calls below, if your program uses them." code="cargo add knotrail@0.10 --features compute,sqlite" />
+				<Step n={3} title="Make a backup" why={<>Do it with v0.10.1, before the first save. It checks the original first. v0.9.0 could copy a damaged file and say that all was well. <Link href="/recovery#backup" className="underline underline-offset-4">How to make one</Link>.</>} />
+				<Step n={4} title="Move your program" why="Then change the calls below, if your program uses them." code="cargo add knotrail@0.10.1 --features compute,sqlite" />
 			</div>
 			<section id="faults" className="hause-grid gap-y-10 py-20 border-t scroll-mt-24" style={LINE}>
 				<div className="col-span-12"><h2 className="voice-editorial text-4xl sm:text-6xl leading-none">Two faults of v0.9.0.</h2><p className="voice-system text-lg leading-relaxed opacity-85 mt-6 max-w-3xl">Both are repaired in v0.10. But a file that v0.9.0 wrote may still carry the damage. Both need special circumstances, so most files will have neither.</p></div>

@@ -6,6 +6,7 @@
 // It refuses before it changes anything, unless both crates are on crates.io and the tag is there.
 // A trial builds against the checkout instead, and check:release refuses what it makes.
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { source } from "./source.mjs";
@@ -19,7 +20,7 @@ const run = (program, ...args) => { console.log("\n" + [program, ...args].join("
 const stop = (why) => { console.error(why); process.exit(1); };
 const change = (path, edit) => { const old = readFileSync(path, "utf8"), text = edit(old); if (text !== old) writeFileSync(path, text); return text !== old; };
 
-let app = null;
+let app = null, sha = null;
 if (!trial) {
 	if (from.draft) stop(`The checkout is not at the tag v${version}.`);
 	if (notes.version !== version) stop(`scripts/release-notes.json is about ${notes.version}. Write it for ${version}.`);
@@ -28,13 +29,16 @@ if (!trial) {
 		if (!index.ok || !(await index.text()).split("\n").some((line) => line && JSON.parse(line).vers === version && !JSON.parse(line).yanked)) stop(`${crate} ${version} is not on crates.io.`);
 	}
 	const zip = `https://github.com/chrishayuk/knotrail/releases/download/v${version}/Knotrail-Workbench-${version}-macos.zip`;
-	if ((await fetch(zip, { method: "HEAD" })).ok) app = version;
-	else console.log("This release has no Mac app. APP_VERSION stays as it is.");
+	const packed = await fetch(zip);
+	if (packed.ok) {
+		app = version;
+		sha = createHash("sha256").update(Buffer.from(await packed.arrayBuffer())).digest("hex");
+	} else console.log("This release has no Mac app. APP_VERSION stays as it is.");
 }
 
 change("src/data/version.ts", (t) => {
 	t = t.replace(/(export const VERSION = )"[^"]+"/, `$1"${version}"`);
-	return app ? t.replace(/(export const APP_VERSION = )"[^"]+"/, `$1"${app}"`) : t;
+	return app ? t.replace(/(export const APP_VERSION = )"[^"]+"/, `$1"${app}"`).replace(/(export const APP_SHA256 = )"[^"]+"/, `$1"${sha}"`) : t;
 });
 for (const demo of readdirSync("playground")) {
 	const manifest = `playground/${demo}/Cargo.toml`;
