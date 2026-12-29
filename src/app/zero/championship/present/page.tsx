@@ -9,7 +9,7 @@ export default function Page() {
 		<main className="z-page">
 			<header><h1>Zero against ARENA</h1><p className="z-lede">Recorded games, replayed at the pace they were played. Watch a few, guess who came out ahead, and then reveal the score, one clock at a time.</p></header>
 			<Championship present />
-			<p className="z-note">ARENA is a neural network trained by others in the style of AlphaZero. It is not DeepMind&apos;s. <Link href="/zero/championship">The full championship page</Link> gives everything away.</p>
+			<p className="z-note">ARENA is a neural network trained by others in the style of AlphaZero. It is not DeepMind&apos;s. <Link href="/zero/championship/i">The full championship page</Link> gives everything away.</p>
 		</main>
 	);
 }

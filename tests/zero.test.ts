@@ -1,3 +1,5 @@
+import championship2 from "../src/data/zero/championship2.json";
+import { createPlayer } from "../public/zero/iii/zero-iii.mjs";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { createHash } from "node:crypto";
@@ -47,10 +49,10 @@ test("Knotrail computes the same bits in the page, for a player with and without
 		}
 	}
 });
-test("every published championship game ends as its record says, and the games add up to the table", () => {
-	const openings = readFileSync(ROOT + "/championship/openings.txt", "utf8").trim().split("\n");
-	for (const m of championship) {
-		const all = games(readFileSync(`${ROOT}/championship/games-${m.id}.txt`, "utf8"), m.id === "direct"), pairs: number[] = Array(m.games / 2).fill(0), first = [0, 0];
+for (const [dir, scores] of [["championship", championship], ["iii", championship2]] as const) test(dir + " games agree with the record and the table", () => {
+	const openings = readFileSync(ROOT + "/" + dir + "/openings.txt", "utf8").trim().split("\n");
+	for (const m of scores) {
+		const all = games(readFileSync(`${ROOT}/${dir}/games-${m.id}.txt`, "utf8"), m.id === "direct"), pairs: number[] = Array(m.games / 2).fill(0), first = [0, 0];
 		assert.deepEqual(all.map((g) => g.index), Array.from({ length: m.games }, (_, i) => i));
 		for (const g of all) {
 			const { line } = replay(g.moves), winner = line.length ? (g.moves.length - 1) % 2 : -1;
@@ -71,7 +73,13 @@ test("every published championship game ends as its record says, and the games a
 });
 test("everybody at the table makes a legal move, and Generation 0 takes the first column", async () => {
 	const ask = await start();
+	const player = await createPlayer(readFileSync(ROOT + "/iii/zero-iii.wasm"));
 	for (const { id, mind, sims } of CONTENDERS) {
+		if (id.startsWith("iii-")) {
+			const best = player(id.slice(4), "33");
+			assert.ok(best >= 0 && best < 7, id);
+			continue;
+		}
 		if (mind.file !== "playouts") ask((mind.file.endsWith(".net") ? "net " : "load ") + mind.file, readFileSync("public" + mind.file));
 		if (mind.direct && !mind.file.endsWith(".net")) {
 			const best = ask(`direct ${mind.file} - 33`).best;
@@ -82,5 +90,17 @@ test("everybody at the table makes a legal move, and Generation 0 takes the firs
 		ask(`think x ${mind.file} - 33 1`);
 		const said = ask(`step x ${sims ?? 1} 60000 0`);
 		assert.ok(said.best >= 0 && said.best < 7 && said.simulations === (sims ?? 1), id);
+	}
+});
+
+test("the added rule defeats each of seven replies from the witness", async () => {
+	const play = await createPlayer(readFileSync(ROOT + "/iii/zero-iii.wasm"));
+	const line = "13402631126055463";
+	assert.equal(play("filter", line), 4);
+	assert.equal(play("direct", line), 3);
+	for (let i = 0; i < 7; i++) {
+		const next = line + "3" + i;
+		assert.equal(replay(next).line.length, 0);
+		assert.ok(replay(next + play("direct", next)).line.length >= 4);
 	}
 });

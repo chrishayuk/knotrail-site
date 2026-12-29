@@ -14,7 +14,9 @@ const Pick = ({ label, value, onChange }: { label: string; value: string; onChan
 );
 /** Two players, one budget. Games come in pairs: the same opening, once with each of them first. */
 export function Arena() {
-	const [a, setA] = useState("guided"), [b, setB] = useState("neural-s"), [clock, setClock] = useState(2), [timed, setTimed] = useState(true), [swapped, setSwapped] = useState(false), [tally, setTally] = useState(NONE), [explain, setExplain] = useState(false), [fast, setFast] = useState(false);
+	const [a, setA] = useState("guided"), [b, setB] = useState("neural-s"), [clock, setClock] = useState(2), [wantClock, setTimed] = useState(true), [swapped, setSwapped] = useState(false), [tally, setTally] = useState(NONE), [explain, setExplain] = useState(false), [fast, setFast] = useState(false);
+	const fixed = [a, b].some((id) => id === "iii-guided" || id === "iii-champion");
+	const timed = wantClock && !fixed;
 	const seats: [Seat, Seat] = swapped ? [b, a] : [a, b], match = useMatch({ seats, ms: timed ? CLOCKS[clock] : undefined, pace: fast ? 0 : 500 }), { board, line, at, thoughts, live, ready, running, restart } = match;
 	const from = useRef(""), counted = useRef(""), over = Boolean(ready?.over), turn = ready && !ready.over ? ready.turn - 1 : -1;
 	const plain = colours([a, b]), tints: [string, string] = swapped ? [plain[1], plain[0]] : plain;
@@ -59,7 +61,8 @@ export function Arena() {
 					<Pick label="One player" value={a} onChange={(id) => { setA(id); reset(); }} />
 					<Pick label="The other" value={b} onChange={(id) => { setB(id); reset(); }} />
 					<label className="z-field"><span>Thinking time a move: <b>{timed ? `${count(CLOCKS[clock])} ms` : "fixed simulations"}</b></span><input type="range" min={0} max={CLOCKS.length - 1} value={clock} disabled={!timed} onChange={(e) => { setClock(Number(e.target.value)); reset(); }} aria-valuetext={`${CLOCKS[clock]} milliseconds`} /></label>
-					<label className="z-check"><input type="checkbox" checked={!timed} onChange={(e) => { setTimed(!e.target.checked); reset(); }} /> Give each 100 simulations instead</label>
+					<label className="z-check"><input type="checkbox" disabled={fixed} checked={!timed} onChange={(e) => { setTimed(!e.target.checked); reset(); }} /> Use 100 simulations for players that search</label>
+					{fixed && <p className="z-note">Zero III search players use a fixed budget in this browser. Direct players always play without search.</p>}
 					<h3>Score in this browser</h3>
 					<div className="z-balance" role="img" aria-label={`${nameOf(a)} has ${tally.points} of ${tally.games} points`}><i style={{ width: `${share}%`, background: plain[0] }} /><i style={{ width: `${100 - share}%`, background: plain[1] }} /></div>
 					<p>{tally.games ? <>{nameOf(a)}: {tally.wins} won, {tally.draws} drawn, {tally.losses} lost.</> : "No games yet."}</p>

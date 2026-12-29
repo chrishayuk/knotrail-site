@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Hero } from "@/components/zero/Hero";
-import matches from "@/data/zero/championship.json";
+import matches from "@/data/zero/championship2.json";
 import { ZERO_PAGES } from "@/data/zero/pages";
 
 const won = matches.find((m) => m.id === "1000") as (typeof matches)[number];
@@ -15,8 +15,8 @@ export default function Page() {
 					<h1>Intelligence without neural networks.</h1>
 					<p className="z-lede">A non-neural AI that taught itself to play Connect Four.</p>
 					<p className="z-record">{won.wins} wins. {won.draws} draws. {won.losses} losses.</p>
-					<p>Against ARENA&apos;s independently trained AlphaZero-style network, with one second of CPU time a move for each. ARENA is not DeepMind&apos;s AlphaZero. <Link href="/zero/championship">How it was measured</Link></p>
-					<div className="z-row"><Link className="z-button z-primary" href="/zero/connect-four">Play against Zero</Link><Link className="z-button" href="/zero/championship">Watch the championship</Link><Link className="z-button" href="/zero/research">Explore how it learns</Link></div>
+					<p>Championship II against ARENA&apos;s independently trained AlphaZero-style network, with one second of CPU time a move for each. ARENA is not DeepMind&apos;s AlphaZero. <Link href="/zero/championship">How it was measured</Link></p>
+					<div className="z-row"><Link className="z-button z-primary" href="/zero/connect-four">Play against Zero</Link><Link className="z-button" href="/zero/championship">Watch the championship</Link><Link className="z-button" href="/zero/discovery">Try the discovery</Link></div>
 				</div>
 				<Hero />
 			</header>
