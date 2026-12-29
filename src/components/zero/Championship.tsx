@@ -90,11 +90,11 @@ export function Championship({ edition, present = false }: { edition: Edition; p
 					return (
 						<div key={seat} className="z-seat" data-turn={turn === seat || undefined} style={{ ["--seat" as string]: tints[seat] }}>
 							<p className="z-seat-name"><i aria-hidden="true" />{seat === zero ? player + (direct ? " Direct" : " Guided") : "ARENA"}</p>
-							<dl className="z-telemetry">
-								<div><dt>Simulations</dt><dd>{direct ? "none" : mine ? count(mine[0]) : "–"}</dd></div>
-								<div><dt>Last move</dt><dd>{mine ? took(mine[1]) : "–"}</dd></div>
-								<div><dt>This game</dt><dd>{total(seat) ? took(total(seat)) : "–"}</dd></div>
-							</dl>
+							{direct || !mine ? <p className="z-dim">{direct ? "No search. One look, one move." : "Has not moved yet."}</p> : <dl className="z-telemetry">
+								<div><dt>Simulations</dt><dd>{count(mine[0])}</dd></div>
+								<div><dt>Last move</dt><dd>{took(mine[1])}</dd></div>
+								<div><dt>This game</dt><dd>{took(total(seat))}</dd></div>
+							</dl>}
 							<span className="z-clock" aria-hidden="true">{playing && turn === seat && <i key={at} style={{ animationDuration: wait + "ms" }} />}</span>
 						</div>
 					);
