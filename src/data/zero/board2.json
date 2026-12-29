@@ -1,0 +1,507 @@
+{
+	"standings": [
+		{
+			"id": "iii-guided",
+			"wins": 1218.0,
+			"draws": 311.0,
+			"losses": 647.0,
+			"pct": 63.1204,
+			"low": 60.64052,
+			"high": 65.60028
+		},
+		{
+			"id": "iii-champion",
+			"wins": 1229.0,
+			"draws": 281.0,
+			"losses": 666.0,
+			"pct": 62.93658,
+			"low": 60.26404,
+			"high": 65.60912
+		},
+		{
+			"id": "mirror-ema",
+			"wins": 1227.0,
+			"draws": 277.0,
+			"losses": 672.0,
+			"pct": 62.75276,
+			"low": 59.85255,
+			"high": 65.65297
+		},
+		{
+			"id": "joint-mirror",
+			"wins": 1194.0,
+			"draws": 318.0,
+			"losses": 664.0,
+			"pct": 62.17831,
+			"low": 60.16718,
+			"high": 64.18944
+		},
+		{
+			"id": "joint-prove",
+			"wins": 1177.0,
+			"draws": 328.0,
+			"losses": 671.0,
+			"pct": 61.62684,
+			"low": 59.62778,
+			"high": 63.62589
+		},
+		{
+			"id": "joint",
+			"wins": 1183.0,
+			"draws": 296.0,
+			"losses": 697.0,
+			"pct": 61.16728,
+			"low": 58.46672,
+			"high": 63.86784
+		},
+		{
+			"id": "ema-6-101",
+			"wins": 1177.0,
+			"draws": 258.0,
+			"losses": 741.0,
+			"pct": 60.01838,
+			"low": 57.19389,
+			"high": 62.84288
+		},
+		{
+			"id": "guided-2",
+			"wins": 1199.0,
+			"draws": 187.0,
+			"losses": 790.0,
+			"pct": 59.39798,
+			"low": 56.28758,
+			"high": 62.50837
+		},
+		{
+			"id": "arena-2-10",
+			"wins": 1173.0,
+			"draws": 164.0,
+			"losses": 839.0,
+			"pct": 57.67463,
+			"low": 54.73181,
+			"high": 60.61745
+		},
+		{
+			"id": "guided-1",
+			"wins": 1100.0,
+			"draws": 215.0,
+			"losses": 861.0,
+			"pct": 55.49173,
+			"low": 52.65387,
+			"high": 58.32959
+		},
+		{
+			"id": "joint-fast",
+			"wins": 1047.0,
+			"draws": 274.0,
+			"losses": 855.0,
+			"pct": 54.41176,
+			"low": 51.6882,
+			"high": 57.13533
+		},
+		{
+			"id": "iii-direct",
+			"wins": 965.0,
+			"draws": 384.0,
+			"losses": 827.0,
+			"pct": 53.17096,
+			"low": 50.25222,
+			"high": 56.08969
+		},
+		{
+			"id": "pooled-3",
+			"wins": 540.0,
+			"draws": 433.0,
+			"losses": 1203.0,
+			"pct": 34.76562,
+			"low": 31.77289,
+			"high": 37.75836
+		},
+		{
+			"id": "frame-3",
+			"wins": 605.0,
+			"draws": 276.0,
+			"losses": 1295.0,
+			"pct": 34.14522,
+			"low": 31.38971,
+			"high": 36.90073
+		},
+		{
+			"id": "shared-3",
+			"wins": 577.0,
+			"draws": 278.0,
+			"losses": 1321.0,
+			"pct": 32.90441,
+			"low": 29.99963,
+			"high": 35.8092
+		},
+		{
+			"id": "confirmed-3",
+			"wins": 464.0,
+			"draws": 342.0,
+			"losses": 1370.0,
+			"pct": 29.18199,
+			"low": 26.05073,
+			"high": 32.31324
+		},
+		{
+			"id": "ema-direct",
+			"wins": 507.0,
+			"draws": 222.0,
+			"losses": 1447.0,
+			"pct": 28.40074,
+			"low": 24.86949,
+			"high": 31.93198
+		},
+		{
+			"id": "early-3",
+			"wins": 427.0,
+			"draws": 306.0,
+			"losses": 1443.0,
+			"pct": 26.65441,
+			"low": 23.68786,
+			"high": 29.62096
+		}
+	],
+	"solver": [
+		{
+			"id": "iii-direct",
+			"right": 5973.0,
+			"tested": 6705.0,
+			"pct": 89.08277
+		},
+		{
+			"id": "iii-guided",
+			"right": 6129.0,
+			"tested": 6705.0,
+			"pct": 91.4094
+		},
+		{
+			"id": "iii-champion",
+			"right": 6048.0,
+			"tested": 6705.0,
+			"pct": 90.20134
+		},
+		{
+			"id": "pooled-3",
+			"right": 4924.0,
+			"tested": 6705.0,
+			"pct": 73.43773
+		},
+		{
+			"id": "joint-mirror",
+			"right": 6081.0,
+			"tested": 6705.0,
+			"pct": 90.69351
+		},
+		{
+			"id": "mirror-ema",
+			"right": 5999.0,
+			"tested": 6705.0,
+			"pct": 89.47054
+		}
+	],
+	"controls": [
+		{
+			"zero_sims": 0.0,
+			"arena_sims": 0.0,
+			"I_w": 202.0,
+			"I_d": 72.0,
+			"I_l": 750.0,
+			"I_pct": 23.24219,
+			"I_low": 20.94812,
+			"I_high": 25.53625,
+			"III_w": 321.0,
+			"III_d": 86.0,
+			"III_l": 617.0,
+			"III_pct": 35.54688,
+			"III_low": 33.19473,
+			"III_high": 37.89902,
+			"change_pp": 12.30469,
+			"low": 9.53822,
+			"high": 15.07115
+		},
+		{
+			"zero_sims": 100.0,
+			"arena_sims": 0.0,
+			"I_w": 374.0,
+			"I_d": 78.0,
+			"I_l": 572.0,
+			"I_pct": 40.33203,
+			"I_low": 37.86087,
+			"I_high": 42.8032,
+			"III_w": 402.0,
+			"III_d": 83.0,
+			"III_l": 539.0,
+			"III_pct": 43.31055,
+			"III_low": 40.92073,
+			"III_high": 45.70037,
+			"change_pp": 2.97852,
+			"low": 0.66401,
+			"high": 5.29302
+		},
+		{
+			"zero_sims": 16.0,
+			"arena_sims": 16.0,
+			"I_w": 266.0,
+			"I_d": 69.0,
+			"I_l": 689.0,
+			"I_pct": 29.3457,
+			"I_low": 27.12469,
+			"I_high": 31.56672,
+			"III_w": 283.0,
+			"III_d": 80.0,
+			"III_l": 661.0,
+			"III_pct": 31.54297,
+			"III_low": 29.23006,
+			"III_high": 33.85588,
+			"change_pp": 2.19727,
+			"low": -0.02688,
+			"high": 4.42141
+		}
+	],
+	"ladder": [
+		{
+			"player": "iii-direct",
+			"reference": "pooled-3",
+			"simulations": 0.0,
+			"I_pct": 97.00521,
+			"III_pct": 98.17708,
+			"difference_pp": 1.17188,
+			"low": -0.28859,
+			"high": 2.63234
+		},
+		{
+			"player": "iii-direct",
+			"reference": "pooled-3",
+			"simulations": 30.0,
+			"I_pct": 72.00521,
+			"III_pct": 89.32292,
+			"difference_pp": 17.31771,
+			"low": 13.44671,
+			"high": 21.18871
+		},
+		{
+			"player": "iii-direct",
+			"reference": "pooled-3",
+			"simulations": 100.0,
+			"I_pct": 53.125,
+			"III_pct": 76.04167,
+			"difference_pp": 22.91667,
+			"low": 18.18009,
+			"high": 27.65324
+		},
+		{
+			"player": "iii-direct",
+			"reference": "pooled-3",
+			"simulations": 300.0,
+			"I_pct": 36.71875,
+			"III_pct": 58.98438,
+			"difference_pp": 22.26562,
+			"low": 16.85761,
+			"high": 27.67364
+		},
+		{
+			"player": "iii-direct",
+			"reference": "pooled-3",
+			"simulations": 1000.0,
+			"I_pct": 29.03646,
+			"III_pct": 46.35417,
+			"difference_pp": 17.31771,
+			"low": 11.86048,
+			"high": 22.77494
+		},
+		{
+			"player": "iii-direct",
+			"reference": "pooled-3",
+			"simulations": 3000.0,
+			"I_pct": 24.21875,
+			"III_pct": 36.06771,
+			"difference_pp": 11.84896,
+			"low": 7.56834,
+			"high": 16.12958
+		},
+		{
+			"player": "iii-direct",
+			"reference": "pooled-3",
+			"simulations": 10000.0,
+			"I_pct": 21.35417,
+			"III_pct": 33.20312,
+			"difference_pp": 11.84896,
+			"low": 7.24412,
+			"high": 16.45379
+		},
+		{
+			"player": "iii-guided",
+			"reference": "joint-mirror",
+			"simulations": 0.0,
+			"I_pct": 98.69792,
+			"III_pct": 98.69792,
+			"difference_pp": 0.0,
+			"low": 0.0,
+			"high": 0.0
+		},
+		{
+			"player": "iii-guided",
+			"reference": "joint-mirror",
+			"simulations": 30.0,
+			"I_pct": 89.45312,
+			"III_pct": 91.27604,
+			"difference_pp": 1.82292,
+			"low": 0.10685,
+			"high": 3.53898
+		},
+		{
+			"player": "iii-guided",
+			"reference": "joint-mirror",
+			"simulations": 100.0,
+			"I_pct": 78.64583,
+			"III_pct": 80.72917,
+			"difference_pp": 2.08333,
+			"low": -1.22001,
+			"high": 5.38667
+		},
+		{
+			"player": "iii-guided",
+			"reference": "joint-mirror",
+			"simulations": 300.0,
+			"I_pct": 65.23438,
+			"III_pct": 65.23438,
+			"difference_pp": 0.0,
+			"low": -4.22001,
+			"high": 4.22001
+		},
+		{
+			"player": "iii-guided",
+			"reference": "joint-mirror",
+			"simulations": 1000.0,
+			"I_pct": 50.39062,
+			"III_pct": 50.65104,
+			"difference_pp": 0.26042,
+			"low": -3.63679,
+			"high": 4.15762
+		},
+		{
+			"player": "iii-guided",
+			"reference": "joint-mirror",
+			"simulations": 3000.0,
+			"I_pct": 43.75,
+			"III_pct": 41.14583,
+			"difference_pp": -2.60417,
+			"low": -6.16734,
+			"high": 0.959
+		},
+		{
+			"player": "iii-guided",
+			"reference": "joint-mirror",
+			"simulations": 10000.0,
+			"I_pct": 35.9375,
+			"III_pct": 38.41146,
+			"difference_pp": 2.47396,
+			"low": -0.96963,
+			"high": 5.91755
+		},
+		{
+			"player": "iii-champion",
+			"reference": "mirror-ema",
+			"simulations": 0.0,
+			"I_pct": 98.69792,
+			"III_pct": 98.69792,
+			"difference_pp": 0.0,
+			"low": -0.72373,
+			"high": 0.72373
+		},
+		{
+			"player": "iii-champion",
+			"reference": "mirror-ema",
+			"simulations": 30.0,
+			"I_pct": 89.19271,
+			"III_pct": 90.49479,
+			"difference_pp": 1.30208,
+			"low": -0.30565,
+			"high": 2.90981
+		},
+		{
+			"player": "iii-champion",
+			"reference": "mirror-ema",
+			"simulations": 100.0,
+			"I_pct": 76.82292,
+			"III_pct": 77.34375,
+			"difference_pp": 0.52083,
+			"low": -2.50583,
+			"high": 3.54749
+		},
+		{
+			"player": "iii-champion",
+			"reference": "mirror-ema",
+			"simulations": 300.0,
+			"I_pct": 63.02083,
+			"III_pct": 64.19271,
+			"difference_pp": 1.17188,
+			"low": -2.66266,
+			"high": 5.00641
+		},
+		{
+			"player": "iii-champion",
+			"reference": "mirror-ema",
+			"simulations": 1000.0,
+			"I_pct": 51.30208,
+			"III_pct": 51.5625,
+			"difference_pp": 0.26042,
+			"low": -2.85222,
+			"high": 3.37306
+		},
+		{
+			"player": "iii-champion",
+			"reference": "mirror-ema",
+			"simulations": 3000.0,
+			"I_pct": 42.83854,
+			"III_pct": 43.61979,
+			"difference_pp": 0.78125,
+			"low": -2.01954,
+			"high": 3.58204
+		},
+		{
+			"player": "iii-champion",
+			"reference": "mirror-ema",
+			"simulations": 10000.0,
+			"I_pct": 33.72396,
+			"III_pct": 36.84896,
+			"difference_pp": 3.125,
+			"low": 0.13005,
+			"high": 6.11995
+		}
+	],
+	"duels": [
+		{
+			"player": "iii-direct",
+			"opponent": "pooled-3",
+			"wins": 572,
+			"draws": 217,
+			"losses": 235,
+			"pct": 66.45508,
+			"low": 64.28071,
+			"high": 68.62944
+		},
+		{
+			"player": "iii-guided",
+			"opponent": "joint-mirror",
+			"wins": 445,
+			"draws": 188,
+			"losses": 391,
+			"pct": 52.63672,
+			"low": 50.55041,
+			"high": 54.72303
+		},
+		{
+			"player": "iii-champion",
+			"opponent": "mirror-ema",
+			"wins": 455,
+			"draws": 154,
+			"losses": 415,
+			"pct": 51.95312,
+			"low": 50.17927,
+			"high": 53.72698
+		}
+	]
+}

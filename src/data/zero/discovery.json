@@ -1,0 +1,1174 @@
+[
+	{
+		"id": "3x3-k3-free",
+		"name": "Tic-tac-toe",
+		"w": 3,
+		"h": 3,
+		"k": 3,
+		"gravity": false,
+		"candidates": 197,
+		"lines": 8,
+		"runs": [
+			{
+				"games": 32,
+				"absent": 144,
+				"missing": 2,
+				"extra": 0,
+				"exact": false,
+				"shapes": [
+					"7",
+					"10101"
+				]
+			},
+			{
+				"games": 32,
+				"absent": 151,
+				"missing": 5,
+				"extra": 0,
+				"exact": false,
+				"shapes": [
+					"7"
+				]
+			},
+			{
+				"games": 32,
+				"absent": 142,
+				"missing": 2,
+				"extra": 0,
+				"exact": false,
+				"shapes": [
+					"7",
+					"10101"
+				]
+			},
+			{
+				"games": 128,
+				"absent": 132,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"7",
+					"10101",
+					"10204"
+				]
+			},
+			{
+				"games": 128,
+				"absent": 135,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"7",
+					"10101",
+					"10204"
+				]
+			},
+			{
+				"games": 128,
+				"absent": 133,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"7",
+					"10101",
+					"10204"
+				]
+			},
+			{
+				"games": 512,
+				"absent": 131,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"7",
+					"10101",
+					"10204"
+				]
+			},
+			{
+				"games": 512,
+				"absent": 131,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"7",
+					"10101",
+					"10204"
+				]
+			},
+			{
+				"games": 512,
+				"absent": 131,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"7",
+					"10101",
+					"10204"
+				]
+			},
+			{
+				"games": 2048,
+				"absent": 131,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"7",
+					"10101",
+					"10204"
+				]
+			},
+			{
+				"games": 2048,
+				"absent": 131,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"7",
+					"10101",
+					"10204"
+				]
+			},
+			{
+				"games": 2048,
+				"absent": 131,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"7",
+					"10101",
+					"10204"
+				]
+			}
+		],
+		"examined": 21803,
+		"winning": 1207,
+		"wrong": 0
+	},
+	{
+		"id": "4x4-k3-gravity",
+		"name": "Connect Three, 4×4",
+		"w": 4,
+		"h": 4,
+		"k": 3,
+		"gravity": true,
+		"candidates": 5242,
+		"lines": 24,
+		"runs": [
+			{
+				"games": 32,
+				"absent": 4794,
+				"missing": 16,
+				"extra": 0,
+				"exact": false,
+				"shapes": [
+					"7"
+				]
+			},
+			{
+				"games": 32,
+				"absent": 4922,
+				"missing": 8,
+				"extra": 0,
+				"exact": false,
+				"shapes": [
+					"7",
+					"10101"
+				]
+			},
+			{
+				"games": 32,
+				"absent": 4881,
+				"missing": 16,
+				"extra": 0,
+				"exact": false,
+				"shapes": [
+					"7"
+				]
+			},
+			{
+				"games": 128,
+				"absent": 4449,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"7",
+					"10101",
+					"10204"
+				]
+			},
+			{
+				"games": 128,
+				"absent": 4457,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"7",
+					"10101",
+					"10204"
+				]
+			},
+			{
+				"games": 128,
+				"absent": 4337,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"7",
+					"10101",
+					"10204"
+				]
+			},
+			{
+				"games": 512,
+				"absent": 3675,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"7",
+					"10101",
+					"10204"
+				]
+			},
+			{
+				"games": 512,
+				"absent": 3699,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"7",
+					"10101",
+					"10204"
+				]
+			},
+			{
+				"games": 512,
+				"absent": 3674,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"7",
+					"10101",
+					"10204"
+				]
+			},
+			{
+				"games": 2048,
+				"absent": 3043,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"7",
+					"10101",
+					"10204"
+				]
+			},
+			{
+				"games": 2048,
+				"absent": 3064,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"7",
+					"10101",
+					"10204"
+				]
+			},
+			{
+				"games": 2048,
+				"absent": 3030,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"7",
+					"10101",
+					"10204"
+				]
+			}
+		],
+		"examined": 17737,
+		"winning": 1688,
+		"wrong": 0
+	},
+	{
+		"id": "5x5-k4-free",
+		"name": "Connect Four, 5×5 without gravity",
+		"w": 5,
+		"h": 5,
+		"k": 4,
+		"gravity": false,
+		"candidates": 70117,
+		"lines": 28,
+		"runs": [
+			{
+				"games": 32,
+				"absent": 49504,
+				"missing": 8,
+				"extra": 0,
+				"exact": false,
+				"shapes": [
+					"f",
+					"1010101"
+				]
+			},
+			{
+				"games": 32,
+				"absent": 49222,
+				"missing": 28,
+				"extra": 0,
+				"exact": false,
+				"shapes": []
+			},
+			{
+				"games": 32,
+				"absent": 48616,
+				"missing": 8,
+				"extra": 0,
+				"exact": false,
+				"shapes": [
+					"f",
+					"1010101"
+				]
+			},
+			{
+				"games": 128,
+				"absent": 22485,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"f",
+					"1010101",
+					"1020408"
+				]
+			},
+			{
+				"games": 128,
+				"absent": 21769,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"f",
+					"1010101",
+					"1020408"
+				]
+			},
+			{
+				"games": 128,
+				"absent": 22401,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"f",
+					"1010101",
+					"1020408"
+				]
+			},
+			{
+				"games": 512,
+				"absent": 3075,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"f",
+					"1010101",
+					"1020408"
+				]
+			},
+			{
+				"games": 512,
+				"absent": 2791,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"f",
+					"1010101",
+					"1020408"
+				]
+			},
+			{
+				"games": 512,
+				"absent": 3235,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"f",
+					"1010101",
+					"1020408"
+				]
+			},
+			{
+				"games": 2048,
+				"absent": 1274,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"f",
+					"1010101",
+					"1020408"
+				]
+			},
+			{
+				"games": 2048,
+				"absent": 1273,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"f",
+					"1010101",
+					"1020408"
+				]
+			},
+			{
+				"games": 2048,
+				"absent": 1274,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"f",
+					"1010101",
+					"1020408"
+				]
+			}
+		],
+		"examined": 150446,
+		"winning": 3445,
+		"wrong": 0
+	},
+	{
+		"id": "7x6-k4-gravity",
+		"name": "Connect Four, 7×6",
+		"w": 7,
+		"h": 6,
+		"k": 4,
+		"gravity": true,
+		"candidates": 1296603,
+		"lines": 69,
+		"runs": [
+			{
+				"games": 32,
+				"absent": 965200,
+				"missing": 24,
+				"extra": 0,
+				"exact": false,
+				"shapes": [
+					"f",
+					"1010101"
+				]
+			},
+			{
+				"games": 32,
+				"absent": 1103150,
+				"missing": 24,
+				"extra": 0,
+				"exact": false,
+				"shapes": [
+					"f",
+					"1010101"
+				]
+			},
+			{
+				"games": 32,
+				"absent": 1138665,
+				"missing": 45,
+				"extra": 0,
+				"exact": false,
+				"shapes": [
+					"f"
+				]
+			},
+			{
+				"games": 128,
+				"absent": 733485,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"f",
+					"1010101",
+					"1020408"
+				]
+			},
+			{
+				"games": 128,
+				"absent": 815884,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"f",
+					"1010101",
+					"1020408"
+				]
+			},
+			{
+				"games": 128,
+				"absent": 829645,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"f",
+					"1010101",
+					"1020408"
+				]
+			},
+			{
+				"games": 512,
+				"absent": 406471,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"f",
+					"1010101",
+					"1020408"
+				]
+			},
+			{
+				"games": 512,
+				"absent": 357891,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"f",
+					"1010101",
+					"1020408"
+				]
+			},
+			{
+				"games": 512,
+				"absent": 404237,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"f",
+					"1010101",
+					"1020408"
+				]
+			},
+			{
+				"games": 2048,
+				"absent": 88026,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"f",
+					"1010101",
+					"1020408"
+				]
+			},
+			{
+				"games": 2048,
+				"absent": 60196,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"f",
+					"1010101",
+					"1020408"
+				]
+			},
+			{
+				"games": 2048,
+				"absent": 87228,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"f",
+					"1010101",
+					"1020408"
+				]
+			}
+		],
+		"examined": 73607,
+		"winning": 3145,
+		"wrong": 0
+	},
+	{
+		"id": "8x5-k4-gravity",
+		"name": "Connect Four, 8×5",
+		"w": 8,
+		"h": 5,
+		"k": 4,
+		"gravity": true,
+		"candidates": 971721,
+		"lines": 61,
+		"runs": [
+			{
+				"games": 32,
+				"absent": 839151,
+				"missing": 36,
+				"extra": 0,
+				"exact": false,
+				"shapes": [
+					"f"
+				]
+			},
+			{
+				"games": 32,
+				"absent": 824795,
+				"missing": 36,
+				"extra": 0,
+				"exact": false,
+				"shapes": [
+					"f"
+				]
+			},
+			{
+				"games": 32,
+				"absent": 794180,
+				"missing": 36,
+				"extra": 0,
+				"exact": false,
+				"shapes": [
+					"f"
+				]
+			},
+			{
+				"games": 128,
+				"absent": 541422,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"f",
+					"1010101",
+					"1020408"
+				]
+			},
+			{
+				"games": 128,
+				"absent": 562196,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"f",
+					"1010101",
+					"1020408"
+				]
+			},
+			{
+				"games": 128,
+				"absent": 540309,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"f",
+					"1010101",
+					"1020408"
+				]
+			},
+			{
+				"games": 512,
+				"absent": 209422,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"f",
+					"1010101",
+					"1020408"
+				]
+			},
+			{
+				"games": 512,
+				"absent": 213494,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"f",
+					"1010101",
+					"1020408"
+				]
+			},
+			{
+				"games": 512,
+				"absent": 214574,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"f",
+					"1010101",
+					"1020408"
+				]
+			},
+			{
+				"games": 2048,
+				"absent": 26883,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"f",
+					"1010101",
+					"1020408"
+				]
+			},
+			{
+				"games": 2048,
+				"absent": 30268,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"f",
+					"1010101",
+					"1020408"
+				]
+			},
+			{
+				"games": 2048,
+				"absent": 29505,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"f",
+					"1010101",
+					"1020408"
+				]
+			}
+		],
+		"examined": 84236,
+		"winning": 3188,
+		"wrong": 0
+	},
+	{
+		"id": "6x5-k5-gravity",
+		"name": "Connect Five, 6×5",
+		"w": 6,
+		"h": 5,
+		"k": 5,
+		"gravity": true,
+		"candidates": 197032,
+		"lines": 20,
+		"runs": [
+			{
+				"games": 32,
+				"absent": 66924,
+				"missing": 20,
+				"extra": 0,
+				"exact": false,
+				"shapes": []
+			},
+			{
+				"games": 32,
+				"absent": 66904,
+				"missing": 20,
+				"extra": 0,
+				"exact": false,
+				"shapes": []
+			},
+			{
+				"games": 32,
+				"absent": 70957,
+				"missing": 20,
+				"extra": 0,
+				"exact": false,
+				"shapes": []
+			},
+			{
+				"games": 128,
+				"absent": 8710,
+				"missing": 4,
+				"extra": 0,
+				"exact": false,
+				"shapes": [
+					"1f",
+					"101010101"
+				]
+			},
+			{
+				"games": 128,
+				"absent": 8692,
+				"missing": 4,
+				"extra": 0,
+				"exact": false,
+				"shapes": [
+					"1f",
+					"101010101"
+				]
+			},
+			{
+				"games": 128,
+				"absent": 10429,
+				"missing": 4,
+				"extra": 0,
+				"exact": false,
+				"shapes": [
+					"1f",
+					"101010101"
+				]
+			},
+			{
+				"games": 512,
+				"absent": 156,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"1f",
+					"101010101",
+					"102040810"
+				]
+			},
+			{
+				"games": 512,
+				"absent": 149,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"1f",
+					"101010101",
+					"102040810"
+				]
+			},
+			{
+				"games": 512,
+				"absent": 248,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"1f",
+					"101010101",
+					"102040810"
+				]
+			},
+			{
+				"games": 2048,
+				"absent": 91,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"1f",
+					"101010101",
+					"102040810"
+				]
+			},
+			{
+				"games": 2048,
+				"absent": 91,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"1f",
+					"101010101",
+					"102040810"
+				]
+			},
+			{
+				"games": 2048,
+				"absent": 91,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"1f",
+					"101010101",
+					"102040810"
+				]
+			}
+		],
+		"examined": 69181,
+		"winning": 795,
+		"wrong": 0
+	},
+	{
+		"id": "7x6-k5-gravity",
+		"name": "Connect Five, 7×6",
+		"w": 7,
+		"h": 6,
+		"k": 5,
+		"gravity": true,
+		"candidates": 1296603,
+		"lines": 44,
+		"runs": [
+			{
+				"games": 32,
+				"absent": 511454,
+				"missing": 26,
+				"extra": 0,
+				"exact": false,
+				"shapes": [
+					"1f"
+				]
+			},
+			{
+				"games": 32,
+				"absent": 448141,
+				"missing": 44,
+				"extra": 0,
+				"exact": false,
+				"shapes": []
+			},
+			{
+				"games": 32,
+				"absent": 577004,
+				"missing": 44,
+				"extra": 0,
+				"exact": false,
+				"shapes": []
+			},
+			{
+				"games": 128,
+				"absent": 85778,
+				"missing": 12,
+				"extra": 0,
+				"exact": false,
+				"shapes": [
+					"1f",
+					"101010101"
+				]
+			},
+			{
+				"games": 128,
+				"absent": 79829,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"1f",
+					"101010101",
+					"102040810"
+				]
+			},
+			{
+				"games": 128,
+				"absent": 119294,
+				"missing": 12,
+				"extra": 0,
+				"exact": false,
+				"shapes": [
+					"1f",
+					"101010101"
+				]
+			},
+			{
+				"games": 512,
+				"absent": 1717,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"1f",
+					"101010101",
+					"102040810"
+				]
+			},
+			{
+				"games": 512,
+				"absent": 1323,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"1f",
+					"101010101",
+					"102040810"
+				]
+			},
+			{
+				"games": 512,
+				"absent": 2518,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"1f",
+					"101010101",
+					"102040810"
+				]
+			},
+			{
+				"games": 2048,
+				"absent": 157,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"1f",
+					"101010101",
+					"102040810"
+				]
+			},
+			{
+				"games": 2048,
+				"absent": 157,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"1f",
+					"101010101",
+					"102040810"
+				]
+			},
+			{
+				"games": 2048,
+				"absent": 155,
+				"missing": 0,
+				"extra": 0,
+				"exact": true,
+				"shapes": [
+					"1f",
+					"101010101",
+					"102040810"
+				]
+			}
+		],
+		"examined": 105341,
+		"winning": 1884,
+		"wrong": 0
+	},
+	{
+		"id": "7x4-k7-gravity",
+		"name": "Connect Seven, 7×4",
+		"w": 7,
+		"h": 4,
+		"k": 7,
+		"gravity": true,
+		"candidates": 129526,
+		"lines": 4,
+		"runs": [
+			{
+				"games": 32,
+				"absent": 31477,
+				"missing": 4,
+				"extra": 0,
+				"exact": false,
+				"shapes": []
+			},
+			{
+				"games": 32,
+				"absent": 33413,
+				"missing": 4,
+				"extra": 0,
+				"exact": false,
+				"shapes": []
+			},
+			{
+				"games": 32,
+				"absent": 33795,
+				"missing": 4,
+				"extra": 0,
+				"exact": false,
+				"shapes": []
+			},
+			{
+				"games": 128,
+				"absent": 2292,
+				"missing": 4,
+				"extra": 0,
+				"exact": false,
+				"shapes": []
+			},
+			{
+				"games": 128,
+				"absent": 2814,
+				"missing": 4,
+				"extra": 0,
+				"exact": false,
+				"shapes": []
+			},
+			{
+				"games": 128,
+				"absent": 2650,
+				"missing": 4,
+				"extra": 0,
+				"exact": false,
+				"shapes": []
+			},
+			{
+				"games": 512,
+				"absent": 4,
+				"missing": 4,
+				"extra": 0,
+				"exact": false,
+				"shapes": []
+			},
+			{
+				"games": 512,
+				"absent": 7,
+				"missing": 4,
+				"extra": 0,
+				"exact": false,
+				"shapes": []
+			},
+			{
+				"games": 512,
+				"absent": 6,
+				"missing": 4,
+				"extra": 0,
+				"exact": false,
+				"shapes": []
+			},
+			{
+				"games": 2048,
+				"absent": 0,
+				"missing": 4,
+				"extra": 0,
+				"exact": false,
+				"shapes": []
+			},
+			{
+				"games": 2048,
+				"absent": 0,
+				"missing": 4,
+				"extra": 0,
+				"exact": false,
+				"shapes": []
+			},
+			{
+				"games": 2048,
+				"absent": 0,
+				"missing": 4,
+				"extra": 0,
+				"exact": false,
+				"shapes": []
+			}
+		],
+		"examined": 76692,
+		"winning": 10,
+		"wrong": 10
+	}
+]
