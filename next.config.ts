@@ -12,6 +12,8 @@ const config: NextConfig = {
 			{ source: "/docs/index.html", destination: "/docs", permanent: true },
 			// Guides that went with a part of the engine, and an operation with another name.
 			{ source: "/docs/transactions-and-revisions{.html}?", destination: "/docs/ordered2", permanent: true },
+			// The second championship is the default now, and so is its presentation.
+			{ source: "/zero/championship/ii/present", destination: "/zero/championship/present", permanent: false },
 			{ source: "/what-it-can-do/snapshot", destination: "/what-it-can-do/load", permanent: true },
 			{ source: "/docs/:slug([a-z0-9-]+).html", destination: "/docs/:slug", permanent: true },
 		];

@@ -30,13 +30,14 @@ export function SeatCard({ seat, colour, thought, thinking, turn }: { seat: Seat
 }
 /** How the player spread its attention: visits after a search, shares without one. */
 export function lean(t?: Thought | null): Map<number, number> | undefined {
-	if (!t) return undefined;
+	if (!t?.moves.length) return undefined;
 	const all = t.moves.reduce((n, m) => n + m.visits, 0);
 	return new Map(t.moves.map((m) => [m.move, all ? m.visits / all : m.value ?? 0]));
 }
 export function Attention({ thought, tint }: { thought: Thought; tint: string }) {
-	if (!thought.moves.length) return <p className="z-note">Zero III chose column {thought.best + 1}. This edition reports the move only.</p>;
 	const share = lean(thought) as Map<number, number>, searched = thought.simulations > 1;
+	// Zero III says a column and nothing else. An empty chart would look like a finding.
+	if (!thought.moves.length) return <p className="z-note">Zero III reports only its move here, so there is no attention to draw.</p>;
 	return (
 		<div className="z-attention" role="img" aria-label={"Attention by column: " + thought.moves.map((m) => `column ${m.move + 1} ${Math.round(100 * (share.get(m.move) ?? 0))} percent`).join(", ")}>
 			{[0, 1, 2, 3, 4, 5, 6].map((c) => {
