@@ -8,7 +8,7 @@ export function ZeroNav() {
 	return (
 		<nav className="z-nav" aria-label="Knotrail Zero">
 			<Link href="/zero" className="z-brand" aria-current={here === "/zero" ? "page" : undefined}>KNOTRAIL <b>ZERO</b></Link>
-			<div>{ZERO_PAGES.map((p) => <Link key={p.href} href={p.href} aria-current={here === p.href ? "page" : undefined}>{p.name}</Link>)}</div>
+			<div>{ZERO_PAGES.map((p) => <Link key={p.href} href={p.href} aria-current={here === p.href ? "page" : here.startsWith(p.href + "/") ? "true" : undefined}>{p.name}</Link>)}</div>
 		</nav>
 	);
 }

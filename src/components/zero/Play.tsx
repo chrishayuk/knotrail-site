@@ -1,13 +1,13 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { contender } from "@/data/zero/players";
+import { contender, type Era, ERAS } from "@/data/zero/players";
 import { Board, landed } from "./Board";
 import { Attention, colours, Failed, lean, nameOf, Panel, SeatCard } from "./Parts";
 import { Review } from "./Review";
 import { type Seat, useMatch } from "./useMatch";
 
-const OPPONENTS = ["gen-0", "gen-5", "gen-100", "direct", "guided", "champion", "iii-direct", "iii-guided", "iii-champion"];
+const OPPONENTS: [Era, string[]][] = [["third", ["iii-direct", "iii-guided", "iii-champion"]], ["first", ["direct", "guided", "champion"]], ["history", ["gen-0", "gen-5", "gen-100"]]];
 export function Play() {
 	const [rival, setRival] = useState("iii-direct"), [first, setFirst] = useState(true), [thoughtsOn, setThoughtsOn] = useState(false), [explain, setExplain] = useState(false);
 	const seats: [Seat, Seat] = first ? ["human", rival] : [rival, "human"], match = useMatch({ seats, running: true });
@@ -32,7 +32,7 @@ export function Play() {
 			<div className="z-side">
 				{over && explain && line ? <Review match={match} seats={seats} tints={tints} /> : <>
 					<Panel title="Choose your opponent">
-						<div className="z-choices" role="radiogroup" aria-label="Opponent">{OPPONENTS.map((id) => <button key={id} type="button" role="radio" aria-checked={id === rival} onClick={() => begin(id, first)}><b>{contender(id).name}</b><span>{contender(id).about}</span></button>)}</div>
+						<div className="z-choices" role="radiogroup" aria-label="Opponent">{OPPONENTS.map(([era, ids]) => <div key={era} role="group" aria-label={ERAS[era]}><h3>{ERAS[era]}</h3>{ids.map((id) => <button key={id} type="button" role="radio" aria-checked={id === rival} onClick={() => begin(id, first)}><b>{contender(id).name}</b><span>{contender(id).about}</span></button>)}</div>)}</div>
 					</Panel>
 					<SeatCard seat={rival} colour={tints[zero]} turn={!mine && !over} thinking={Boolean(live)} thought={shown} />
 					<label className="z-check"><input type="checkbox" checked={thoughtsOn} onChange={(e) => setThoughtsOn(e.target.checked)} /> Show what it is considering</label>
