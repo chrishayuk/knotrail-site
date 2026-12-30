@@ -10,3 +10,19 @@ export const ZERO_PAGES = [
 ];
 /** Pages with an address of their own that the menu does not name. */
 export const ZERO_MORE = ["/zero/championship/i"];
+export const OTHELLO_PAGES = [
+	{ href: "/zero/othello", name: "Play", title: "Play Othello" },
+	{ href: "/zero/othello/discovery", name: "Discover", title: "What never changes?" },
+	{ href: "/zero/othello/inside", name: "Inside", title: "Edit a learned computation" },
+	{ href: "/zero/othello/inference", name: "Inference", title: "Forty rounds of inference" },
+	{ href: "/zero/othello/arena", name: "Arena", title: "Othello Arena" },
+	{ href: "/zero/othello/leaderboard", name: "Leaderboard", title: "Othello pilot results" },
+	{ href: "/zero/othello/research", name: "Research", title: "Othello research" },
+];
+
+export function switchGame(here: string) {
+	const fromSecond = here.startsWith("/zero/othello");
+	const [from, to] = fromSecond ? [OTHELLO_PAGES, ZERO_PAGES] : [ZERO_PAGES, OTHELLO_PAGES];
+	const current = from.find((page) => page.href === here) ?? from.find((page) => here.startsWith(page.href + "/") && page.href !== "/zero/othello");
+	return (to.find((page) => page.name === current?.name) ?? to[0]).href;
+}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SOURCE } from "@/data/zero/source";
+import { Experiments } from "@/components/zero/Experiments";
 import { Finder } from "@/components/zero/Finder";
 import { Hero } from "@/components/zero/Hero";
 import { TacticGraph } from "@/components/zero/TacticGraph";
@@ -10,13 +11,14 @@ import { ZERO_PAGES } from "@/data/zero/pages";
 
 const won = match("ii", "1000");
 
-export const metadata: Metadata = { description: "An experimental AI that learns Connect Four by playing itself, with no neural network. Play against it, replay its championship, and take its decisions apart, all in your browser.", alternates: { canonical: "/zero" } };
+export const metadata: Metadata = { description: "Two experiments in learning without neural networks. Play Connect Four or Othello, trace discoveries and see what happens when you change one computation.", alternates: { canonical: "/zero" } };
 export default function Page() {
 	return (
 		<main>
-			<header className="z-hero">
+			<Experiments />
+			<section className="z-hero z-wide-section">
 				<div>
-					<h1>Intelligence without neural networks.</h1>
+					<h2>The Connect Four championship</h2>
 					<p className="z-lede">Zero worked out that four in a row wins Connect Four by examining unfinished games. Then it used that discovery to learn a new tactic.</p>
 					<p className="z-lede">And with one second to think, it beat an independently trained AlphaZero-style neural opponent across {won.games.toLocaleString("en-GB")} games. In a smaller test, ordinary search did about as well at that speed. <Link href="/zero/doubts">Here is what the learning adds</Link>.</p>
 					<div className="z-row"><Link className="z-button z-primary" href="/zero/discovery">See what it discovered</Link><Link className="z-button" href="/zero/connect-four">Play against Zero</Link><Link className="z-button" href="/zero/championship">Watch the championship</Link></div>
@@ -24,7 +26,7 @@ export default function Page() {
 					<p>{won.score.toFixed(2)}% of the points, with the same processor time for both. The opponent is ARENA Education&apos;s network, not DeepMind&apos;s AlphaZero. <Link href="/zero/championship">How it was measured</Link></p>
 				</div>
 				<Hero />
-			</header>
+			</section>
 			<section className="z-wide-section">
 				<h2>Nobody told this learner that four in a row wins.</h2>
 				<p className="z-lede">The game engine knows the rules, and stops each game when somebody wins. The learner sees only the boards from before that moment, and looks for patterns that never appear. Run it.</p>
@@ -42,12 +44,12 @@ export default function Page() {
 				<div className="z-row"><Link className="z-button z-primary" href="/zero/inside">Try other positions</Link><Link className="z-button" href="/zero/discovery#beat">Try to beat it</Link></div>
 			</section>
 			<section className="z-wide-section">
-				{SOURCE && <p className="z-lede">You need not take our word for it. <a href={SOURCE}>The source is public</a>, with one command for each claim.</p>}
+				{SOURCE && <p className="z-lede">You need not take our word for it. <a href={SOURCE}>The Connect Four source is public</a>, with one command for each claim.</p>}
 				<ul className="z-index">{ZERO_PAGES.map((p) => <li key={p.href}><Link href={p.href}><b>{p.title}</b><span>{p.text}</span></Link></li>)}</ul>
 			</section>
 			<section className="z-wide-section">
 				<More title="What was Zero given, and what did it learn?">
-					<p>There are two learners. The player was given the rules of Connect Four, including what counts as a win, and ways to search ahead and to weigh patterns. From its own games it learned which positions are good and which moves deserve a look. No human games, no tactics written by hand, no neural network.</p>
+					<p>In Connect Four there are two learners. The player was given the rules of Connect Four, including what counts as a win, and ways to search ahead and to weigh patterns. From its own games it learned which positions are good and which moves deserve a look. No human games, no tactics written by hand, no neural network.</p>
 					<p>The discovery experiment was not told what wins. It saw boards from games that had not ended yet.</p>
 				</More>
 				<More title="What is still open?">
