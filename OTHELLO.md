@@ -1,6 +1,6 @@
 # Othello website integration
 
-Local review candidate based on website commit `3d2ca0a`. Keep this branch local until both the research release and the site have been reviewed. A build copies everything in `public`, including the example records and model descriptions. Treat any preview as private. This work does not change the Connect Four runtime or its archived players.
+Othello is the second experiment under `/zero`. The research source and the training archives are not in this repository. This work does not change the Connect Four runtime or its archived players.
 
 ## Visit the experiment
 
