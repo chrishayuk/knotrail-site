@@ -4,7 +4,7 @@ The files published under https://knotrail.org/zero/ are licensed under the
 Apache License, Version 2.0. See LICENSE.txt. They are the players, the
 generations, the two small neural networks (XS.net and S.net), the compiled
 engine (zero.wasm), Zero III (zero-iii.wasm, one program with its three
-players inside), and the records of both championships and of the discovery.
+players inside), its tactic as a graph (tactic.wasm), and the records of both championships and of the discovery.
 
 The source code is at https://github.com/chrishayuk/knotrail-zero under the same
 license. ARENA Education's network is not among these files. It has its own
@@ -14,7 +14,7 @@ zero-iii.wasm also contains the Rust standard library and the libc crate, under
 "MIT OR Apache-2.0" and used here under Apache-2.0. It contains no weights of
 any neural network, and none that were trained with a solver.
 
-zero.wasm also contains Knotrail 0.8.0 (Apache-2.0), SQLite (public domain),
+zero.wasm and tactic.wasm also contain Knotrail 0.8.0 (Apache-2.0), SQLite (public domain),
 the Rust standard library and small Rust crates under "MIT OR Apache-2.0",
 used here under Apache-2.0, and these crates under their own licenses:
 

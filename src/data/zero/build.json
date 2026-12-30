@@ -3,9 +3,10 @@
 	"clean": false,
 	"knotrail": "0.8.0",
 	"third": "61b2781",
+	"tactic": "3cf649e",
 	"files": {
 		"LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-		"NOTICE.txt": "3d404973136cc74bc94fc850e0c629dc7ff06b4a0b95b75a4961c420b023e567",
+		"NOTICE.txt": "32fb7fbd8d6cc5afb2c9791eed2f838beb2eb2c255b4ea54efbb6d3e2f7f664d",
 		"championship/changes.csv": "3c21ffc0f264607a4996e7d60168124bbd0da70774f20ee500ad400fccfaa720",
 		"championship/games-100.txt": "1f268193c1392650b5f520348652de5c47c221039f463257d2bbd9fb07fd57c2",
 		"championship/games-1000.txt": "0b8b8c485e541590ab253a6b527b06aa66ba7a8740ee629487c70399dad96c6b",
@@ -53,6 +54,7 @@
 		"players/direct.txt": "19d1032fca1adc5491c136fab3690b5330301db3f1be422f8fa757ddce7ef95e",
 		"players/guided.txt": "8e5517b1138e1fdc5372a7cb96c46117b9a0fd245fb0e3e439b00dffbc020c2b",
 		"players/studied.txt": "f742fc3ce5e8cf0d113f6ea3d5508ef3b4ffc23d1cd5be01c2186b1f09df280c",
+		"tactic/tactic.wasm": "25671300a127d52b70672548fc017a7c9111e0ddf3a1ed5a94798bf47d13fc48",
 		"zero.wasm": "6208e058469361acd7ddaee74d0a96b44934fa2890084fed9b883086cdc06aa7"
 	}
 }
