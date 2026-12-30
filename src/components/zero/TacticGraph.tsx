@@ -27,18 +27,24 @@ function Picture({ now, move }: { now: Tactic; move: number }) {
 	);
 }
 /** Three patterns and the tactic that was built from them, stored in Knotrail. Take any of them out. */
-export function TacticGraph() {
-	const [trap, setTrap] = useState(0), [now, setNow] = useState<Tactic | null>(null), [busy, setBusy] = useState(true), [error, setError] = useState(""), [did, setDid] = useState(""), worker = useRef<Worker | null>(null);
+export function TacticGraph({ small = false }: { small?: boolean }) {
+	const [trap, setTrap] = useState(0), [now, setNow] = useState<Tactic | null>(null), [busy, setBusy] = useState(true), [error, setError] = useState(""), [did, setDid] = useState(""), worker = useRef<Worker | null>(null), room = useRef<HTMLDivElement>(null);
 	const { moves, needs } = TRAPS[trap], board = useMemo(() => replay(moves), [moves]), turn = 1 + (moves.length % 2), tints: [string, string] = turn === 1 ? ["var(--z-amber)", "var(--z-rival)"] : ["var(--z-rival)", "var(--z-amber)"];
 	const ask = useCallback((requests: string[], what: string) => { setBusy(true); setDid(what); worker.current?.postMessage(requests); }, []);
 	useEffect(() => {
-		const w = new Worker(new URL("../../lib/zero/tactic.worker.ts", import.meta.url), { type: "module" });
-		worker.current = w;
-		w.onmessage = ({ data }) => { setBusy(false); if (data.error) setError(data.error); else setNow(data.said); };
-		w.onerror = () => { setBusy(false); setError("The graph did not start."); };
-		w.postMessage(["look " + TRAPS[0].moves]);
-		return () => { worker.current = null; w.terminate(); };
-	}, []);
+		// The program is a megabyte. Fetch it when the reader comes near.
+		const near = new IntersectionObserver((seen) => {
+			if (!seen.some((s) => s.isIntersecting)) return;
+			near.disconnect();
+			const w = new Worker(new URL("../../lib/zero/tactic.worker.ts", import.meta.url), { type: "module" });
+			worker.current = w;
+			w.onmessage = ({ data }) => { setBusy(false); if (data.error) setError(data.error); else setNow(data.said); };
+			w.onerror = () => { setBusy(false); setError("The graph did not start."); };
+			w.postMessage(["look " + TRAPS[0].moves]);
+		}, { rootMargin: small ? "0px" : "400px" });
+		near.observe(room.current!);
+		return () => { near.disconnect(); worker.current?.terminate(); worker.current = null; };
+	}, [small]);
 	const out = now ? [...now.patterns.flatMap((on, k) => (on ? [] : [String(k)])), ...(now.tactic ? [] : ["tactic"])] : [];
 	const names = out.map((k) => (k === "tactic" ? "the tactic" : `the ${FOUND[Number(k)].name.toLowerCase()} pattern`));
 	const open = (i: number) => { setTrap(i); ask([...out.map((k) => "switch " + k), "look " + TRAPS[i].moves], ""); };
@@ -46,11 +52,11 @@ export function TacticGraph() {
 	if (cell >= 0) cells[cell] = turn;
 	const button = (key: string, on: boolean, name: string, what: React.ReactNode) => <button key={key} type="button" className="z-part" aria-pressed={on} disabled={!now || busy} onClick={() => ask(["switch " + key], on ? `Took out ${name}` : `Put back ${name}`)}>{what}<small>{on ? "Take out" : "Put back"}</small></button>;
 	return (
-		<div className="z-play">
+		<div className="z-play" ref={room}>
 			<div className="z-stage">
 				<Board cells={cells} colours={tints} ring={cell >= 0 ? [cell] : []} links={speaks ? shown?.lines.map((l) => ({ cells: l.cells })) : []} targets={speaks ? shown?.cells : []} label={now ? `Zero plays column ${now.after + 1}.` : "A position"} />
 				<p className="z-status" aria-live="polite">{!now ? "Building the graph…" : speaks ? "Two ways to win. You can block one." : `Without ${list(names)}, it plays column ${now.after + 1}.`}</p>
-				<div className="z-tabs" role="group" aria-label="Position">{TRAPS.map((t, i) => <button key={t.name} type="button" aria-pressed={i === trap} disabled={busy} onClick={() => open(i)}>{t.name}</button>)}</div>
+				{!small && <div className="z-tabs" role="group" aria-label="Position">{TRAPS.map((t, i) => <button key={t.name} type="button" aria-pressed={i === trap} disabled={busy} onClick={() => open(i)}>{t.name}</button>)}</div>}
 				<Failed why={error} />
 			</div>
 			<div className="z-side">
@@ -58,7 +64,7 @@ export function TacticGraph() {
 					{now ? <Picture now={now} move={now.after} /> : <div className="z-graph" />}
 					<div className="z-take" role="group" aria-label="Parts of the graph">
 						{FOUND.map((f, k) => button(String(k), now?.patterns[k] ?? true, `the ${f.name.toLowerCase()} pattern`, <><Shape cells={f.cells} size={40} /><b>{f.name}</b></>))}
-						{button("tactic", now?.tactic ?? true, "the tactic", <b>The tactic</b>)}
+						{button("tactic", now?.tactic ?? true, "the tactic", <b>The tactic, built from them</b>)}
 					</div>
 					<p className="z-large">{!now ? " " : speaks ? (out.length ? "It still works." : "Take out a pattern.") : now.tactic ? "The tactic has nothing left to stand on." : "Back to the earlier Zero."}</p>
 					<p>{!now ? " " : speaks ? (out.length ? `The tactic does not need ${list(names)} here.` : `Here the tactic stands on ${list(needs.map((k) => FOUND[k].name.toLowerCase() + "s"))}. With it, Zero wins against every defence.`) : `So Zero plays column ${now.before + 1}, the move of the earlier player, which let this win slip.`}</p>
@@ -68,9 +74,9 @@ export function TacticGraph() {
 						<div><dt>{did || "First look"}</dt><dd>{now ? (now.ran ? `${count(now.ran)} of ${count(now.operations)} operations ran` : "nothing had to run") : "–"}</dd></div>
 						<div><dt>Commit {now?.history.length ?? ""}</dt><dd>{now?.history.at(-1)?.commit.slice(0, 16) ?? "–"}</dd></div>
 					</dl>
-					<p className="z-note">Everything here is stored in Knotrail. It knows what depends on what, so a change runs only the part that it reaches, and every change can be taken back.</p>
+					{!small && <p className="z-note">Everything here is stored in Knotrail. It knows what depends on what, so a change runs only the part that it reaches, and every change can be taken back.</p>}
 				</section>
-				<More title="Its history">
+				{!small && <><More title="Its history">
 					<ol className="z-history">{now?.history.map((h) => <li key={h.commit}><code>{h.commit.slice(0, 10)}</code> {h.why}</li>)}</ol>
 					<p className="z-note">Taking out the tactic is Knotrail&apos;s revert of the commit that added it. Putting it back reverts the revert.</p>
 				</More>
@@ -78,7 +84,7 @@ export function TacticGraph() {
 					<p>42 cells, 3 patterns, the 69 places where they fit on the board, and the tactic. They live in a Knotrail 0.8.0 repository in this page&apos;s memory.</p>
 					<p>The search that found the patterns and chose the tactic ran before, outside Knotrail. This graph holds its result.</p>
 					<p>Zero III scores its moves, and applies an earlier filter, in ordinary Rust. The filter also uses the three patterns, and it stays as it is whatever you take out here. With nothing taken out, the graph gives exactly the scores of the frozen Zero III{now && !out.length && <>: {now.same ? "checked just now for this position" : <b className="z-lost">but not here</b>}</>}. It did so in all 99,248 open positions of its championship games and proofs.</p>
-				</More>
+				</More></>}
 			</div>
 		</div>
 	);

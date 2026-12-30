@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SOURCE } from "@/data/zero/source";
 import { Finder } from "@/components/zero/Finder";
 import { Hero } from "@/components/zero/Hero";
+import { TacticGraph } from "@/components/zero/TacticGraph";
 import { More } from "@/components/zero/More";
 import { match } from "@/data/zero/editions";
 import { ZERO_PAGES } from "@/data/zero/pages";
@@ -17,7 +18,7 @@ export default function Page() {
 				<div>
 					<h1>Intelligence without neural networks.</h1>
 					<p className="z-lede">Zero worked out that four in a row wins Connect Four by examining unfinished games. Then it used that discovery to learn a new tactic.</p>
-					<p className="z-lede">And with one second to think, it beat an independently trained AlphaZero-style neural opponent across {won.games.toLocaleString("en-GB")} games.</p>
+					<p className="z-lede">And with one second to think, it beat an independently trained AlphaZero-style neural opponent across {won.games.toLocaleString("en-GB")} games. In a smaller test, ordinary search did about as well at that speed. <Link href="/zero/doubts">Here is what the learning adds</Link>.</p>
 					<div className="z-row"><Link className="z-button z-primary" href="/zero/discovery">See what it discovered</Link><Link className="z-button" href="/zero/connect-four">Play against Zero</Link><Link className="z-button" href="/zero/championship">Watch the championship</Link></div>
 					<p className="z-record">{won.wins} wins. {won.draws} draws. {won.losses} losses.</p>
 					<p>{won.score.toFixed(2)}% of the points, with the same processor time for both. The opponent is ARENA Education&apos;s network, not DeepMind&apos;s AlphaZero. <Link href="/zero/championship">How it was measured</Link></p>
@@ -33,7 +34,12 @@ export default function Page() {
 					<li><b>0 wrong</b><span>of 522,351 legal moves judged in those seven games</span></li>
 					<li><b>61 positions</b><span>where the earlier Zero let a win slip and the new one always wins</span></li>
 				</ul>
-				<div className="z-row"><Link className="z-button z-primary" href="/zero/discovery#cells">See what it built from this</Link><Link className="z-button" href="/zero/discovery#beat">Try to beat it</Link></div>
+				</section>
+			<section className="z-wide-section" id="tactic">
+				<h2>It built this from them. Now break it.</h2>
+				<p className="z-lede">Zero used those patterns to build a tactic: leave two ways to win, so that one move cannot block both. Take a pattern out, and see whether the tactic survives.</p>
+				<TacticGraph small />
+				<div className="z-row"><Link className="z-button z-primary" href="/zero/inside">Try other positions</Link><Link className="z-button" href="/zero/discovery#beat">Try to beat it</Link></div>
 			</section>
 			<section className="z-wide-section">
 				{SOURCE && <p className="z-lede">You need not take our word for it. <a href={SOURCE}>The source is public</a>, with one command for each claim.</p>}
