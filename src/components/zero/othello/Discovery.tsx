@@ -24,7 +24,7 @@ function Observe(){
 	</div>;
 }
 
-export function Heat(){
+export function Heat({title="Where would you play?"}:{title?:string}){
 	const [stream,pick]=useState(0), [at,go]=useState(1), [atCell,cell]=useState(0);
 	const index=stream*13+at, [seed,,,differences]=heat.rows[index], values=differences as number[];
 	const number=(n:number)=>n.toFixed(1)+"%", selected=values[atCell];
@@ -36,7 +36,7 @@ export function Heat(){
 		</div>
 		<p className="z-note"><span className="z-won">Green · chosen more often</span> / <span className="z-lost">Red · chosen less often</span>. Relative to uniform choice. Colour saturates at 25 points. The centre four squares never came up.</p></div>
 		<div className="z-panel">
-			<h2>02 · Where would you play?</h2>
+			<h2>{title}</h2>
 			<p>In a separate experiment, Zero learned to choose moves from its own games. Compare a corner with its neighbours. Try generation zero.</p>
 			<label className="z-field">Training history<select value={stream} onChange={e=>pick(+e.target.value)}>
 				{[...new Set(heat.rows.map(r=>+r[0]))].map((v,i)=><option key={v} value={i}>Seed {v}</option>)}
@@ -74,12 +74,12 @@ function Chain({blind}:{blind:boolean}) {
 		</div>
 	</div>;
 }
-const labels=["Watch","Corners","Build","Challenge","Scale"];
+const labels=["What never changes","The corners","One leads to another","A convincing mistake","A bigger world"];
 export function Discovery(){
 	const [at,go]=useState(0);
 	return <>
 		<Tabs items={labels.map((s,i)=>(i+1)+" · "+s)} at={at} go={go}/>
-		{at===0?<Observe/>:at===1?<Heat/>:at===2?<Chain key="build" blind={false}/>:at===3?<Chain key="test" blind/>:<>
+		{at===0?<Observe/>:at===1?<Heat title="02 · Where would you play?"/>:at===2?<Chain key="build" blind={false}/>:at===3?<Chain key="test" blind/>:<>
 			<h2>05 · A much bigger world</h2>
 			<p>The graph later acquired a richer test from examples of discs changing ownership. Another interpreter applied those same learned rows to a 32×32 board. Only four squares remain empty.</p>
 			<Inference short />

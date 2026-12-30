@@ -7,7 +7,7 @@ import { Hero } from "@/components/zero/Hero";
 import { TacticGraph } from "@/components/zero/TacticGraph";
 import { More } from "@/components/zero/More";
 import { match } from "@/data/zero/editions";
-import { ZERO_PAGES } from "@/data/zero/pages";
+import { OTHELLO_PAGES, ZERO_PAGES } from "@/data/zero/pages";
 
 const won = match("ii", "1000");
 
@@ -45,7 +45,10 @@ export default function Page() {
 			</section>
 			<section className="z-wide-section">
 				{SOURCE && <p className="z-lede">You need not take our word for it. <a href={SOURCE}>The Connect Four source is public</a>, with one command for each claim.</p>}
-				<ul className="z-index">{ZERO_PAGES.map((p) => <li key={p.href}><Link href={p.href}><b>{p.title}</b><span>{p.text}</span></Link></li>)}</ul>
+				<div className="z-both">{[{ game: "Connect Four", pages: ZERO_PAGES }, { game: "Othello", pages: OTHELLO_PAGES }].map(({ game, pages }) => <div key={game}>
+					<h2>{game}</h2>
+					<ul className="z-index">{pages.map((p) => <li key={p.href}><Link prefetch={false} href={p.href}><b>{p.title}</b><span>{p.text}</span></Link></li>)}</ul>
+				</div>)}</div>
 			</section>
 			<section className="z-wide-section">
 				<More title="What was Zero given, and what did it learn?">

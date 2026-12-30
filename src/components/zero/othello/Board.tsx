@@ -33,7 +33,7 @@ export function DiscBoard({board,before,last,legal=[],hints,permanent=[],support
 			return <button type="button" key={i} tabIndex={cursor === i ? 0 : -1}
 				aria-label={label} title={label} disabled={!(play && move || select && occupied)}
 				onKeyDown={e=>arrows(e,i)} onClick={()=>occupied?select?.(i):play?.(i)}
-				data-point={[18,21,42,45].includes(i)||undefined} data-focus={focus===i||undefined} data-support={support.includes(i)||undefined}
+				data-point={[9,13,41,45].includes(i)||undefined} data-focus={focus===i||undefined} data-support={support.includes(i)||undefined}
 				data-legal={hints && move || undefined} data-best={best===i||undefined}>
 				{occupied && <span key={d} className="ot-stone" style={{"--delay":distance*37+"ms"} as CSSProperties}
 					data-colour={d} data-flip={flip||undefined} data-land={isLast && animate||undefined}>

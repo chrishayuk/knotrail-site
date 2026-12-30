@@ -7,6 +7,7 @@ import samples from "../../../../public/othello/v1/data/interaction.json";
 import address from "../../../../public/othello/v1/data/address.json";
 import scale from "../../../../public/othello/v1/data/inference.json";
 import { cell,interactionBoard,rawBoard } from "@/lib/zero/othello/records";
+import { THOUGHTS } from "@/lib/zero/othello/thought";
 import { DiscBoard } from "./Board";
 import { largest,ScaleBoard } from "./Inference";
 import { marks,last } from "./Discovery";
@@ -32,13 +33,17 @@ const sets:Record<string,Scene[]> = {
 			s.layers.filter(m=>m>0&&m<=k).length+" discs marked. Watch the white ring move along one chain.":"One table learned on 8×8. No more training. No moves played.",
 	})),
 	inside:[
+		{title:"Where would Zero play?",board:THOUGHTS[0].board,highlight:THOUGHTS[0].with,reveal:"A7. With perfect play from there, it wins."},
+		{title:"Take one thought out",board:THOUGHTS[0].board,highlight:THOUGHTS[0].without,reveal:"Now it plays B5, and the win has gone."},
+		{title:"Another board",board:THOUGHTS[1].board,highlight:THOUGHTS[1].with,reveal:"With the thought back in, Zero plays A2. This time, it loses."},
+		{title:"Take the same thought out",board:THOUGHTS[1].board,highlight:THOUGHTS[1].without,reveal:"Now it takes the corner, H8, and wins."},
 		{title:"Would you trust this prediction?",board:rawBoard(String(row.states[0][0])),focus:row.cell,evidence:row.left.at(-1),reveal:"Zero marked G2 as permanent. Let’s put that to the test."},
 		{title:"Two legal moves",board:rawBoard(String(row.states.at(-1)![0])),focus:row.cell,reveal:"H7, then F1. G2 changed colour."},
-		{title:"Replace node 305",board:rawBoard(String(row.states[0][0])),focus:row.cell,evidence:row.right.at(-1),reveal:"A rejected alternative removes ten false predictions. It costs six true ones."},
-		{title:"Undo the edit",board:rawBoard(String(row.states[0][0])),focus:row.cell,evidence:row.left.at(-1),reveal:"The original predictions return on all 1,024 positions."},
-		...decisions.map(d=>({title:"Remove one adjustment",board:rawBoard(d.roots[0].board),highlight:d.intervention[0],reveal:d.direction==="help"?"Board 263. Removing 1044 costs Black a guaranteed win.":"Board 397. The same edit restores a guaranteed win."})),
-		{title:"Three choices",board:interactionBoard(witness,0),hints:witness.pair,reveal:"Term 1426 changes the score in this position. Can the old terms reproduce it?"},
-		{title:"Change just one",board:interactionBoard(witness,1),hints:witness.pair,reveal:"On these eight legal boards, no reweighting of the original 1,056 terms can match the new adjustment."},
+		{title:"Swap one rule",board:rawBoard(String(row.states[0][0])),focus:row.cell,evidence:row.right.at(-1),reveal:"A rule that Zero rejected removes ten false predictions. It costs six true ones."},
+		{title:"Put it back",board:rawBoard(String(row.states[0][0])),focus:row.cell,evidence:row.left.at(-1),reveal:"The original predictions return on all 1,024 positions."},
+		...decisions.map(d=>({title:d.direction==="help"?"Remove one adjustment":"The same adjustment",board:rawBoard(d.roots[0].board),highlight:d.intervention[0],reveal:d.direction==="help"?"Take it out here, and Black loses a guaranteed win.":"Take it out here, and Black gets a guaranteed win back."})),
+		{title:"Three choices",board:interactionBoard(witness,0),hints:witness.pair,reveal:"A new computation changes the score here. Could the old ones have done the same?"},
+		{title:"Change just one",board:interactionBoard(witness,1),hints:witness.pair,reveal:"On these eight legal boards, no weights on the original 1,056 computations can match the new one."},
 		{title:"Where should Zero look?",board:rawBoard(branch.board.join("")),focus:cell(branch.observed),highlight:cell(branch.choice),reveal:"The outlined square is an acquired address. The gold move leaves a winning opportunity."},
 		{title:"Can White finish?",board:frames.lost.boards[2],hints:[56,57],reveal:"Game 6077. A7, then B7. Only two moves remain available."},
 		{title:"The original choice",board:frames.lost.boards.at(-1),reveal:"White chose A8 and lost 31 to 33."},

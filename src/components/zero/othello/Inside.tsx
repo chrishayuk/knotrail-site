@@ -10,6 +10,7 @@ import { square } from "@/lib/zero/othello/channel";
 import { cell, interactionBoard, rawBoard } from "@/lib/zero/othello/records";
 import { DiscBoard } from "./Board";
 import { Evidence, Tabs, Timeline } from "./Studies";
+import { Thought } from "./Thought";
 
 function Replace(){
 	const [i,pick]=useState(0), [mode,set]=useState<"original"|"amended"|"restored">("original"), [at,go]=useState(0);
@@ -139,11 +140,11 @@ function Address(){
 		</div>
 	</div>;
 }
-const screens=[Replace,Consequences,Choices,Turn,Address];
+const screens=[Thought,Replace,Consequences,Choices,Turn,Address];
 export function Inside(){
 	const [at,go]=useState(0), Screen=screens[at];
 	return <>
-		<Tabs items={["Replace 305","Remove 1044","Three choices","Game 6077","Addresses"]} at={at} go={go}/>
+		<Tabs items={["Take a thought out","Swap a rule","One change, two results","Three choices","The missed win","Where to look"]} at={at} go={go}/>
 		<Screen/>
 	</>;
 }

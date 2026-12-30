@@ -29,16 +29,16 @@ export default function Page(){
 			</More>
 			<More title="Can learning continue after the teacher stops?">
 				<p>With the same stored evidence, a stalled graph could try proposals using earlier computations. The executable and a saved database reproduced six more learning rounds in fresh processes. Five of six fits showed a score adjustment outside the original weighted feature vocabulary on eight legal boards.</p>
-				<p>In 393,216 games across four variants and six fits, keeping contributions from later dependencies gave +0.27 percentage points against UCT 100. The paired 95% interval across 8,192 openings ran from +0.06 to +0.48. On the three newly taught fits alone the estimate was −0.02 points. The planned competitive replication failed. Sustained learning without losses remains open.</p>
+				<p>In 393,216 games across four variants and six fits, keeping contributions from later dependencies gave +0.27 percentage points against ordinary search with 100 simulations. The paired 95% interval across 8,192 openings ran from +0.06 to +0.48. On the three newly taught fits alone the estimate was −0.02 points. The planned competitive replication failed. Sustained learning without losses remains open.</p>
 				<p><Link href="/zero/othello/inside">Inspect the eight boards</Link>. The live Zero V player is one exported scorer. The recorded examples come from several different revisions.</p>
 			</More>
 			<More title="What runs here?">
-				<p>The browser runs frozen Rust players locally in WebAssembly. Zero Direct VALUE is the search-free competitive reference. Zero V illustrates graph-acquired knowledge. The browser plays an exported model and replays earlier investigations. It does not run training.</p>
+				<p>The browser runs frozen Rust players locally in WebAssembly. Zero Direct is the reference player without search. Zero V illustrates graph-acquired knowledge. The browser plays an exported model and replays earlier investigations. It does not run training.</p>
 				<p>Inspection can temporarily disable the use of persistence or mute a Zero V scoring term in a private comparison. The actual player and the game record stay intact.</p>
 				<p><a download href="/othello/v1/data/persistence.json">Persistence observations</a> · <a download href="/othello/v1/data/inference.json">Inference traces</a> · <a download href="/othello/v1/data/benchmarks.json">Match results</a></p>
 				<p><a href="/othello/v1/NOTICE.txt">Browser adapter notice</a> · <a href="/othello/v1/LICENSE.txt">Project licence</a> · <a href="/othello/v1/rust-notices.txt" download>Rust component notices</a></p>
 			</More>
-			<div className="z-row"><Link className="z-button z-primary" href="/zero/othello/inference">Trace the inference</Link><Link href="/zero/othello/leaderboard">Inspect the pilot</Link></div>
+			<div className="z-row"><Link className="z-button z-primary" href="/zero/othello/inference">Trace the inference</Link><Link href="/zero/othello/leaderboard">See the match results</Link></div>
 		</section>
 	</main>;
 }

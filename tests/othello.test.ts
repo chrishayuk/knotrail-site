@@ -12,6 +12,8 @@ import definitions from "../public/othello/v1/data/node305.json";
 import { interactionBoard,rawBoard,cell } from "../src/lib/zero/othello/records";
 import { takeBack } from "../src/lib/zero/othello/channel";
 import { OTHELLO_PAGES,switchGame } from "../src/data/zero/pages";
+import { NAMED } from "../src/data/zero/othello-players";
+import { TERM, THOUGHTS } from "../src/lib/zero/othello/thought";
 import sitemap from "../src/app/sitemap";
 
 const root="public/othello/v1";
@@ -84,4 +86,25 @@ test("Runtime assets are byte-for-byte pinned and contain no working archives",(
 		return [file,createHash("sha256").update(bytes).digest("hex")];
 	}));
 	assert.deepEqual(hashes,JSON.parse(readFileSync("src/data/zero/othello-files.json","utf8")));
+});
+test("Taking one computation out changes both boards as the page says, and putting it back restores them",async()=>{
+	const game=await engine;
+	for(const b of THOUGHTS){
+		const p=game.replay(b.path).at(-1)!;
+		assert.equal(p.board,b.board);assert.equal(p.turn,"B");
+		const move=(muteTerm:number)=>game.analyze(p,{player:"graph",muteTerm}).move;
+		assert.deepEqual([move(0),move(TERM),move(0)],[b.with,b.without,b.with]);
+		// Play every ending through, with the engine's rules, to see which first moves win.
+		const best=(s:typeof p):number=>{
+			const i=game.inspect(s), sign=s.turn==="B"?1:-1;
+			if(i.terminal)return Math.sign(i.black-i.white);
+			return sign*Math.max(...(i.pass?[64]:i.legal).map(m=>sign*best(game.play(s,m))));
+		};
+		assert.deepEqual(game.inspect(p).legal.filter(m=>best(game.play(p,m))===1),b.wins);
+	}
+	assert.notEqual(THOUGHTS[0].wins.includes(THOUGHTS[0].with),THOUGHTS[1].wins.includes(THOUGHTS[1].with));
+});
+test("Every player the engine offers has a plain name and a description on the site",()=>{
+	assert.deepEqual(NAMED.map(p=>p.id).sort(),players.map(p=>p.id).sort());
+	assert.equal(new Set(NAMED.map(p=>p.name)).size,players.length);
 });

@@ -37,8 +37,8 @@ export function Evidence({name,detail}:{name:string;detail?:string}) {
 const filming = { discovery:"/zero/othello/discovery/present",inside:"/zero/othello/inside/present",inference:"/zero/othello/inference/present" };
 export function Present({page}:{page:keyof typeof filming}) {
 	return <div className="z-row">
-		<span className="z-ordinal">Recorded experiment</span>
-		<Link prefetch={false} className="z-button" href={filming[page]}>Present step by step</Link>
+		{page!=="inside" && <span className="z-ordinal">Recorded experiment</span>}
+		<Link prefetch={false} className="z-button" href={filming[page]}>Show it full screen, step by step</Link>
 	</div>;
 }
 

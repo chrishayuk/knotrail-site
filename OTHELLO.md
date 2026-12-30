@@ -4,12 +4,14 @@ Local review candidate based on website commit `3d2ca0a`. Keep this branch local
 
 ## Visit the experiment
 
-Start at `/zero`. The two previews use prepared board states. The Othello worker loads on Play and Arena. In `/zero/othello`, choose a colour and opponent. Use the arrow keys to navigate the board and Enter or Space to choose a legal move. Enable the inspection panel to see supported evidence. Choose the graph player to intervene on an individual term. Play and Arena run the actual Rust player locally. An adjustable count sets simulations per decision. It does not impose a clock budget.
+The site names the eleven players in `src/data/zero/othello-players.ts`. The engine package keeps its own names, such as VALUE and Direct 0.
+
+Start at `/zero`. The two previews use prepared board states. The Othello worker loads on Play, Arena and Inside. In `/zero/othello`, choose a colour and opponent. Use the arrow keys to navigate the board and Enter or Space to choose a legal move. Enable the inspection panel to see supported evidence. Choose the graph player to intervene on an individual term. Play and Arena run the actual Rust player locally. An adjustable count sets simulations per decision. It does not impose a clock budget.
 
 - `/zero/othello/arena` runs both sides. Pause to inspect a decision, step or replay.
 - `/zero/othello/discovery` follows a real game, the heatmap, corner observations, repeated inference and a failed rule.
 - `/zero/othello/inference` steps through the recorded rounds on larger boards.
-- `/zero/othello/inside` replays substitutions, opposing consequences, the eight boards, game 6077 and the address intervention.
+- `/zero/othello/inside` opens on a live experiment. It takes one computation (term 1000) out of Zero V on two boards. On one, a won game is lost. On the other, a lost game is won. Across the 1,024 solved endgames 73 moves change: 6 worse, 9 better, 58 with the same result. The other tabs replay recorded substitutions, opposing consequences, the eight boards, game 6077 and the address intervention.
 - `/zero/othello/leaderboard` and `/zero/othello/research` keep distinct pilots and the endgame assessment separate.
 
 Append `/present` to discovery, inference or inside for filming. Left and right step manually, C reveals or conceals, R resets, H toggles controls and F toggles full screen. These presentations use recorded evidence. They never train a model.
@@ -44,7 +46,7 @@ The asset script verifies SHA-256 hashes and rejects unexpected public files. Pa
 
 ## Local verification record
 
-The single-worker production build generated 164 pages. Type checking and all 70 automated tests passed. Chromium and WebKit each matched all 286 handoff decision checks and exercised play, Arena and the scientific pages. Firefox could not start on this host, so it remains unverified. Chromium layout checks covered 320, 390, 768 and 1440 pixel widths, plus all three presentations at 1440×900, 1920×1080 and 3840×2160. Existing Connect Four presentation checks remain in place.
+The single-worker production build generated 164 pages. Type checking and all 72 automated tests passed. Chromium and WebKit each matched all 286 handoff decision checks and exercised play, Arena and the scientific pages. Firefox could not start on this host, so it remains unverified. Chromium layout checks covered 320, 390, 768 and 1440 pixel widths, plus all three presentations at 1440×900, 1920×1080 and 3840×2160. Existing Connect Four presentation checks remain in place.
 
 The 33 pinned assets include a 200,285 byte WASM binary with embedded players, a 3,837 byte adapter and an 841 byte module worker. The full public Othello directory takes approximately 2.1 MiB on disk including documentation and notices. Browser requests confirmed that neither the Zero landing page nor Connect Four loads the Othello engine.
 

@@ -9,6 +9,8 @@
 .ot-grid button:is([data-legal],[data-best])::after { right: auto; bottom: auto; width: 21%; background: #9fcdbb; }
 .ot-grid button[data-best]::after { width: 39%; background: var(--z-amber); box-shadow: 0 0 1rem #ffbd6980; }
 .ot-grid button:not(:disabled):is(:hover,:focus-visible) { background: #2f725d; z-index: 3; }
+.ot-grid button[data-point] { z-index: 1; }
+.ot-grid button[data-point]::after { translate: -.5px -.5px; }
 .ot-grid button[data-support] { background: #496e88; }
 .ot-grid button[data-focus] { box-shadow: inset 0 0 0 3px var(--z-second); }
 .ot-stone,.ot-score i { display: block; width: 83%; aspect-ratio: 1; transform-style: preserve-3d; border-radius: 50%; box-shadow: 0 .14em .24em #02170d9e; }
@@ -87,8 +89,14 @@
 @media (max-width: 60rem) { .ot-show .z-picture { max-width:55vh; } .ot-show .ot-grid { margin: 2rem 1rem; } }
 .ot-bar { margin-top:.95rem; }
 .ot-bar .ot-update + div { position:relative; border-radius:2px; overflow:hidden; background:#293238; height:.66rem; margin-top:.32rem; }
-.ot-bar .ot-update + div::after { content:""; position:absolute; inset:0 50%; width:2px; background:white; mix-blend-mode:difference; }
+.ot-bar .ot-update + div::after { content:""; position:absolute; inset:0 50%; width:2px; margin-left:-1px; background:#f2efe6; box-shadow:0 0 0 1px #0f1518; }
 .ot-bar i { display:block; height:100%; }
+.ot-votes { display:grid; gap:.45rem; margin-block:1.4rem .8rem; font:.9rem var(--font-geist-mono),monospace; }
+.ot-votes div { display:grid; grid-template-columns:2rem 1fr 3.2rem; align-items:center; gap:.7rem; color:var(--z-dim); }
+.ot-votes [data-picked] { color:var(--z-text, #f2efe6); }
+.ot-votes span { display:flex; height:.7rem; background:#293238; border-radius:2px; overflow:hidden; }
+.ot-votes i { background:#74d6b4; transition:width .3s; } .ot-votes i[data-thought] { background:var(--z-amber); }
+.ot-votes em { font-style:normal; text-align:right; }
 .ot-scroll { width:100%; overflow-x:auto; margin-block:1rem; }
 .ot-scroll table { width:100%; text-align:right; white-space:nowrap; font: .9rem/1.5 var(--font-geist-mono), monospace; }
 .ot-scroll th,.ot-scroll td { padding:.55rem .65rem; border-bottom:1px solid var(--z-edge); }

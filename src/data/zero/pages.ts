@@ -11,13 +11,13 @@ export const ZERO_PAGES = [
 /** Pages with an address of their own that the menu does not name. */
 export const ZERO_MORE = ["/zero/championship/i"];
 export const OTHELLO_PAGES = [
-	{ href: "/zero/othello", name: "Play", title: "Play Othello" },
-	{ href: "/zero/othello/discovery", name: "Discover", title: "What never changes?" },
-	{ href: "/zero/othello/inside", name: "Inside", title: "Edit a learned computation" },
-	{ href: "/zero/othello/inference", name: "Inference", title: "Forty rounds of inference" },
-	{ href: "/zero/othello/arena", name: "Arena", title: "Othello Arena" },
-	{ href: "/zero/othello/leaderboard", name: "Leaderboard", title: "Othello pilot results" },
-	{ href: "/zero/othello/research", name: "Research", title: "Othello research" },
+	{ href: "/zero/othello", name: "Play", title: "Play Othello", text: "Eleven players, from random moves to learned instinct with search. Switch on what Zero knows as you play." },
+	{ href: "/zero/othello/discovery", name: "Discover", title: "What never changes?", text: "It worked out which discs could no longer flip, starting with the corners." },
+	{ href: "/zero/othello/inside", name: "Inside", title: "Edit a learned computation", text: "Take one learned computation out of a live player, and see it lose one won game and win another." },
+	{ href: "/zero/othello/inference", name: "Inference", title: "Forty rounds of inference", text: "Follow one chain of conclusions across a board sixteen times the size." },
+	{ href: "/zero/othello/arena", name: "Arena", title: "Othello Arena", text: "Pick two players and watch them play, or step through one move at a time." },
+	{ href: "/zero/othello/leaderboard", name: "Leaderboard", title: "Othello pilot results", text: "Early, small tests against search and against outside players." },
+	{ href: "/zero/othello/research", name: "Research", title: "Othello research", text: "What carried over from Connect Four, what did not, and what is still open." },
 ];
 
 export function switchGame(here: string) {

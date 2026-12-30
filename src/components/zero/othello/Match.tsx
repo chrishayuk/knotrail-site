@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { asks, name, result, square, takeBack, type Player, type Seat, type Snapshot, type Turn } from "@/lib/zero/othello/channel";
+import { GROUPS, named } from "@/data/zero/othello-players";
 import { More } from "../More";
 import { DiscBoard } from "./Board";
 import { Inspection } from "./Inspection";
@@ -11,9 +12,9 @@ function Controls({label,seat,players,onEdit}:{label:string;seat:Seat;players:Pl
 	return <div>
 		<label className="z-field">{label}
 			<select value={seat.player} onChange={e=>onEdit({...seat,player:e.target.value as Seat["player"]})}>
-				{players.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}
+				{GROUPS.map(g=><optgroup key={g.title} label={g.title}>{g.players.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</optgroup>)}
 			</select>
-			<small>{chosen?.description}</small>
+			<small>{named(seat.player).text}</small>
 		</label>
 		{chosen?.search && <label className="z-field">{label} simulations per move
 			<select value={seat.simulations} onChange={e=>onEdit({...seat,simulations:Number(e.target.value)})}>
@@ -76,7 +77,7 @@ export function Match({arena=false}:{arena?:boolean}) {
 	useEffect(()=>{
 		if(ready && end)setRunning(false);
 	},[end,ready]);
-	const nameOf = (turn:Turn)=> !arena && human===turn?"You":frame?.players.find(p=>p.id===(arena?seats[turn]:opponent).player)?.name;
+	const nameOf = (turn:Turn)=> !arena && human===turn?"You":named((arena?seats[turn]:opponent).player).name;
 	const toggle = (b:boolean)=>{setShow(b);setChosen(undefined);setTerm(undefined);setWithout(false);};
 	const turn = mine?"Your turn":nameOf(side);
 	const status = end && state ? result(state) : pass ? name(side)+" must pass" : review ? name(side)+" to play" : turn;
@@ -98,7 +99,7 @@ export function Match({arena=false}:{arena?:boolean}) {
 					best={details && ans?.move!=null?ans.move:undefined}/>
 				<div className="ot-update" aria-live="polite">
 					<strong>{!ready?"Thinking…":status}</strong>
-					<span>{review?"Review":"Turn"} {at}{review?" / "+path.length:""}{at>0?" · "+name(side==="B"?"W":"B")+" "+square(path[at-1]):""}</span>
+					<span>{review?"Review "+at+" / "+path.length:at?"Turn "+at:""}{at>0?" · "+name(side==="B"?"W":"B")+" "+square(path[at-1]):""}</span>
 				</div>
 				{pass && <p>No legal square for {name(side)}. The other colour moves again.</p>}
 				{!review && mine && pass && ready && <button className="z-button z-primary" onClick={()=>step()}>Pass</button>}
@@ -131,7 +132,7 @@ export function Match({arena=false}:{arena?:boolean}) {
 						<div className="ot-update"><h2>Players</h2>
 							<button className="z-button" onClick={()=>{reset();setSeats({B:seats.W,W:seats.B});}}>Swap colours</button></div>
 						{(["B","W"] as const).map(col=><Controls key={col} players={frame.players} label={name(col)} seat={seats[col]} onEdit={v=>{setSeats({...seats,[col]:v});reset();}}/>)}
-						<p className="z-note">Changing players or budgets starts a new match. Equal simulations can take different amounts of time.</p>
+						<p className="z-note">Changing a player starts a new match. The same number of simulations is not the same amount of time.</p>
 					</> : <>
 						<h2>Choose your colour</h2>
 						<div className="z-tabs">{(["B","W"] as const).map(col=><button key={col} aria-pressed={col===human} onClick={()=>{if(col!==human){setHuman(col);reset();}}}>{name(col)}{col==="B"?" · first":""}</button>)}</div>
@@ -141,7 +142,7 @@ export function Match({arena=false}:{arena?:boolean}) {
 					<label className="z-check"><input type="checkbox" checked={hints} onChange={e=>setHints(e.target.checked)}/>Legal squares</label>
 					<label className="z-check"><input type="checkbox" checked={show} onChange={e=>toggle(e.target.checked)}/>Show what Zero knows</label>
 				</section>}
-				{details && ready && ans && <Inspection key={at} data={frame} player={seat.player} label={frame.players.find(p=>p.id===seat.player)!.name}
+				{details && ready && ans && <Inspection key={at} data={frame} player={seat.player} label={named(seat.player).name}
 					lens={mine} chosen={chosen} choose={setChosen} without={without} term={term}
 					disable={d=>{setWithout(d);setTerm(undefined);}} mute={i=>{setTerm(i);setWithout(false);}}
 					actual={review?path[at]:undefined} />}
@@ -150,7 +151,7 @@ export function Match({arena=false}:{arena?:boolean}) {
 					<p>Place a disc to trap a straight line of the other colour between two of yours. Every trapped disc flips. The last placement has a dot. Use the arrow keys to move between legal squares and Enter or Space to play.</p>
 					<p>Pass only if there is no legal move. The game ends when neither player can place a disc. Most discs wins.</p>
 				</More>}
-				{!review && <div className="z-row"><Link href={arena?"/zero/othello/leaderboard":"/zero/othello/discovery"}>{arena?"Pilot results":"Why some discs can never flip"}</Link>
+				{!review && <div className="z-row"><Link href={arena?"/zero/othello/leaderboard":"/zero/othello/discovery"}>{arena?"See the measured results":"Why some discs can never flip"}</Link>
 					<Link href={arena?"/zero/othello":"/zero/othello/arena"}>{arena?"Play against Zero":"Watch the Arena"}</Link></div>}
 			</div>
 		</div>
