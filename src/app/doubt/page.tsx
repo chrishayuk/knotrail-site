@@ -56,7 +56,7 @@ export default function Page() {
 					<p>Nothing is lost by it. Nothing was written, and the running program still has all that it was told. So don&apos;t end it.</p>
 					<ol className="list-decimal pl-6 space-y-4 mt-4">
 						<li>Copy the file, with its packs. v0.10.1 can still read the old results in the copy.</li>
-						<li>Drop the saved results. The first command only says what it would do. The second one does it. <code>Sessions::forget_results</code> is the same in a program.<div className="mt-4"><CodeBlock kind="shell" name="drop the saved results" code={"knotrail forget-results shop.db\nknotrail forget-results shop.db --i-have-a-copy"} /></div></li>
+						<li>Drop the saved results. This command only says what would go, and what to type to do it. In a program, call <code>Sessions::forget_results</code>, which drops them at once.<div className="mt-4"><CodeBlock kind="shell" name="drop the saved results" code="knotrail forget-results shop.db" /></div></li>
 						<li>Save again, from the same program. What it was told, the graphs and the checkpoints are all there.</li>
 						<li>Then take <Link href="/memory#recover" className="border-b" style={ACCENT}>all the steps for results that you don&apos;t trust</Link>. Others can have learned from these, and dropping them mends no graph.</li>
 					</ol>

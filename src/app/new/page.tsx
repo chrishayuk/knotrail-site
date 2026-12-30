@@ -43,7 +43,7 @@ export default function Page() {
 				<div className="col-span-12 lg:col-span-8 voice-system text-lg leading-relaxed opacity-85 min-w-0">
 					<ol className="list-decimal pl-6 space-y-4">
 						<li><strong>Copy each repository, with its packs.</strong> The format of the files has not changed, but saved results can be the only copy there is.</li>
-						<li><strong>Look whether something was found to be wrong.</strong> The audit of v0.10.2 says so if a file has results that can be wrong. It writes nothing.<div className="mt-4"><CodeBlock kind="shell" name="look at one file" code="knotrail audit shop.db 1000" /></div></li>
+						<li><strong>Look whether something was found to be wrong.</strong> The audit of v0.10.2 tells you, and writes nothing. Its answer has a part called <code>bases</code> then, and one called <code>results</code> if some that are saved can be wrong.<div className="mt-4"><CodeBlock kind="shell" name="look at one file" code="knotrail audit shop.db 1000" /></div></li>
 						<li><strong>If so, move every program to v0.10.2 before anything else is written.</strong> An older version that goes on writing can still share wrong results, and nothing in the file may show it.</li>
 					</ol>
 					<p className="mt-6">A save into such a file can be refused. Nothing is written then, and the running program keeps what it was told, so do not end it. <Link href="/doubt#refused" className="underline underline-offset-4">How to go on</Link>.</p>
