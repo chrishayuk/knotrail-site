@@ -37,11 +37,11 @@ export default function Page() {
 				]} /></div>
 			</section>
 			<div className="py-12 border-t" style={LINE}>
-				<Step n={1} title="Repair what was wrong" why="If the rule was right and only one run of it was bad, use the good program again. If the rule itself has to change, give it a new version and begin a new calculation from the same evidence. The guide says how." />
-				<Step n={2} title="Let it learn again" why="It goes over all ticks, in as many calls as the limits need. None of it counts before the save. If the program stops halfway, it is still in doubt and begins again." />
+				<Step n={1} title="Copy the file, and move every program to v0.10.2" why="First make a copy of the repository, with its packs. Then move every program that uses it, before anything else is written to the file. v0.9.0 doesn't know of the doubt, and goes on learning from the graphs in question. v0.10.0 and v0.10.1 can share results that are in doubt, and nothing in the file may show it." />
+				<Step n={2} title="Repair what was wrong" why="If the rule was right and only one run of it was bad, use the good program again. If the rule itself has to change, give it a new version and begin a new calculation from the same evidence. The guide says how." />
+				<Step n={3} title="Let it learn again" why="It goes over all ticks, in as many calls as the limits need. None of it counts before the save. If the program stops halfway, it is still in doubt and begins again." />
 				<section className="hause-grid pb-6"><div className="col-span-12 md:col-start-2 md:col-span-9 sm:pl-20 min-w-0"><CodeBlock kind="code" code={LOOP} name="learning again, from the guide" /></div></section>
-				<Step n={3} title="Check it" why="Learned again doesn't mean right. If the operation is still broken, the graph is wrong again. Make a new checkpoint and have it worked out in another process. An older one says nothing about what came after it." />
-				<Step n={4} title="Move every program to v0.10.2" why="Do it before anything else is written to the file. v0.9.0 doesn't know of the doubt, and goes on learning from the graphs in question. v0.10.0 and v0.10.1 can share results that are in doubt, and nothing in the file may show it." />
+				<Step n={4} title="Check it" why="Learned again doesn't mean right. If the operation is still broken, the graph is wrong again. Make a new checkpoint and have it worked out in another process. An older one says nothing about what came after it." />
 			</div>
 			<section id="not-sure" className="hause-grid gap-y-10 py-20 border-t scroll-mt-24" style={LINE}>
 				<h2 className="col-span-12 lg:col-span-5 voice-editorial text-4xl sm:text-5xl leading-none">Nothing was found, but you&apos;re not sure?</h2>
