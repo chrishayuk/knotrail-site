@@ -10,8 +10,8 @@ export const PIN_DATE = docsJson.date;
 export const REPO = "https://github.com/chrishayuk/knotrail";
 /** Guides that were corrected after the release. Their pages show the new text, and quotes are taken from it. */
 export const LATER: { commit: string | null; date: string | null; guides: Doc[] } = laterJson;
-/** The only guides that may be newer than the release, and the one commit they may come from. `check:release` refuses any other. */
-export const CORRECTED = { version: "0.10.1", commit: "a6c713c65421b23587c861ec219f389a330461a1", guides: ["compute", "cli", "session-format", "changelog"] };
+/** The only guides that may be newer than the release, for which version, and the one commit they may come from. None now. `check:release` refuses any other. */
+export const CORRECTED: { version: string; commit: string; guides: string[] } = { version: "", commit: "", guides: [] };
 /** A guide as the site shows it, and the commit it comes from. */
 export function shown(slug: string): { guide: Doc; commit: string; correctedOn: string | null } {
 	const later = LATER.guides.find((x) => x.slug === slug);

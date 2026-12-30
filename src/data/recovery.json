@@ -1,9 +1,9 @@
 {
-	"commit": "e819b2e5c6bb0d1a2ee11ebdccf5745d5cdd54c4",
-	"tag": "v0.10.1",
+	"commit": "815341748e0922c7e0fa709dacf3a785355232bd",
+	"tag": "v0.10.2",
 	"draft": false,
-	"version": "knotrail 0.10.1",
-	"recorded": "2026-12-29",
+	"version": "knotrail 0.10.2",
+	"recorded": "2026-12-30",
 	"days": 100,
 	"right": {
 		"shelf": 66,
@@ -16,7 +16,7 @@
 	},
 	"scenarios": {
 		"killed": {
-			"reported": 41,
+			"reported": 40,
 			"found": 41,
 			"answer": {
 				"shelf": 66,
@@ -83,7 +83,7 @@
 				"branches": 3,
 				"format": 1,
 				"recovered": [
-					"knotrail.recovered 1\nlineage a2bd9c7baf0a9ba1959a379428ab71a0cf20dfdcbe1facf282e0ebe24274028a\ncopy 64d2717afe247f72493b04008e97a11201329fe5ac1b212f3ad9881cbbfee87f\ndigest fa08bf5298836e49e384de23627f25178044c85787affe490787b5f81a903681\nlisting 81571dd9683859f9f00bc614d32ad08249d897021e5623556ce0d64d899d91d9\nsegments 2\nparts 0\nnotes 0\nsessions 0\nentries 0\nticks 0\ncheckpoints 0\nindexes 0\nleft_out 1117\nunfit_checkpoints 0\nseconds 1798565386\n"
+					"knotrail.recovered 1\nlineage 39b234335831e0080afa3820fe168c599818faf8eb6d096cb7d48c8f32c8a434\ncopy 5831a931fde77c2e52254e85197961a5c777f9526b82ee09f57ec0085d90d139\ndigest 7fba3f75e2db2a94284350bce82c03947dd355f3c0464670598fd5c97ecf3735\nlisting 81571dd9683859f9f00bc614d32ad08249d897021e5623556ce0d64d899d91d9\nsegments 2\nparts 0\nnotes 0\nsessions 0\nentries 0\nticks 0\ncheckpoints 0\nindexes 0\nleft_out 1117\nunfit_checkpoints 0\nseconds 1798590128\n"
 				],
 				"revisions": 3
 			},
