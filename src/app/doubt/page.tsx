@@ -41,14 +41,35 @@ export default function Page() {
 				<Step n={2} title="Let it learn again" why="It goes over all ticks, in as many calls as the limits need. None of it counts before the save. If the program stops halfway, it is still in doubt and begins again." />
 				<section className="hause-grid pb-6"><div className="col-span-12 md:col-start-2 md:col-span-9 sm:pl-20 min-w-0"><CodeBlock kind="code" code={LOOP} name="learning again, from the guide" /></div></section>
 				<Step n={3} title="Check it" why="Learned again doesn't mean right. If the operation is still broken, the graph is wrong again. Make a new checkpoint and have it worked out in another process. An older one says nothing about what came after it." />
-				<Step n={4} title="Move every program to v0.10.1" why="v0.9.0 doesn't know of the doubt. It opens such a file and goes on learning from the graphs in question. v0.10 finds them in doubt again afterwards." />
+				<Step n={4} title="Move every program to v0.10.2" why="Do it before anything else is written to the file. v0.9.0 doesn't know of the doubt, and goes on learning from the graphs in question. v0.10.0 and v0.10.1 can share results that are in doubt, and nothing in the file may show it." />
 			</div>
 			<section id="not-sure" className="hause-grid gap-y-10 py-20 border-t scroll-mt-24" style={LINE}>
 				<h2 className="col-span-12 lg:col-span-5 voice-editorial text-4xl sm:text-5xl leading-none">Nothing was found, but you&apos;re not sure?</h2>
 				<div className="col-span-12 lg:col-start-7 lg:col-span-6 voice-system text-lg leading-relaxed opacity-85 space-y-4">
-					<p>If no doubt is reported, that doesn&apos;t show that nothing is wrong. Calculations in one file share their results, and in v0.10.0 and v0.10.1 wrong ones can reach others without a word.</p>
+					<p>If no doubt is reported, that doesn&apos;t show that nothing is wrong. Calculations in one file share their results, and in v0.10.0 and v0.10.1 wrong ones could reach others without a word. v0.10.2 stops that, but it doesn&apos;t mend what was learned before.</p>
 					<p>Checking the old checkpoints is not enough, and neither is giving up the saved results. It takes more steps, for every calculation in the file. <Link href="/memory#recover" className="border-b" style={ACCENT}>Who needs them, and what they are</Link>.</p>
 				</div>
+			</section>
+			<section id="refused" className="hause-grid gap-y-10 py-20 border-t scroll-mt-24" style={LINE}>
+				<div className="col-span-12 lg:col-span-5"><h2 className="voice-editorial text-4xl sm:text-5xl leading-none">A save was refused.</h2><p className="voice-system text-lg leading-relaxed opacity-85 mt-6">The library calls it <code>Failed::Suspect</code>. A result was found to be wrong in this file, and an older version saved results after that. Some of them can be wrong, and nothing tells which. They can also be the only copy, if their operation is gone. So v0.10.2 doesn&apos;t use them, and doesn&apos;t drop them by itself.</p><p className="voice-system text-lg leading-relaxed opacity-85 mt-4">Damage to the saved results can lead to the same refusal. A file in which nothing was found to be wrong is never refused for this.</p></div>
+				<div className="col-span-12 lg:col-start-7 lg:col-span-6 voice-system text-lg leading-relaxed opacity-85 min-w-0">
+					<p>Nothing is lost by it. Nothing was written, and the running program still has all that it was told. So don&apos;t end it.</p>
+					<ol className="list-decimal pl-6 space-y-4 mt-4">
+						<li>Copy the file, with its packs. v0.10.1 can still read the old results in the copy.</li>
+						<li>Drop the saved results. The first command only says what it would do. The second one does it. <code>Sessions::forget_results</code> is the same in a program.<div className="mt-4"><CodeBlock kind="shell" name="drop the saved results" code={"knotrail forget-results shop.db\nknotrail forget-results shop.db --i-have-a-copy"} /></div></li>
+						<li>Save again, from the same program. What it was told, the graphs and the checkpoints are all there.</li>
+						<li>Then take <Link href="/memory#recover" className="border-b" style={ACCENT}>all the steps for results that you don&apos;t trust</Link>. Others can have learned from these, and dropping them mends no graph.</li>
+					</ol>
+					<p className="mt-6"><Link href="/docs/compute#when-a-save-is-refused-because-of-suspect-results" className="border-b" style={ACCENT}>The guide</Link> says what else can lead to it.</p>
+				</div>
+			</section>
+			<section id="dropped" className="hause-grid gap-y-10 py-20 border-t scroll-mt-24" style={LINE}>
+				<div className="col-span-12 lg:col-span-4"><h2 className="voice-editorial text-4xl sm:text-5xl leading-none">When results still go by themselves.</h2><p className="voice-system text-lg leading-relaxed opacity-85 mt-6">Saved results can normally be worked out again. If an operation is gone, they can&apos;t, so keep a copy of the file. No error tells you of these three.</p></div>
+				<div className="col-span-12 lg:col-span-8"><Terms items={[
+					["A result is found to be wrong", "The save that says so drops all shared results, because any of them can rest on it."],
+					["The limit on saved results is reached", "If you gave Sessions::of a limit in bytes, some go when there are more."],
+					["Damaged tables are repaired", "If a save meets rows that are out of order, while their count still fits, it drops all results of all calculations in the file and goes on."],
+				]} /></div>
 			</section>
 			<section id="others" className="hause-grid gap-y-10 py-20 border-t scroll-mt-24" style={LINE}>
 				<h2 className="col-span-12 lg:col-span-5 voice-editorial text-4xl sm:text-5xl leading-none">Who else used that graph?</h2>
