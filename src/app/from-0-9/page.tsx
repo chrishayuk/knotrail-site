@@ -11,7 +11,8 @@ const ACCENT = { borderColor: "var(--color-accent)" };
 const FILES: [string, string][] = [
 	["A file of v0.9.0", "Opens as it is. Nothing is converted."],
 	["Back to v0.9.0", "It opens files that v0.10 wrote. There are two new tables that it leaves alone. That can cost work later, and changes no answer by itself."],
-	["After a wrong result", "Then don't go back. v0.9.0 doesn't know of the doubt, and goes on learning from graphs that may be wrong. Move every program that uses the file."],
+	["After a wrong result", "Then don't go back. v0.9.0 doesn't know of the doubt, and goes on learning from graphs that may be wrong. Move every program that uses the file to v0.10.2, before anything else is written."],
+	["A save that is refused", "If a result was found to be wrong and v0.9.0 has saved results since, v0.10.2 refuses to save into the file until you drop them. Nothing is written then. The page about doubt says how to go on."],
 	["The first save", "It has the whole file checked once, because it adds the two tables. For 1 GB that took 0.7 seconds on a quiet Mac, and up to 9 on a busy one. No other program can write to the file in that time."],
 	["Files from before v0.9", "They still need the converter."],
 ];
@@ -33,12 +34,12 @@ export default function Page() {
 				<h1 className="col-span-12 voice-editorial text-5xl sm:text-7xl leading-none">Move from v0.9.</h1>
 				<p className="col-span-12 md:col-span-8 voice-system text-lg sm:text-xl leading-relaxed opacity-85">Your files open as they are. Some calls in the library changed. And two faults of v0.9.0 may have left something behind, so look for that first. Coming from an older version? <Link href="/from-0-8" className="underline underline-offset-4">Read about v0.8</Link>.</p>
 			</header>
-			<section id="files" className="hause-grid gap-y-8 py-20 border-t scroll-mt-24" style={LINE}><h2 className="col-span-12 lg:col-span-4 voice-editorial text-4xl sm:text-5xl leading-none">Your files.</h2><div className="col-span-12 lg:col-span-8"><Terms items={FILES} /></div></section>
+			<section id="files" className="hause-grid gap-y-8 py-20 border-t scroll-mt-24" style={LINE}><h2 className="col-span-12 lg:col-span-4 voice-editorial text-4xl sm:text-5xl leading-none">Your files.</h2><div className="col-span-12 lg:col-span-8"><Terms items={FILES} /><p className="voice-system text-base mt-6"><Link href="/doubt#refused" className="underline underline-offset-4">A save was refused</Link>, and what to do then.</p></div></section>
 			<div className="py-12 border-t" style={LINE}>
-				<Step n={1} title="Install v0.10.1" why="This replaces the command line tool. It doesn't touch your files." code="cargo install --locked knotrail-cli" />
+				<Step n={1} title="Install v0.10.2" why="This replaces the command line tool. It doesn't touch your files." code="cargo install --locked knotrail-cli" />
 				<Step n={2} title="Check each file" why="Close every program that uses it. The audit reads all of the file and writes nothing. The 1000 is the most versions it may check." code="knotrail audit shop.db 1000" />
-				<Step n={3} title="Make a backup" why={<>Do it with v0.10.1, before the first save. It checks the original first. v0.9.0 could copy a damaged file and say that all was well. <Link href="/recovery#backup" className="underline underline-offset-4">How to make one</Link>.</>} />
-				<Step n={4} title="Move your program" why="Then change the calls below, if your program uses them." code="cargo add knotrail@0.10.1 --features compute,sqlite" />
+				<Step n={3} title="Make a backup" why={<>Do it with v0.10.2, before the first save. It checks the original first. v0.9.0 could copy a damaged file and say that all was well. <Link href="/recovery#backup" className="underline underline-offset-4">How to make one</Link>.</>} />
+				<Step n={4} title="Move your program" why="Then change the calls below, if your program uses them." code="cargo add knotrail@0.10.2 --features compute,sqlite" />
 			</div>
 			<section id="faults" className="hause-grid gap-y-10 py-20 border-t scroll-mt-24" style={LINE}>
 				<div className="col-span-12"><h2 className="voice-editorial text-4xl sm:text-6xl leading-none">Two faults of v0.9.0.</h2><p className="voice-system text-lg leading-relaxed opacity-85 mt-6 max-w-3xl">Both are repaired in v0.10. But a file that v0.9.0 wrote may still carry the damage. Both need special circumstances, so most files will have neither.</p></div>
@@ -53,7 +54,7 @@ export default function Page() {
 					<h3 className="voice-editorial text-3xl sm:text-4xl leading-tight">One session, saved into two copies.</h3>
 					<p className="opacity-85 mt-5"><strong>When.</strong> A program worked out results only on demand. Its file was copied while it ran, and the same running session was then saved into both. The second copy could lack results without saying so, and the next value could be wrong.</p>
 					<p className="opacity-85 mt-4"><strong>How to tell.</strong> No check finds it. You have to know whether it was done.</p>
-					<p className="opacity-85 mt-4"><strong>What to do.</strong> Call <code>Sessions::forget_results</code> for that file and open the session again. It works everything out from what it was told. A graph that has learned since may be wrong, and has to learn again.</p>
+					<p className="opacity-85 mt-4"><strong>What to do.</strong> Close the running session first, and copy the file. If the graph always stays the same, call <code>Sessions::forget_results</code> for that file and open the session again. It works everything out from what it was told. If it has a checkpoint, have that checked again too. If the graph learns, this is not enough. Take <Link href="/docs/compute#if-you-do-not-trust-the-saved-results" className="border-b" style={ACCENT}>all of these steps</Link>.</p>
 					<Link href="/docs/compute#one-session-saved-into-two-copies" className="inline-block border-b pb-1 mt-5" style={ACCENT}>All the conditions, in the guide →</Link>
 				</div>
 			</section>

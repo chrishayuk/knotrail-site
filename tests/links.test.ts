@@ -6,7 +6,7 @@ import sitemap from "../src/app/sitemap";
 import { ANSWERS } from "../src/data/answers";
 import { CHAPTERS } from "../src/data/chapters";
 import { SITE } from "../src/data/citation";
-import { anchor, doc, DOCS } from "../src/data/docs";
+import { anchor, DOCS, shown } from "../src/data/docs";
 import { OPERATIONS } from "../src/data/operations";
 import config from "../next.config";
 
@@ -27,7 +27,7 @@ test("no page links to a page or a place that is not there", () => {
 		if (!routes.has(route)) { faults.push(`${file}: ${link}`); continue; }
 		if (!place) continue;
 		const there = route.startsWith("/docs/")
-			? [...doc(route.slice(6)).markdown.matchAll(/^#+ (.+)$/gm)].some((h) => anchor(h[1].replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")) === place)
+			? [...shown(route.slice(6)).guide.markdown.matchAll(/^#+ (.+)$/gm)].some((h) => anchor(h[1].replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")) === place)
 			: source(route).includes(`id="${place}"`) || source(route).includes(`id: "${place}"`) || CHAPTERS.some((c) => c.slug === route && JSON.stringify(c).includes(place));
 		if (!there) faults.push(`${file}: ${link}`);
 	}

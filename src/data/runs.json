@@ -1,9 +1,9 @@
 {
-	"commit": "e819b2e5c6bb0d1a2ee11ebdccf5745d5cdd54c4",
-	"tag": "v0.10.1",
+	"commit": "815341748e0922c7e0fa709dacf3a785355232bd",
+	"tag": "v0.10.2",
 	"draft": false,
-	"version": "knotrail 0.10.1",
-	"recorded": "2026-12-29",
+	"version": "knotrail 0.10.2",
+	"recorded": "2026-12-30",
 	"base": "bf868066043d5d3aecc2e0987583e9463f8fc5ce7e036be860767fababc7382c",
 	"child": "c99a03c3083943021ae2d6e54da64b59f79aa176b38193cb2751ab041e1fd2c0",
 	"stored": {

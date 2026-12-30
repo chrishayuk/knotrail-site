@@ -38,7 +38,7 @@ if (check) {
 	console.log(`${docs.length} guides match ${commit.slice(0, 7)}`);
 } else {
 	writeFileSync(OUT, next);
-	// A roadmap from between two releases has had its day.
-	if (commit !== pinned) writeFileSync("src/data/later.json", JSON.stringify({ guide: null }, null, "\t") + "\n");
+	// Guides from between two releases have had their day.
+	if (commit !== pinned) writeFileSync("src/data/later.json", JSON.stringify({ commit: null, date: null, guides: [] }, null, "\t") + "\n");
 	console.log(`${docs.length} guides at ${commit.slice(0, 7)}`);
 }

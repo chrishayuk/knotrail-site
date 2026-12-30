@@ -28,7 +28,7 @@ import { affected, BLOCKS, GLIMMER, LAYERS, RUN, WIRES } from "../src/data/glimm
 import { PLAIN } from "../src/data/plain";
 import tutorials from "../src/data/tutorials.json";
 import { COMMANDS } from "../src/data/walkthrough";
-import { anchor, DOCS, LATER, PIN, section, SHELVES, sourceLink } from "../src/data/docs";
+import { anchor, CORRECTED, DOCS, LATER, PIN, section, SHELVES, shown, sourceLink } from "../src/data/docs";
 
 test("every guide is on a shelf, and every link between guides lands on a heading", () => {
 	assert.deepEqual(SHELVES.flatMap((s) => s.docs.map(([d]) => d)).sort(), DOCS.map((d) => d.slug).sort());
@@ -55,18 +55,21 @@ test("every operation has a group on the page, and every group has an operation"
 	assert.equal(new Set(OPERATIONS.map((o) => o.slug)).size, OPERATIONS.length);
 });
 
-test("only the roadmap may be newer than the release, and links to it and from it still land", () => {
-	if (!LATER) return;
-	assert.equal(LATER.slug, "roadmap");
+test("only the named guides are newer than the release, and links to them and from them still land", () => {
+	if (!LATER.guides.length) return;
+	assert.deepEqual(LATER.guides.map((d) => d.slug).sort(), [...CORRECTED.guides].sort());
+	assert.equal(LATER.commit, CORRECTED.commit);
 	assert.notEqual(LATER.commit, PIN);
-	const html = toHtml(LATER, LATER.markdown, (path) => sourceLink(path, LATER!.commit)), heads = (h: string) => new Set([...h.matchAll(/<h\d id="([^"]+)"/g)].map((m) => m[1]));
-	// The site quotes these parts from the release and links to them here.
-	for (const h of ["Goal 4 acceptance test", "Who owns what", "Deferred"]) assert.ok(heads(html).has(anchor(h)), h);
-	for (const [, slug, hash] of html.matchAll(/href="\/docs\/([a-z0-9-]+)#([^"]+)"/g)) {
-		const d = slug === "roadmap" ? LATER : DOCS.find((x) => x.slug === slug)!;
-		assert.ok(heads(toHtml(d, d.markdown)).has(hash), `${slug}#${hash}`);
+	const html = new Map(DOCS.map(({ slug }) => { const { guide, commit } = shown(slug); return [slug, toHtml(guide, guide.markdown, (path) => sourceLink(path, commit))]; }));
+	const heads = new Map([...html].map(([slug, h]) => [slug, new Set([...h.matchAll(/<h\d id="([^"]+)"/g)].map((m) => m[1]))]));
+	for (const [slug, h] of html) for (const [, to, hash] of h.matchAll(/href="(?:\/docs\/([a-z0-9-]+))?#([^"]+)"/g)) assert.ok(heads.get(to ?? slug)?.has(hash), `${slug} → ${to ?? slug}#${hash}`);
+	// Pages link to headings of the release, so none may be gone.
+	for (const { slug, markdown } of LATER.guides) {
+		const old = DOCS.find((d) => d.slug === slug)!;
+		assert.notEqual(markdown, old.markdown);
+		for (const [, id] of toHtml(old, old.markdown).matchAll(/<h\d id="([^"]+)"/g)) assert.ok(heads.get(slug)!.has(id), `${slug}#${id}`);
+		assert.ok(!html.get(slug)!.includes(`/blob/${PIN}/`));
 	}
-	assert.ok(!html.includes(`/blob/${PIN}/`));
 });
 test("every guide has a plain introduction, every command is explained, every tutorial has its files", () => {
 	assert.deepEqual(Object.keys(PLAIN).sort(), DOCS.map((d) => d.slug).sort());

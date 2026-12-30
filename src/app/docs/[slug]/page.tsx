@@ -5,7 +5,7 @@ import { breadcrumbLd } from "@chrishayuk/hause/seo";
 import { Guide } from "@/components/Guide";
 import { PLAIN } from "@/data/plain";
 import { SITE } from "@/data/citation";
-import { doc, DOCS, LATER, PIN, REPO, SHELVES, sourceLink } from "@/data/docs";
+import { doc, DOCS, REPO, SHELVES, shown, sourceLink } from "@/data/docs";
 import { VERSION } from "@/data/version";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -17,8 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 	return { title: `${d.title} (guide)`, description: `${PLAIN[d.slug].text} The full Knotrail guide, for programmers.`, alternates: { canonical: `/docs/${d.slug}` } };
 }
 export default async function Page({ params }: Props) {
-	const { slug } = await params, later = LATER?.slug === slug ? LATER : null;
-	const d = later ?? doc(slug), commit = later?.commit ?? PIN;
+	const { guide: d, commit, correctedOn } = shown((await params).slug);
 	const plain = PLAIN[d.slug];
 	const next = ORDER[ORDER.findIndex(([s]) => s === d.slug) + 1];
 	return (
@@ -29,7 +28,7 @@ export default async function Page({ params }: Props) {
 				<div className="hidden lg:block"><Shelf current={d.slug} /></div>
 			</nav>
 			<Guide doc={d} source={(path) => sourceLink(path, commit)}>
-				{later && <p id="newer" className="text-base border-y py-4 mb-8" style={{ borderColor: "var(--color-mist)" }}>This page is newer than v{VERSION}. It is from <a href={`${REPO}/commit/${later.commit}`}>commit {later.commit.slice(0, 7)}</a>, of {new Date(later.date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}. All other guides here are as they were released. <a href={sourceLink(d.path)}>The roadmap at the release</a>.</p>}
+				{correctedOn && <p id="corrected" className="text-base border-y py-4 mb-8" style={{ borderColor: "var(--color-mist)" }}>This guide was corrected after v{VERSION} came out, in <a href={`${REPO}/commit/${commit}`}>commit {commit.slice(0, 7)}</a> of {new Date(correctedOn).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}. <a href={sourceLink(d.path)}>The guide at the release</a>.</p>}
 				<aside aria-label="In plain words" className="border-l-2 pl-5 mb-12" style={{ borderColor: "var(--color-accent)" }}>
 					<p className="text-lg">{plain.text}</p>
 					{plain.easier && <p className="text-base opacity-85">Easier to start with: <Link href={plain.easier[0]}>{plain.easier[1]}</Link></p>}

@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "Knotrail Commands in Plain Words", d
 export default function Page() {
 	return (
 		<main>
-			<Hero kicker="THE COMMAND LINE" title="THIRTEEN COMMANDS" dek="Start with the first two. Come back for the rest when you need them." />
+			<Hero kicker="THE COMMAND LINE" title="FOURTEEN COMMANDS" dek="Start with the first two. Come back for the rest when you need them." />
 			<div className="pb-16">
 				{COMMANDS.map((c) => (
 					<section key={c.name} className="hause-grid gap-y-4 py-8 border-t" style={{ borderColor: "var(--color-mist)" }}>
@@ -24,6 +24,10 @@ export default function Page() {
 				<section className="hause-grid gap-y-4 py-8 border-t" style={{ borderColor: "var(--color-mist)" }}>
 					<div className="col-span-12 lg:col-span-5"><h2 className="voice-editorial text-3xl">live</h2><p className="voice-system text-lg opacity-85 mt-2">Run a graph that waits for what is missing, and limit how much work it may do.</p></div>
 					<div className="col-span-12 lg:col-span-7 min-w-0"><CodeBlock kind="shell" code="knotrail live demo shop" name="the live command" /><p className="voice-system text-base opacity-75 mt-3"><Link href="/live" className="underline underline-offset-4">See what it does</Link>. It has a few commands of its own.</p></div>
+				</section>
+				<section id="forget-results" className="hause-grid gap-y-4 py-8 border-t scroll-mt-24" style={{ borderColor: "var(--color-mist)" }}>
+					<div className="col-span-12 lg:col-span-5"><h2 className="voice-editorial text-3xl">forget-results</h2><p className="voice-system text-lg opacity-85 mt-2">Drop all saved results of a file. You need it if a save is refused because of old results that may be wrong.</p></div>
+					<div className="col-span-12 lg:col-span-7 min-w-0"><CodeBlock kind="shell" code="knotrail forget-results shop.db" name="the forget-results command" /><p className="voice-system text-base opacity-75 mt-3">This only says what would go, and what to type then. Copy the file and its packs first. If an operation is gone, its results can&apos;t be worked out again. <Link href="/doubt#refused" className="underline underline-offset-4">When you need it</Link>.</p></div>
 				</section>
 				<section id="old-files" className="hause-grid gap-y-4 py-8 border-t scroll-mt-24" style={{ borderColor: "var(--color-mist)" }}>
 					<div className="col-span-12 lg:col-span-5"><h2 className="voice-editorial text-3xl">An old file?</h2><p className="voice-system text-lg opacity-85 mt-2">Since v0.9 Knotrail doesn&apos;t read what v0.8 and earlier wrote. It says so by name, and leaves the file alone.</p></div>
