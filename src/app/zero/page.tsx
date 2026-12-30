@@ -51,7 +51,7 @@ export default function Page() {
 					<p>The discovery experiment was not told what wins. It saw boards from games that had not ended yet.</p>
 				</More>
 				<More title="What is still open?">
-					<p>How much of the championship is learning, and how much is fast search. In a small test at one second a move, <Link href="/zero/doubts">ordinary search did about as well</Link>. Without search the network is still clearly better. And keeping everything it learned while it learns more has worked for one computation, and not yet in general.</p>
+					<p>How much of the championship is learning, and how much is fast search. In a small test at one second a move, <Link href="/zero/doubts">ordinary search did about as well</Link>. Without search the network is still clearly better. And Zero <Link href="/zero/evolution">forgets things it had learned</Link>. Keeping everything it learned while it learns more has worked for one computation, and not yet in general.</p>
 				</More>
 				<More title="What is running on these pages?">
 					<p>The frozen players from the experiments, in your browser, in the Rust code that was measured. There is no account and no server that thinks for them.</p>

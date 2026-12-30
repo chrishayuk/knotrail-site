@@ -8,13 +8,12 @@ import { CHAPTERS, PARTS, STUDIES } from "../src/data/zero/studies";
 
 const read = (path: string) => readFileSync(new URL("../" + path, import.meta.url), "utf8");
 
-test("every public page of Zero is on the map, and what is held back is not", () => {
+test("every public page of Zero is on the map", () => {
 	const urls = sitemap().map((p) => new URL(p.url).pathname);
 	for (const href of [...ZERO_PAGES.map((p) => p.href), ...ZERO_MORE]) {
 		assert.ok(urls.includes(href), href);
 		assert.ok(existsSync(new URL(`../src/app${href}/page.tsx`, import.meta.url)), href);
 	}
-	assert.ok(!readdirSync(new URL("../src/app/zero", import.meta.url)).includes("evolution"));
 });
 test("the three chapters of the research hold every experiment once", () => {
 	assert.deepEqual(PARTS.flatMap((p) => p.studies ?? []).sort(), STUDIES.map((_, i) => i));
@@ -28,6 +27,13 @@ test("the 61 positions are not all called defeats: the earlier player drew 16 of
 	assert.doesNotMatch(page + read("src/app/zero/page.tsx"), /defeatable|could be beaten/);
 });
 test("the live game is never offered as the championship", () => assert.match(read("src/components/zero/Hero.tsx"), /Live demonstration[\s\S]*Not the championship opponent/));
+test("each section of the research holds what its title says", () => {
+	const page = read("src/app/zero/research/page.tsx"), under = (title: string) => page.split(`title="${title}"`)[1].split("</More>")[0];
+	assert.match(under("How Zero works"), /A pattern is a few cells/);
+	assert.match(under("How it was measured, and the limits of that"), /A guarantee is a proof/);
+	assert.match(under("Download a player"), /Each player is a text file/);
+	assert.doesNotMatch(page, />undefined</);
+});
 test("the source is linked only at a real address", () => assert.ok(SOURCE === null || /^https:\/\/github\.com\//.test(SOURCE)));
 test("the discovery explains its last step and shows the diagonal both ways", () => {
 	const finder = read("src/components/zero/Finder.tsx");

@@ -5,6 +5,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import build from "../src/data/zero/build.json";
 import cases from "../src/data/zero/cases.json";
+import history from "../src/data/zero/history.json";
 import championship from "../src/data/zero/championship.json";
 import second from "../src/data/zero/championship2.json";
 import { CONTENDERS } from "../src/data/zero/players";
@@ -37,6 +38,11 @@ test("removing computation 176 loses 18 wins and restores 3, in the program the 
 	const changed = cases.removals.filter((c) => c.on !== c.off);
 	for (const c of cases.removals) assert.deepEqual([ask(`prove s - ${c.at} 400000`).status, ask(`prove s p176 ${c.at} 400000`).status], [c.on, c.off]);
 	assert.deepEqual([changed.filter((c) => c.on === "W").length, changed.filter((c) => c.on === "F").length], [18, 3]);
+});
+test("each story of the history is what its generations do", async () => {
+	const ask = await start();
+	history.generations.forEach(([policy, value], g) => assert.deepEqual(ask("load g" + g, readFileSync(`${ROOT}/generations/${g}.txt`)), { policy, value }));
+	for (const { line, row } of history.stories) assert.equal(history.generations.map((_, g) => ask(`prove g${g} - ${line} 400000`).status).join(""), row);
 });
 test("Knotrail computes the same bits in the page, for a player with and without a move policy", async () => {
 	const ask = await start();
