@@ -9,7 +9,8 @@ import { EarlyPicture } from "@/components/EarlyPicture";
 import { LookAround } from "@/components/LookAround";
 import { MatterCards } from "@/components/MatterCards";
 import { Video } from "@/components/Video";
-import { Door } from "@/components/zero/Door";
+import { TacticGraph } from "@/components/zero/TacticGraph";
+import "@/app/zero/zero.css";
 import { REPO } from "@/data/docs";
 import { EARLY, STEPS } from "@/data/runs";
 
@@ -40,6 +41,12 @@ export default function Home() {
 	return (
 		<main>
 			<Idea first title="Change one thing. See what it affects." text="Knotrail is a free, open-source engine for calculations where one step feeds the next. It redoes only what a change affects, keeps every version, and can tell you why a result is what it is." more={["/execution", "How it knows what to redo"]}><ChangePicture steps={STEPS} /></Idea>
+			<section className="zero z-band" id="zero">
+				<h2>Take a thought out of an AI.</h2>
+				<p className="z-lede">Knotrail Zero taught itself Connect Four, without a neural network. It found three patterns, and built a tactic from them. Take one out. Knotrail works out what that affects, runs only that, and saves it as a new version.</p>
+				<TacticGraph small />
+				<div className="z-row"><Link className="z-button z-primary" href="/zero">Meet Knotrail Zero</Link></div>
+			</section>
 			<section id="remember" className="hause-grid gap-y-8 py-20 sm:py-28 border-t" style={{ borderColor: "var(--color-mist)" }}>
 				<h2 className="col-span-12 lg:col-span-6 voice-editorial text-4xl sm:text-6xl leading-[1]">Remember everything that matters.</h2>
 				<div className="col-span-12 lg:col-start-7 lg:col-span-6 voice-system text-lg sm:text-xl leading-relaxed opacity-85 space-y-4">
@@ -55,7 +62,6 @@ export default function Home() {
 			<Idea title="Prefer to click?" text="Knotrail Workbench is a Mac app. See the graph, move a wire and compare versions." more={["/workbench", "See the Mac app"]}>
 				<Video slug="move-a-wire" steps={false} />
 			</Idea>
-			<Idea title="Meet an intelligence built with it." text="Can intelligence be built without neural networks? Knotrail Zero taught itself Connect Four. Play it, replay its championship, and take its decisions apart." more={["/zero", "Go to Knotrail Zero"]}><Door /></Idea>
 			<LookAround />
 			<Idea title="Try it on your computer." text="It runs inside your own program. No server and no account.">
 				<CodeBlock kind="shell" code="cargo install --locked knotrail-cli" name="the install command" />
