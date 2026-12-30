@@ -135,7 +135,7 @@
 .z-strip { width: 100%; height: 1.1rem; border-radius: 4px; display: block; }
 .z-mark { color: var(--z-red); border: 1px solid currentColor; border-radius: 7px; padding: .4rem .8rem; min-height: 2.75rem; cursor: pointer; } .z-mark[data-won] { color: var(--z-green); } .z-mark[aria-pressed="true"] { background: #ffffff14; }
 .z-balance { display: flex; height: 1rem; border-radius: 4px; overflow: hidden; margin: .6rem 0; } .z-balance i { transition: width .4s; }
-.z-chart { width: 100%; height: auto; overflow: visible; } .z-chart text { fill: var(--z-dim); font: 13px var(--font-geist-mono), monospace; }
+.z-chart { width: 100%; height: auto; overflow: visible; } .z-panel figure { margin: 1.5rem 0; } .z-panel figcaption { color: var(--z-dim); margin-bottom: .75rem; } .z-chart text { fill: var(--z-dim); font: 13px var(--font-geist-mono), monospace; }
 .z-legend { display: flex; flex-wrap: wrap; gap: .3rem 1.6rem; margin-bottom: 1rem; font-size: .92rem; } .z-legend i { display: inline-block; width: 1.2rem; height: 3px; vertical-align: middle; margin-right: .5rem; }
 .z-scroll { overflow-x: auto; }
 .z-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }

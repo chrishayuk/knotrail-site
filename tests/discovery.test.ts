@@ -73,12 +73,12 @@ test("Connect Seven stays out of reach in the record, and the others do not", ()
 	assert.equal(within.length, 7); assert.ok(within.every((r) => r.runs.filter((v) => v.games >= 512).every((v) => v.exact)));
 	assert.deepEqual([within.reduce((n, r) => n + r.examined, 0), within.reduce((n, r) => n + r.wrong, 0)], [522351, 0]);
 });
-test("the first championship is as it was, and no teacher's player or history is on the site", () => {
+test("the first championship is as it was, and no teacher's player or training data is on the site", () => {
 	assert.equal(EDITIONS.i.matches, first);
 	assert.deepEqual([first[5].wins, first[5].draws, first[5].losses], [549, 88, 387]);
 	assert.deepEqual(CONTENDERS.filter((c) => c.mind.role).map((c) => c.id), ["iii-direct", "iii-guided", "iii-champion"]);
 	const names = (readdirSync("public/zero", { recursive: true }) as string[]).join("\n");
 	assert.doesNotMatch(names, /privileged|teacher|\.train|\.games|\.visits|history/);
-	assert.deepEqual(readdirSync("public/zero/generations").sort(), ["0.txt", "100.txt", "5.txt"]);
+	assert.deepEqual(readdirSync("public/zero/generations").sort(), Array.from({ length: 101 }, (_, g) => `${g}.txt`).sort());
 	assert.deepEqual(board.standings.slice(0, 3).map((s) => [s.id, s.pct.toFixed(2)]), [["iii-guided", "63.12"], ["iii-champion", "62.94"], ["mirror-ema", "62.75"]]);
 });
