@@ -1,0 +1,338 @@
+[
+  {
+    "arm": "v11",
+    "sha256": "10dd51100331ab503115db23eee7e8dc3e360e3aed697c8a2e1b12b8f46031ae",
+    "vocabulary": 71260,
+    "text": "The little girl found a flibberwock in the garden.",
+    "decoded": "The little girl found a flibberwock in the garden.",
+    "loss": false,
+    "unknown": false,
+    "piece_count": 18,
+    "pieces": [
+      {
+        "line": 0,
+        "id": 382,
+        "start": 0,
+        "end": 1,
+        "overlap": false,
+        "token": "▁T"
+      },
+      {
+        "line": 0,
+        "id": 910,
+        "start": 1,
+        "end": 3,
+        "overlap": false,
+        "token": "he"
+      },
+      {
+        "line": 0,
+        "id": 13392,
+        "start": 3,
+        "end": 10,
+        "overlap": false,
+        "token": "▁little"
+      },
+      {
+        "line": 0,
+        "id": 14038,
+        "start": 10,
+        "end": 15,
+        "overlap": false,
+        "token": "▁girl"
+      },
+      {
+        "line": 0,
+        "id": 13444,
+        "start": 15,
+        "end": 21,
+        "overlap": false,
+        "token": "▁found"
+      },
+      {
+        "line": 0,
+        "id": 261,
+        "start": 21,
+        "end": 23,
+        "overlap": false,
+        "token": "▁a"
+      },
+      {
+        "line": 0,
+        "id": 271,
+        "start": 23,
+        "end": 25,
+        "overlap": false,
+        "token": "▁f"
+      },
+      {
+        "line": 0,
+        "id": 9251,
+        "start": 25,
+        "end": 28,
+        "overlap": false,
+        "token": "lib"
+      },
+      {
+        "line": 0,
+        "id": 262,
+        "start": 28,
+        "end": 29,
+        "overlap": false,
+        "token": "b"
+      },
+      {
+        "line": 0,
+        "id": 1086,
+        "start": 29,
+        "end": 31,
+        "overlap": false,
+        "token": "er"
+      },
+      {
+        "line": 0,
+        "id": 304,
+        "start": 31,
+        "end": 32,
+        "overlap": false,
+        "token": "w"
+      },
+      {
+        "line": 0,
+        "id": 288,
+        "start": 32,
+        "end": 33,
+        "overlap": false,
+        "token": "o"
+      },
+      {
+        "line": 0,
+        "id": 264,
+        "start": 33,
+        "end": 34,
+        "overlap": false,
+        "token": "c"
+      },
+      {
+        "line": 0,
+        "id": 280,
+        "start": 34,
+        "end": 35,
+        "overlap": false,
+        "token": "k"
+      },
+      {
+        "line": 0,
+        "id": 727,
+        "start": 35,
+        "end": 38,
+        "overlap": false,
+        "token": "▁in"
+      },
+      {
+        "line": 0,
+        "id": 719,
+        "start": 38,
+        "end": 42,
+        "overlap": false,
+        "token": "▁the"
+      },
+      {
+        "line": 0,
+        "id": 18068,
+        "start": 42,
+        "end": 49,
+        "overlap": false,
+        "token": "▁garden"
+      },
+      {
+        "line": 0,
+        "id": 312,
+        "start": 49,
+        "end": 50,
+        "overlap": false,
+        "token": "."
+      }
+    ]
+  },
+  {
+    "arm": "v11",
+    "sha256": "10dd51100331ab503115db23eee7e8dc3e360e3aed697c8a2e1b12b8f46031ae",
+    "vocabulary": 71260,
+    "text": "unhappiness",
+    "decoded": "unhappiness",
+    "loss": false,
+    "unknown": false,
+    "piece_count": 1,
+    "pieces": [
+      {
+        "line": 0,
+        "id": 48434,
+        "start": 0,
+        "end": 11,
+        "overlap": false,
+        "token": "▁unhappiness"
+      }
+    ]
+  },
+  {
+    "arm": "v12",
+    "sha256": "7ecd390bcb1dea5f4f69627782a8d48444e87cc36c134b97d701597be2d198f7",
+    "vocabulary": 16000,
+    "text": "The little girl found a flibberwock in the garden.",
+    "decoded": "The little girl found a flibberwock in the garden.",
+    "loss": false,
+    "unknown": false,
+    "piece_count": 14,
+    "pieces": [
+      {
+        "line": 0,
+        "id": 1355,
+        "start": 0,
+        "end": 3,
+        "overlap": false,
+        "token": "▁The"
+      },
+      {
+        "line": 0,
+        "id": 1388,
+        "start": 3,
+        "end": 10,
+        "overlap": false,
+        "token": "▁little"
+      },
+      {
+        "line": 0,
+        "id": 1410,
+        "start": 10,
+        "end": 15,
+        "overlap": false,
+        "token": "▁girl"
+      },
+      {
+        "line": 0,
+        "id": 1470,
+        "start": 15,
+        "end": 21,
+        "overlap": false,
+        "token": "▁found"
+      },
+      {
+        "line": 0,
+        "id": 1341,
+        "start": 21,
+        "end": 23,
+        "overlap": false,
+        "token": "▁a"
+      },
+      {
+        "line": 0,
+        "id": 1418,
+        "start": 23,
+        "end": 25,
+        "overlap": false,
+        "token": "▁f"
+      },
+      {
+        "line": 0,
+        "id": 13783,
+        "start": 25,
+        "end": 28,
+        "overlap": false,
+        "token": "lib"
+      },
+      {
+        "line": 0,
+        "id": 13285,
+        "start": 28,
+        "end": 31,
+        "overlap": false,
+        "token": "ber"
+      },
+      {
+        "line": 0,
+        "id": 1579,
+        "start": 31,
+        "end": 32,
+        "overlap": false,
+        "token": "w"
+      },
+      {
+        "line": 0,
+        "id": 9352,
+        "start": 32,
+        "end": 35,
+        "overlap": false,
+        "token": "ock"
+      },
+      {
+        "line": 0,
+        "id": 697,
+        "start": 35,
+        "end": 38,
+        "overlap": false,
+        "token": "▁in"
+      },
+      {
+        "line": 0,
+        "id": 1339,
+        "start": 38,
+        "end": 42,
+        "overlap": false,
+        "token": "▁the"
+      },
+      {
+        "line": 0,
+        "id": 1586,
+        "start": 42,
+        "end": 49,
+        "overlap": false,
+        "token": "▁garden"
+      },
+      {
+        "line": 0,
+        "id": 1337,
+        "start": 49,
+        "end": 50,
+        "overlap": false,
+        "token": "."
+      }
+    ]
+  },
+  {
+    "arm": "v12",
+    "sha256": "7ecd390bcb1dea5f4f69627782a8d48444e87cc36c134b97d701597be2d198f7",
+    "vocabulary": 16000,
+    "text": "unhappiness",
+    "decoded": "unhappiness",
+    "loss": false,
+    "unknown": false,
+    "piece_count": 3,
+    "pieces": [
+      {
+        "line": 0,
+        "id": 14834,
+        "start": 0,
+        "end": 6,
+        "overlap": false,
+        "token": "▁unhapp"
+      },
+      {
+        "line": 0,
+        "id": 180,
+        "start": 6,
+        "end": 8,
+        "overlap": false,
+        "token": "in"
+      },
+      {
+        "line": 0,
+        "id": 2714,
+        "start": 8,
+        "end": 11,
+        "overlap": false,
+        "token": "ess"
+      }
+    ]
+  }
+]
