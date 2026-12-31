@@ -10,13 +10,13 @@ const titles = [
 	"The result we had",
 	"Was that a fair fight?",
 	"Same weights. Faster search.",
-	"What if we took the learning out?",
+	"How far does plain search get?",
 	"100 milliseconds",
 	"250 milliseconds",
 	"500 milliseconds",
 	"One second per move",
 	"Did the result clear 50%?",
-	"What did Guided add?",
+	"How big was the score gap?",
 ];
 const prior = match("ii", "1000");
 const [python, native, ratio] = checks[0];
@@ -62,7 +62,7 @@ function Opening({ step }: { step: number }) {
 						<div>
 							Zero Guided<b>Learned guidance</b>
 						</div>
-						<div>
+						<div className="rm-uct">
 							Plain UCT<b>Search alone</b>
 						</div>
 					</div>
@@ -123,15 +123,18 @@ export function RematchFilm() {
 					</div>
 				) : (
 					<div className="rf-results">
-						<Ladder visible={index + 1} focus={index} intervals={intervals} />
+						<div>
+							<Ladder visible={index + 1} focus={index} intervals={intervals} />
+							<p className="rf-parity">50% · Level with ARENA</p>
+						</div>
 						<div className="rf-scores" key={step}>
 							<Score name="Zero Guided" score={row.guided.score} intervals={intervals} />
-							<Score name="Plain UCT" score={row.uct.score} blue intervals={intervals} />
+							<Score name="Plain UCT" score={row.uct.score} uct intervals={intervals} />
 						</div>
 						<div className="rf-caption">
 							{step === 10 ? (
 								<>
-									<b>+{row.difference[0].toFixed(2)} percentage points</b> · Paired 95% CI {row.difference[1].toFixed(2)}–
+									<b>+{row.difference[0].toFixed(2)} percentage points</b> for Guided · Paired 95% CI {row.difference[1].toFixed(2)}–
 									{row.difference[2].toFixed(2)}
 								</>
 							) : step === 9 ? (

@@ -49,8 +49,13 @@
 	color: var(--z-amber);
 	font-variant-numeric: tabular-nums;
 }
-.rm-value[data-blue="true"] {
-	color: var(--z-blue);
+.rm-lab,
+.rf-screen {
+	--rm-uct: #75dfd1;
+}
+.rm-value.rm-uct,
+.rf-versus div.rm-uct {
+	color: var(--rm-uct);
 }
 .rm-value b {
 	display: block;
@@ -200,6 +205,20 @@ body:has(.rf-screen) :is(.z-nav, body > div > nav, footer) {
 }
 .rf-results .rm-plot {
 	max-height: 50vh;
+}
+.rf-parity {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 0.6em;
+	color: var(--z-text);
+	font-size: max(0.85rem, calc(2.4 * var(--u)));
+	margin: 0;
+}
+.rf-parity::before {
+	content: "";
+	width: 2.5em;
+	border-top: 0.11em dashed;
 }
 .rf-scores {
 	display: grid;
