@@ -17,8 +17,8 @@ export default function Page() {
 			<header className="z-hero">
 				<div>
 					<h1>Intelligence without neural networks.</h1>
-					<p className="z-lede">Zero worked out that four in a row wins Connect Four by examining unfinished games. Then it used that discovery to learn a new tactic.</p>
-					<p className="z-lede">And with one second to think, it beat an independently trained AlphaZero-style neural opponent across {won.games.toLocaleString("en-GB")} games. In a smaller test, ordinary search did about as well at that speed. <Link href="/zero/doubts">Here is what the learning adds</Link>.</p>
+					<p className="z-lede"><strong>Knotrail Zero is an experimental AI that taught itself Connect Four by playing against itself.</strong> It runs in your browser. Play it, watch it learn, and take its decisions apart.</p>
+					<p className="z-lede">It worked out that four in a row wins by examining unfinished games, and used that to learn a new tactic. With one second to think, it beat an AlphaZero-style neural network that somebody else trained. In smaller tests, ordinary search did about as well, and a faster version of the network won when both had less time. <Link href="/zero/doubts">Here is what the learning adds</Link>.</p>
 					<div className="z-row"><Link className="z-button z-primary" href="/zero/discovery">See what it discovered</Link><Link className="z-button" href="/zero/connect-four">Play against Zero</Link><Link className="z-button" href="/zero/championship">Watch the championship</Link></div>
 					<p className="z-record">{won.wins} wins. {won.draws} draws. {won.losses} losses.</p>
 					<p>{won.score.toFixed(2)}% of the points, with the same processor time for both. The opponent is ARENA Education&apos;s network, not DeepMind&apos;s AlphaZero. <Link href="/zero/championship">How it was measured</Link></p>

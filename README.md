@@ -26,6 +26,7 @@ The Knotrail website, built with HAUSE on the same stack as vindex3.org.
 - **Try it, Tutorials and Commands** show the same small change three ways: press a button, watch it, type it. Try it runs the real `knotrail` command line tool, built for the browser as `public/knotrail.wasm`.
 - **Docs** are the project's own guides, unedited, each with a plain introduction from `src/data/plain.ts`.
 
+- **Knotrail Learn** (`/learn`) runs `playground/lessons` in the browser: two learners that know the same rule, one of which may not build on it. The comparison is `compare` of the published `knotrail-learn` crate. The four studies below it come from the project's own reports, and each says that it is one chosen case. `src/lib/lessons.ts` is the way in. `cargo run --example teach -- "big and striped" 52` in `playground/lessons` teaches them any rule, and the page tells readers to try it. The first program on the page is `examples/first.rs` there, copied with its output into `src/data/learn-program.json`. The kinds of learning on the page come from `src/data/learn-worlds.json`, an unchanged copy of the engine's `experiments/learn/reports/native.json`. `/learns` is another page: one graph that learns.
 - **Knotrail Zero** (`/zero`) is a place of its own, dark in both modes. Its pages play the frozen players of the experiments in the browser. Anything played there is live and is never added to a recorded result. Recorded results say how many games they rest on, and that the players were chosen. The first championship stays as it was at `/zero/championship/i`. `/zero/discovery/present` and `/zero/championship/present` are for filming, and give no result away before it is asked for.
 
 ## Run it
@@ -60,6 +61,7 @@ npm run build
 | `public/tinystories-1m/` | What `/inside` fetches: `config.json` and `merges.txt` of TinyStories 1M as published, and `model.safetensors` with the numbers unchanged and the tensors that the graph does not read left out. `node scripts/trim-tinystories.mjs IN.safetensors OUT.safetensors` makes it from the model's safetensors file. The licence is in `public/tinystories-licence.txt` |
 | `public/held.wasm` | The same in `playground/held`, for the meters with a limit on memory. It counts the bytes that it asks for |
 | `public/doubt.wasm` | The same in `playground/doubt`, for the scales that learn something wrong. It has a repository, so it is built like `learner.wasm` |
+| `public/lessons.wasm` | The same in `playground/lessons`, for the two learners of `/learn`. Each release of `knotrail-learn` names one release of Knotrail, so a new `VERSION` needs a new one of both |
 | `public/remains.wasm` | The same in `playground/remains`, for the scales that forget. It has a repository, so it is built like `learner.wasm` |
 | `public/timelines.wasm` | The same in `playground/timelines`, for the two timelines |
 | `public/replace.wasm` | The same in `playground/replace`, for the part that is replaced |
