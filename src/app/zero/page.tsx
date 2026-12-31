@@ -5,12 +5,12 @@ import { Finder } from "@/components/zero/Finder";
 import { Hero } from "@/components/zero/Hero";
 import { TacticGraph } from "@/components/zero/TacticGraph";
 import { More } from "@/components/zero/More";
-import { match } from "@/data/zero/editions";
+
 import { ZERO_PAGES } from "@/data/zero/pages";
 
-const won = match("ii", "1000");
 
-export const metadata: Metadata = { description: "An experimental AI that learns Connect Four by playing itself, with no neural network. Play against it, replay its championship, and take its decisions apart, all in your browser.", alternates: { canonical: "/zero" } };
+
+export const metadata: Metadata = { description: "An experimental AI that learns Connect Four by playing itself, with no neural network. Play against it, explore three championships, and take its decisions apart, all in your browser.", alternates: { canonical: "/zero" } };
 export default function Page() {
 	return (
 		<main>
@@ -18,10 +18,10 @@ export default function Page() {
 				<div>
 					<h1>Intelligence without neural networks.</h1>
 					<p className="z-lede"><strong>Knotrail Zero is an experimental AI that taught itself Connect Four by playing against itself.</strong> It runs in your browser. Play it, watch it learn, and take its decisions apart.</p>
-					<p className="z-lede">It worked out that four in a row wins by examining unfinished games, and used that to learn a new tactic. With one second to think, it beat an AlphaZero-style neural network that somebody else trained. In smaller tests, ordinary search did about as well, and a faster version of the network won when both had less time. <Link href="/zero/doubts">Here is what the learning adds</Link>.</p>
-					<div className="z-row"><Link className="z-button z-primary" href="/zero/discovery">See what it discovered</Link><Link className="z-button" href="/zero/connect-four">Play against Zero</Link><Link className="z-button" href="/zero/championship">Watch the championship</Link></div>
-					<p className="z-record">{won.wins} wins. {won.draws} draws. {won.losses} losses.</p>
-					<p>{won.score.toFixed(2)}% of the points, with the same processor time for both. The opponent is ARENA Education&apos;s network, not DeepMind&apos;s AlphaZero. <Link href="/zero/championship">How it was measured</Link></p>
+					<p className="z-lede">It worked out that four in a row wins by examining unfinished games, and used that to learn a new tactic. See the three shapes it found, then try to stop it winning.</p>
+					<div className="z-row"><Link className="z-button z-primary" href="/zero/discovery">See what it discovered</Link><Link className="z-button" href="/zero/connect-four">Play against Zero</Link><Link className="z-button" href="/zero/championship">Championship III</Link></div>
+					<p className="z-record">We made the neural opponent nearly five times faster.</p>
+					<p>Then we played another 8,192 games. At one CPU second per move, Zero Guided scored 53.91% against native ARENA. Ordinary tree search scored 44.68%. At 100 ms the network won. <Link href="/zero/championship">Explore the native rematch</Link></p>
 				</div>
 				<Hero />
 			</header>
@@ -51,7 +51,7 @@ export default function Page() {
 					<p>The discovery experiment was not told what wins. It saw boards from games that had not ended yet.</p>
 				</More>
 				<More title="What is still open?">
-					<p>How much of the championship is learning, and how much is fast search. In a small test at one second a move, <Link href="/zero/doubts">ordinary search did about as well</Link>. Without search the network is still clearly better. And Zero <Link href="/zero/evolution">forgets things it had learned</Link>. Keeping everything it learned while it learns more has worked for one computation, and not yet in general.</p>
+					<p>Guided outscored ordinary search in the rematch. <Link href="/zero/doubts">How much came from learning alone?</Link> That still needs a test. Without search the network is still clearly better. And Zero <Link href="/zero/evolution">forgets things it had learned</Link>. Keeping everything it learned while it learns more has worked for one computation, and not yet in general.</p>
 				</More>
 				<More title="What is running on these pages?">
 					<p>The frozen players from the experiments, in your browser, in the Rust code that was measured. There is no account and no server that thinks for them.</p>

@@ -11,6 +11,7 @@ const LINKS: NavLink[] = [
 	{ href: "/playground", label: "Playground", hide: "md", group: "EXPLORE" },
 	{ href: "/learn", label: "Learn", group: "EXPLORE" },
 	{ href: "/zero", label: "Zero", group: "EXPLORE" },
+	{ href: "/qlm", label: "QLM", panelOnly: true, group: "EXPLORE" },
 	{ href: "/workbench", label: "Mac app", panelOnly: true, group: "EXPLORE" },
 	{ href: "/docs", label: "Docs", hide: "lg", group: "EXPLORE" },
 	{ href: "/get-started", label: "Get started", boxed: true, group: "EXPLORE" },
@@ -54,5 +55,5 @@ const LINKS: NavLink[] = [
 	...ACTS.flatMap((act) => CHAPTERS.filter((c) => c.act === act.n).map((c): NavLink => ({ href: c.slug, label: c.name, panelOnly: true, group: act.title }))),
 ];
 export function Nav() {
-	return <NavShell brand={{ href: "/", label: "KNOTRAIL" }} links={LINKS} controls={<ModeToggle />} />;
+	return <NavShell brand={{ href: "/", label: "KNOTRAIL" }} links={LINKS} controls={<ModeToggle key="mode" />} />;
 }

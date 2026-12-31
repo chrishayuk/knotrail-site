@@ -4,10 +4,10 @@ export const ZERO_PAGES = [
 	{ href: "/zero/evolution", name: "Evolution", title: "Watch it learn, and forget", text: "Drag through a hundred generations. See Zero learn to force a win, forget how, and find it again." },
 	{ href: "/zero/inside", name: "Inside", title: "Inside Zero", text: "Every decision is made of learned computations. Remove one and see what breaks." },
 	{ href: "/zero/arena", name: "Arena", title: "The Arena", text: "Pick two players, give them a budget and press play. Networks sit at the table too." },
-	{ href: "/zero/championship", name: "Championship", title: "The championships", text: "Two matches against a neural network that somebody else trained. Replay any of the games, and see what a second of thinking changes." },
+	{ href: "/zero/championship", name: "Championship", title: "The championships", text: "Three championships. Compare the native rematch with the earlier Python matches and replay the first two editions." },
 	{ href: "/zero/leaderboard", name: "Leaderboard", title: "Leaderboard", text: "The other controlled measurements: a round robin of eighteen, matched comparisons, and the first tournament." },
 	{ href: "/zero/research", name: "Research", title: "Research", text: "What was tried, what worked, what did not, and how it was measured." },
 	{ href: "/zero/doubts", name: "Doubts", title: "Why you might not be impressed", text: "The best objections, how far each one is right, and what we can answer." },
 ];
 /** Pages with an address of their own that the menu does not name. */
-export const ZERO_MORE = ["/zero/championship/i"];
+export const ZERO_MORE = ["/zero/championship/i", "/zero/championship/ii"];

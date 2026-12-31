@@ -15,6 +15,7 @@ export default function Page() {
 			<Inside /></section>
 			<More title="More about this experiment"><p>Many other computations behaved the same way.</p><p>A learned rule for when to use it repaired every one of these 21 positions. On fresh positions the same rule lost four wins and gained none. That problem is open.</p><p className="z-note">The player is a research checkpoint, seed 101 at step 100, and not the one that plays in the championship. &quot;Your own position&quot; uses the original Zero Direct.</p></More>
 			<More title="Try the tactic on a position of your own"><CellRule free /><p className="z-note"><Link href="/zero/discovery">Where the tactic came from</Link>. Zero III&apos;s other scores are tables that its program does not report, so they are not shown.</p></More>
+		<p className="z-note">Switching off a tactic tests one decision. The native rematch measures the complete Guided player against a plain-search control. Those answer different questions. <Link href="/zero/championship">Explore Championship III</Link></p>
 		</main>
 	);
 }

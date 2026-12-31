@@ -13,7 +13,7 @@ export const ERAS: Record<Era, string> = { third: "Zero III, the current generat
 /** Everybody who can sit at the board. The files are the frozen ones of the studies. */
 export const CONTENDERS: Contender[] = [
 	{ id: "iii-direct", name: "Zero III Direct", kind: "zero", era: "third", about: "No search. It looks at the board as it is and picks a column, and it is much better at that than the first Direct.", mind: { file: III, role: "direct", direct: true } },
-	{ id: "iii-guided", name: "Zero III Guided", kind: "zero", era: "third", about: "The new instinct decides half of what the search looks at first. This one played Championship II.", mind: { file: III, role: "guided" }, sims: 100 },
+	{ id: "iii-guided", name: "Zero III Guided", kind: "zero", era: "third", about: "The new instinct decides half of what the search looks at first. This player competed in Championships II and III.", mind: { file: III, role: "guided" }, sims: 100 },
 	{ id: "iii-champion", name: "Zero III Champion", kind: "zero", era: "third", about: "The first Champion with a quarter of the new instinct. The name is a configuration, not a title.", mind: { file: III, role: "champion" }, sims: 100 },
 	{ id: "gen-0", name: "Generation 0", kind: "zero", era: "history", about: "Before learning. Nothing scores higher than anything else, so it takes the first open column.", mind: { file: of(0), direct: true } },
 	{ id: "gen-5", name: "Generation 5", kind: "zero", era: "history", about: "Early discoveries. It can judge a position a little. It has no sense yet of which moves deserve a look.", mind: { file: of(5) }, sims: 100 },

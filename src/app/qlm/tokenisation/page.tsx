@@ -1,0 +1,76 @@
+import { workbench } from "@/lib/qlm";
+import Link from "next/link";
+import { Compare, Growth, Invent, Structure } from "@/components/qlm/Tokenisation";
+export const metadata = { title: "What if a language model could discover its own vocabulary?" };
+export default function Page() {
+	return (
+		<main>
+			<header className="intro">
+				<p className="eyebrow">01 / Tokenisation</p>
+				<h1>
+					What if a language model could discover <em>its own vocabulary?</em>
+				</h1>
+				<p className="lead">Invent a word. Follow its bytes into a graph. See which pieces help the model guess what comes next.</p>
+				<Link className="action" href="/qlm/tokenisation/lab">
+					Try four guided web experiments →
+				</Link>
+				<p>
+					<a className="action" href={workbench}>
+						Get QLM Workbench 0.2.0 for Mac ↗
+					</a>
+				</p>
+			</header>
+			<Compare />
+			<section id="growth">
+				<p className="eyebrow">02 / Acquisition</p>
+				<h2>Watch a vocabulary emerge.</h2>
+				<p>
+					Why decide on the units of language before learning begins? Give QLM a choice. It can try any stretch of 1 to 16 bytes it sees often
+					enough. A local check decides which stretches can contribute to the joint prediction.
+				</p>
+				<Growth />
+			</section>
+			<section id="graph">
+				<p className="eyebrow">03 / Inside the graph</p>
+				<h2>One word, many ways in.</h2>
+				<p>
+					A word can belong to a phrase and contain several clues at once. Follow a connection to find out what the learner actually acquired.
+				</p>
+				<Structure />
+			</section>
+			<section id="invent">
+				<p className="eyebrow">04 / Break the vocabulary</p>
+				<h2>Can it say your word?</h2>
+				<Invent />
+				<div className="definitions">
+					{[
+						["Represent", "Can it keep the spelling distinct when it reads it?"],
+						["Express", "Does its output vocabulary allow that spelling?"],
+						["Predict", "Does it actually choose the word here?"],
+						["Understand", "Can it use what it learned in a new situation? Copying alone can’t tell us."],
+					].map(([title, copy]) => (
+						<div key={title}>
+							<h3>{title}</h3>
+							<p>{copy}</p>
+						</div>
+					))}
+				</div>
+				<Link className="action" href="/qlm/relate">
+					Meet Dax and change what it knows →
+				</Link>
+			</section>
+
+			<section>
+				<p className="eyebrow">05 / The bigger idea</p>
+				<h2>What if vocabulary itself is learned knowledge?</h2>
+				<p>
+					QLM investigates whether a learner can discover useful units through experience, keep overlapping representations and revise which ones
+					it trusts. We still choose the search space, the tests and the cost of keeping a clue.
+				</p>
+				<Link className="action" href="/qlm/embeddings">
+					Next · What makes two words similar? →
+				</Link>
+			</section>
+		</main>
+	);
+}

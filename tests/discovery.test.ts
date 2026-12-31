@@ -82,3 +82,13 @@ test("the first championship is as it was, and no teacher's player or training d
 	assert.deepEqual(readdirSync("public/zero/generations").sort(), Array.from({ length: 101 }, (_, g) => `${g}.txt`).sort());
 	assert.deepEqual(board.standings.slice(0, 3).map((s) => [s.id, s.pct.toFixed(2)]), [["iii-guided", "63.12"], ["iii-champion", "62.94"], ["mirror-ema", "62.75"]]);
 });
+
+test("moving a drawing around the grid leaves the evidence on the opening 512 boards unchanged", () => {
+	const next = random(1), game = { w: 7, h: 6, k: 4, gravity: true };
+	const seen = new Observations(7, 6, Array.from({ length: 512 }, () => unfinished(game, next)));
+	for (const [cells, count] of [[[0, 1], 508], [[0, 1, 2], 350], [[0, 1, 3], 425], [[0, 1, 2, 3], 0]] as const) {
+		const bottom = seen.test(cells.map((x) => [x, 0]));
+		assert.equal(bottom.boards.length, count);
+		assert.deepEqual(seen.test(cells.map((x) => [x + 2, 4])), bottom);
+	}
+});

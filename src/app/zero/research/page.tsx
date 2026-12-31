@@ -9,6 +9,10 @@ export default function Page() {
 	return (
 		<main className="z-page">
 			<header><h1>What was tried, and what happened</h1><p className="z-lede">Knotrail Zero is an experiment that began in December 2026. Three chapters, with what failed as well as what worked. The objections have <Link href="/zero/doubts">a page of their own</Link>.</p></header>
+			<section className="z-panel"><h2>Championship III · The native rematch</h2>
+				<p>We kept the competitive Foundation 1 player fixed, accelerated ARENA and tested ordinary search on the same openings. At the registered one-second clock, Guided’s advantage over plain UCT was 9.23 points. The 95% paired interval was 6.37 to 12.09 points. At 100 ms Guided lost to ARENA.</p>
+				<p>Two independent referees checked the moves and endings. Each comparison uses both colours on each of 512 starts. The measured advantage belongs to the complete player. <Link href="/zero/championship">Inspect the clocks, method and control</Link>.</p>
+			</section>
 			<ol className="z-parts">{PARTS.map((p) => <li key={p.name}>
 				<div><small>{p.name}</small><h2>{p.title}</h2><p>{p.text}</p><Link className="z-button" href={p.link[0]}>{p.link[1]}</Link></div>
 				<p className="z-finding"><b>{p.result}</b><span>{p.meaning}</span></p>
