@@ -6,9 +6,14 @@ import { LessonsPicture } from "@/components/LessonsPicture";
 import { REPO } from "@/data/docs";
 import "./learn.css";
 
-export const metadata: Metadata = { title: "Knotrail Learn: Why Does One Learn Faster?", description: "Two learners know exactly the same things and get the same lesson. Only one learns it. Run the experiment in your browser, with the Knotrail Learn library for Rust.", alternates: { canonical: "/learn" } };
+export const metadata: Metadata = { title: "Knotrail Learn: Why Does One Learn Faster?", description: "Knotrail Learn is a free Rust library that tests how something a program already knows changes what it can learn next. Run the experiment in your browser.", alternates: { canonical: "/learn" } };
 const LINE = { borderColor: "var(--color-mist)" };
 const CRATE = `${REPO}/tree/main/crates/knotrail-learn`;
+const WHAT: [string, string][] = [
+	["What it does", "It takes one learner and teaches it twice from the same starting point, with the same lesson. The second time, it may not build on one thing it knows. Then it compares what was learned."],
+	["Why that is useful", "A test score tells you what a program knows today. It doesn't tell you which of the things it knows will help it learn tomorrow, or get in the way."],
+	["Who it is for", "People who write programs that learn. You bring the learner. Knotrail Learn runs the experiment, and checks that only one thing was different."],
+];
 const FOUR: [string, string][] = [
 	["reopen", "Start again from the same saved state, on its own."],
 	["inspect", "Ask it the same questions, without teaching it anything."],
@@ -34,7 +39,7 @@ export default function Page() {
 				<div className="col-span-12 lg:col-span-10">
 					<p className="voice-evidence text-sm" style={{ color: "var(--color-accent)" }}>KNOTRAIL LEARN</p>
 					<h1 className="voice-editorial text-4xl sm:text-7xl leading-none mt-5">Two machines know exactly the same things. Why does one learn faster?</h1>
-					<p className="voice-system text-xl leading-relaxed opacity-85 mt-6 max-w-3xl">Give them the same lesson. Change one thing: whether they may build on what they already know.</p>
+					<p className="voice-system text-xl leading-relaxed mt-6 max-w-3xl"><strong>Knotrail Learn is a free Rust library that helps you find out.</strong> It tests how something a program already knows changes what it can learn next.</p>
 					<div className="flex flex-wrap gap-3 mt-8">
 						<a href="#experiment" className="voice-system text-lg font-medium min-h-14 px-7 inline-flex items-center" style={{ background: "var(--color-accent)", color: "var(--color-ink)" }}>Run the experiment</a>
 						<a href="#rust" className="voice-system text-lg min-h-14 px-7 inline-flex items-center border" style={LINE}>Use it in Rust</a>
@@ -42,7 +47,12 @@ export default function Page() {
 					</div>
 				</div>
 			</header>
-			<section id="experiment" className="hause-grid pb-20 scroll-mt-6"><div className="col-span-12 min-w-0"><LessonsPicture />
+			<section id="what" className="hause-grid gap-y-8 pb-14" aria-label="What Knotrail Learn is">
+				{WHAT.map(([title, text]) => <div key={title} className="col-span-12 md:col-span-4 border-t pt-4" style={LINE}><h2 className="voice-editorial text-2xl">{title}</h2><p className="voice-system text-base leading-relaxed opacity-85 mt-2">{text}</p></div>)}
+			</section>
+			<section id="experiment" className="hause-grid gap-y-6 pb-20 scroll-mt-6">
+				<div className="col-span-12"><h2 className="voice-editorial text-4xl sm:text-5xl leading-none">See it work.</h2><p className="voice-system text-lg leading-relaxed opacity-85 mt-4 max-w-3xl">Here are two small learners that sort cards. Both know one rule. Teach them a second one, and let only learner A build on the first.</p></div>
+				<div className="col-span-12 min-w-0"><LessonsPicture />
 				<p className="voice-system text-base leading-relaxed opacity-80 mt-5 max-w-3xl">This is the published library running in your browser. The learners are small and were made for this page. A learner that may build on its old rule tries it first. The limits of 40 and 52 ideas were chosen to show a difference, so move the slider.</p>
 			</div></section>
 			<section id="research" className="hause-grid gap-y-10 py-16 sm:py-24 border-t" style={LINE}>
@@ -64,7 +74,7 @@ export default function Page() {
 			</section>
 			<section id="rust" className="hause-grid gap-y-10 py-16 sm:py-24 border-t scroll-mt-6" style={LINE}>
 				<div className="col-span-12 lg:col-span-5"><h2 className="voice-editorial text-4xl sm:text-5xl leading-none">Try it on your own learner.</h2>
-					<p className="voice-system text-lg leading-relaxed opacity-85 mt-5">Knotrail Learn is a small Rust library. You tell it how to do four things with your learner. It runs the experiment, checks that nothing else changed, and runs it all again to be sure.</p></div>
+					<p className="voice-system text-lg leading-relaxed opacity-85 mt-5">You tell Knotrail Learn how to do four things with your learner. It runs the experiment, and then runs it all again to be sure.</p></div>
 				<ol className="col-span-12 lg:col-start-7 lg:col-span-6 l-four">{FOUR.map(([name, text]) => <li key={name}><code>{name}</code><span>{text}</span></li>)}</ol>
 				<div className="col-span-12 lg:col-span-6 min-w-0"><CodeBlock kind="shell" code="cargo add knotrail-learn" name="add it to your program" /></div>
 				<div className="col-span-12 lg:col-span-6 min-w-0"><CodeBlock kind="shell" code={"git clone https://github.com/chrishayuk/knotrail\ncd knotrail/crates/knotrail-learn\ncargo run --locked --example discovery"} name="run the smallest example" /></div>

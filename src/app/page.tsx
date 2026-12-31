@@ -18,7 +18,7 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const PROJECTS: [href: string, name: string, text: string, more: string][] = [
 	["/how-it-works", "Knotrail", "Change a calculation, see what it affects, and go back any time.", "How it works"],
-	["/learn", "Knotrail Learn", "Two learners know the same things. Find out why only one can learn what comes next.", "Run the experiment"],
+	["/learn", "Knotrail Learn", "A library that tests how something a program already knows changes what it can learn next.", "Run the experiment"],
 	["/zero", "Knotrail Zero", "An AI without a neural network that taught itself to play.", "Play against it"],
 ];
 
