@@ -1,0 +1,891 @@
+{
+  "dax": {
+    "candidates": [
+      {
+        "evidence": [
+          "2000000",
+          "2000003",
+          "2000012",
+          "2000015",
+          "2000024"
+        ],
+        "form": "mouse",
+        "probability": 1.0,
+        "roots": [
+          "100",
+          "101",
+          "104",
+          "105",
+          "108"
+        ]
+      }
+    ],
+    "facts": [
+      {
+        "enabled": true,
+        "id": "100",
+        "relations": [
+          "2000000"
+        ],
+        "root": "100",
+        "source": "independent",
+        "text": "cat drinks milk"
+      },
+      {
+        "enabled": true,
+        "id": "101",
+        "relations": [
+          "2000003"
+        ],
+        "root": "101",
+        "source": "independent",
+        "text": "kitten drinks milk"
+      },
+      {
+        "enabled": true,
+        "id": "102",
+        "relations": [
+          "2000006"
+        ],
+        "root": "102",
+        "source": "independent",
+        "text": "dog drinks water"
+      },
+      {
+        "enabled": true,
+        "id": "103",
+        "relations": [
+          "2000009"
+        ],
+        "root": "103",
+        "source": "independent",
+        "text": "puppy drinks water"
+      },
+      {
+        "enabled": true,
+        "id": "104",
+        "relations": [
+          "2000012"
+        ],
+        "root": "104",
+        "source": "independent",
+        "text": "cat chases mouse"
+      },
+      {
+        "enabled": true,
+        "id": "105",
+        "relations": [
+          "2000015"
+        ],
+        "root": "105",
+        "source": "independent",
+        "text": "kitten chases mouse"
+      },
+      {
+        "enabled": true,
+        "id": "106",
+        "relations": [
+          "2000018"
+        ],
+        "root": "106",
+        "source": "independent",
+        "text": "dog chases ball"
+      },
+      {
+        "enabled": true,
+        "id": "107",
+        "relations": [
+          "2000021"
+        ],
+        "root": "107",
+        "source": "independent",
+        "text": "puppy chases ball"
+      },
+      {
+        "enabled": true,
+        "id": "108",
+        "relations": [
+          "2000024"
+        ],
+        "root": "108",
+        "source": "independent",
+        "text": "dax drinks milk"
+      }
+    ],
+    "mode": "transfer",
+    "neighbours": [],
+    "pin": "ef5f220d4c3ebb49679bff321dba790f1ca5cfc54ddb1be5cf7913b46c03e933",
+    "query": "dax chases",
+    "reason": "selected",
+    "selected": "mouse"
+  },
+  "independent": {
+    "candidates": [
+      {
+        "evidence": [
+          "2000000",
+          "2000003",
+          "2000006",
+          "2000009"
+        ],
+        "form": "kite",
+        "probability": 0.8,
+        "roots": [
+          "100",
+          "101",
+          "102",
+          "103"
+        ]
+      },
+      {
+        "evidence": [
+          "2000012"
+        ],
+        "form": "ball",
+        "probability": 0.2,
+        "roots": [
+          "104"
+        ]
+      }
+    ],
+    "facts": [
+      {
+        "enabled": true,
+        "id": "100",
+        "relations": [
+          "2000000"
+        ],
+        "root": "100",
+        "source": "independent",
+        "text": "witness saw kite"
+      },
+      {
+        "enabled": true,
+        "id": "101",
+        "relations": [
+          "2000003"
+        ],
+        "root": "101",
+        "source": "independent",
+        "text": "witness saw kite"
+      },
+      {
+        "enabled": true,
+        "id": "102",
+        "relations": [
+          "2000006"
+        ],
+        "root": "102",
+        "source": "independent",
+        "text": "witness saw kite"
+      },
+      {
+        "enabled": true,
+        "id": "103",
+        "relations": [
+          "2000009"
+        ],
+        "root": "103",
+        "source": "independent",
+        "text": "witness saw kite"
+      },
+      {
+        "enabled": true,
+        "id": "104",
+        "relations": [
+          "2000012"
+        ],
+        "root": "104",
+        "source": "independent",
+        "text": "witness saw ball"
+      }
+    ],
+    "mode": "sources",
+    "neighbours": [],
+    "pin": "e6ffbb933149673c8d90082340a00bad5957de252f729b175cab76bd924ff218",
+    "query": "witness saw",
+    "reason": "selected",
+    "selected": "kite"
+  },
+  "restored": {
+    "candidates": [
+      {
+        "evidence": [
+          "2000000",
+          "2000003",
+          "2000012",
+          "2000015",
+          "2000024"
+        ],
+        "form": "mouse",
+        "probability": 1.0,
+        "roots": [
+          "100",
+          "101",
+          "104",
+          "105",
+          "108"
+        ]
+      }
+    ],
+    "facts": [
+      {
+        "enabled": true,
+        "id": "100",
+        "relations": [
+          "2000000"
+        ],
+        "root": "100",
+        "source": "independent",
+        "text": "cat drinks milk"
+      },
+      {
+        "enabled": true,
+        "id": "101",
+        "relations": [
+          "2000003"
+        ],
+        "root": "101",
+        "source": "independent",
+        "text": "kitten drinks milk"
+      },
+      {
+        "enabled": true,
+        "id": "102",
+        "relations": [
+          "2000006"
+        ],
+        "root": "102",
+        "source": "independent",
+        "text": "dog drinks water"
+      },
+      {
+        "enabled": true,
+        "id": "103",
+        "relations": [
+          "2000009"
+        ],
+        "root": "103",
+        "source": "independent",
+        "text": "puppy drinks water"
+      },
+      {
+        "enabled": true,
+        "id": "104",
+        "relations": [
+          "2000012"
+        ],
+        "root": "104",
+        "source": "independent",
+        "text": "cat chases mouse"
+      },
+      {
+        "enabled": true,
+        "id": "105",
+        "relations": [
+          "2000015"
+        ],
+        "root": "105",
+        "source": "independent",
+        "text": "kitten chases mouse"
+      },
+      {
+        "enabled": true,
+        "id": "106",
+        "relations": [
+          "2000018"
+        ],
+        "root": "106",
+        "source": "independent",
+        "text": "dog chases ball"
+      },
+      {
+        "enabled": true,
+        "id": "107",
+        "relations": [
+          "2000021"
+        ],
+        "root": "107",
+        "source": "independent",
+        "text": "puppy chases ball"
+      },
+      {
+        "enabled": true,
+        "id": "108",
+        "relations": [
+          "2000024"
+        ],
+        "root": "108",
+        "source": "independent",
+        "text": "dax drinks milk"
+      }
+    ],
+    "mode": "transfer",
+    "neighbours": [],
+    "pin": "1d6d5d0ac30f8574fa34e9dea5bd58e946873d161137aad3d0ec0f9f711731ac",
+    "query": "dax chases",
+    "reason": "selected",
+    "selected": "mouse"
+  },
+  "short": {
+    "candidates": [],
+    "facts": [
+      {
+        "enabled": true,
+        "id": "100",
+        "relations": [
+          "2000000"
+        ],
+        "root": "100",
+        "source": "independent",
+        "text": "dax drinks milk"
+      },
+      {
+        "enabled": true,
+        "id": "101",
+        "relations": [
+          "2000003"
+        ],
+        "root": "101",
+        "source": "independent",
+        "text": "kitten drinks milk"
+      },
+      {
+        "enabled": true,
+        "id": "102",
+        "relations": [
+          "2000006"
+        ],
+        "root": "102",
+        "source": "independent",
+        "text": "kitten sleeps basket"
+      },
+      {
+        "enabled": true,
+        "id": "103",
+        "relations": [
+          "2000009"
+        ],
+        "root": "103",
+        "source": "independent",
+        "text": "cat sleeps basket"
+      },
+      {
+        "enabled": true,
+        "id": "104",
+        "relations": [
+          "2000012"
+        ],
+        "root": "104",
+        "source": "independent",
+        "text": "cat chases mouse"
+      },
+      {
+        "enabled": true,
+        "id": "105",
+        "relations": [
+          "2000015"
+        ],
+        "root": "105",
+        "source": "independent",
+        "text": "dog chases ball"
+      },
+      {
+        "enabled": true,
+        "id": "106",
+        "relations": [
+          "2000018"
+        ],
+        "root": "106",
+        "source": "independent",
+        "text": "dog drinks water"
+      }
+    ],
+    "mode": "transfer",
+    "neighbours": [],
+    "pin": "e2ac0815106ac89f5abaf02b1ef8e1081cd8b318584453672f19c5a9c3b00859",
+    "query": "dax chases",
+    "reason": "unsupported",
+    "selected": null
+  },
+  "similarity": {
+    "candidates": [
+      {
+        "evidence": [
+          "2000009",
+          "2000012"
+        ],
+        "form": "mouse",
+        "probability": 0.7191954888761831,
+        "roots": [
+          "103",
+          "104"
+        ]
+      },
+      {
+        "evidence": [
+          "2000015"
+        ],
+        "form": "ball",
+        "probability": 0.2808045111238169,
+        "roots": [
+          "105"
+        ]
+      }
+    ],
+    "facts": [
+      {
+        "enabled": true,
+        "id": "100",
+        "relations": [
+          "2000000"
+        ],
+        "root": "100",
+        "source": "independent",
+        "text": "cat drinks milk"
+      },
+      {
+        "enabled": true,
+        "id": "101",
+        "relations": [
+          "2000003"
+        ],
+        "root": "101",
+        "source": "independent",
+        "text": "kitten drinks milk"
+      },
+      {
+        "enabled": true,
+        "id": "102",
+        "relations": [
+          "2000006"
+        ],
+        "root": "102",
+        "source": "independent",
+        "text": "dog drinks water"
+      },
+      {
+        "enabled": true,
+        "id": "103",
+        "relations": [
+          "2000009"
+        ],
+        "root": "103",
+        "source": "independent",
+        "text": "cat chases mouse"
+      },
+      {
+        "enabled": true,
+        "id": "104",
+        "relations": [
+          "2000012"
+        ],
+        "root": "104",
+        "source": "independent",
+        "text": "kitten chases mouse"
+      },
+      {
+        "enabled": true,
+        "id": "105",
+        "relations": [
+          "2000015"
+        ],
+        "root": "105",
+        "source": "independent",
+        "text": "dog chases ball"
+      },
+      {
+        "enabled": true,
+        "id": "106",
+        "relations": [
+          "2000018"
+        ],
+        "root": "106",
+        "source": "independent",
+        "text": "dax drinks milk"
+      }
+    ],
+    "mode": "sparse",
+    "neighbours": [
+      {
+        "cosine": 0.6048118178484684,
+        "form": "cat",
+        "jaccard": 0.5,
+        "shared": 2
+      },
+      {
+        "cosine": 0.6048118178484684,
+        "form": "kitten",
+        "jaccard": 0.5,
+        "shared": 2
+      },
+      {
+        "cosine": 0.16999375731909444,
+        "form": "dog",
+        "jaccard": 0.2,
+        "shared": 1
+      }
+    ],
+    "pin": "45cb38b314308b6ee13aa92486ccb821c97bda1fef3823ef9a7cfe31a4c3742a",
+    "query": "dax chases",
+    "reason": "selected",
+    "selected": "mouse"
+  },
+  "transfer": {
+    "candidates": [
+      {
+        "evidence": [
+          "2000000",
+          "2000003",
+          "2000006",
+          "2000009",
+          "2000012"
+        ],
+        "form": "mouse",
+        "probability": 1.0,
+        "roots": [
+          "100",
+          "101",
+          "102",
+          "103",
+          "104"
+        ]
+      }
+    ],
+    "facts": [
+      {
+        "enabled": true,
+        "id": "100",
+        "relations": [
+          "2000000"
+        ],
+        "root": "100",
+        "source": "independent",
+        "text": "dax drinks milk"
+      },
+      {
+        "enabled": true,
+        "id": "101",
+        "relations": [
+          "2000003"
+        ],
+        "root": "101",
+        "source": "independent",
+        "text": "kitten drinks milk"
+      },
+      {
+        "enabled": true,
+        "id": "102",
+        "relations": [
+          "2000006"
+        ],
+        "root": "102",
+        "source": "independent",
+        "text": "kitten sleeps basket"
+      },
+      {
+        "enabled": true,
+        "id": "103",
+        "relations": [
+          "2000009"
+        ],
+        "root": "103",
+        "source": "independent",
+        "text": "cat sleeps basket"
+      },
+      {
+        "enabled": true,
+        "id": "104",
+        "relations": [
+          "2000012"
+        ],
+        "root": "104",
+        "source": "independent",
+        "text": "cat chases mouse"
+      },
+      {
+        "enabled": true,
+        "id": "105",
+        "relations": [
+          "2000015"
+        ],
+        "root": "105",
+        "source": "independent",
+        "text": "dog chases ball"
+      },
+      {
+        "enabled": true,
+        "id": "106",
+        "relations": [
+          "2000018"
+        ],
+        "root": "106",
+        "source": "independent",
+        "text": "dog drinks water"
+      }
+    ],
+    "mode": "two_hop",
+    "neighbours": [],
+    "pin": "e2ac0815106ac89f5abaf02b1ef8e1081cd8b318584453672f19c5a9c3b00859",
+    "query": "dax chases",
+    "reason": "selected",
+    "selected": "mouse"
+  },
+  "unknown": {
+    "candidates": [],
+    "facts": [
+      {
+        "enabled": true,
+        "id": "100",
+        "relations": [
+          "2000000"
+        ],
+        "root": "100",
+        "source": "independent",
+        "text": "witness saw kite"
+      },
+      {
+        "enabled": true,
+        "id": "101",
+        "relations": [
+          "2000003"
+        ],
+        "root": null,
+        "source": "unknown",
+        "text": "witness saw kite"
+      },
+      {
+        "enabled": true,
+        "id": "102",
+        "relations": [
+          "2000006"
+        ],
+        "root": "100",
+        "source": {
+          "derived": 0
+        },
+        "text": "witness saw kite"
+      },
+      {
+        "enabled": true,
+        "id": "103",
+        "relations": [
+          "2000009"
+        ],
+        "root": "100",
+        "source": {
+          "derived": 0
+        },
+        "text": "witness saw kite"
+      },
+      {
+        "enabled": true,
+        "id": "104",
+        "relations": [
+          "2000012"
+        ],
+        "root": "104",
+        "source": "independent",
+        "text": "witness saw ball"
+      }
+    ],
+    "mode": "sources",
+    "neighbours": [],
+    "pin": "624a58539e688de7dfce5c027e1ab09cccd2521c2fe658bf64ff30d24c6136ce",
+    "query": "witness saw",
+    "reason": "unknown",
+    "selected": null
+  },
+  "withdrawn": {
+    "candidates": [],
+    "facts": [
+      {
+        "enabled": true,
+        "id": "100",
+        "relations": [
+          "2000000"
+        ],
+        "root": "100",
+        "source": "independent",
+        "text": "cat drinks milk"
+      },
+      {
+        "enabled": true,
+        "id": "101",
+        "relations": [
+          "2000003"
+        ],
+        "root": "101",
+        "source": "independent",
+        "text": "kitten drinks milk"
+      },
+      {
+        "enabled": true,
+        "id": "102",
+        "relations": [
+          "2000006"
+        ],
+        "root": "102",
+        "source": "independent",
+        "text": "dog drinks water"
+      },
+      {
+        "enabled": true,
+        "id": "103",
+        "relations": [
+          "2000009"
+        ],
+        "root": "103",
+        "source": "independent",
+        "text": "puppy drinks water"
+      },
+      {
+        "enabled": true,
+        "id": "104",
+        "relations": [
+          "2000012"
+        ],
+        "root": "104",
+        "source": "independent",
+        "text": "cat chases mouse"
+      },
+      {
+        "enabled": true,
+        "id": "105",
+        "relations": [
+          "2000015"
+        ],
+        "root": "105",
+        "source": "independent",
+        "text": "kitten chases mouse"
+      },
+      {
+        "enabled": true,
+        "id": "106",
+        "relations": [
+          "2000018"
+        ],
+        "root": "106",
+        "source": "independent",
+        "text": "dog chases ball"
+      },
+      {
+        "enabled": true,
+        "id": "107",
+        "relations": [
+          "2000021"
+        ],
+        "root": "107",
+        "source": "independent",
+        "text": "puppy chases ball"
+      },
+      {
+        "enabled": false,
+        "id": "108",
+        "relations": [
+          "2000024"
+        ],
+        "root": "108",
+        "source": "independent",
+        "text": "dax drinks milk"
+      }
+    ],
+    "mode": "transfer",
+    "neighbours": [],
+    "pin": "e828830a471980c793798c713519919ce28543d4fa9c235407b8fdce8fa4f929",
+    "query": "dax chases",
+    "reason": "unsupported",
+    "selected": null
+  },
+  "witnesses": {
+    "candidates": [
+      {
+        "evidence": [
+          "2000012"
+        ],
+        "form": "ball",
+        "probability": 0.5,
+        "roots": [
+          "104"
+        ]
+      },
+      {
+        "evidence": [
+          "2000000",
+          "2000003",
+          "2000006",
+          "2000009"
+        ],
+        "form": "kite",
+        "probability": 0.5,
+        "roots": [
+          "100"
+        ]
+      }
+    ],
+    "facts": [
+      {
+        "enabled": true,
+        "id": "100",
+        "relations": [
+          "2000000"
+        ],
+        "root": "100",
+        "source": "independent",
+        "text": "witness saw kite"
+      },
+      {
+        "enabled": true,
+        "id": "101",
+        "relations": [
+          "2000003"
+        ],
+        "root": "100",
+        "source": {
+          "derived": 0
+        },
+        "text": "witness saw kite"
+      },
+      {
+        "enabled": true,
+        "id": "102",
+        "relations": [
+          "2000006"
+        ],
+        "root": "100",
+        "source": {
+          "derived": 0
+        },
+        "text": "witness saw kite"
+      },
+      {
+        "enabled": true,
+        "id": "103",
+        "relations": [
+          "2000009"
+        ],
+        "root": "100",
+        "source": {
+          "derived": 0
+        },
+        "text": "witness saw kite"
+      },
+      {
+        "enabled": true,
+        "id": "104",
+        "relations": [
+          "2000012"
+        ],
+        "root": "104",
+        "source": "independent",
+        "text": "witness saw ball"
+      }
+    ],
+    "mode": "sources",
+    "neighbours": [],
+    "pin": "f2b4fb26d8ad5437a32a9235566926fc88b7b97bcd7d68564ccabd32cf3d192c",
+    "query": "witness saw",
+    "reason": "tie",
+    "selected": null
+  }
+}
