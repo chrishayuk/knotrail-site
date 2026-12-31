@@ -16,6 +16,12 @@ import { EARLY, STEPS } from "@/data/runs";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
+const PROJECTS: [href: string, name: string, text: string, more: string][] = [
+	["/how-it-works", "Knotrail", "Change a calculation, see what it affects, and go back any time.", "How it works"],
+	["/learn", "Knotrail Learn", "Two learners know the same things. Find out why only one can learn what comes next.", "Run the experiment"],
+	["/zero", "Knotrail Zero", "An AI without a neural network that taught itself to play.", "Play against it"],
+];
+
 /** One idea, one picture. Anything longer belongs on another page. */
 function Idea({ title, text, more, children, first = false }: { title: string; text: string; more?: [href: string, label: string]; children: ReactNode; first?: boolean }) {
 	const H = first ? "h1" : "h2";
@@ -46,6 +52,16 @@ export default function Home() {
 				<p className="z-lede">Knotrail Zero taught itself Connect Four, without a neural network. It found three patterns, and built a tactic from them. Take one out. Knotrail works out what that affects, runs only that, and saves it as a new version.</p>
 				<TacticGraph small />
 				<div className="z-row"><Link className="z-button z-primary" href="/zero">Meet Knotrail Zero</Link></div>
+			</section>
+			<section id="projects" className="hause-grid gap-y-8 py-20 sm:py-28 border-t" style={{ borderColor: "var(--color-mist)" }}>
+				<h2 className="col-span-12 voice-editorial text-4xl sm:text-6xl leading-[1]">One engine, and what we build with it.</h2>
+				{PROJECTS.map(([href, name, text, more]) => (
+					<Link key={href} href={href} className="col-span-12 md:col-span-4 border-t pt-5 hover:text-[var(--color-accent)]" style={{ borderColor: "var(--color-mist)" }}>
+						<h3 className="voice-editorial text-3xl">{name}</h3>
+						<p className="voice-system text-lg leading-relaxed opacity-85 mt-3">{text}</p>
+						<span className="voice-system text-base inline-block border-b pb-1 mt-5" style={{ borderColor: "var(--color-accent)" }}>{more} →</span>
+					</Link>
+				))}
 			</section>
 			<section id="remember" className="hause-grid gap-y-8 py-20 sm:py-28 border-t" style={{ borderColor: "var(--color-mist)" }}>
 				<h2 className="col-span-12 lg:col-span-6 voice-editorial text-4xl sm:text-6xl leading-[1]">Remember everything that matters.</h2>

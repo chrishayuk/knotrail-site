@@ -38,7 +38,7 @@ export default function Page() {
 				</div>
 				<div className="col-span-12 md:col-span-9 mt-4"><CodeBlock kind="shell" code="cargo run --release --locked -p knotrail-qualify --bin learner -- demonstrate NEW_DIRECTORY 500" name="the learner that is stopped and goes on" /></div>
 			</section>
-			<Connection text="How does it keep every version?" links={[{ href: "/docs/compute#operations-that-edit-the-graph", label: "OPERATIONS THAT EDIT THE GRAPH" }, { href: "/evidence", label: "WHAT KNOTRAIL REMEMBERS" }, { href: "/revisions", label: "HOW VERSIONS ARE KEPT" }, { href: "/playground", label: "MORE TO PRESS" }]} />
+			<Connection text="How does it keep every version?" links={[{ href: "/learn", label: "WHY ONE LEARNS FASTER" }, { href: "/docs/compute#operations-that-edit-the-graph", label: "OPERATIONS THAT EDIT THE GRAPH" }, { href: "/evidence", label: "WHAT KNOTRAIL REMEMBERS" }, { href: "/revisions", label: "HOW VERSIONS ARE KEPT" }, { href: "/playground", label: "MORE TO PRESS" }]} />
 		</main>
 	);
 }

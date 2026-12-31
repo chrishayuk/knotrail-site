@@ -1,0 +1,83 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { CodeBlock } from "@chrishayuk/hause/components/CodeBlock";
+import { Connection } from "@chrishayuk/hause/components/forms/Connection";
+import { LessonsPicture } from "@/components/LessonsPicture";
+import { REPO } from "@/data/docs";
+import "./learn.css";
+
+export const metadata: Metadata = { title: "Knotrail Learn: Why Does One Learn Faster?", description: "Two learners know exactly the same things and get the same lesson. Only one learns it. Run the experiment in your browser, with the Knotrail Learn library for Rust.", alternates: { canonical: "/learn" } };
+const LINE = { borderColor: "var(--color-mist)" };
+const CRATE = `${REPO}/tree/main/crates/knotrail-learn`;
+const FOUR: [string, string][] = [
+	["reopen", "Start again from the same saved state, on its own."],
+	["inspect", "Ask it the same questions, without teaching it anything."],
+	["withhold", "Stop it building on one thing. It still knows that thing."],
+	["advance", "Teach it one lesson, and report what it really used."],
+];
+/** Where the right idea stood in the list, and where the learner had to stop. */
+function Places() {
+	const x = (n: number) => 10 + n * 2.9;
+	return (
+		<svg className="l-line" viewBox="0 0 470 118" role="img" aria-label="The right idea was number 32 with the old idea on offer, and number 141 without it. The learner tried 64.">
+			<rect x={x(0)} y={52} width={x(64) - x(0)} height={14} fill="var(--color-accent)" opacity={0.35} /><path d={`M${x(0)} 59H${x(155)}`} stroke="var(--color-mist)" strokeWidth={2} /><path d={`M${x(64)} 40V78`} stroke="currentColor" strokeWidth={2} />
+			<circle cx={x(32)} cy={59} r={8} fill="var(--l-good)" /><circle cx={x(141)} cy={59} r={7} fill="var(--bg)" stroke="currentColor" strokeWidth={2} />
+			<g fill="currentColor" textAnchor="middle"><text x={x(32)} y={28}>32nd with it</text><text x={x(141) - 14} y={28}>141st without it</text><text x={x(64)} y={100}>It stopped after 64</text></g>
+		</svg>
+	);
+}
+
+export default function Page() {
+	return (
+		<main className="learn">
+			<header className="hause-grid pt-10 pb-10 sm:pt-16">
+				<div className="col-span-12 lg:col-span-10">
+					<p className="voice-evidence text-sm" style={{ color: "var(--color-accent)" }}>KNOTRAIL LEARN</p>
+					<h1 className="voice-editorial text-4xl sm:text-7xl leading-none mt-5">Two machines know exactly the same things. Why does one learn faster?</h1>
+					<p className="voice-system text-xl leading-relaxed opacity-85 mt-6 max-w-3xl">Give them the same lesson. Change one thing: whether they may build on what they already know.</p>
+					<div className="flex flex-wrap gap-3 mt-8">
+						<a href="#experiment" className="voice-system text-lg font-medium min-h-14 px-7 inline-flex items-center" style={{ background: "var(--color-accent)", color: "var(--color-ink)" }}>Run the experiment</a>
+						<a href="#rust" className="voice-system text-lg min-h-14 px-7 inline-flex items-center border" style={LINE}>Use it in Rust</a>
+						<a href={CRATE} className="voice-system text-lg min-h-14 px-7 inline-flex items-center border" style={LINE}>GitHub</a>
+					</div>
+				</div>
+			</header>
+			<section id="experiment" className="hause-grid pb-20 scroll-mt-6"><div className="col-span-12 min-w-0"><LessonsPicture />
+				<p className="voice-system text-base leading-relaxed opacity-80 mt-5 max-w-3xl">This is the published library running in your browser. The learners are small and were made for this page. A learner that may build on its old rule tries it first. The limits of 40 and 52 ideas were chosen to show a difference, so move the slider.</p>
+			</div></section>
+			<section id="research" className="hause-grid gap-y-10 py-16 sm:py-24 border-t" style={LINE}>
+				<div className="col-span-12 lg:col-span-9"><h2 className="voice-editorial text-4xl sm:text-6xl leading-none">It happens in real experiments too.</h2>
+					<p className="voice-system text-lg leading-relaxed opacity-85 mt-5 max-w-3xl">Four studies found it. Each is one chosen case, and not an average.</p></div>
+				<div className="col-span-12 l-studies">
+					<article className="l-study"><h3>The right idea moved out of reach</h3><p>A learner that works out rules by asking questions had found one it could reuse. We stopped it building on that one.</p><Places />
+						<details><summary>How we know</summary><p>With the old idea on offer it answered 136 of 136 test questions correctly. Without it, it found no rule and gave no answers. Both saw the same 15 pieces of evidence and tried 64 ideas.</p><p>With 141 ideas, the learner without it also found a rule that got all 136 right. So the knowledge wasn&apos;t necessary. It made the search shorter. This is one task from a project called ORGANISE.</p></details></article>
+					<article className="l-study"><h3>A won game became a lost one</h3><p>A Zero player kept everything it had learned, but could no longer build on one part of it. Then both trained on the same positions.</p>
+						<table><tbody><tr><th scope="row">Could build on it</th><td>Forced win</td></tr><tr><th scope="row">Couldn&apos;t</th><td>Loss against best play</td></tr></tbody></table>
+						<details><summary>How we know</summary><p>Both players had three more rounds of training on the same 2,381 positions. Then every reply was checked from one test position.</p><p>By the training&apos;s own score, the player that lost the win came out very slightly better. This is one research player in one position, and not a player on this site.</p></details></article>
+					<article className="l-study"><h3>Same answers today. Different tomorrow.</h3><p>Two saved language learners gave identical predictions on our test. Then both got the same short lesson.</p>
+						<table><thead><tr><th scope="col">Right, of 16</th><td>First</td><td>Second</td></tr></thead><tbody><tr><th scope="row">Before the lesson</th><td>0</td><td>0</td></tr><tr><th scope="row">After, trying one idea</th><td>16</td><td>0</td></tr><tr><th scope="row">After, trying them all</th><td>16</td><td>16</td></tr></tbody></table>
+						<details><summary>How we know</summary><p>Each of the 16 is a pair of opposite questions, and both had to be right. What differed was the record of what each had tried before, which decided what it tried next. Their predictions agreed on the test questions only. They could differ on others.</p><p>With other lessons in between, the effect sometimes disappeared. This was a study of a language learner from the QLM project.</p></details></article>
+					<article className="l-study"><h3>Two tries instead of 36</h3><p>A small language model learned from 10,000 children&apos;s stories. Starting from what had worked before, it made the same predictions after far fewer tries.</p>
+						<table><tbody><tr><th scope="row">Trying everything</th><td>36 ideas</td></tr><tr><th scope="row">Best earlier ideas first</th><td>2 ideas</td></tr></tbody></table>
+						<details><summary>How we know</summary><p>Scores matched on all 30,287 test words. The work didn&apos;t fall 18 times: in the last round the search read 43.6% less, because most of its work comes before the tries.</p><p>In a later study, a simple fixed order did just as well as an inherited one. So this shows that order matters, and not that the order has to be learned.</p></details></article>
+				</div>
+			</section>
+			<section id="rust" className="hause-grid gap-y-10 py-16 sm:py-24 border-t scroll-mt-6" style={LINE}>
+				<div className="col-span-12 lg:col-span-5"><h2 className="voice-editorial text-4xl sm:text-5xl leading-none">Try it on your own learner.</h2>
+					<p className="voice-system text-lg leading-relaxed opacity-85 mt-5">Knotrail Learn is a small Rust library. You tell it how to do four things with your learner. It runs the experiment, checks that nothing else changed, and runs it all again to be sure.</p></div>
+				<ol className="col-span-12 lg:col-start-7 lg:col-span-6 l-four">{FOUR.map(([name, text]) => <li key={name}><code>{name}</code><span>{text}</span></li>)}</ol>
+				<div className="col-span-12 lg:col-span-6 min-w-0"><CodeBlock kind="shell" code="cargo add knotrail-learn" name="add it to your program" /></div>
+				<div className="col-span-12 lg:col-span-6 min-w-0"><CodeBlock kind="shell" code={"git clone https://github.com/chrishayuk/knotrail\ncd knotrail/crates/knotrail-learn\ncargo run --locked --example discovery"} name="run the smallest example" /></div>
+				<p className="col-span-12 voice-system text-base leading-relaxed"><a className="underline underline-offset-4" href="https://docs.rs/knotrail-learn/0.1.0">Read the reference</a>, <a className="underline underline-offset-4" href={`${CRATE}/examples/discovery.rs`}>the example</a>, or <a className="underline underline-offset-4" href="https://github.com/chrishayuk/knotrail-site/tree/main/playground/lessons">the program behind this page</a>.</p>
+			</section>
+			<section className="hause-grid py-16 border-t" style={LINE}>
+				<h2 className="col-span-12 voice-editorial text-3xl sm:text-4xl">What it can&apos;t tell you</h2>
+				<div className="col-span-12 md:col-span-9 voice-system text-base leading-relaxed opacity-80 mt-4 space-y-4">
+					<p>It doesn&apos;t learn anything itself, and it doesn&apos;t say that building on old knowledge is always good. In the experiment above it sometimes gets in the way.</p>
+					<p>It checks what your learner reports. It can&apos;t see something that your learner read and didn&apos;t mention. This is version 0.1.0, an experiment, and its calls may change.</p>
+				</div>
+			</section>
+			<Connection text="Where next?" links={[{ href: "/learns", label: "WATCH ONE GRAPH LEARN" }, { href: "/zero", label: "MEET KNOTRAIL ZERO" }, { href: "/how-it-works", label: "HOW KNOTRAIL WORKS" }]} />
+		</main>
+	);
+}
