@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { sections, workbench } from "@/lib/qlm";
+import { sections } from "@/lib/qlm";
 
 export function QlmNav() {
 	const path = usePathname();
@@ -16,7 +16,7 @@ export function QlmNav() {
 					{key}
 				</Link>
 			))}
-			<a href={workbench}>Workbench ↗</a>
+			<Link href="/qlm#workbench">Workbench</Link>
 		</nav>
 	);
 }

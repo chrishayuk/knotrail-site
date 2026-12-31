@@ -97,7 +97,7 @@ test("Workbench recordings keep spelling identity separate from occurrence, rank
 
 import changes from "../src/lib/qlm/interventions.json";
 import records from "../src/lib/qlm/lesson.json";
-import { download, workbench } from "../src/lib/qlm";
+import { download, workbench, installCommand } from "../src/lib/qlm";
 
 test("All contributing pieces have a full recorded restoration", () => {
 	const forms = new Set(guide.spans.spans.filter((s) => s.evidence.enabled).map((s) => s.form));
@@ -122,5 +122,6 @@ test("Foundation lesson generations can be followed for all ten steps", () => {
 });
 test("The Mac link names the released QLM Workbench and its matching asset", () => {
 	assert.equal(workbench, "https://github.com/chrishayuk/qlm/releases/tag/workbench-v0.2.0");
+	assert.equal(installCommand, "curl -fsSL https://github.com/chrishayuk/qlm/releases/download/workbench-v0.2.0/install.sh | bash");
 	assert.equal(download, workbench.replace("/tag/", "/download/") + "/QLM-Workbench-0.2.0-macos-arm64.zip");
 });

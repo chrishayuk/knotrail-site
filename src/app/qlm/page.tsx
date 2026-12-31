@@ -1,7 +1,17 @@
-import { workbench, download } from "@/lib/qlm";
+import { CodeBlock } from "@chrishayuk/hause/components/CodeBlock";
+import { workbench, workbenchVersion, download, installer, installCommand } from "@/lib/qlm";
 import Link from "next/link";
 import { Lesson } from "@/components/qlm/Experiments";
-export const metadata = { title: "QLM · Language as a graph" };
+const title = "QLM · Language as a graph";
+const description =
+	"Trace a language model’s next word back to the examples it learned from. Try a synthetic lesson or install QLM Workbench for Mac.";
+export const metadata = {
+	title,
+	description,
+	alternates: { canonical: "/qlm" },
+	openGraph: { title, description, url: "/qlm", siteName: "Knotrail", type: "website" },
+	twitter: { card: "summary", title, description },
+};
 export default function Page() {
 	return (
 		<main>
@@ -18,9 +28,9 @@ export default function Page() {
 					Explore tokenisation →
 				</Link>
 				<p>
-					<a className="action" href={workbench}>
-						Get QLM Workbench 0.2.0 for Mac ↗
-					</a>
+					<Link className="action" href="/qlm#workbench">
+						Install QLM Workbench {workbenchVersion} for Mac ↓
+					</Link>
 				</p>
 			</header>
 			<Lesson view="playground" />
@@ -35,20 +45,53 @@ export default function Page() {
 				</Link>
 			</section>
 			<section id="workbench">
-				<p className="eyebrow">Released Mac app</p>
-				<h2>Explore a reply in QLM Workbench.</h2>
+				<p className="eyebrow">Apple silicon · macOS 14 or later</p>
+				<h2>Install QLM Workbench {workbenchVersion}.</h2>
 				<p>
-					Open <strong>Explore tokens</strong> beneath a chat reply to inspect probabilities and graph reads. The app includes a small test
-					model. You can also load a checkpoint you trained yourself.
+					<strong>Bring your own trained model.</strong> The app includes a 32 KB test fixture for checking the software. It ships without a
+					trained language model. To chat, choose your own checkpoint under <b>Models → Serve in Chat</b>, or connect a local QLM engine under{" "}
+					<b>Settings → Engine</b>.
 				</p>
 				<p>
-					Version 0.2.0 runs on Apple silicon with macOS 14 or later. It is ad-hoc signed and has no Apple notarisation. The experimental
-					Foundation 2 laboratory on this site is separate from this release.
+					Use <b>Explore tokens</b> beneath a reply to inspect probabilities and graph reads. The experimental Foundation 2 web laboratory is
+					separate from this Mac release.
 				</p>
-				<div className="q-links">
-					<a href={download}>Download QLM Workbench 0.2.0 · ZIP</a>
-					<a href={workbench}>Installation, checksums and release notes ↗</a>
-				</div>
+				<h3>Install from Terminal</h3>
+				<p>
+					The app is ad-hoc signed and has no Apple notarisation. This command downloads and runs the{" "}
+					<a className="action" href={installer}>
+						release installer
+					</a>
+					. Review it first and run it only if you trust the source.
+				</p>
+				<CodeBlock kind="shell" name="Workbench install command" code={installCommand} />
+				<p className="note">
+					The installer checks the ZIP checksum and app signature before installing in <code>~/Applications</code>.{" "}
+					<a className="action" href={workbench}>
+						Release notes and checksums ↗
+					</a>
+				</p>
+				<details className="q-manual">
+					<summary>Install manually from the ZIP</summary>
+					<p>
+						Verify the{" "}
+						<a className="action" href={download}>
+							Mac ZIP
+						</a>{" "}
+						against its{" "}
+						<a className="action" href={download + ".sha256"}>
+							SHA-256 checksum
+						</a>
+						, unzip it and try opening QLM Workbench.
+					</p>
+					<p>
+						If macOS can’t verify the developer, first confirm you trust this copy. Open <b>System Settings → Privacy &amp; Security</b>, find
+						QLM Workbench under Security and choose <b>Open Anyway</b> if available. Stop if macOS reports malware or damage.{" "}
+						<a className="action" href="https://support.apple.com/en-gb/102445">
+							Apple’s guidance ↗
+						</a>
+					</p>
+				</details>
 			</section>
 		</main>
 	);
