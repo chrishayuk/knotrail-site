@@ -57,7 +57,9 @@ export class Observations {
 	/** One shape that a person drew. */
 	test(shape: Shape): { least: number | null; boards: number[] } {
 		const xs = shape.map((p) => p[0]), ys = shape.map((p) => p[1]), x0 = Math.min(...xs), y0 = Math.min(...ys), width = Math.max(...xs) - x0 + 1, height = Math.max(...ys) - y0 + 1;
-		const boards = this.boards.flatMap((_, i) => (this.places(shape, i).length ? [i] : []));
+		// The drawing grid has its own origin. Match the same translated shape used for support.
+		const own: Shape = shape.map(([x, y]) => [x - x0, y - y0]);
+		const boards = this.boards.flatMap((_, i) => (this.places(own, i).length ? [i] : []));
 		return { boards, least: this.support(Int32Array.from(xs, (v) => v - x0), Int32Array.from(ys, (v) => v - y0), shape.length, width, height) };
 	}
 	/** Where one side fills the whole shape, or its mirror image, on one board. */
