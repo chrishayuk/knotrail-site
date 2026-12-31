@@ -81,7 +81,11 @@ export default function Page() {
 					<p className="text-base leading-relaxed opacity-85 mt-5 max-w-3xl">Each test is small and made by us, and passing it doesn&apos;t mean that a large learner would. The learners do the learning. Knotrail Learn makes the comparisons. <a className="underline underline-offset-4" href={`${BENCH}/BENCHMARKS.md`}>Read the method and run the tests</a>, or <a className="underline underline-offset-4" href={`${BENCH}/CUMULATIVE.md`}>see the eight lessons</a>.</p>
 				</details>
 			</section>
-			<section id="research" className="hause-grid gap-y-10 py-16 sm:py-24 border-t" style={LINE}>
+			<aside className="hause-grid gap-y-4 py-12 border-t" style={LINE}>
+                <p className="col-span-12 md:col-span-3 voice-system">Interactive study</p>
+                <Link className="col-span-12 md:col-span-9 voice-editorial text-3xl underline underline-offset-8" href="/learn/representation">How a learner found its own coordinates →</Link>
+            </aside>
+            <section id="research" className="hause-grid gap-y-10 py-16 sm:py-24 border-t" style={LINE}>
 				<div className="col-span-12 lg:col-span-9"><h2 className="voice-editorial text-4xl sm:text-6xl leading-none">It happens in real experiments too.</h2>
 					<p className="voice-system text-lg leading-relaxed opacity-85 mt-5 max-w-3xl">Four studies found it. Each is one chosen case, and not an average.</p></div>
 				<div className="col-span-12 l-studies">
