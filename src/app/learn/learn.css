@@ -64,3 +64,21 @@
 @media (prefers-reduced-motion: reduce) { .l-ideas i[data-is] { animation: none; } }
 .l-steps h3 { font: 480 1.5rem/1.2 var(--font-display); margin-bottom: .75rem; }
 .l-program pre { max-height: 34rem; overflow: auto; }
+.l-kinds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--color-mist); border-left: 1px solid var(--color-mist); font-family: var(--font-system); }
+.l-kinds li { border-right: 1px solid var(--color-mist); border-bottom: 1px solid var(--color-mist); padding: clamp(1.1rem, 2vw, 1.75rem); line-height: 1.55; }
+.l-kinds h3 { font: 480 1.5rem/1.15 var(--font-display); margin-bottom: .5rem; }
+.l-saw { margin: 1.1rem 0 .75rem; }
+.l-saw strong { display: block; font: 480 2.25rem/1.1 var(--font-display); color: var(--color-accent); margin-bottom: .25rem; }
+.l-bars { font-family: var(--font-system); line-height: 1.6; }
+.l-bars dl { margin: .75rem 0 1.25rem; display: grid; gap: 1rem; }
+.l-bars dd { display: flex; align-items: center; gap: .75rem; margin-top: .25rem; padding-right: 3rem; }
+.l-bars i { height: 1.25rem; background: var(--fg); opacity: .55; border-radius: 0 4px 4px 0; flex: none; }
+.l-bars i[data-with] { background: var(--l-good); opacity: 1; }
+.l-bars b { font: 500 1.25rem var(--font-evidence); }
+.l-worlds { overflow-x: auto; margin-top: 1rem; }
+.l-worlds table { width: 100%; min-width: 38rem; border-collapse: collapse; }
+.l-worlds :is(th, td) { text-align: left; font-weight: 400; padding: .6rem 1rem .6rem 0; border-top: 1px solid var(--color-mist); vertical-align: top; }
+.l-worlds thead th { opacity: .75; } .l-worlds tbody th { font-weight: 500; }
+@media (max-width: 1023px) { .l-kinds { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 700px) { .l-kinds { grid-template-columns: 1fr; } }
+@media (max-width: 700px) { .l-worlds table { min-width: 0; } .l-worlds thead { display: none; } .l-worlds :is(tr, th, td) { display: block; } .l-worlds tr { border-top: 1px solid var(--color-mist); padding: .6rem 0; } .l-worlds tbody :is(th, td) { border: 0; padding: .1rem 0; } .l-worlds td:last-child { font-weight: 500; } }

@@ -5,6 +5,7 @@ import { Connection } from "@chrishayuk/hause/components/forms/Connection";
 import { LessonsPicture } from "@/components/LessonsPicture";
 import { REPO } from "@/data/docs";
 import program from "@/data/learn-program.json";
+import { KINDS, WORLDS } from "@/data/learn-kinds";
 import "./learn.css";
 
 export const metadata: Metadata = { title: "Knotrail Learn: Why Does One Learn Faster?", description: "Knotrail Learn is a free Rust library that tests how something a program already knows changes what it can learn next. Run the experiment in your browser.", alternates: { canonical: "/learn" } };
@@ -18,6 +19,8 @@ const WHAT: [string, string][] = [
 const GET = "git clone --depth 1 --filter=blob:none --sparse https://github.com/chrishayuk/knotrail-site\ncd knotrail-site\ngit sparse-checkout set playground/lessons\ncd playground/lessons";
 /** What the command above prints. playground/lessons/tests/plain.rs checks the counts. */
 const SAID = "Both know: amber and round\nThe lesson: amber and round and small\n\nA, may build on what it knows  learned it in 11 ideas\nB, may not                     ran out after 40 ideas";
+/** The report that the numbers in "Learning isn't one thing" come from. */
+const BENCH = `${REPO}/blob/d2644a26/experiments/learn`;
 const FOUR: [string, string][] = [
 	["reopen", "Start again from the same saved state, on its own."],
 	["inspect", "Ask it the same questions, without teaching it anything."],
@@ -60,6 +63,24 @@ export default function Page() {
 				<div className="col-span-12 min-w-0"><LessonsPicture />
 				<p className="voice-system text-base leading-relaxed opacity-80 mt-5 max-w-3xl">This is the published library running in your browser. The learners are small and were made for this page. A learner that may build on its old rule tries it first. The limits of 40 and 52 ideas were chosen to show a difference, so move the slider.</p>
 			</div></section>
+			<section id="kinds" className="hause-grid gap-y-10 py-16 sm:py-24 border-t scroll-mt-6" style={LINE}>
+				<div className="col-span-12 lg:col-span-9"><h2 className="voice-editorial text-4xl sm:text-6xl leading-none">Learning isn&apos;t one thing.</h2>
+					<p className="voice-system text-lg leading-relaxed opacity-85 mt-5 max-w-3xl">The cards show one kind: building on what you know. We test six kinds, each with a small learner made for the job.</p></div>
+				<ol className="col-span-12 l-kinds">
+					{KINDS.map(kind => <li key={kind.name}><h3>{kind.name}</h3><p>{kind.means}</p><p className="l-saw"><strong>{kind.number}</strong> {kind.saw}</p>{kind.see && <Link href={kind.see.href} className="underline underline-offset-4">{kind.see.text}</Link>}</li>)}
+				</ol>
+				<div className="col-span-12 lg:col-span-5"><h3 className="voice-editorial text-3xl sm:text-4xl leading-tight">Then eight lessons in a row.</h3>
+					<p className="voice-system text-lg leading-relaxed opacity-85 mt-4">Each lesson could use the ones before it. Sixteen learners could build on what they knew. Sixteen started every search from nothing. Each could try 48 ideas a lesson.</p></div>
+				<div className="col-span-12 lg:col-start-7 lg:col-span-6 l-bars">
+					<p>Lessons learned, of 128</p>
+					<dl><div><dt>Could build on earlier lessons</dt><dd><i style={{ width: "100%" }} data-with="" /><b>128</b></dd></div><div><dt>Started from nothing</dt><dd><i style={{ width: `${58 / 1.28}%` }} /><b>58</b></dd></div></dl>
+					<p>These lessons were designed to reward building. It took fewer tries, but not less work: choosing what to try first took 272,000 extra checks.</p>
+				</div>
+				<details className="col-span-12 border-t pt-5 voice-system" style={LINE}><summary className="text-lg">All twelve tests, and how to run them</summary>
+					<div className="l-worlds"><table><thead><tr><th scope="col">Test</th><th scope="col">What it asks</th><th scope="col">What happened</th></tr></thead><tbody>{WORLDS.map(([name, asks, saw]) => <tr key={name}><th scope="row">{name}</th><td>{asks}</td><td>{saw}</td></tr>)}</tbody></table></div>
+					<p className="text-base leading-relaxed opacity-85 mt-5 max-w-3xl">Each test is small and made by us, and passing it doesn&apos;t mean that a large learner would. The learners do the learning. Knotrail Learn makes the comparisons. <a className="underline underline-offset-4" href={`${BENCH}/BENCHMARKS.md`}>Read the method and run the tests</a>, or <a className="underline underline-offset-4" href={`${BENCH}/CUMULATIVE.md`}>see the eight lessons</a>.</p>
+				</details>
+			</section>
 			<section id="research" className="hause-grid gap-y-10 py-16 sm:py-24 border-t" style={LINE}>
 				<div className="col-span-12 lg:col-span-9"><h2 className="voice-editorial text-4xl sm:text-6xl leading-none">It happens in real experiments too.</h2>
 					<p className="voice-system text-lg leading-relaxed opacity-85 mt-5 max-w-3xl">Four studies found it. Each is one chosen case, and not an average.</p></div>

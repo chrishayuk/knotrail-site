@@ -40,3 +40,22 @@ test("the first program on the page is the one that ran", () => {
 	const { code } = JSON.parse(readFileSync("src/data/learn-program.json", "utf8"));
 	assert.equal(code, readFileSync("playground/lessons/examples/first.rs", "utf8"));
 });
+
+test("the kinds of learning quote the engine's own benchmark", async () => {
+	const { KINDS, WORLDS, REPORT } = await import("../src/data/learn-kinds.ts");
+	const r = Object.fromEntries(REPORT.worlds.map(world => [world.name, world.result])) as Record<string, any>;
+	assert.deepEqual(WORLDS.map(([name]: string[]) => name.toUpperCase()), REPORT.worlds.map(world => world.name));
+	const said = (name: string) => { const kind = KINDS.find(k => k.name === name)!; return `${kind.number} ${kind.saw}`; };
+	const row = (name: string) => WORLDS.find(world => world[0] === name)![2];
+	assert.match(said("Finding a rule"), new RegExp(`^${r.ACQUIRE.identified} of 4`));
+	assert.equal(r.ACQUIRE.observations_per_rule, 2);
+	assert.match(said("Building on it"), new RegExp(`^${r.REUSE.with_prior} try .* ${r.REUSE.without} without`));
+	assert.match(said("Learning without forgetting"), new RegExp(`^${r.INTERFERE.degraded} lost .* ${r.INTERFERE.improved} were gained.*lost none`));
+	assert.equal(r.RETAIN.degraded, 0);
+	assert.equal(r.RECONSIDER.recovered, 1); assert.equal(r.RECONSIDER.retry.length, 2);
+	assert.match(said("Remembering the right things"), new RegExp(`^${r.PRESERVE.by_source_errors} wrong of ${r.PRESERVE.futures} .* got ${r.PRESERVE.total_only_errors} wrong`));
+	assert.match(said("Using it somewhere new"), new RegExp(`^${r.TRANSFER.unseen_nodes.toLocaleString("en-GB")}`));
+	assert.match(row("Transfer"), new RegExp(`${r.TRANSFER.max_path} steps`));
+	assert.match(row("Identity"), new RegExp(r.IDENTITY.change_one.join(" and ")));
+	assert.equal(r.REPLAY.repeat_exact, true);
+});
