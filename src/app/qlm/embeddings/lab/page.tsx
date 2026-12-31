@@ -19,7 +19,7 @@ export default function Page() {
 			</p>
 			<RelationalLab />
 			<p className="note">
-				These are synthetic lessons recorded with the experimental Rust crate <code>qlm-relational</code>. The controls select recorded states.
+				These synthetic lessons use v1 recordings of the experimental Rust crate <code>qlm-relational</code>. The controls select recorded states.
 				Each exercise has its own observations. A single candidate gets 100% of the support even when the evidence is thin. They tell us nothing
 				about accuracy on everyday language.
 			</p>

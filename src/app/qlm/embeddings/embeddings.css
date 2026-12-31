@@ -179,7 +179,24 @@ body:has(.qe-film) .qlm {
 	flex-wrap: wrap;
 }
 .qe-film .qe-controls :is(a, button) {
-	font-size: max(0.82rem, calc(1.8 * var(--u)));
+	font-size: max(0.875rem, calc(1.8 * var(--u)));
+}
+.qe-film .qe-controls a {
+	display: inline-grid;
+	place-items: center;
+	min-width: 44px;
+	min-height: 44px;
+}
+/* The entire slide restores the toolbar, without advancing the presentation. */
+.qe-film .qe-restore::after {
+	content: "";
+	position: fixed;
+	inset: 0;
+}
+@media (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) {
+	.qe-film .qe-restore:not(:focus-visible) {
+		opacity: 0;
+	}
 }
 .qe-scene {
 	display: flex;
@@ -221,10 +238,10 @@ body:has(.qe-film) .qlm {
 }
 .qe-film .qe-score,
 .qe-film strong {
-	font-size: calc(2.65 * var(--u));
+	font-size: max(0.875rem, calc(2.65 * var(--u)));
 }
 .qe-film small {
-	font-size: calc(2 * var(--u));
+	font-size: max(0.875rem, calc(2 * var(--u)));
 	text-transform: uppercase;
 }
 @media (max-aspect-ratio: 1/1) {
@@ -250,16 +267,36 @@ body:has(.qe-film) .qlm {
 	.qe-film .qe-score,
 	.qe-film strong,
 	.qe-film small {
-		font-size: max(12px, calc(2.35 * var(--u)));
+		font-size: max(0.875rem, calc(2.35 * var(--u)));
 	}
 	.qe-film .qe-answer {
 		width: 90vw;
 	}
 }
 @media (max-height: 560px) and (orientation: landscape) {
+	.qlm .qe-film {
+		grid-template-rows: 9% 1fr 48px;
+		padding: 0 2vw;
+	}
+	.qe-film .qe-scene {
+		gap: 2dvh;
+	}
+	.qe-film .qe-scene p {
+		font-size: max(0.875rem, calc(3.3 * var(--u)));
+		max-width: 64ch;
+	}
+	.qe-film .qe-answer {
+		width: min(86vw, 30rem);
+		padding: 1.5dvh 1rem;
+	}
+	.qe-film .qe-answer :is(small, strong) {
+		line-height: 1.25;
+	}
+	.qlm .qe-film .qe-answer > div:first-of-type {
+		margin: 1dvh 0;
+	}
 	.qe-film .qe-controls button {
 		padding: 0.1rem 0.45rem;
-		min-height: 34px;
 	}
 	.qe-film .qe-controls {
 		gap: 0.35rem;

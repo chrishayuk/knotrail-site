@@ -61,7 +61,7 @@ export function RecordedAnswer({ run }: { run: Run }) {
 	const result = recordings[run];
 	return (
 		<div className="qe-answer">
-			<small>Recorded Rust · {result.mode.replaceAll("_", " ")}</small>
+			<small>Recorded Rust v1 · {result.mode.replaceAll("_", " ")}</small>
 			<div>
 				{result.query} <em>{result.selected ?? "___"}</em>
 			</div>

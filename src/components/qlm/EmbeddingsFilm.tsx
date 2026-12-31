@@ -53,7 +53,10 @@ export function EmbeddingsFilm() {
 				if (!e.repeat) action();
 			}
 		};
-		const reset = () => set(0);
+		const reset = () => {
+			set(0);
+			show(true);
+		};
 		window.addEventListener("keydown", key);
 		window.addEventListener("pageshow", reset);
 		return () => {
@@ -93,9 +96,16 @@ export function EmbeddingsFilm() {
 						</button>
 						<button onClick={() => set(0)}>R · Reset</button>
 						<button onClick={full}>F · Fullscreen</button>
-						<button onClick={() => show(false)}>H · Hide</button>
 					</>
 				)}
+				<button
+					className={controls ? undefined : "qe-restore"}
+					aria-expanded={controls}
+					aria-keyshortcuts="H"
+					onClick={() => show((visible) => !visible)}
+				>
+					{controls ? "H · Hide" : "Show controls"}
+				</button>
 			</div>
 		</main>
 	);
