@@ -35,3 +35,8 @@ test("at every limit both learners start equal, keep the old rule, and are run t
 	}
 	assert.equal(QUALITIES.length, 8);
 });
+
+test("the first program on the page is the one that ran", () => {
+	const { code } = JSON.parse(readFileSync("src/data/learn-program.json", "utf8"));
+	assert.equal(code, readFileSync("playground/lessons/examples/first.rs", "utf8"));
+});

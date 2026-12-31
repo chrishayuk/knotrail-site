@@ -4,6 +4,7 @@ import { CodeBlock } from "@chrishayuk/hause/components/CodeBlock";
 import { Connection } from "@chrishayuk/hause/components/forms/Connection";
 import { LessonsPicture } from "@/components/LessonsPicture";
 import { REPO } from "@/data/docs";
+import program from "@/data/learn-program.json";
 import "./learn.css";
 
 export const metadata: Metadata = { title: "Knotrail Learn: Why Does One Learn Faster?", description: "Knotrail Learn is a free Rust library that tests how something a program already knows changes what it can learn next. Run the experiment in your browser.", alternates: { canonical: "/learn" } };
@@ -46,6 +47,7 @@ export default function Page() {
 					<div className="flex flex-wrap gap-3 mt-8">
 						<a href="#experiment" className="voice-system text-lg font-medium min-h-14 px-7 inline-flex items-center" style={{ background: "var(--color-accent)", color: "var(--color-ink)" }}>Run the experiment</a>
 						<a href="#start" className="voice-system text-lg min-h-14 px-7 inline-flex items-center border" style={LINE}>Teach it your own rule</a>
+						<a href="#code" className="voice-system text-lg min-h-14 px-7 inline-flex items-center border" style={LINE}>See the code</a>
 						<a href={CRATE} className="voice-system text-lg min-h-14 px-7 inline-flex items-center border" style={LINE}>GitHub</a>
 					</div>
 				</div>
@@ -83,14 +85,20 @@ export default function Page() {
 					<CodeBlock kind="shell" code={GET} name="get the two learners" />
 					<CodeBlock kind="shell" code={'cargo run --example teach -- "amber and round and small" 40'} output={SAID} name="teach them a rule" />
 				</div>
-				<details className="col-span-12 border-t pt-5 voice-system" style={LINE}><summary className="text-lg">Already have a program that learns?</summary>
-					<div className="hause-grid gap-y-6 !px-0 mt-4">
-						<p className="col-span-12 lg:col-span-5 text-base leading-relaxed opacity-85">Tell Knotrail Learn how to do these four things with it. It has to be a program that you can stop from building on one thing it knows. The library runs the experiment, and then runs it all again to be sure.</p>
-						<ol className="col-span-12 lg:col-start-7 lg:col-span-6 l-four">{FOUR.map(([name, text]) => <li key={name}><code>{name}</code><span>{text}</span></li>)}</ol>
-						<div className="col-span-12 lg:col-span-6 min-w-0"><CodeBlock kind="shell" code="cargo add knotrail-learn" name="add it to your program" /></div>
-						<p className="col-span-12 text-base leading-relaxed"><a className="underline underline-offset-4" href="https://github.com/chrishayuk/knotrail-site/blob/main/playground/lessons/src/lib.rs">See how the card sorters do it</a>, look at <a className="underline underline-offset-4" href={`${CRATE}/examples/discovery.rs`}>the smallest example</a>, or <a className="underline underline-offset-4" href="https://docs.rs/knotrail-learn/0.1.0">read the reference</a>.</p>
-					</div>
-				</details>
+			</section>
+			<section id="code" className="hause-grid gap-y-8 py-16 sm:py-24 border-t scroll-mt-6" style={LINE}>
+				<div className="col-span-12 lg:col-span-5"><div className="lg:sticky lg:top-8">
+					<h2 className="voice-editorial text-4xl sm:text-5xl leading-none">Write your first experiment.</h2>
+					<p className="voice-system text-lg leading-relaxed opacity-85 mt-5">Here is a whole program. Its learner can double a number. The lesson is to double a number and add one. Can it learn that if it may not build on doubling?</p>
+					<ol className="l-four mt-6">{FOUR.map(([name, text]) => <li key={name}><code>{name}</code><span>{text}</span></li>)}</ol>
+					<p className="voice-system text-base leading-relaxed opacity-85 mt-5">Those four are all you write for a learner of your own. Knotrail Learn does the rest in <code>compare</code>: it runs both, checks that only one thing was different, and runs them again to be sure.</p>
+					<p className="voice-system text-base leading-relaxed mt-5"><a className="underline underline-offset-4" href="https://docs.rs/knotrail-learn/0.1.0">Read the reference</a>, or <a className="underline underline-offset-4" href="https://github.com/chrishayuk/knotrail-site/blob/main/playground/lessons/src/lib.rs">see how the card sorters do it</a>.</p>
+				</div></div>
+				<div className="col-span-12 lg:col-start-7 lg:col-span-6 min-w-0 space-y-6 l-steps">
+					<div><h3>1. Make a project</h3><CodeBlock kind="shell" code={"cargo new first-experiment\ncd first-experiment\ncargo add knotrail-learn serde_json"} name="make a project" /></div>
+					<div><h3>2. Put this in src/main.rs</h3><CodeBlock kind="code" code={program.code} name="the whole program" className="l-program" /></div>
+					<div><h3>3. Run it</h3><CodeBlock kind="shell" code="cargo run" output={program.output} name="run it" /><p className="voice-system text-base leading-relaxed opacity-85 mt-4">Both can still double a number. Only the one that may build on doubling learned the new rule.</p></div>
+				</div>
 			</section>
 			<section className="hause-grid py-16 border-t" style={LINE}>
 				<h2 className="col-span-12 voice-editorial text-3xl sm:text-4xl">What it can&apos;t tell you</h2>
