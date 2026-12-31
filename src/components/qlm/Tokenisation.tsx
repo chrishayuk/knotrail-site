@@ -277,14 +277,27 @@ export function Growth() {
 				<small>Graph revision {s.pin.slice(0, 12)}</small>
 			</div>
 			<p className="note">
-				Ten short stories repeat in order. Each refit tests the candidates again. These 14 examples need at least four discovery matches, two
+				Ten short stories repeat in order. At 100 stories the same ten appear in both the first 80 and the last 20. The checks can reward repetition. These 14 examples need at least four discovery matches, two
 				later checks and more than one bit of total gain over shorter suffixes. None of these 14 examples stopped contributing at a later
 				checkpoint. ␣ marks a space.
 			</p>
 			<p className="note">
-				<strong>Could this happen by chance?</strong> Yes. Random letters can pass the same check. A contributing span can affect the joint
-				predictor. That alone cannot establish that it is a word or will help on new stories.
+				<strong>Could this happen by chance?</strong> Yes. We shuffled the letters, spaces and punctuation in the 100-story lesson.
+				All 64 shuffles produced at least one passing piece. Across those runs, 1,221 of 25,312 recorded candidates passed (4.82%).
+				Passing alone tells us little about meaning or performance on new stories.
 			</p>
+			<details>
+				<summary>How we tested shuffled text</summary>
+				<p>
+					We mixed all 4,470 bytes, then cut the text back into the original story lengths. Each run used the first 80 stories for discovery
+					and the last 20 for checks. We counted every distinct candidate once per run, including single bytes. A piece can recur across runs.
+					The percentage describes this particular shuffle test.
+				</p>
+				<p>
+					We used Fisher–Yates with SplitMix64 seeds 1 to 64. Row zero gives the original lesson.{" "}
+					<a className="action" href="/qlm/shuffled-lesson.csv" download>Download counts for every run (CSV)</a>
+				</p>
+			</details>
 		</div>
 	);
 }

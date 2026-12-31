@@ -19,7 +19,7 @@ export default function Page() {
 			</p>
 			<Guide />
 			<p className="note">
-				These browser exercises use synthetic examples from an experimental Foundation 2 build. The recordings use ten repeating lines. The{" "}
+				Foundation 2 is an experimental version of QLM. The 100-story lesson repeats ten synthetic stories ten times each. Checks can reward repetition. The{" "}
 				<Link className="action" href="/qlm#workbench">
 					released QLM Workbench {workbenchVersion} for Mac
 				</Link>{" "}

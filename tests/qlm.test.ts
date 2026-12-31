@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { bytes, reach, weigh, type Unit } from "../src/lib/qlm";
@@ -124,4 +125,20 @@ test("The Mac link names the released QLM Workbench and its matching asset", () 
 	assert.equal(workbench, "https://github.com/chrishayuk/qlm/releases/tag/workbench-v0.2.0");
 	assert.equal(installCommand, "curl -fsSL https://github.com/chrishayuk/qlm/releases/download/workbench-v0.2.0/install.sh | bash");
 	assert.equal(download, workbench.replace("/tag/", "/download/") + "/QLM-Workbench-0.2.0-macos-arm64.zip");
+});
+
+test("The shuffle control counts each recorded candidate once per fit and excludes the intact lesson", () => {
+	const rows = readFileSync("public/qlm/shuffled-lesson.csv", "utf8").trim().split("\n").slice(1)
+		.map(line => line.split(",").map(Number));
+	assert.deepEqual(rows.shift(), [0, 4470, 4069, 355, 4037, 323]);
+	assert.equal(rows.length, 64);
+	let recorded = 0, passed = 0;
+	rows.forEach(([seed, size, n, k, longer, longerPassed], i) => {
+		assert.equal(seed, i + 1);
+		assert.equal(size, 4470);
+		assert.ok(k > 0 && k <= n && longer <= n && longerPassed <= Math.min(k, longer));
+		recorded += n;
+		passed += k;
+	});
+	assert.deepEqual([passed, recorded, (100 * passed / recorded).toFixed(2)], [1221, 25312, "4.82"]);
 });

@@ -24,6 +24,10 @@ export default function Page() {
 					QLM learns which earlier observations help it predict the next word. The graph is the model. You can trace a prediction back to the
 					examples that supported it.
 				</p>
+				<p>
+					<Link className="action" href="/">Knotrail</Link> is the graph engine behind two experiments. QLM uses it to predict language and{" "}
+					<Link className="action" href="/zero">Zero</Link> uses it to play Connect Four.
+				</p>
 				<Link className="action" href="/qlm/tokenisation">
 					Explore tokenisation →
 				</Link>
@@ -37,7 +41,7 @@ export default function Page() {
 			<section>
 				<h2>Where does the vocabulary come from?</h2>
 				<p>
-					Foundation 1 fixes the words it can say early in training. A research version keeps the original bytes and tests overlapping pieces as
+					Foundation 1 fixes the words it can say early in training. Foundation 2, an experimental version of QLM, keeps the original bytes and tests overlapping pieces as
 					it learns. Explore both, starting with a flibberwock.
 				</p>
 				<Link className="action" href="/qlm/relate">

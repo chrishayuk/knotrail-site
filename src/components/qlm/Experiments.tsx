@@ -112,7 +112,7 @@ export function Lesson({ view }: { view: string }) {
 	return (
 		<div className="lab">
 			<p className="eyebrow">Recorded Rust CLI · Foundation 1</p>
-			<p>Four stories repeat 25 times. Jo has a red ball, Ada a blue kite, Ben a gold boat and Eve a green hat. Try changing the name.</p>
+			<p>{!["prediction", "playground"].includes(view) && "Four stories repeat 25 times each. "}Jo has a red ball, Ada a blue kite, Ben a gold boat and Eve a green hat. Try changing the name.</p>
 			<p>Choose a recorded prompt to inspect its prediction.</p>
 			<div className="toolbar">
 				{prompts.map((p) => (
@@ -144,6 +144,10 @@ export function Lesson({ view }: { view: string }) {
 					)}
 					{["prediction", "playground"].includes(view) && (
 						<div className="inset">
+							<p className="note">
+								Next-word probabilities after four short stories repeated 25 times each. A high probability here can reflect memorisation.
+								Accuracy on new stories is untested in this lesson.
+							</p>
 							{r.top.map(([word, p], i) => (
 								<div key={i}>
 									<b>{word}</b> · {p < 0.0001 ? "under 0.01%" : percent(p)}
@@ -155,7 +159,7 @@ export function Lesson({ view }: { view: string }) {
 					{["inside", "context", "playground"].includes(view) && (
 						<>
 							<p>
-								Each stage can ask for another earlier position to point to the same target. Watch how the number of matching examples changes.
+								Each stage can check one more earlier word. “Admitted” counts the training examples that still match the prompt at that stage.
 							</p>
 							<div className="scroll">
 								<table>

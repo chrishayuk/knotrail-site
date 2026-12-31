@@ -19,7 +19,7 @@ export default function Page() {
 				<h1>
 					What if a language model could discover <em>its own vocabulary?</em>
 				</h1>
-				<p className="lead">Invent a word. Follow its bytes into a graph. See which pieces help the model guess what comes next.</p>
+				<p className="lead">Invent a word. Follow its bytes into a graph. Foundation 2 is an experimental version of QLM that tests which overlapping pieces help predict what comes next.</p>
 				<Link className="action" href="/qlm/tokenisation/lab">
 					Try four guided web experiments →
 				</Link>
