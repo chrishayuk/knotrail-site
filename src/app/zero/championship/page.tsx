@@ -2,9 +2,13 @@ import Link from "next/link";
 import { More } from "@/components/zero/More";
 import { Rematch, Speed } from "@/components/zero/Rematch";
 
+const title = "Championship III — The Native Rematch";
+const description = "Zero lost at 100 ms, drew level at 250 ms and pulled ahead at 500 ms. Explore 8,192 Connect Four games against an AlphaZero-style opponent.";
 export const metadata = {
-	title: "Championship III — The Native Rematch",
-	description: "Compare Zero Guided and plain tree search against native ARENA across 8,192 Connect Four games.",
+	title,
+	description,
+	openGraph: { title, description, url: "/zero/championship", siteName: "Knotrail", type: "website" },
+	twitter: { card: "summary", title, description },
 	alternates: { canonical: "/zero/championship" },
 };
 export default function Page() {
@@ -14,8 +18,8 @@ export default function Page() {
 				<p className="rm-kicker">Championship III</p>
 				<h1>The Native Rematch</h1>
 				<p className="z-lede">
-					Zero beat a neural network running through Python. What if the network could think nearly five times faster? And how much could
-					ordinary search do on its own?
+					Can a player without a neural network beat an AlphaZero-style opponent? At 100 ms per move, ARENA beat Zero.
+					At 250 ms they drew level. At 500 ms Zero pulled ahead. At one second it scored <strong>53.91%</strong>.
 				</p>
 				<div className="z-row">
 					<Link className="z-button z-primary" href="/zero/championship/iii/present">
@@ -31,8 +35,8 @@ export default function Page() {
 			</header>
 			<Rematch />
 			<p className="z-claim">
-				At 100 ms, the network won. At 250 ms they drew level. At 500 ms Zero pulled ahead. <strong>One second</strong> was the test we chose
-				before play. Zero won 509 games, drew 86 and lost 429. That gave it 53.91% of the points.
+				We chose <strong>one second</strong> as the main test before play. Zero won 509 games, drew 86 and lost 429.
+				Plain search scored 44.68% against the same opponent. The 9.23-point gap compares two complete players.
 			</p>
 			<More title="Who actually played?">
 				<p>
@@ -53,8 +57,12 @@ export default function Page() {
 				<Speed />
 				<p>
 					We kept the trained weights and moved the opponent to C++ and Apple Accelerate on CPU. The two versions picked the same direct move on
-					6,705 of 6,705 positions, and the same search move on 96 of 96 at both 16 and 100 simulations. Small numerical differences remain. A
-					deeper search could diverge.
+					6,705 of 6,705 positions, and the same search move on 96 of 96 at both 16 and 100 simulations. Small numerical differences remain.
+				</p>
+				<p>
+					<strong>Do they still agree at match depth?</strong> We haven’t tested that. At one second against Guided, native ARENA ran a median
+					of 12,947 simulations on its first turn and about 64,808 across all its turns. A simulation that reaches a finished game can skip
+					the neural network. Search speed varies with the position.
 				</p>
 				<p>
 					A separate 25 ms native test had already gone to ARENA. Guided took 43.75% over 256 games. That shorter test sits outside these 8,192
@@ -78,7 +86,7 @@ export default function Page() {
 					give different answers.
 				</p>
 				<p>
-					Independent replay checked the legal moves, endings and results of all 8,192 games. It cannot establish which code selected a move. The{" "}
+					Independent replay checked the legal moves, endings and results of all 8,192 games. It cannot establish which code selected a move or how often each player preserved a win or draw against perfect play. The{" "}
 					<Link href="/zero/research">research notes</Link> explain the controls.
 				</p>
 			</More>
