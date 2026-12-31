@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { percent } from "@/lib/qlm";
 import recordings from "@/lib/qlm/relational.json";
 
@@ -159,6 +159,20 @@ function Evidence({ run }: { run: Run }) {
 export function RelationalLab() {
 	const [section, setSection] = useState(0);
 	const [choice, pick] = useState(0);
+	const heading = useRef<HTMLHeadingElement>(null);
+	const focusHeading = useRef(false);
+	useLayoutEffect(() => {
+		if (focusHeading.current) {
+			heading.current?.focus();
+			focusHeading.current = false;
+		}
+	}, [section]);
+	const goToLesson = (index: number) => {
+		if (index === section) heading.current?.focus();
+		else focusHeading.current = true;
+		setSection(index);
+		pick(0);
+	};
 	const lesson = lessons[section];
 	const [run] = lesson.options[choice];
 	return (
@@ -177,7 +191,9 @@ export function RelationalLab() {
 					</button>
 				))}
 			</div>
-			<h1>{lesson.title}</h1>
+			<h1 ref={heading} tabIndex={-1}>
+				{lesson.title}
+			</h1>
 			<p className="lead">{lesson.prompt}</p>
 			{lesson.options.length > 1 && (
 				<div className="toolbar" role="group" aria-label="Recorded states">
@@ -223,25 +239,10 @@ export function RelationalLab() {
 				<Evidence key={run} run={run} />
 			</div>
 			<div className="qe-links">
-				<button
-					className="subtle"
-					onClick={() => {
-						setSection(0);
-						pick(0);
-					}}
-				>
+				<button className="subtle" onClick={() => goToLesson(0)}>
 					Reset lab
 				</button>
-				{section + 1 < lessons.length && (
-					<button
-						onClick={() => {
-							setSection(section + 1);
-							pick(0);
-						}}
-					>
-						Next · {lessons[section + 1].tab} →
-					</button>
-				)}
+				{section + 1 < lessons.length && <button onClick={() => goToLesson(section + 1)}>Next · {lessons[section + 1].tab} →</button>}
 			</div>
 		</>
 	);
