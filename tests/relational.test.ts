@@ -1,6 +1,14 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import recordings from "../src/lib/qlm/relational.json";
+
+test("The nine readouts match the synthetic qlm-relational replay at 583f2d76", () => {
+	const raw = readFileSync("src/lib/qlm/relational.json");
+	assert.equal(Object.keys(recordings).length, 9);
+	assert.equal(createHash("sha256").update(raw).digest("hex"), "d576db827bc61cadc83d3b3dc83540ce70260fe2490bbda6165378dadfded6a5");
+});
 
 test("Relational recordings cite active evidence and original sources within the same graph", () => {
 	for (const run of Object.values(recordings)) {
