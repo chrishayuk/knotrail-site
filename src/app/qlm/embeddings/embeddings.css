@@ -302,3 +302,87 @@ body:has(.qe-film) .qlm {
 		gap: 0.35rem;
 	}
 }
+
+.qe-study h1[tabindex] {
+	scroll-margin-block-start: 1.5rem;
+}
+.qe-study h1:focus-visible {
+	outline: 3px solid var(--gold);
+	outline-offset: 4px;
+}
+.qe-expand {
+	display: none;
+}
+/* A short viewport must never push the controls outside the frame. */
+@media (max-height: 319px), (max-width: 560px) and (max-height: 620px) {
+	.qlm .qe-film {
+		grid-template-rows: 22px minmax(0, 1fr) 50px;
+		padding: 0 2vw;
+	}
+	.qe-film .qe-scene {
+		min-height: 0;
+		overflow-y: auto;
+		justify-content: safe center;
+		gap: 0.3rem;
+		padding: 4px 0;
+	}
+	.qe-film .qe-scene > * {
+		flex-shrink: 0;
+	}
+	.qe-film:has(.qe-scene[tabindex]) .qe-frame::after {
+		content: "Scroll ↕";
+		color: var(--soft);
+	}
+	.qe-film .qe-frame span:last-child {
+		order: 1;
+	}
+	.qe-film .qe-scene:focus-visible {
+		outline: 2px solid var(--gold);
+		outline-offset: -2px;
+	}
+	.qe-film .qe-scene h1 {
+		font-size: max(1.125rem, calc(7.4 * var(--u)));
+	}
+	.qe-film .qe-scene p {
+		font-size: 0.875rem;
+	}
+	.qe-film .qe-answer {
+		padding: 0.35rem;
+		width: min(98%, 30rem);
+	}
+	.qlm .qe-film .qe-answer > div:first-of-type {
+		font-size: 1.15rem;
+		margin: 0.2rem 0;
+	}
+	.qe-film .qe-answer :is(small, strong) {
+		line-height: 1.2;
+	}
+	.qe-film .qe-controls {
+		gap: 4px;
+		flex-wrap: nowrap;
+	}
+	.qe-film .qe-controls button {
+		display: inline-grid;
+		place-items: center;
+		min-width: 44px;
+		padding: 0 2px;
+	}
+	.qe-film .qe-controls .qe-wide {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+	.qe-film .qe-expand {
+		display: block;
+	}
+	.qlm .qe-film .qe-controls .qe-restore {
+		opacity: 1;
+		padding-inline: 0.75rem;
+	}
+	.qe-film .qe-restore::after {
+		content: none;
+	}
+}

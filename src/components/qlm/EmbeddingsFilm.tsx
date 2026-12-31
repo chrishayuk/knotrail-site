@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { EvidenceMap, Plot } from "./Similarity";
 import { RecordedAnswer } from "./RelationalLab";
@@ -32,6 +32,20 @@ export function EmbeddingsFilm() {
 	const [step, set] = useState(0);
 	const [controls, show] = useState(true);
 	const screen = useRef<HTMLElement>(null);
+	const content = useRef<HTMLDivElement>(null);
+	useLayoutEffect(() => {
+		const slide = content.current!;
+		slide.scrollTop = 0;
+		const check = () => {
+			if (slide.scrollHeight > slide.clientHeight + 1) slide.tabIndex = 0;
+			else slide.removeAttribute("tabindex");
+		};
+		const observer = new ResizeObserver(check);
+		observer.observe(slide);
+		for (const child of slide.children) observer.observe(child);
+		check();
+		return () => observer.disconnect();
+	}, [step]);
 	const full = () => {
 		if (document.fullscreenElement) void document.exitFullscreen();
 		else void screen.current?.requestFullscreen?.().catch(() => {});
@@ -73,8 +87,8 @@ export function EmbeddingsFilm() {
 					{step} / {last}
 				</span>
 			</div>
-			<div className="qe-scene" aria-live="polite" aria-atomic="true">
-				<h1>{scene.title}</h1>
+			<div className="qe-scene" ref={content} role="region" aria-labelledby="qe-slide-title" aria-live="polite" aria-atomic="true">
+				<h1 id="qe-slide-title">{scene.title}</h1>
 				{"drawing" in scene && (
 					<div className="qe-drawing">
 						{scene.drawing === "plot" ? <Plot /> : <EvidenceMap view={scene.drawing} />}
@@ -89,13 +103,29 @@ export function EmbeddingsFilm() {
 					<>
 						<Link href="/qlm/embeddings">Exit</Link>
 						<button disabled={step === 0} onClick={() => set((i) => move(i, -1))}>
-							← Previous
+							←<span className="qe-wide"> Previous</span>
 						</button>
 						<button disabled={step === last} onClick={() => set((i) => move(i, 1))}>
-							Next →
+							<span className="qe-wide">Next </span>→
 						</button>
-						<button onClick={() => set(0)}>R · Reset</button>
-						<button onClick={full}>F · Fullscreen</button>
+						<button onClick={() => set(0)}>
+							<span className="qe-wide">R · </span>Reset
+						</button>
+						<button onClick={full}>
+							<span className="qe-wide">F · Fullscreen</span>
+							<svg
+								className="qe-expand"
+								aria-hidden="true"
+								width="20"
+								height="20"
+								viewBox="0 0 20 20"
+								fill="none"
+								stroke="currentColor"
+								strokeWidth="2"
+							>
+								<path d="M2 8V2h6m4 0h6v6M2 12v6h6m4 0h6v-6" />
+							</svg>
+						</button>
 					</>
 				)}
 				<button
@@ -104,7 +134,13 @@ export function EmbeddingsFilm() {
 					aria-keyshortcuts="H"
 					onClick={() => show((visible) => !visible)}
 				>
-					{controls ? "H · Hide" : "Show controls"}
+					{controls ? (
+						<>
+							<span className="qe-wide">H · </span>Hide
+						</>
+					) : (
+						"Show controls"
+					)}
 				</button>
 			</div>
 		</main>
