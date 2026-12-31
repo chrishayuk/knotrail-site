@@ -10,10 +10,13 @@ export const metadata: Metadata = { title: "Knotrail Learn: Why Does One Learn F
 const LINE = { borderColor: "var(--color-mist)" };
 const CRATE = `${REPO}/tree/main/crates/knotrail-learn`;
 const WHAT: [string, string][] = [
-	["What it does", "It takes one learner and teaches it twice from the same starting point, with the same lesson. The second time, it may not build on one thing it knows. Then it compares what was learned."],
+	["What it does", "It teaches a program the same lesson twice, from the same starting point. The second time, the program may not build on one thing it knows. Then it compares what was learned."],
 	["Why that is useful", "A test score tells you what a program knows today. It doesn't tell you which of the things it knows will help it learn tomorrow, or get in the way."],
-	["Who it is for", "People who write programs that learn. You bring the learner. Knotrail Learn runs the experiment, and checks that only one thing was different."],
+	["What is a learner?", "Any program that gets better from examples, like one that spots spam, suggests films or plays a game. You don't need one. Two small ones are waiting below."],
 ];
+const GET = "git clone --depth 1 --filter=blob:none --sparse https://github.com/chrishayuk/knotrail-site\ncd knotrail-site\ngit sparse-checkout set playground/lessons\ncd playground/lessons";
+/** What the command above prints. playground/lessons/tests/plain.rs checks the counts. */
+const SAID = "Both know: amber and round\nThe lesson: amber and round and small\n\nA, may build on what it knows  learned it in 11 ideas\nB, may not                     ran out after 40 ideas";
 const FOUR: [string, string][] = [
 	["reopen", "Start again from the same saved state, on its own."],
 	["inspect", "Ask it the same questions, without teaching it anything."],
@@ -42,7 +45,7 @@ export default function Page() {
 					<p className="voice-system text-xl leading-relaxed mt-6 max-w-3xl"><strong>Knotrail Learn is a free Rust library that helps you find out.</strong> It tests how something a program already knows changes what it can learn next.</p>
 					<div className="flex flex-wrap gap-3 mt-8">
 						<a href="#experiment" className="voice-system text-lg font-medium min-h-14 px-7 inline-flex items-center" style={{ background: "var(--color-accent)", color: "var(--color-ink)" }}>Run the experiment</a>
-						<a href="#rust" className="voice-system text-lg min-h-14 px-7 inline-flex items-center border" style={LINE}>Use it in Rust</a>
+						<a href="#start" className="voice-system text-lg min-h-14 px-7 inline-flex items-center border" style={LINE}>Teach it your own rule</a>
 						<a href={CRATE} className="voice-system text-lg min-h-14 px-7 inline-flex items-center border" style={LINE}>GitHub</a>
 					</div>
 				</div>
@@ -72,13 +75,22 @@ export default function Page() {
 						<details><summary>How we know</summary><p>Scores matched on all 30,287 test words. The work didn&apos;t fall 18 times: in the last round the search read 43.6% less, because most of its work comes before the tries.</p><p>In a later study, a simple fixed order did just as well as an inherited one. So this shows that order matters, and not that the order has to be learned.</p></details></article>
 				</div>
 			</section>
-			<section id="rust" className="hause-grid gap-y-10 py-16 sm:py-24 border-t scroll-mt-6" style={LINE}>
-				<div className="col-span-12 lg:col-span-5"><h2 className="voice-editorial text-4xl sm:text-5xl leading-none">Try it on your own learner.</h2>
-					<p className="voice-system text-lg leading-relaxed opacity-85 mt-5">You tell Knotrail Learn how to do four things with your learner. It runs the experiment, and then runs it all again to be sure.</p></div>
-				<ol className="col-span-12 lg:col-start-7 lg:col-span-6 l-four">{FOUR.map(([name, text]) => <li key={name}><code>{name}</code><span>{text}</span></li>)}</ol>
-				<div className="col-span-12 lg:col-span-6 min-w-0"><CodeBlock kind="shell" code="cargo add knotrail-learn" name="add it to your program" /></div>
-				<div className="col-span-12 lg:col-span-6 min-w-0"><CodeBlock kind="shell" code={"git clone https://github.com/chrishayuk/knotrail\ncd knotrail/crates/knotrail-learn\ncargo run --locked --example discovery"} name="run the smallest example" /></div>
-				<p className="col-span-12 voice-system text-base leading-relaxed"><a className="underline underline-offset-4" href="https://docs.rs/knotrail-learn/0.1.0">Read the reference</a>, <a className="underline underline-offset-4" href={`${CRATE}/examples/discovery.rs`}>the example</a>, or <a className="underline underline-offset-4" href="https://github.com/chrishayuk/knotrail-site/tree/main/playground/lessons">the program behind this page</a>.</p>
+			<section id="start" className="hause-grid gap-y-8 py-16 sm:py-24 border-t scroll-mt-6" style={LINE}>
+				<div className="col-span-12 lg:col-span-5"><h2 className="voice-editorial text-4xl sm:text-5xl leading-none">Teach ours a rule of your own.</h2>
+					<p className="voice-system text-lg leading-relaxed opacity-85 mt-5">Take the two card sorters from this page home. Type a rule in plain words, say how many ideas each may try, and see which one learns it.</p>
+					<p className="voice-system text-base leading-relaxed opacity-80 mt-4">You need <a className="underline underline-offset-4" href="https://rustup.rs">Rust</a> and Git. The words are amber, blue, round, square, big, small, striped and plain, with &quot;and&quot; or &quot;or&quot; between them.</p></div>
+				<div className="col-span-12 lg:col-start-7 lg:col-span-6 min-w-0 space-y-4">
+					<CodeBlock kind="shell" code={GET} name="get the two learners" />
+					<CodeBlock kind="shell" code={'cargo run --example teach -- "amber and round and small" 40'} output={SAID} name="teach them a rule" />
+				</div>
+				<details className="col-span-12 border-t pt-5 voice-system" style={LINE}><summary className="text-lg">Already have a program that learns?</summary>
+					<div className="hause-grid gap-y-6 !px-0 mt-4">
+						<p className="col-span-12 lg:col-span-5 text-base leading-relaxed opacity-85">Tell Knotrail Learn how to do these four things with it. It has to be a program that you can stop from building on one thing it knows. The library runs the experiment, and then runs it all again to be sure.</p>
+						<ol className="col-span-12 lg:col-start-7 lg:col-span-6 l-four">{FOUR.map(([name, text]) => <li key={name}><code>{name}</code><span>{text}</span></li>)}</ol>
+						<div className="col-span-12 lg:col-span-6 min-w-0"><CodeBlock kind="shell" code="cargo add knotrail-learn" name="add it to your program" /></div>
+						<p className="col-span-12 text-base leading-relaxed"><a className="underline underline-offset-4" href="https://github.com/chrishayuk/knotrail-site/blob/main/playground/lessons/src/lib.rs">See how the card sorters do it</a>, look at <a className="underline underline-offset-4" href={`${CRATE}/examples/discovery.rs`}>the smallest example</a>, or <a className="underline underline-offset-4" href="https://docs.rs/knotrail-learn/0.1.0">read the reference</a>.</p>
+					</div>
+				</details>
 			</section>
 			<section className="hause-grid py-16 border-t" style={LINE}>
 				<h2 className="col-span-12 voice-editorial text-3xl sm:text-4xl">What it can&apos;t tell you</h2>

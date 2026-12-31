@@ -17,12 +17,15 @@ pub enum Topic {
     Related,
     /// Big and striped. The known rule is no help.
     Unrelated,
+    /// Any other lesson, as the cards that it says yes to.
+    Own(Taken),
 }
 impl Topic {
     pub fn yes(self, card: usize) -> bool {
         match self {
             Topic::Related => has(card, 0) && has(card, 2) || has(card, 4),
             Topic::Unrelated => has(card, 4) && has(card, 6),
+            Topic::Own(cards) => cards >> card & 1 == 1,
         }
     }
     fn cards(self) -> Taken {

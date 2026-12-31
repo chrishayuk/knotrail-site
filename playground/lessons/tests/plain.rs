@@ -74,3 +74,21 @@ fn the_count_of_ideas_agrees_with_a_plain_list() {
         }
     }
 }
+
+#[test]
+fn a_lesson_of_your_own_is_taught_like_the_others() {
+    for (topic, budget) in [(Topic::Related, 40), (Topic::Unrelated, 52)] {
+        let cards = (0..CARDS).filter(|&c| topic.yes(c)).fold(0, |all, c| all | 1 << c);
+        let (own, same) = (teach(Topic::Own(cards), budget).unwrap(), teach(topic, budget).unwrap());
+        assert_eq!((tried(&own.control), tried(&own.withheld)), (tried(&same.control), tried(&same.withheld)));
+        assert_eq!(own.withheld_minus_control, same.withheld_minus_control);
+    }
+}
+
+/// /learn shows what the example says about "amber and round and small".
+#[test]
+fn the_page_quotes_the_example() {
+    let cards = (0..CARDS).filter(|&c| has(c, 0) && has(c, 2) && has(c, 5)).fold(0, |all, c| all | 1 << c);
+    let pair = teach(Topic::Own(cards), 40).unwrap();
+    assert_eq!((tried(&pair.control), tried(&pair.withheld)), ((11, true), (40, false)));
+}
