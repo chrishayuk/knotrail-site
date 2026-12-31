@@ -45,7 +45,7 @@ export default function Page() {
 				<ul className="z-gains">{MATCHED.map(([what, was, is]) => <li key={what}><span>{what}</span><i aria-hidden="true"><b style={{ left: was + "%", width: is - was + "%" }} /><u style={{ left: was + "%" }} /><u data-now="" style={{ left: is + "%" }} /></i><span>{pct(was)} <span aria-hidden="true">→</span><span className="sr-only"> to </span> <strong>{pct(is)}</strong></span></li>)}</ul>
 				<p className="z-legend"><span><i style={{ background: "var(--z-purple)" }} />The original</span><span><i style={{ background: "var(--z-amber)" }} />Zero III</span></p>
 			</section>
-			<p className="z-claim">Against a neural network from outside, Zero III Guided scored {pct(cup.score)} with one second a move. <Link href="/zero/championship">See the championship</Link></p>
+			<p className="z-claim">At one CPU second per move, Zero III Guided scored {pct(cup.score)} in <Link href="/zero/championship/ii">Championship II against Python ARENA</Link>. The <Link href="/zero/championship">native rematch</Link> used different openings. Guided took 53.91% and plain UCT took 44.68% against the same faster opponent. These matches sit outside the round robin.</p>
 			<div>
 				<More title="How we know">
 					<p>Eighteen frozen players, 2,176 games each, on 64 openings from both sides. The score depends on who else is in the field, so the two tournaments cannot be compared with each other. Right answers are counted on independently solved positions.</p>
