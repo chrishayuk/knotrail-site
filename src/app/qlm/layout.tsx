@@ -25,7 +25,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 						<Link href="/learn">Knotrail Learn</Link>
 						<Link href="/zero">Knotrail Zero</Link>
 						<Link href="/qlm/doubts#maths">Maths experiment</Link>
-						<a href={workbench}>QLM Workbench for Mac ↗</a>
+						<a href={workbench}>Workbench release notes ↗</a>
 						<a href={source}>QLM source ↗</a>
 					</div>
 				</footer>

@@ -33,5 +33,11 @@ export function weigh(facts: string[]) {
 	return { weights, mouse: sum ? (weights[0] + weights[1]) / sum : null };
 }
 
-export const workbench = "https://github.com/chrishayuk/qlm/releases/tag/workbench-v0.2.0";
-export const download = "https://github.com/chrishayuk/qlm/releases/download/workbench-v0.2.0/QLM-Workbench-0.2.0-macos-arm64.zip";
+const release = "https://github.com/chrishayuk/qlm/releases";
+export const workbenchVersion = "0.2.0";
+const tag = `workbench-v${workbenchVersion}`;
+export const workbench = `${release}/tag/${tag}`;
+const assets = `${release}/download/${tag}`;
+export const download = `${assets}/QLM-Workbench-${workbenchVersion}-macos-arm64.zip`;
+export const installer = `${assets}/install.sh`;
+export const installCommand = `curl -fsSL ${installer} | bash`;

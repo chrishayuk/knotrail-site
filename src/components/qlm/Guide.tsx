@@ -9,7 +9,7 @@ const lessons = {
 	words: [
 		"Words & bytes",
 		"Why does Café take five bytes?",
-		"C, a and f use one byte each. In UTF-8, é takes two. Look at where each word starts and which spelling ID it has.",
+		"C, a and f use one byte each. In UTF-8, é takes two. A spelling ID is a fingerprint of a word’s exact bytes. Both copies of Café start in different places but share an ID.",
 		"Replace just one é with e. Do the IDs still match?",
 	],
 	spans: [

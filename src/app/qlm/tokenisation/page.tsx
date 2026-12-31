@@ -1,23 +1,32 @@
-import { workbench } from "@/lib/qlm";
+import { workbenchVersion } from "@/lib/qlm";
 import Link from "next/link";
 import { Compare, Growth, Invent, Structure } from "@/components/qlm/Tokenisation";
-export const metadata = { title: "What if a language model could discover its own vocabulary?" };
+const title = "What if a language model could discover its own vocabulary?";
+const description =
+	"Invent a word, compare four ways of reading it and explore which overlapping pieces help QLM predict the next byte in six experimental training snapshots.";
+export const metadata = {
+	title,
+	description,
+	alternates: { canonical: "/qlm/tokenisation" },
+	openGraph: { title, description, url: "/qlm/tokenisation", siteName: "Knotrail", type: "website" },
+	twitter: { card: "summary", title, description },
+};
 export default function Page() {
 	return (
 		<main>
 			<header className="intro">
-				<p className="eyebrow">01 / Tokenisation</p>
+				<p className="eyebrow">01 / Tokenisation · Experimental Foundation 2</p>
 				<h1>
 					What if a language model could discover <em>its own vocabulary?</em>
 				</h1>
-				<p className="lead">Invent a word. Follow its bytes into a graph. See which pieces help the model guess what comes next.</p>
+				<p className="lead">Invent a word. Follow its bytes into a graph. Foundation 2 is an experimental version of QLM that tests which overlapping pieces help predict what comes next.</p>
 				<Link className="action" href="/qlm/tokenisation/lab">
 					Try four guided web experiments →
 				</Link>
 				<p>
-					<a className="action" href={workbench}>
-						Get QLM Workbench 0.2.0 for Mac ↗
-					</a>
+					<Link className="action" href="/qlm#workbench">
+						Install QLM Workbench {workbenchVersion} for Mac →
+					</Link>
 				</p>
 			</header>
 			<Compare />

@@ -648,3 +648,24 @@
 .qlm main.guide {
 	width: 100%;
 }
+
+.qlm #workbench {
+	scroll-margin-top: 3rem;
+}
+.qlm #workbench .hause-code {
+	background: var(--panel);
+	border-color: var(--edge);
+}
+.qlm #workbench .hause-code-command {
+	color: var(--mint);
+	background: transparent;
+}
+.qlm .q-manual {
+	margin-top: 1.5rem;
+	padding: 1rem 0;
+	border-top: 1px solid var(--edge);
+}
+.qlm .q-manual summary {
+	color: var(--lilac);
+	cursor: pointer;
+}

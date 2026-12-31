@@ -21,7 +21,7 @@ export default function Page() {
 					<p className="z-lede">It worked out that four in a row wins by examining unfinished games, and used that to learn a new tactic. See the three shapes it found, then try to stop it winning.</p>
 					<div className="z-row"><Link className="z-button z-primary" href="/zero/discovery">See what it discovered</Link><Link className="z-button" href="/zero/connect-four">Play against Zero</Link><Link className="z-button" href="/zero/championship">Championship III</Link></div>
 					<p className="z-record">We made the neural opponent nearly five times faster.</p>
-					<p>Then we played another 8,192 games. At one CPU second per move, Zero Guided scored 53.91% against native ARENA. Ordinary tree search scored 44.68%. At 100 ms the network won. <Link href="/zero/championship">Explore the native rematch</Link></p>
+					<p>Then we played 8,192 games. At 100 ms per move the network won. At 250 ms they were level. At 500 ms Zero pulled ahead. At one CPU second, Zero Guided scored 53.91% against native ARENA. Ordinary search scored 44.68%. <Link href="/zero/championship">Explore the native rematch</Link></p>
 				</div>
 				<Hero />
 			</header>

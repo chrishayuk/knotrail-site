@@ -9,7 +9,7 @@ const range = (v: number[]) => v[1].toFixed(2) + "–" + v[2].toFixed(2);
 const y = (score: number) => 22 + (65 - score) * 9;
 const x = (i: number) => 119 + 150 * i;
 const sides = ["guided", "uct"] as const;
-const colours = ["var(--z-amber)", "var(--z-blue)"];
+const colours = ["var(--z-amber)", "var(--rm-uct)"];
 
 /** Four discrete time controls. Keep axes identical between editions and reveals. */
 export function Ladder({
@@ -27,7 +27,12 @@ export function Ladder({
 }) {
 	const shown = clocks.slice(0, visible);
 	return (
-		<svg viewBox="0 0 660 350" className="rm-plot" role="img" aria-label="Share of points by CPU time per move. Fifty percent is level.">
+		<svg
+			viewBox="0 0 660 350"
+			className="rm-plot"
+			role="img"
+			aria-label="Share of points by CPU time per move. Fifty percent is level with ARENA."
+		>
 			<rect x={x(focus) - 63} y={9} width={126} height={295} rx={10} fill="var(--z-amber)" opacity=".06" />
 			{[35, 40, 45, 50, 55, 60, 65].map((n) => (
 				<g key={n}>
@@ -73,11 +78,11 @@ export function Ladder({
 		</svg>
 	);
 }
-export function Score({ name, score, blue = false, intervals = true }: { name: string; score: number[]; blue?: boolean; intervals?: boolean }) {
+export function Score({ name, score, uct = false, intervals = true }: { name: string; score: number[]; uct?: boolean; intervals?: boolean }) {
 	return (
-		<div className="rm-value" data-blue={blue}>
+		<div className={uct ? "rm-value rm-uct" : "rm-value"}>
 			<span>
-				{blue ? "■" : "●"} {name}
+				{uct ? "■" : "●"} {name}
 			</span>
 			<b>{percent(score[0])}</b>
 			{intervals && <small>95% CI · {range(score)}%</small>}
@@ -121,7 +126,7 @@ export function Rematch() {
 					<h2>{label(c.ms)} per move</h2>
 					<div className="rm-pair">
 						<Score name="Zero Guided" score={guided.score} />
-						{native && <Score name="Plain UCT" score={c.uct.score} blue />}
+						{native && <Score name="Plain UCT" score={c.uct.score} uct />}
 					</div>
 					{native && (
 						<p className="rm-gap">
