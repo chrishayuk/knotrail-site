@@ -11,8 +11,8 @@ export function QlmNav() {
 			<Link className="brand" href="/qlm">
 				QLM<span>⁕</span>
 			</Link>
-			{["tokenisation", ...sections].map((key) => (
-				<Link key={key} href={"/qlm/" + key} aria-current={path === "/qlm/" + key ? "page" : undefined}>
+			{["tokenisation", "embeddings", ...sections].map((key) => (
+				<Link key={key} href={"/qlm/" + key} aria-current={path === "/qlm/" + key || path.startsWith("/qlm/" + key + "/") ? "page" : undefined}>
 					{key}
 				</Link>
 			))}
