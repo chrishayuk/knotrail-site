@@ -72,6 +72,7 @@ npm run build
 | `src/data/program.json` | `node scripts/first-program.mjs`, from `playground/start` |
 | `public/zero`, `src/data/zero/*.json` | Zero's engine, players, history and recorded results, from the Zero repository: `web/build.sh SITE HISTORY_DIR`. It runs the engine's tests first. The championship's games are copied as they were recorded, and the site's test plays all of them again. Zero is built on Knotrail v0.8.0, the version of its experiments, so `check:release` leaves it alone and `tests/zero.test.ts` checks it instead. `LICENSE.txt` and `NOTICE.txt` are kept by hand |
 | `public/zero/iii`, and `championship2.json`, `board2.json`, `discovery.json` in `src/data/zero` | Zero III and its records, from the Zero repository at `61b2781`. The program only names a column, so no page shows visits or values for it. `tests/discovery.test.ts` compares it with the native program's moves in `tests/fixtures/zero-iii.json` and replays its games. The search in `src/lib/zero/miner.ts` and the rule in `rule.ts` are written again for the page and tested against the records |
+| `public/zero/championship-iv`, `src/data/zero/championship4.json` | `results/general/official` and `results/general/field` of the Zero repository. `tests/championship4.test.ts` plays every game again and recounts the score |
 | `hause.lock.json` | HAUSE at one commit | See HAUSE's SYNC.md |
 
 ### For a new release

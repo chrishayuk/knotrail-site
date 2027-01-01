@@ -10,7 +10,7 @@ import { ZERO_PAGES } from "@/data/zero/pages";
 
 
 
-export const metadata: Metadata = { description: "An experimental AI that learns Connect Four by playing itself, with no neural network. Play against it, explore three championships, and take its decisions apart, all in your browser.", alternates: { canonical: "/zero" } };
+export const metadata: Metadata = { description: "An experimental AI that learns Connect Four by playing itself, with no neural network. Play against it, explore four championships, and take its decisions apart, all in your browser.", alternates: { canonical: "/zero" } };
 export default function Page() {
 	return (
 		<main>
@@ -22,6 +22,7 @@ export default function Page() {
 					<div className="z-row"><Link className="z-button z-primary" href="/zero/discovery">See what it discovered</Link><Link className="z-button" href="/zero/connect-four">Play against Zero</Link><Link className="z-button" href="/zero/championship">Championship III</Link></div>
 					<p className="z-record">We made the neural opponent nearly five times faster.</p>
 					<p>Then we played 8,192 games. At 100 ms per move the network won. At 250 ms they were level. At 500 ms Zero pulled ahead. At one CPU second, Zero Guided scored 53.91% against native ARENA. Ordinary search scored 44.68%. <Link href="/zero/championship">Explore the native rematch</Link></p>
+					<p>And with no search on either side, a new Zero beat the same network: 53.98% over 4,096 games. <Link href="/zero/championship/iv">Watch the match without search</Link></p>
 				</div>
 				<Hero />
 			</header>
@@ -51,7 +52,7 @@ export default function Page() {
 					<p>The discovery experiment was not told what wins. It saw boards from games that had not ended yet.</p>
 				</More>
 				<More title="What is still open?">
-					<p>Guided outscored ordinary search in the rematch. <Link href="/zero/doubts">How much came from learning alone?</Link> That still needs a test. Without search the network is still clearly better. And Zero <Link href="/zero/evolution">forgets things it had learned</Link>. Keeping everything it learned while it learns more has worked for one computation, and not yet in general.</p>
+					<p>Guided outscored ordinary search in the rematch. <Link href="/zero/doubts">How much came from learning alone?</Link> That still needs a test. The player that beat the network without search is two runs of Zero joined into one. Whether one unbroken run can get there is being tested. And Zero <Link href="/zero/evolution">forgets things it had learned</Link>. Keeping everything it learned while it learns more has worked for one computation, and not yet in general.</p>
 				</More>
 				<More title="What is running on these pages?">
 					<p>The frozen players from the experiments, in your browser, in the Rust code that was measured. There is no account and no server that thinks for them.</p>

@@ -308,3 +308,13 @@ body:has(.rf-screen) :is(.z-nav, body > div > nav, footer) {
 body:has(.rf-screen) .zero {
 	padding: 0;
 }
+.z-instinct {
+	display: grid;
+	gap: 1.5rem 3vw;
+	align-items: center;
+}
+@media (min-width: 52rem) {
+	.z-instinct {
+		grid-template-columns: minmax(0, 1.2fr) minmax(18rem, 1fr);
+	}
+}

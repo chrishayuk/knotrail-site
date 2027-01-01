@@ -25,6 +25,9 @@ export default function Page() {
 					<Link className="z-button z-primary" href="/zero/championship/iii/present">
 						Present the rematch
 					</Link>
+					<Link className="z-button" href="/zero/championship/iv">
+						Championship IV: without search
+					</Link>
 					<Link className="z-button" href="/zero/championship/ii">
 						Replay Championship II
 					</Link>
@@ -91,7 +94,10 @@ export default function Page() {
 				</p>
 			</More>
 			<section className="rm-history">
-				<h2>Three championships, three questions</h2>
+				<h2>Four championships, four questions</h2>
+				<Link href="/zero/championship/iv">
+					<b>IV · Without search</b>Can Zero win when nobody may look ahead?
+				</Link>
 				<Link href="/zero/championship/i">
 					<b>I · The original</b>Can a non-neural learner beat an AlphaZero-style network?
 				</Link>

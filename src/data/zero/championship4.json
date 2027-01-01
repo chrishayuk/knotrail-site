@@ -1,0 +1,161 @@
+{
+ "patterns": 27430,
+ "start": 69,
+ "official": [
+  {
+   "a": "Zero",
+   "b": "ARENA",
+   "games": 4096,
+   "wdl": [
+    2099,
+    224,
+    1773
+   ],
+   "score": [
+    53.98,
+    52.87,
+    55.09
+   ]
+  },
+  {
+   "a": "Zero",
+   "b": "ARENA with a win and block check",
+   "games": 4096,
+   "wdl": [
+    1998,
+    240,
+    1858
+   ],
+   "score": [
+    51.71,
+    50.61,
+    52.8
+   ]
+  },
+  {
+   "a": "Zero before its practice",
+   "b": "ARENA",
+   "games": 4096,
+   "wdl": [
+    1688,
+    161,
+    2247
+   ],
+   "score": [
+    43.18,
+    41.98,
+    44.37
+   ]
+  }
+ ],
+ "field": [
+  {
+   "a": "The new Zero",
+   "b": "Zero III Direct",
+   "games": 2048,
+   "wdl": [
+    1288,
+    139,
+    621
+   ],
+   "score": [
+    66.28,
+    64.75,
+    67.82
+   ]
+  },
+  {
+   "a": "The new Zero",
+   "b": "Zero Direct",
+   "games": 2048,
+   "wdl": [
+    1574,
+    101,
+    373
+   ],
+   "score": [
+    79.32,
+    77.83,
+    80.81
+   ]
+  },
+  {
+   "a": "The new Zero",
+   "b": "ARENA",
+   "games": 2048,
+   "wdl": [
+    1045,
+    145,
+    858
+   ],
+   "score": [
+    54.57,
+    52.93,
+    56.2
+   ]
+  },
+  {
+   "a": "Zero III Direct",
+   "b": "Zero Direct",
+   "games": 2048,
+   "wdl": [
+    1235,
+    292,
+    521
+   ],
+   "score": [
+    67.43,
+    65.91,
+    68.95
+   ]
+  },
+  {
+   "a": "Zero III Direct",
+   "b": "ARENA",
+   "games": 2048,
+   "wdl": [
+    742,
+    145,
+    1161
+   ],
+   "score": [
+    39.77,
+    38.09,
+    41.45
+   ]
+  },
+  {
+   "a": "Zero Direct",
+   "b": "ARENA",
+   "games": 2048,
+   "wdl": [
+    446,
+    130,
+    1472
+   ],
+   "score": [
+    24.95,
+    23.41,
+    26.5
+   ]
+  }
+ ],
+ "standings": [
+  [
+   "The new Zero",
+   66.72
+  ],
+  [
+   "ARENA",
+   60.24
+  ],
+  [
+   "Zero III Direct",
+   46.97
+  ],
+  [
+   "Zero Direct",
+   26.07
+  ]
+ ]
+}
