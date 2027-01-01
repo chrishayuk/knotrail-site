@@ -179,10 +179,12 @@ function Inspect({ form }: { form: string }) {
 	const [train, checks, bits] = vocabulary.spans[form as keyof typeof vocabulary.spans];
 	return (
 		<div className="inset">
-			<b>{show(form)}</b> · {train} training matches · {checks} later checks · {gain(bits)} bits saved over shorter endings.
+			<b>{show(form)}</b> · {train} training matches · {checks} later checks · {gain(bits)} bits saved over the shorter endings that passed.
 		</div>
 	);
 }
+// The CLI says contributing and recorded. The page keeps its own two states.
+const verdict = (d: string) => (d === "contributing" ? "retained" : d === "recorded" ? "rejected" : d);
 function decision(d: string) {
 	return d === "retained" ? "contributes" : d === "rejected" ? "recorded only" : d;
 }
@@ -193,7 +195,7 @@ export function Growth() {
 	const s = history.snapshots[step],
 		c = s.candidates[index];
 	const first = history.snapshots.find((r) => r.candidates[index].train !== null);
-	const qualified = history.snapshots.find((r) => r.candidates[index].enabled);
+	const qualified = history.snapshots.find((r) => r.candidates[index].contributes);
 	return (
 		<div className="lab">
 			<div className="q-row">
@@ -226,7 +228,7 @@ export function Growth() {
 						</button>
 						{history.snapshots.map((r, j) => {
 							const d = r.candidates[i];
-							const state = j > step ? "future" : d.decision;
+							const state = j > step ? "future" : verdict(d.decision);
 							const label = show(span) + " · " + format(r.stories) + " · " + (state === "absent" ? "below threshold" : decision(state));
 							return (
 								<button
@@ -263,7 +265,7 @@ export function Growth() {
 			</button>
 			<div className="inset" aria-live="polite">
 				<h3>
-					{show(c.span)} · {format(c.occurrences)} observations · {c.decision === "absent" ? "unlisted" : decision(c.decision)}
+					{show(c.span)} · {format(c.occurrences)} observations · {c.decision === "absent" ? "unlisted" : decision(verdict(c.decision))}
 				</h3>
 				<p>
 					{c.train === null
@@ -278,12 +280,12 @@ export function Growth() {
 			</div>
 			<p className="note">
 				Ten short stories repeat in order. At 100 stories the same ten appear in both the first 80 and the last 20. The checks can reward repetition. These 14 examples need at least four discovery matches, two
-				later checks and more than one bit of total gain over shorter suffixes. None of these 14 examples stopped contributing at a later
+				later checks and more than one bit of total gain over the shorter suffixes that passed. None of these 14 examples stopped contributing at a later
 				checkpoint. ␣ marks a space.
 			</p>
 			<p className="note">
 				<strong>Could this happen by chance?</strong> Yes. We shuffled the letters, spaces and punctuation in the 100-story lesson.
-				All 64 shuffles produced at least one passing piece. Across those runs, 1,221 of 25,312 recorded candidates passed (4.82%).
+				All 64 shuffles produced at least one passing piece. Across those runs, 1,290 of 25,312 recorded candidates passed (5.10%).
 				Passing alone tells us little about meaning or performance on new stories.
 			</p>
 			<details>
@@ -333,7 +335,7 @@ function Intervention({ form }: { form: string }) {
 export function Structure() {
 	const [form, select] = useState("un");
 	const record = graph.result.spans.find((s) => s.form === form);
-	const actual = graph.result.spans.filter((s) => s.evidence?.enabled && s.form.length > 1);
+	const actual = graph.result.spans.filter((s) => s.evidence?.contributes && s.form.length > 1);
 	return (
 		<div className="lab">
 			<p className="eyebrow">Recorded · Synthetic graph at 100 stories</p>
@@ -385,11 +387,11 @@ export function Structure() {
 					) : (
 						<>
 							<b>{form}</b> · Bytes [{record.start}, {record.end}) · {record.evidence?.train} discovery matches · {record.evidence?.checks}{" "}
-							checks · {gain(record.evidence?.gain ?? null)} bits gained. {record.evidence?.enabled ? "Contributes." : "Recorded only."}
+							checks · {gain(record.evidence?.gain ?? null)} bits gained. {record.evidence?.contributes ? "Contributes." : "Recorded only."}
 						</>
 					)}
 				</p>
-				{record?.evidence?.enabled && (
+				{record?.evidence?.contributes && (
 					<>
 						<p>First listed at {["un", "ha", "ap", "pp"].includes(form) ? 10 : 100} stories. First contributed at 100.</p>
 						<Intervention key={form} form={form} />

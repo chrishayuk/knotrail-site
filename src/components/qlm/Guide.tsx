@@ -130,7 +130,7 @@ function Evidence() {
 
 	const [kept, filter] = useState(true),
 		[stage, set] = useState<"before" | "withdrawn" | "restored">("before");
-	const rows = one ? [] : r.spans.filter((s) => !kept || s.evidence.enabled);
+	const rows = one ? [] : r.spans.filter((s) => !kept || s.evidence.contributes);
 	const choose = (form: string) => {
 		select(form);
 		set("before");
@@ -174,7 +174,7 @@ function Evidence() {
 							Byte {s.start} · {s.evidence.train} seen · {s.evidence.checks} checks
 						</span>
 						<span>
-							{s.evidence.gain?.toFixed(3) ?? "—"} bits · {s.evidence.enabled ? "Contributes" : "Recorded only"}
+							{s.evidence.gain?.toFixed(3) ?? "—"} bits · {s.evidence.contributes ? "Contributes" : "Recorded only"}
 						</span>
 					</button>
 				))}
