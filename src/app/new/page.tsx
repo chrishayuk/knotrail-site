@@ -64,7 +64,7 @@ export default function Page() {
 			<section id="costs" className="hause-grid gap-y-10 py-20 border-t scroll-mt-24" style={LINE}>
 				<div className="col-span-12 lg:col-span-4"><h2 className="voice-editorial text-4xl sm:text-5xl leading-none">What it costs.</h2><p className="voice-system text-lg leading-relaxed opacity-85 mt-6">Every release should say this too.</p></div>
 				<div className="col-span-12 lg:col-span-8"><Terms items={[
-					["Damage takes more with it", "Pieces share a block. One damaged byte can take about five of them, and up to 64 later versions of each. Until the next compaction there is no such limit. It is always noticed before anything of it is used, and Knotrail names what is lost. Nothing repairs it, so keep backups."],
+					["Damage takes more with it", "Pieces share a block. One damaged byte can take about five of them, and up to 64 later versions of each. Until the next compaction there is no such limit. It is always noticed before anything of it is used, and Knotrail names what is lost. It can also stop you from saving later changes. Nothing repairs it, so keep backups."],
 					["Reading is more work", "Each piece is put together and checked when it is read."],
 					["An index takes time to build", "If you left one out and need it, every connection has to be read and sorted once."],
 					["An edit checks less", "In every form, an edit no longer looks at the index entries of connections that it leaves alone. Damage there is found by an audit, or when it is read."],
