@@ -1,14 +1,14 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { VERSION } from "@/data/version";
+import { LEARN_ENGINE, LEARN_VERSION } from "@/data/version";
 import { CARDS, KNOWN, known, LESSONS, load, MOST, QUALITIES, has, right, words, type Topic } from "@/lib/lessons";
 
 const run = load(readFileSync("public/lessons.wasm"));
 
 test("the Learn page's story is what Knotrail Learn really finds", async () => {
 	const manifest = readFileSync("playground/lessons/Cargo.toml", "utf8"), teach = await run;
-	assert.ok(manifest.includes(`version = "=${VERSION}"`) && /^knotrail-learn = "=0\.1\.1"$/m.test(manifest));
+	assert.ok(manifest.includes(`version = "=${LEARN_ENGINE}"`) && manifest.includes(`\nknotrail-learn = "=${LEARN_VERSION}"\n`));
 	const tried = (topic: Topic, budget: number) => { const p = teach(topic, budget); return [p.control, p.withheld].map((t) => [t.steps[0].result.tried, Boolean(t.steps[0].result.rule)]); };
 	assert.deepEqual(tried("related", LESSONS.related.budget), [[16, true], [40, false]]);
 	assert.deepEqual(tried("unrelated", LESSONS.unrelated.budget), [[52, false], [49, true]]);

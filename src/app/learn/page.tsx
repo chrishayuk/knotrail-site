@@ -113,7 +113,7 @@ export default function Page() {
 					<p className="voice-system text-lg leading-relaxed opacity-85 mt-5">Here is a whole program. Its learner can double a number. The lesson is to double a number and add one. Can it learn that if it may not build on doubling?</p>
 					<ol className="l-four mt-6">{FOUR.map(([name, text]) => <li key={name}><code>{name}</code><span>{text}</span></li>)}</ol>
 					<p className="voice-system text-base leading-relaxed opacity-85 mt-5">Those four are all you write for a learner of your own. Knotrail Learn does the rest in <code>compare</code>: it runs both, checks that only one thing was different, and runs them again to be sure.</p>
-					<p className="voice-system text-base leading-relaxed mt-5"><a className="underline underline-offset-4" href="https://docs.rs/knotrail-learn/0.1.0">Read the reference</a>, or <a className="underline underline-offset-4" href="https://github.com/chrishayuk/knotrail-site/blob/main/playground/lessons/src/lib.rs">see how the card sorters do it</a>.</p>
+					<p className="voice-system text-base leading-relaxed mt-5"><a className="underline underline-offset-4" href="https://docs.rs/knotrail-learn/0.1.1">Read the reference</a>, or <a className="underline underline-offset-4" href="https://github.com/chrishayuk/knotrail-site/blob/main/playground/lessons/src/lib.rs">see how the card sorters do it</a>.</p>
 				</div></div>
 				<div className="col-span-12 lg:col-start-7 lg:col-span-6 min-w-0 space-y-6 l-steps">
 					<div><h3>1. Make a project</h3><CodeBlock kind="shell" code={"cargo new first-experiment\ncd first-experiment\ncargo add knotrail-learn serde_json"} name="make a project" /></div>
@@ -125,7 +125,7 @@ export default function Page() {
 				<h2 className="col-span-12 voice-editorial text-3xl sm:text-4xl">What it can&apos;t tell you</h2>
 				<div className="col-span-12 md:col-span-9 voice-system text-base leading-relaxed opacity-80 mt-4 space-y-4">
 					<p>It doesn&apos;t learn anything itself, and it doesn&apos;t say that building on old knowledge is always good. In the experiment above it sometimes gets in the way.</p>
-					<p>It checks what your learner reports. It can&apos;t see something that your learner read and didn&apos;t mention. This is version 0.1.0, an experiment, and its calls may change.</p>
+					<p>It checks what your learner reports. It can&apos;t see something that your learner read and didn&apos;t mention. This is version 0.1.1, an experiment, and its calls may change.</p>
 				</div>
 			</section>
 			<Connection text="Where next?" links={[{ href: "/learns", label: "WATCH ONE GRAPH LEARN" }, { href: "/zero", label: "MEET KNOTRAIL ZERO" }, { href: "/how-it-works", label: "HOW KNOTRAIL WORKS" }]} />

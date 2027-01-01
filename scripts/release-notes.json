@@ -1,4 +1,4 @@
 {
-	"version": "0.10.3",
-	"text": "v0.10.3. A way to read all or much of a stored graph once, in order, without keeping it. Graph::visit gives each node with its connections. On a graph of a million nodes it took between a quarter and a third of the instructions of asking for each one. If something is damaged, it ends there with an error, so what it gave is complete only if it ends without one. Nothing else in the engine has changed. Files stay as they are, and files of v0.10.2 open without a step."
+	"version": "0.11.0",
+	"text": "v0.11.0. An experiment, off unless you ask for it: a stored graph in fewer bytes, with every identity unchanged. One graph of 40 million nodes took 5.36 GB and not 15.4, and 1.92 GB without its two indexes, which can be built again. Graphs of large blocks of bytes gain little. A program without the feature refuses such a file, and damage in it can take more with it, so keep a backup. For everybody, the first commit takes less memory, and changing one connection of a node with very many is quicker. An edit no longer checks index entries that it leaves alone. Other files stay as they are, and files of v0.10 open without a step."
 }

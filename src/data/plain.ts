@@ -12,6 +12,8 @@ export const PLAIN: Record<string, { text: string; easier?: [href: string, label
 	"bindings": { text: "Use Knotrail from Python, or from another language through C. A prototype that you build from the source.", easier: ["/rust#python", "A small Python program"] },
 	"ordered2": { text: "How graphs are stored: only what changed, with branches and merges, and what happens when something fails.", easier: ["/branches", "Branches and merges"] },
 	"ordered2-format": { text: "The file format, byte by byte. For people writing their own reader. It can still change.", easier: ["/file-format", "The file format in pictures"] },
+	"compact-storage": { text: "How to keep a stored graph in far fewer bytes, what that costs, and how to go back. An experiment.", easier: ["/new", "What is new in v0.11"] },
+	"dense-format": { text: "The compact form, byte by byte. For people writing their own reader. An experiment that can change.", easier: ["/docs/compact-storage", "What the compact form is for"] },
 	"compute": { text: "Redo only what a change affects, wait for what is missing, limit the work, save it, hold less in memory and go on later.", easier: ["/execution", "How it knows what to redo"] },
 	"substitution": { text: "Swap part of a graph for something simpler, keep the test results, and take it back if you were wrong.", easier: ["/demos#swap", "Press through an example"] },
 	"performance": { text: "How long things take, from a thousand parts to a million, and how that was measured.", easier: ["/measurements", "How fast is it?"] },

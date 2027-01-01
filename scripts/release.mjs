@@ -42,7 +42,8 @@ change("src/data/version.ts", (t) => {
 });
 for (const demo of readdirSync("playground")) {
 	const manifest = `playground/${demo}/Cargo.toml`;
-	if (!existsSync(manifest)) continue;
+	// The lessons follow Knotrail Learn, see LEARN_ENGINE in src/data/version.ts.
+	if (!existsSync(manifest) || demo === "lessons") continue;
 	const pin = trial ? `version = "=${version}", path = ${JSON.stringify(repo)}` : `version = "=${version}"`;
 	change(manifest, (t) => {
 		const made = t.replace(/^knotrail = \{ (?:git = "[^"]+", rev = "[^"]+"|version = "[^"]+"(?:, path = "[^"]+")?)/m, () => "knotrail = { " + pin);

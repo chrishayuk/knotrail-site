@@ -10,7 +10,7 @@ crate-type = ["cdylib", "rlib"]
 
 # Learn names the one release of Knotrail that it was made for, so these two move together.
 [dependencies]
-knotrail = { version = "=0.10.2", default-features = false, features = ["ordered2"] }
+knotrail = { version = "=0.10.3", default-features = false, features = ["ordered2"] }
 knotrail-learn = "=0.1.1"
 serde_json = "1"
 

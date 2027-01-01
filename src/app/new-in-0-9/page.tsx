@@ -63,7 +63,7 @@ export default function Page() {
 				]} /><Link href="/from-0-8" className="voice-system text-base inline-block border-b pb-1 mt-6" style={{ borderColor: "var(--color-accent)" }}>Move from v0.8 →</Link></div>
 			</section>
 			<Stability />
-			<Connection text="Every change, with its reasons, is in the changelog." links={[{ href: "/new", label: "WHAT IS NEW IN V0.10" }, { href: "/docs/changelog", label: "THE CHANGELOG" }, { href: "/record", label: "WHAT IS STILL OPEN" }, { href: "/get-started", label: "GET STARTED" }]} />
+			<Connection text="Every change, with its reasons, is in the changelog." links={[{ href: "/new-in-0-10", label: "WHAT WAS NEW IN V0.10" }, { href: "/docs/changelog", label: "THE CHANGELOG" }, { href: "/record", label: "WHAT IS STILL OPEN" }, { href: "/get-started", label: "GET STARTED" }]} />
 		</main>
 	);
 }
