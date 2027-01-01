@@ -1,21 +1,21 @@
 {
-	"commit": "815341748e0922c7e0fa709dacf3a785355232bd",
-	"tag": "v0.10.2",
+	"commit": "f04a89808be4a0db9850ba498cfebb458bb4a17a",
+	"tag": "v0.11.0",
 	"draft": false,
 	"files": {
-		"doubt.wasm": "db8804eb57815babf8b5ffa0ab5cf0d8a67e4a4d666ff385e58199bf12d07d8f",
-		"games.wasm": "a28ed084c07ce8a0242d51b0e0183d10568fc7ce7317be8fa0a9a112606fcc15",
-		"held.wasm": "b4ffa98e4336611c40e5d743d850f1e07207f4d187385b67052fbb449d02dc36",
-		"inside.wasm": "a8c2104abc401735d8d1bcecece139bb24442c4949362dcb679f7af25d5cde03",
-		"learner.wasm": "ca30ed96bd472996abaf99b7c1c0330a5ea1928e39b6b751fbde77fd8043cf11",
-		"lessons.wasm": "854ed590fb7d5e7758dbed2bb189b2698467818ea7851da412c0c36f5b4d4d2d",
-		"remains.wasm": "85ff9af3c623f69564beabf45ba7a9e893ec618076311c17b56856120c14ea4e",
-		"replace.wasm": "bd9b97b90d168dfb2eacbcb45e0d40a48c88eb4b8c0787ff1d7d8758090e12ea",
-		"restart.wasm": "20d15f9b2bebad336cedfd8de58c25300dcb0dbb8fc4d3b443a9c1be129270c3",
-		"steps.wasm": "0c0a0391ed1ece0d157e6f96dfba6ab6257172462edcac6b5c13e24ee15d5623",
-		"stories.wasm": "722f95b6fc91e5a3fc5270fe813138cce3e774e48067f0fd4f3438adb3bbab94",
-		"sudoku.wasm": "e948b2acafac3a1190f2e31a75f797f02660bde4c5f6d2b9bc7ab3e005199305",
-		"timelines.wasm": "543328ad8855f209a74c7ab52855e5f3c9a37f8ad17f6036552d54bafcc4fcd9",
-		"knotrail.wasm": "9a4959cee80e8d4b47dac589a70685f2cea134692db60fc89d0db1f82729636e"
+		"doubt.wasm": "c60b03dedc92f7a51d01f6cd02a064fc416578681c8925c01f21ee22c73415b5",
+		"games.wasm": "8855a57ac22eab7e2096ba2d1e2ba71265aecfa93ec558296adde60fe87abad2",
+		"held.wasm": "b05749678b76b5526701d9d996397a3813f6296e42f7f5dbf40ba63d544cde26",
+		"inside.wasm": "cbba002063c2effc1b5da1ed27f0d78f3ba311ccd9685ccc430b8cc07b3960ec",
+		"learner.wasm": "fb68beb3f975a419f1934917556e893104fd95569dc116f16880f0b683233bd8",
+		"lessons.wasm": "bea343be682ad1f21addf4a0bcd4c0322b1f2953b8e71f95f60c31fc19f25ef9",
+		"remains.wasm": "018ca849e0a5c9d3220fab3ea8a9d6433f31c49afb74407d1de7f60dc2a81298",
+		"replace.wasm": "95715a630c00a2f39a434ea18201072628a320eda78aef946afe51037cee2f30",
+		"restart.wasm": "44c665e060325333ef87b71ea24bbcecd3d6416650971ddbf78bcf33e1d80ae8",
+		"steps.wasm": "4dd312523209fcadd02033bd1af433ab6f71489f51b45b0b1c5ba1909f706d66",
+		"stories.wasm": "43e22cb1d71ab5f33b00afb4ee679e28c41434ec5d4c7837ce3c2d14aa3d115e",
+		"sudoku.wasm": "d9d49e3503fd6b4b2f1a14150a615e2ea112316d7e598fa5a3ada7ca9348242f",
+		"timelines.wasm": "6c97d6e00dd15a5cded9f7d3f296fb0c01e579ad0c0ecb780fba3f51f48114a4",
+		"knotrail.wasm": "0432593799245ee3eb0e3681c6d3485f146c1085a3a1f04d13e6c530ad14054f"
 	}
 }
