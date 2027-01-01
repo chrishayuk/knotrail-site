@@ -23,7 +23,7 @@ const DOCS: [slug: string, path: string][] = [
 	["overview", "docs/README.md"], ["getting-started", "docs/getting-started.md"], ["cli", "docs/cli.md"], ["workbench", "workbench/README.md"],
 	["architecture", "docs/architecture.md"], ["adopting", "docs/adopting.md"], ["query-planning", "docs/query-planning.md"],
 	["storage-format", "docs/storage-format.md"], ["session-format", "docs/session-format.md"], ["bindings", "docs/bindings.md"],
-	["ordered2", "docs/ordered2.md"], ["ordered2-format", "docs/ordered2-format.md"], ["compute", "docs/compute.md"], ["substitution", "docs/substitution.md"],
+	["ordered2", "docs/ordered2.md"], ["ordered2-format", "docs/ordered2-format.md"], ["compact-storage", "docs/compact-storage.md"], ["dense-format", "docs/dense-format.md"], ["compute", "docs/compute.md"], ["substitution", "docs/substitution.md"],
 	["performance", "docs/performance.md"], ["conformance", "docs/conformance.md"], ["roadmap", "roadmap.md"], ["changelog", "CHANGELOG.md"],
 ];
 const docs = DOCS.map(([slug, path]) => {

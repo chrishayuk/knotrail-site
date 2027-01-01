@@ -11,7 +11,7 @@ crate-type = ["cdylib", "rlib"]
 # sqlite brings Knotrail's Repository and Sessions, which keep what was learned.
 # SQLite is C, so the build for the browser needs a C compiler for WASI: see the README.
 [dependencies]
-knotrail = { version = "=0.10.2", default-features = false, features = ["compute", "sqlite"] }
+knotrail = { version = "=0.11.0", default-features = false, features = ["compute", "sqlite"] }
 
 [profile.release]
 opt-level = "s"

@@ -9,7 +9,7 @@ description = "Replace a computation on knotrail.org: an ordinary consumer of Kn
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-knotrail = { version = "=0.10.2", default-features = false, features = ["compute"] }
+knotrail = { version = "=0.11.0", default-features = false, features = ["compute"] }
 
 [profile.release]
 opt-level = "s"

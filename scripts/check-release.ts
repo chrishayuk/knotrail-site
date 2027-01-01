@@ -7,7 +7,7 @@ import { CORRECTED, LATER } from "../src/data/docs";
 import operations from "../src/data/operations.json";
 import recovery from "../src/data/recovery.json";
 import wasm from "../src/data/wasm.json";
-import { VERSION } from "../src/data/version";
+import { LEARN_ENGINE, VERSION } from "../src/data/version";
 
 const faults: string[] = [];
 const made: Record<string, { commit: string; tag: string | null; draft: boolean }> = { "The guides": docs, "The operations": operations, "The recordings": runs, "The recordings of damage": recovery, "The programs in the browser": wasm };
@@ -21,9 +21,11 @@ if (LATER.guides.length && (CORRECTED.version !== VERSION || LATER.commit !== CO
 // A playground demo built from a commit runs an engine that nobody can install.
 for (const demo of readdirSync("playground")) {
 	if (!existsSync(`playground/${demo}/Cargo.toml`)) continue;
+	// Learn can be a release behind, and says which one it needs.
+	const wanted = demo === "lessons" ? LEARN_ENGINE : VERSION;
 	const pin = readFileSync(`playground/${demo}/Cargo.toml`, "utf8").match(/^knotrail = .*$/m)?.[0] ?? "";
 	if (/\b(git|path) = /.test(pin)) faults.push(`playground/${demo} is built from a commit of Knotrail, not from a release.`);
-	else if (!pin.includes(`version = "=${VERSION}"`)) faults.push(`playground/${demo} is pinned to another version than ${VERSION}.`);
+	else if (!pin.includes(`version = "=${wanted}"`)) faults.push(`playground/${demo} is pinned to another version than ${wanted}.`);
 }
 for (const name of readdirSync("public")) if (name.endsWith(".wasm") && (wasm.files as Record<string, string>)[name] !== createHash("sha256").update(readFileSync("public/" + name)).digest("hex")) faults.push(`public/${name} is not the file that scripts/wasm.mjs built.`);
 if (faults.length) { console.error(faults.join("\n") + "\nSee \"For a new release\" in README.md."); process.exit(1); }
