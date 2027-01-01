@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { CONTENDERS, contender, type Era, ERAS } from "@/data/zero/players";
+import { ended } from "@/lib/zero/replay";
 import { Board, landed } from "./Board";
 import { Attention, colours, count, Failed, lean, nameOf, SeatCard } from "./Parts";
 import { Review } from "./Review";
@@ -59,7 +60,7 @@ export function Arena() {
 				<Failed why={match.error} />
 			</div>
 			<div className="z-side">
-				{explain && over ? <Review match={match} seats={seats} tints={tints} /> : <section className="z-panel">
+				{explain && (over || ended(line)) ? <Review match={match} seats={seats} tints={tints} /> : <section className="z-panel">
 					<h2>Set up a match</h2>
 					<div className="z-tabs" role="group" aria-label="Ready-made matches">{PAIRS.map(([name, x, y]) => <button key={name} type="button" aria-pressed={a === x && b === y} onClick={() => { setA(x); setB(y); reset(); }}>{name}</button>)}</div>
 					<Pick label="One player" value={a} onChange={(id) => { setA(id); reset(); }} />

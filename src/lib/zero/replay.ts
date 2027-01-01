@@ -22,6 +22,8 @@ export function replay(moves: string): { cells: number[]; last: number; line: nu
 	}
 	return { cells, last, line: [...line] };
 }
+/** A game can be over while an earlier moment of it is on the board. */
+export const ended = (moves: string) => moves.length === 42 || replay(moves).line.length > 0;
 const game = (index: number, moves: string, points: number, spent: [number, number][]): Game => ({ index, moves, spent, result: points === 0 ? "won" : points === 1 ? "drew" : "lost", zero: index % 2 ? 0 : 1 });
 /** The record of one match. ARENA moves first in the even games, and its points are counted in halves. */
 export function games(text: string, direct: boolean): Game[] {
