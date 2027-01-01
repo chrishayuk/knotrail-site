@@ -1,0 +1,259 @@
+.representation {
+	--line: var(--color-mist);
+	--blue: #192838;
+	--fire: #ff9666;
+	padding-bottom: 6rem;
+}
+.representation header {
+	padding-block: 2.1rem 2rem;
+}
+.representation nav,
+.rp-legend,
+.rp-board figcaption,
+.rp-track,
+.rp-actions,
+.rp-choices,
+.rp-coords {
+	display: flex;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 0.45rem;
+}
+.representation nav,
+.rp-controls small,
+.rp-board figcaption,
+.rp-legend,
+.rp-track,
+.rp-coords,
+.rp-lab code {
+	font:
+		500 0.78rem/1.5 var(--font-geist-mono),
+		monospace;
+}
+.representation nav a {
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+.representation h1 {
+	margin: 1.75rem 0 0.85rem;
+	font-size: clamp(2.7rem, 6vw, 6rem);
+	line-height: 0.99;
+	letter-spacing: -0.035em;
+}
+.representation header p {
+	font-size: clamp(1rem, 1.55vw, 1.32rem);
+	max-width: 68ch;
+	line-height: 1.45;
+}
+.rp-lab {
+	row-gap: 1.3rem;
+	align-items: start;
+}
+.rp-lab button,
+.rp-lab summary {
+	cursor: pointer;
+	transition: background-color 0.15s;
+}
+.rp-lab button:disabled {
+	opacity: 0.4;
+	cursor: default;
+}
+.rp-lab button:focus-visible,
+.rp-lab summary:focus-visible {
+	outline: 3px solid #2981da;
+	outline-offset: 2px;
+}
+.rp-track button {
+	flex: 1;
+	border-top: 3px solid var(--line);
+	text-align: left;
+	padding-top: 0.4rem;
+}
+.rp-track button[aria-current],
+.rp-track button:hover {
+	border-color: var(--fire);
+}
+.rp-board {
+	color: #faf6ef;
+	background: var(--blue);
+	padding: 1.1rem 1.35rem;
+	border-radius: 8px;
+}
+.rp-board svg {
+	display: block;
+	width: 100%;
+	max-height: 51vh;
+	margin: 0.95rem auto;
+}
+.rp-board svg text {
+	fill: #c0d2de;
+	font:
+		500 0.23px var(--font-geist-mono),
+		monospace;
+	text-anchor: middle;
+}
+.rp-board svg text.rp-num {
+	fill: #101f2f;
+	font-size: 0.29px;
+	font-weight: 750;
+}
+.rp-controls {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+	padding: 0 0 0 1rem;
+	min-width: 0;
+}
+.representation h2 {
+	font-size: clamp(2rem, 3.15vw, 3.6rem);
+	line-height: 1.06;
+	letter-spacing: -0.02em;
+}
+.rp-controls h2 {
+	margin: 0.5rem 0 0.8rem;
+}
+.rp-controls p,
+.representation article p,
+.rp-lab details p {
+	line-height: 1.5;
+	max-width: 66ch;
+}
+.rp-status {
+	border-left: 3px solid var(--fire);
+	padding: 0.3rem 0 0.3rem 1rem;
+	margin-top: 1.2rem;
+}
+.rp-status p {
+	font-size: 0.92rem;
+}
+.rp-controls pre {
+	margin-top: 1rem;
+}
+.rp-choices {
+	justify-content: start;
+	gap: 0.24rem;
+}
+.rp-lab button:not(.rp-track button) {
+	border: 1px solid var(--line);
+	padding: 0.5rem 0.7rem;
+	border-radius: 4px;
+	font-size: 0.86rem;
+}
+.rp-lab .rp-choices button {
+	flex: 1;
+	min-width: 2rem;
+	font-variant-numeric: tabular-nums;
+}
+.rp-lab button[aria-pressed="true"],
+.rp-actions button:last-child,
+.rp-lab button:not(.rp-track button):enabled:hover {
+	background: var(--blue);
+	color: white;
+}
+.rp-intervene {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem;
+}
+.rp-actions {
+	border-top: 1px solid var(--line);
+	padding-top: 1rem;
+	margin-top: auto;
+}
+.rp-lab details {
+	border-block: 1px solid var(--line);
+	padding: 1.15rem 0;
+	overflow-wrap: anywhere;
+}
+.rp-lab details p,
+.rp-lab code,
+.rp-lab ul,
+.representation article p {
+	display: block;
+	margin-top: 1rem;
+}
+.rp-lab li {
+	font-size: 0.88rem;
+	padding: 0.45rem 0;
+	border-top: 1px solid var(--line);
+}
+.rp-lab li b {
+	display: inline-block;
+	min-width: 9rem;
+}
+.representation article {
+	padding-top: 4rem;
+	row-gap: 2rem;
+}
+.representation table {
+	width: 100%;
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+}
+.representation caption {
+	text-align: left;
+	font-weight: 600;
+	margin-bottom: 0.7rem;
+}
+.representation th,
+.representation td {
+	padding: 0.5rem 0;
+	border-bottom: 1px solid var(--line);
+}
+.representation th:first-child {
+	text-align: left;
+}
+.representation tbody th {
+	font-weight: 400;
+}
+@media (max-width: 1023px) {
+	.rp-controls {
+		padding: 0;
+	}
+	.rp-board {
+		padding: 0.9rem;
+	}
+	.rp-board svg {
+		max-height: 44vh;
+	}
+}
+@media (max-width: 550px) {
+	.rp-legend,
+	.rp-board figcaption,
+	.representation nav {
+		font-size: 0.68rem;
+	}
+	.rp-controls {
+		gap: 0.7rem;
+	}
+	.representation header {
+		padding-block: 1.3rem;
+	}
+	.rp-lab {
+		row-gap: 0.75rem;
+	}
+	.rp-lab .rp-choices button {
+		min-width: 2.25rem;
+	}
+	.representation table {
+		font-size: 0.86rem;
+	}
+}
+.rp-lab .rp-patterns {
+	display: grid;
+	grid-template-columns: repeat(13, minmax(0, 1fr));
+}
+.rp-lab .rp-patterns button[aria-pressed] {
+	padding-inline: 0;
+	min-width: 0;
+}
+.rp-lab button[aria-pressed="true"],
+.rp-actions button:last-child:enabled {
+	color: var(--blue);
+	background: var(--fire);
+}
+@media (max-width: 1190px) {
+	.rp-lab .rp-patterns {
+		grid-template-columns: repeat(7, minmax(0, 1fr));
+	}
+}
