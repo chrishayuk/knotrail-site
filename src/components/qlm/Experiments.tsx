@@ -111,7 +111,7 @@ export function Lesson({ view }: { view: string }) {
 	}
 	return (
 		<div className="lab">
-			<p className="eyebrow">Recorded Rust CLI · Foundation 1</p>
+			<p className="eyebrow">Recorded Rust CLI · default learner</p>
 			<p>{!["prediction", "playground"].includes(view) && "Four stories repeat 25 times each. "}Jo has a red ball, Ada a blue kite, Ben a gold boat and Eve a green hat. Try changing the name.</p>
 			<p>Choose a recorded prompt to inspect its prediction.</p>
 			<div className="toolbar">

@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { bytes, format, percent, reach, show, type Analysis, type Unit } from "@/lib/qlm";
+import { bytes, format, percent, reach, show, source, type Analysis, type Unit } from "@/lib/qlm";
 import samples from "@/lib/qlm/pieces.json";
 import history from "@/lib/qlm/snapshots.json";
 import graph from "@/lib/qlm/measured.json";
@@ -92,6 +92,7 @@ export function Compare() {
 					>
 						<option value="v11">v11 · 71,260</option>
 						<option value="v12">v12 · Unigram 16K</option>
+						<option value="o200k">GPT-4o · o200k_base</option>
 					</select>
 				)}
 			</div>
@@ -100,10 +101,11 @@ export function Compare() {
 				<div className="toolbar">
 					<button onClick={() => change(sentence)}>Garden sentence</button>
 					<button onClick={() => change("unhappiness")}>unhappiness</button>
+					{arm === "o200k" && <button onClick={() => change(" unhappiness")}>␣unhappiness, with a space in front</button>}
 				</div>
 			)}
 			{mode === 1 && !pieces.length && (
-				<p>Subword traces are recorded for the two examples above. Choose Words, UTF-8 or QLM to explore your edit.</p>
+				<p>Subword traces are recorded for the examples above. Choose Words, UTF-8 or QLM to explore your edit.</p>
 			)}
 			{units.length > 0 && text.trim() && (
 				<>
@@ -157,7 +159,9 @@ export function Compare() {
 						{
 							[
 								"Browser illustration · A fixed, case-sensitive word list from ten synthetic lines. Unseen spellings map to UNK. Punctuation stays attached.",
-								"Recorded tokenizer · ▁ marks the word boundary. Select any piece to highlight up to three consecutive inputs.",
+								arm === "o200k"
+									? "Recorded from OpenAI’s published o200k_base tokenizer, the one GPT-4o uses · ▁ marks a space inside a piece. A space in front changes the pieces."
+									: "Recorded tokenizer · ▁ marks the word boundary. Select any piece to highlight up to three consecutive inputs.",
 								"Computed in your browser · Each pair of hexadecimal digits is one byte. Spaces survive, and one character may occupy several bytes.",
 								"Browser lookup · Contributing UTF-8 spans recorded in the 100-story synthetic graph. Word boundaries here are handles for exploring overlaps. A span can cross them.",
 							][mode]
@@ -287,6 +291,20 @@ export function Growth() {
 				<strong>Could this happen by chance?</strong> Yes. We shuffled the letters, spaces and punctuation in the 100-story lesson.
 				All 64 shuffles produced at least one passing piece. Across those runs, 1,290 of 25,312 recorded candidates passed (5.10%).
 				Passing alone tells us little about meaning or performance on new stories.
+			</p>
+			<p className="note">
+				<strong>And with nothing there to find?</strong> A separate study gave the same rule random letters, a to h, 64 times. Every one of the 64
+				runs kept at least one piece: 3,768 of 98,068 candidates (3.8%). The same happened in all 64 runs where some letters were commoner than
+				others.
+			</p>
+			<p className="note">
+				<strong>Does the rule help on ordinary stories?</strong> Slightly. Four models each learned from 1,000 stories and were scored on the next
+				100. Using only the pieces that passed beat using every recorded piece on 235 of the 400 stories and lost on 165. The saving was 1,303
+				bits, about a third of one per cent. About one recorded piece in fifteen passed. A stricter rule that kept no random pieces lost on all
+				400. These are development measurements on stories used in earlier research.{" "}
+				<a className="action" href={source.replace("/tree/", "/blob/") + "/docs/lexical-qualification.md"}>
+					Read the measurements →
+				</a>
 			</p>
 			<details>
 				<summary>How we tested shuffled text</summary>
