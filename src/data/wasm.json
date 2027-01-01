@@ -15,6 +15,7 @@
 		"stories.wasm": "a578ae3062adc83bb68589f0875f583fb9de98c1bbe275f5054670c6ef5277af",
 		"sudoku.wasm": "08597d62077c382fd605bb7e0a71e2dea701d4d976ab165e3b7e80aee3f85b67",
 		"timelines.wasm": "4fa8c47a11cfa53b1d7b7b4be93d97ab4004800bb2fcf1a0e75b8d6fe6df28a3",
-		"knotrail.wasm": "7bd3590fab21dddb3ae0661f3da6740e36db5804da583367de97b0fb59c654af"
+		"knotrail.wasm": "7bd3590fab21dddb3ae0661f3da6740e36db5804da583367de97b0fb59c654af",
+		"language.wasm": "0249b4ddd0ee7c2a93744deafcf5ed979afe551b5224e33e377a7b54592b2a45"
 	}
 }

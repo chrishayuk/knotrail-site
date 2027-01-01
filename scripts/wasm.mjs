@@ -1,5 +1,6 @@
 // Build what runs in the browser, and note which engine it came from.
 // node scripts/wasm.mjs /path/to/clean/knotrail
+// With names after it, only those programs are built, and the others stay as they were noted.
 // Needs zig, for the C in SQLite, and: rustup target add wasm32-wasip1
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -20,17 +21,21 @@ const flags = [...(process.env.RUSTFLAGS?.split(" ").filter(Boolean) ?? []), ...
 const unnamed = { CARGO_ENCODED_RUSTFLAGS: flags.join("\x1f"), CFLAGS_wasm32_wasip1: [process.env.CFLAGS_wasm32_wasip1, ...called.map(([path, name]) => `-ffile-prefix-map=${path}=${name}`)].filter(Boolean).join(" ") };
 const built = (dir) => join(process.env.CARGO_TARGET_DIR ?? join(dir, "target"), triple, "release");
 
-const files = {};
+const only = process.argv.slice(3), noted = JSON.parse(readFileSync("src/data/wasm.json", "utf8"));
+if (only.length && (from.draft || noted.tag !== from.tag)) throw new Error("The other programs come from another release. Build them all.");
+const files = only.length ? noted.files : {};
 const keep = (path, name) => { copyFileSync(path, `public/${name}`); files[name] = createHash("sha256").update(readFileSync(path)).digest("hex"); };
 for (const demo of readdirSync("playground")) {
 	const dir = join("playground", demo);
-	if (!existsSync(join(dir, "Cargo.toml")) || !existsSync(join(dir, "src/lib.rs"))) continue;
+	if (!existsSync(join(dir, "Cargo.toml")) || !existsSync(join(dir, "src/lib.rs")) || (only.length && !only.includes(demo))) continue;
 	cargo(dir, ["test", "--release", "--locked"]);
 	cargo(dir, ["build", "--release", "--locked", "--lib", "--target", triple], unnamed);
 	keep(join(built(dir), demo + ".wasm"), demo + ".wasm");
 }
 // The command line tool itself, for the Try it page. Its release profile is set here, small for the web.
+if (!only.length) {
 const small = { CARGO_PROFILE_RELEASE_OPT_LEVEL: "s", CARGO_PROFILE_RELEASE_LTO: "true", CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "1", CARGO_PROFILE_RELEASE_PANIC: "abort", CARGO_PROFILE_RELEASE_STRIP: "true" };
 cargo(repo, ["build", "--release", "--locked", "-p", "knotrail-cli", "--target", triple], { ...small, ...unnamed });
 keep(join(built(repo), "knotrail.wasm"), "knotrail.wasm");
-writeFileSync("src/data/wasm.json", JSON.stringify({ ...from, files }, null, "\t") + "\n");
+}
+writeFileSync("src/data/wasm.json", JSON.stringify({ ...(only.length ? noted : from), files }, null, "\t") + "\n");

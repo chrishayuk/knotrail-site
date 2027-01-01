@@ -1,0 +1,299 @@
+{
+	"machine": "627d421f6790d3f6b544766378fa091a70061adc",
+	"research": "ab411f8cdd4fc827c039b604f8fe6120372848f4",
+	"open": {
+		"commit": "27f5a5e2b3d49e7589725483c7a15425a38cfad3",
+		"questions": [
+			3,
+			3,
+			3,
+			6,
+			3,
+			4,
+			4,
+			3,
+			3
+		],
+		"exact": [
+			1174,
+			1174,
+			1174,
+			1174,
+			1174,
+			1174,
+			1174,
+			1174,
+			1174
+		],
+		"sentences": 122904,
+		"extra": [
+			0,
+			0,
+			0,
+			0,
+			0,
+			0,
+			0,
+			0,
+			0
+		],
+		"accepts": 1092,
+		"wrong": 0,
+		"reads": 1092,
+		"labels": [
+			[
+				"PI(V(ETONNE),PH(V(CONSTATE),SN(GAETANE),SN(BENOIT)),PH(V(DETRUIT),SN(BEAUCEVILLE),SN(RICHARD)))",
+				"LA DESTRUCTION DE RICHARD PAR BEAUCEVILLE EST ETONNE PAR LE FAIT QUE BENOIT EST CONSTATE PAR GAETANE ."
+			],
+			[
+				"PI(V(DETRUIT),SN(BENOIT),PH(V(ETONNE),PH(V(ETONNE),SN(RICHARD),SN(GAETANE)),SN(BEAUCEVILLE)))",
+				"LE FAIT QUE L ETONNEMENT DE GAETANE PAR RICHARD ETONNE BEAUCEVILLE EST DETRUIT PAR BENOIT ."
+			],
+			[
+				"PI(V(DETRUIT),PH(V(CONSTATE),SN(BEAUCEVILLE),SN(BENOIT)),PH(V(CONSTATE),SN(BENOIT),SN(GAETANE)))",
+				"LA CONSTATATION DE BENOIT PAR BEAUCEVILLE DETRUIT QUE BENOIT CONSTATE GAETANE ."
+			]
+		],
+		"staged": {
+			"first-3": 0,
+			"first-8": 0,
+			"first-16": 209,
+			"first-24": 1174,
+			"active": 1174,
+			"pairs-only": 0
+		},
+		"renamed": 1092,
+		"unmarked": 172
+	},
+	"hidden": {
+		"commit": "e7a357fababc48e0e2e62f2a0fbd7b6afe67054e",
+		"choices": 456353800,
+		"enough": 53406,
+		"sets": [
+			0,
+			15,
+			1174
+		],
+		"firstSets": [
+			[
+				1,
+				0
+			],
+			[
+				2,
+				0
+			],
+			[
+				3,
+				0
+			],
+			[
+				8,
+				337
+			],
+			[
+				16,
+				1174
+			],
+			[
+				24,
+				1174
+			]
+		],
+		"guarded": 172,
+		"relaxed": 1079,
+		"recognised": 1092,
+		"meant": 1092,
+		"one": 256,
+		"ambiguous": 836,
+		"asked": 1758,
+		"settled": 1092,
+		"labels": [
+			53,
+			174,
+			1150
+		]
+	},
+	"trees": {
+		"branch": 128,
+		"chain3": 128,
+		"chain4": 128,
+		"deep": 298,
+		"deep-seen": 300
+	},
+	"sentences": 77976,
+	"models": {
+		"place": {
+			"rules": 36,
+			"exact": 35,
+			"extra": 373448,
+			"missed": 0,
+			"read": 1584
+		},
+		"order": {
+			"rules": 48,
+			"exact": 35,
+			"extra": 68022,
+			"missed": 0,
+			"read": 1584
+		},
+		"full": {
+			"rules": 60,
+			"exact": 982,
+			"extra": 0,
+			"missed": 0,
+			"read": 1584
+		}
+	},
+	"bought": [
+		96,
+		30,
+		0
+	],
+	"balanced": 982,
+	"random": [
+		0,
+		4,
+		5,
+		7,
+		7,
+		8,
+		12,
+		26,
+		39,
+		62,
+		64,
+		90,
+		116,
+		121,
+		127,
+		239
+	],
+	"transfer": [
+		{
+			"verb": "CONSTATE",
+			"lessons": 86,
+			"inferred": 12,
+			"exact": 256,
+			"of": 256
+		},
+		{
+			"verb": "DETRUIT",
+			"lessons": 86,
+			"inferred": 12,
+			"exact": 256,
+			"of": 256
+		},
+		{
+			"verb": "ETONNE",
+			"lessons": 86,
+			"inferred": 12,
+			"exact": 256,
+			"of": 256
+		}
+	],
+	"sample": [
+		{
+			"policy": "cycle",
+			"at": [
+				{
+					"requests": 75,
+					"right": 0,
+					"of": 64
+				},
+				{
+					"requests": 150,
+					"right": 0,
+					"of": 64
+				},
+				{
+					"requests": 300,
+					"right": 9,
+					"of": 64
+				},
+				{
+					"requests": 600,
+					"right": 54,
+					"of": 64
+				},
+				{
+					"requests": 1200,
+					"right": 64,
+					"of": 64
+				}
+			]
+		},
+		{
+			"policy": "weak",
+			"at": [
+				{
+					"requests": 75,
+					"right": 0,
+					"of": 64
+				},
+				{
+					"requests": 150,
+					"right": 0,
+					"of": 64
+				},
+				{
+					"requests": 300,
+					"right": 7,
+					"of": 64
+				},
+				{
+					"requests": 600,
+					"right": 58,
+					"of": 64
+				},
+				{
+					"requests": 1200,
+					"right": 64,
+					"of": 64
+				}
+			]
+		}
+	],
+	"execution": [
+		{
+			"events": null,
+			"frame": 1,
+			"nodes": 17034,
+			"roots": 982,
+			"step": 0,
+			"strings": 77976,
+			"withheld": 0
+		},
+		{
+			"events": 649,
+			"frame": 1,
+			"nodes": 17034,
+			"roots": 982,
+			"step": 1,
+			"strings": 52416,
+			"withheld": 324
+		},
+		{
+			"events": 649,
+			"frame": 1,
+			"nodes": 17034,
+			"roots": 982,
+			"step": 2,
+			"strings": 77976,
+			"withheld": 0
+		}
+	],
+	"corrections": 108,
+	"withdrawals": 150,
+	"harmless": 144,
+	"files": {
+		"qsys.wasm": "940510e981bf5cff938b302f51fec55f545b2e47bbe1bd560368e3e5abf91e58",
+		"paraphrase.q": "2425b59a611e5ffcd5de26476dc2f9d59b43ec72d8df28927349b33ec0446e62",
+		"seed.tsv": "a4f427a954e1d833cc58abdf9fa892d3760890a1240e1e555f60a6d16878fc85",
+		"queries.tsv": "1a3d41d35fae1178a649a936f343ec37ca3bc0ffa5e09c97539c2c3cec5b4d00",
+		"cases.json": "b7e722b025d91477575121c0cc38d10edb0b5ed5cbec14ae3dd9707f08083e39",
+		"sentences.txt": "1dc4abe313ceb4c8ec9ad813143747c81e2b29d7328cddb709d92d87893c798f",
+		"meanings.json": "d8cae496899606cc86ff04acaaeccb5620d6d999db1a5e9b5758944bf907f067",
+		"ambiguous.json": "632e886fc4626c3d4f997170ad608380632247af9faf6ed9d1aaa32ea0828bb3"
+	}
+}

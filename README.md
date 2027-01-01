@@ -23,6 +23,7 @@ The Knotrail website, built with HAUSE on the same stack as vindex3.org.
 - **How much should I remember?** corrects one mistake in the same `playground/held`. The visitor chooses the limit and how far back it was, and every count comes from the engine.
 - **When learning goes wrong** runs `playground/doubt`: two builds of one program with the same version, one of them wrong. Doubt, refusal and learning again are Knotrail's own. `src/lib/doubt.ts` is the way in.
 - **What happens when you forget?** runs `playground/remains` twice: scales that learn, let their results go, are corrected and keep both histories, and second ones that let nothing go. The page shows how many steps ran only because their results were gone. `src/lib/remains.ts` is the way in.
+- **Q-systems** (`/qsystems`) tells how the rules of a 1969 machine were learned from examples. `/qsystems/present` shows the same demos for a camera: right for the next step, down for the next scene, H for a clean screen.
 - **Try it, Tutorials and Commands** show the same small change three ways: press a button, watch it, type it. Try it runs the real `knotrail` command line tool, built for the browser as `public/knotrail.wasm`.
 - **Docs** are the project's own guides, unedited, each with a plain introduction from `src/data/plain.ts`.
 
@@ -71,6 +72,10 @@ npm run build
 | `public/zero`, `src/data/zero/*.json` | Zero's engine, players, history and recorded results, from the Zero repository: `web/build.sh SITE HISTORY_DIR`. It runs the engine's tests first. The championship's games are copied as they were recorded, and the site's test plays all of them again. Zero is built on Knotrail v0.8.0, the version of its experiments, so `check:release` leaves it alone and `tests/zero.test.ts` checks it instead. `LICENSE.txt` and `NOTICE.txt` are kept by hand |
 | `public/zero/iii`, and `championship2.json`, `board2.json`, `discovery.json` in `src/data/zero` | Zero III and its records, from the Zero repository at `61b2781`. The program only names a column, so no page shows visits or values for it. `tests/discovery.test.ts` compares it with the native program's moves in `tests/fixtures/zero-iii.json` and replays its games. The search in `src/lib/zero/miner.ts` and the rule in `rule.ts` are written again for the page and tested against the records |
 | `hause.lock.json` | HAUSE at one commit | See HAUSE's SYNC.md |
+
+| `public/qsystems`, `src/data/qsystems/results.json` | The rebuilt 1969 machine at one commit of q-systems, and the records of ACQUIRE-Q at two commits of ORGANISE | `node scripts/qsystems.mjs ../../esoteric/q-systems ../../organise ../../esoteric/q-lm` |
+| `src/lib/qsystems/learner.ts`, `surface.ts` | The two learners of ACQUIRE-Q, written again in TypeScript. `tests/qsystems.test.ts` compares it with the records and with the 1969 machine | By hand, when the research changes |
+| `public/language.wasm` | `playground/language`, the learned grammar on Knotrail | `node scripts/wasm.mjs /path/to/clean/knotrail language` builds only this one |
 
 ### For a new release
 

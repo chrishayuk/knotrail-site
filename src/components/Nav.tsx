@@ -2,6 +2,7 @@ import { ModeToggle } from "@chrishayuk/hause/components/ModeToggle";
 import { NavShell, type NavLink } from "@chrishayuk/hause/components/NavShell";
 import { ACTS, CHAPTERS } from "@/data/chapters";
 import { REPO } from "@/data/docs";
+import { PAGES as Q_PAGES } from "@/data/qsystems/story";
 import { ZERO_PAGES } from "@/data/zero/pages";
 
 /** The main sections are in the bar. The menu lists every page, so nothing has to be hunted for. */
@@ -50,6 +51,8 @@ const LINKS: NavLink[] = [
 	{ href: "/glimmer", label: "Explore Glimmer", panelOnly: true, group: "PLAYGROUND" },
 	{ href: "/explorer", label: "Follow a graph", panelOnly: true, group: "PLAYGROUND" },
 	...ZERO_PAGES.map((p): NavLink => ({ href: p.href, label: p.title, panelOnly: true, group: "ZERO" })),
+	{ href: "/qsystems", label: "A 1969 AI that learned", panelOnly: true, group: "Q-SYSTEMS" },
+	...Q_PAGES.map((p): NavLink => ({ href: p.href, label: p.title, panelOnly: true, group: "Q-SYSTEMS" })),
 	...ACTS.flatMap((act) => CHAPTERS.filter((c) => c.act === act.n).map((c): NavLink => ({ href: c.slug, label: c.name, panelOnly: true, group: act.title }))),
 ];
 export function Nav() {
