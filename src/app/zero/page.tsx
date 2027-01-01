@@ -55,7 +55,7 @@ export default function Page() {
 					<p>The discovery experiment was not told what wins. It saw boards from games that had not ended yet.</p>
 				</More>
 				<More title="What is still open?">
-					<p>Guided outscored ordinary search in the rematch. <Link href="/zero/doubts">How much came from learning alone?</Link> That still needs a test. The player that beat the network without search is two runs of Zero joined into one. Whether one unbroken run can get there is being tested. And Zero <Link href="/zero/evolution">forgets things it had learned</Link>. Keeping everything it learned while it learns more has worked for one computation, and not yet in general.</p>
+					<p>Guided outscored ordinary search in the rematch. <Link href="/zero/doubts">How much came from learning alone?</Link> That still needs a test. The player that beat the network without search is two runs of Zero joined into one. <Link href="/zero/championship/iv">Trained again from a new start</Link>, it beat the network again. How often that works is not known yet, nor whether one loop could do it alone. And Zero <Link href="/zero/evolution">forgets things it had learned</Link>. Keeping everything it learned while it learns more has worked for one computation, and not yet in general.</p>
 				</More>
 				<More title="What is running on these pages?">
 					<p>The frozen players from the experiments, in your browser, in the Rust code that was measured. There is no account and no server that thinks for them.</p>
