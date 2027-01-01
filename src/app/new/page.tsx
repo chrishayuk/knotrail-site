@@ -44,8 +44,8 @@ export default function Page() {
 			</Part>
 			<Part id="changes" title="Small changes stay small.">
 				<p>A later change is kept as what differs from before. These are the bytes for each change, scattered over a graph of five million nodes, with a thousand changes in a commit:</p>
-				<Figures head={["Changed", "v0.10", "Now", "Once compacted"]} rows={[["The weight of a connection", "6,708", "190", "126"], ["Where a connection leads", "15,069", "608", "469"]]} />
-				<p>A commit with a single change takes more: 845 and 1,898 bytes. Every version can still be opened.</p>
+				<Figures head={["Changed", "v0.10", "Now", "Once compacted"]} rows={[["The weight of a connection", "6,708", "199", "126"], ["Where a connection leads", "15,069", "633", "469"]]} />
+				<p>A commit with a single change takes more: 864 and 1,965 bytes. Every version can still be opened.</p>
 			</Part>
 			<Part id="before" title="Before you try it.">
 				<ol className="list-decimal pl-6 space-y-4">
