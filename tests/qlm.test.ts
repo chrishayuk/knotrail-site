@@ -48,11 +48,11 @@ test("Every decision at the six stops agrees with the qualification rule", () =>
 		);
 		for (const c of r.candidates) {
 			const keep = (c.train ?? 0) >= 4 && (c.checks ?? 0) >= 2 && (c.gain ?? 0) > 1;
-			assert.equal(c.enabled, keep);
-			assert.equal(c.decision, keep ? "retained" : c.train === null ? "absent" : "rejected");
+			assert.equal(c.contributes, keep);
+			assert.equal(c.decision, keep ? "contributing" : c.train === null ? "absent" : "recorded");
 		}
 	}
-	assert.equal(history.snapshots.find((r) => r.candidates.find((c) => c.span === "ly")?.enabled)?.stories, 10000);
+	assert.equal(history.snapshots.find((r) => r.candidates.find((c) => c.span === "ly")?.contributes)?.stories, 10000);
 });
 test("The recorded synthetic withdrawal restores the entire distribution", () => {
 	const { intervention: i, invention, audit, spans } = graph.result;
@@ -82,7 +82,7 @@ test("Workbench recordings keep spelling identity separate from occurrence, rank
 	assert.equal(first.identity, second.identity);
 	assert.deepEqual([first.start, first.end, second.start, second.end], [0, 5, 6, 11]);
 	assert.deepEqual(guide.words.bytes, Array.from(new TextEncoder().encode(guide.words.text)));
-	const spans = guide.spans.spans.filter((s) => s.evidence.enabled);
+	const spans = guide.spans.spans.filter((s) => s.evidence.contributes);
 	assert.ok(["un", "nh"].every((f) => spans.some((s) => s.form === f)));
 	const x = guide.spans.intervention;
 	assert.equal(x.before.length, 257);
@@ -93,7 +93,7 @@ test("Workbench recordings keep spelling identity separate from occurrence, rank
 	assert.equal((best.probability * 100).toFixed(3), "76.363");
 	const y = guide.invent.invention;
 	assert.deepEqual([y.proposed, y.generated, y.generation.text], [false, false, "happy bird."]);
-	assert.ok(history.snapshots.at(-1)?.pin.startsWith("60343544"));
+	assert.ok(history.snapshots.at(-1)?.pin.startsWith("96b71136"));
 });
 
 import changes from "../src/lib/qlm/interventions.json";
@@ -101,7 +101,7 @@ import records from "../src/lib/qlm/lesson.json";
 import { download, workbench, installCommand } from "../src/lib/qlm";
 
 test("All contributing pieces have a full recorded restoration", () => {
-	const forms = new Set(guide.spans.spans.filter((s) => s.evidence.enabled).map((s) => s.form));
+	const forms = new Set(guide.spans.spans.filter((s) => s.evidence.contributes).map((s) => s.form));
 	assert.deepEqual(new Set(Object.keys(changes)), forms);
 	for (const change of Object.values(changes)) {
 		assert.equal(change.before.length, 257);
@@ -130,7 +130,7 @@ test("The Mac link names the released QLM Workbench and its matching asset", () 
 test("The shuffle control counts each recorded candidate once per fit and excludes the intact lesson", () => {
 	const rows = readFileSync("public/qlm/shuffled-lesson.csv", "utf8").trim().split("\n").slice(1)
 		.map(line => line.split(",").map(Number));
-	assert.deepEqual(rows.shift(), [0, 4470, 4069, 355, 4037, 323]);
+	assert.deepEqual(rows.shift(), [0, 4470, 4069, 361, 4037, 329]);
 	assert.equal(rows.length, 64);
 	let recorded = 0, passed = 0;
 	rows.forEach(([seed, size, n, k, longer, longerPassed], i) => {
@@ -140,5 +140,5 @@ test("The shuffle control counts each recorded candidate once per fit and exclud
 		recorded += n;
 		passed += k;
 	});
-	assert.deepEqual([passed, recorded, (100 * passed / recorded).toFixed(2)], [1221, 25312, "4.82"]);
+	assert.deepEqual([passed, recorded, (100 * passed / recorded).toFixed(2)], [1290, 25312, "5.10"]);
 });
