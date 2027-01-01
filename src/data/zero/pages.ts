@@ -1,6 +1,7 @@
 export const ZERO_PAGES = [
 	{ href: "/zero/connect-four", name: "Play", title: "Play against Zero", text: "Nine opponents, from one that knows nothing to Zero III. Afterwards, step back through the game and see where it was decided." },
 	{ href: "/zero/discovery", name: "Discover", title: "What Zero discovered", text: "It worked out how to win from unfinished games, and built a trap from that. Try to beat it." },
+	{ href: "/zero/overthinking", name: "Overthinking", title: "Can an AI overthink?", text: "Move through 10,000 simulations and see Zero abandon the winning move, then find it again." },
 	{ href: "/zero/evolution", name: "Evolution", title: "Watch it learn, and forget", text: "Drag through a hundred generations. See Zero learn to force a win, forget how, and find it again." },
 	{ href: "/zero/inside", name: "Inside", title: "Inside Zero", text: "Every decision is made of learned computations. Remove one and see what breaks." },
 	{ href: "/zero/arena", name: "Arena", title: "The Arena", text: "Pick two players, give them a budget and press play. Networks sit at the table too." },
