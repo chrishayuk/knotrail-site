@@ -157,5 +157,52 @@
    "Zero Direct",
    26.07
   ]
+ ],
+ "repeat": [
+  {
+   "a": "Zero, trained again",
+   "b": "ARENA",
+   "games": 4096,
+   "wdl": [
+    2090,
+    238,
+    1768
+   ],
+   "score": [
+    53.93,
+    52.79,
+    55.07
+   ]
+  },
+  {
+   "a": "Zero, trained again",
+   "b": "ARENA with a win and block check",
+   "games": 4096,
+   "wdl": [
+    2001,
+    257,
+    1838
+   ],
+   "score": [
+    51.99,
+    50.86,
+    53.12
+   ]
+  },
+  {
+   "a": "Zero, trained again",
+   "b": "Zero of the match",
+   "games": 4096,
+   "wdl": [
+    1874,
+    307,
+    1915
+   ],
+   "score": [
+    49.5,
+    48.49,
+    50.51
+   ]
+  }
  ]
 }
