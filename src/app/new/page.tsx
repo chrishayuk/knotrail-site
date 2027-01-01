@@ -29,10 +29,20 @@ export default function Page() {
 				<h1 className="col-span-12 voice-editorial text-5xl sm:text-7xl leading-none mt-4">Long runs in less memory.</h1>
 				<p className="col-span-12 md:col-span-8 voice-system text-lg sm:text-xl leading-relaxed opacity-85">You can now say how much a running calculation holds in memory. And if a result turns out to be wrong, Knotrail no longer forgets that something was learned from it.</p>
 			</header>
-			<section id="repair" className="hause-grid gap-y-6 py-16 border-t scroll-mt-24" style={LINE}>
-				<h2 className="col-span-12 lg:col-span-4 voice-editorial text-4xl sm:text-5xl leading-none">v0.10.2 is a repair.</h2>
+			<section id="visit" className="hause-grid gap-y-6 py-16 border-t scroll-mt-24" style={LINE}>
+				<h2 className="col-span-12 lg:col-span-4 voice-editorial text-4xl sm:text-5xl leading-none">v0.10.3 reads a whole graph in one pass.</h2>
 				<div className="col-span-12 lg:col-span-8 voice-system text-lg leading-relaxed opacity-85 space-y-4">
-					<p>In v0.10.0 and v0.10.1, a calculation in doubt could share its results when it was first saved. Another one in the same file could then learn wrong graphs from them without a word. v0.10.2 shares nothing of a calculation in doubt.</p>
+					<p>Some programs read all of a stored graph, or a large part of it. Until now they asked for one thing after another, and what was read could stay in memory. The new call <code>Graph::visit</code> goes through the graph once, in order, and keeps none of it.</p>
+					<p>On a graph of a million nodes and two million connections, it took between a quarter and a third of the instructions. With pieces checked as they are read, the highest memory fell from 162 to 11 MB.</p>
+					<p>If something is damaged, the pass ends there with an error. So count on what it gave you only once it has finished without one. Damage just behind the part you asked for can end it too.</p>
+					<p>It is a call for programs in Rust. Nothing else in the engine has changed. Files stay as they are, and files of v0.10.2 open without a step.</p>
+					<p><Link href="/docs/ordered2" className="underline underline-offset-4">The measurements, in the guide</Link></p>
+				</div>
+			</section>
+			<section id="repair" className="hause-grid gap-y-6 py-16 border-t scroll-mt-24" style={LINE}>
+				<h2 className="col-span-12 lg:col-span-4 voice-editorial text-4xl sm:text-5xl leading-none">v0.10.2 was a repair.</h2>
+				<div className="col-span-12 lg:col-span-8 voice-system text-lg leading-relaxed opacity-85 space-y-4">
+					<p>In v0.10.0 and v0.10.1, a calculation in doubt could share its results when it was first saved. Another one in the same file could then learn wrong graphs from them without a word. Since v0.10.2, nothing of a calculation in doubt is shared.</p>
 					<p>It needed three things. A result had been found to be wrong in the file. After that, a calculation that learns was saved for the first time, with operations that gave wrong results under the name of right ones. And another one used these results. If nothing was found to be wrong in your file, this fault cannot have hit it.</p>
 					<p><strong>The upgrade alone does not mend what was learned wrongly.</strong> That needs the steps in the guide. <code>knotrail audit</code> does not find such graphs.</p>
 					<p><Link href="/memory#known-fault" className="underline underline-offset-4">Were you hit, and how to recover</Link></p>
@@ -43,8 +53,8 @@ export default function Page() {
 				<div className="col-span-12 lg:col-span-8 voice-system text-lg leading-relaxed opacity-85 min-w-0">
 					<ol className="list-decimal pl-6 space-y-4">
 						<li><strong>Copy each repository, with its packs.</strong> The format of the files has not changed, but saved results can be the only copy there is.</li>
-						<li><strong>Look whether something was found to be wrong.</strong> The audit of v0.10.2 tells you, and writes nothing. Its answer has a part called <code>bases</code> then, and one called <code>results</code> if some that are saved can be wrong.<div className="mt-4"><CodeBlock kind="shell" name="look at one file" code="knotrail audit shop.db 1000" /></div></li>
-						<li><strong>If so, move every program to v0.10.2 before anything else is written.</strong> An older version that goes on writing can still share wrong results, and nothing in the file may show it.</li>
+						<li><strong>Look whether something was found to be wrong.</strong> An audit by v0.10.2 or later tells you, and writes nothing. Its answer has a part called <code>bases</code> then, and one called <code>results</code> if some that are saved can be wrong.<div className="mt-4"><CodeBlock kind="shell" name="look at one file" code="knotrail audit shop.db 1000" /></div></li>
+						<li><strong>If so, move every program to v0.10.2 or later before anything else is written.</strong> An older version that goes on writing can still share wrong results, and nothing in the file may show it.</li>
 					</ol>
 					<p className="mt-6">A save into such a file can be refused. Nothing is written then, and the running program keeps what it was told, so do not end it. <Link href="/doubt#refused" className="underline underline-offset-4">How to go on</Link>.</p>
 				</div>
@@ -52,7 +62,7 @@ export default function Page() {
 			<section id="less-work" className="hause-grid gap-y-6 py-16 border-t scroll-mt-24" style={LINE}>
 				<h2 className="col-span-12 lg:col-span-4 voice-editorial text-4xl sm:text-5xl leading-none">Checkpoints take less work.</h2>
 				<div className="col-span-12 lg:col-span-8 voice-system text-lg leading-relaxed opacity-85 space-y-4">
-					<p>v0.10.2 no longer searches the whole history again for each checkpoint that it reads. Training for 100,000 ticks, with a checked checkpoint every 100, took about a tenth of the instructions of v0.10.1. Files and answers are the same.</p>
+					<p>Since v0.10.2, Knotrail no longer searches the whole history again for each checkpoint that it reads. Training for 100,000 ticks, with a checked checkpoint every 100, took about a tenth of the instructions of v0.10.1. Files and answers are the same.</p>
 					<p>Checking a checkpoint of a graph that learns starts from the last one that counts, and not from the beginning. In short histories of up to 44 steps that runs 6 to 9 percent more operations than before.</p>
 					<p><Link href="/docs/changelog" className="underline underline-offset-4">All the figures, in the changelog</Link></p>
 				</div>

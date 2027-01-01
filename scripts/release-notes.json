@@ -1,4 +1,4 @@
 {
-	"version": "0.10.2",
-	"text": "v0.10.2. A repair for files in which a result was found to be wrong. In v0.10.0 and v0.10.1 a calculation in doubt could share its results when it was first saved, and another one could learn wrong graphs from them without a word. That is repaired. The upgrade alone does not mend what was learned wrongly: that needs the steps in the guide. After something was found to be wrong, a save can now be refused, because older versions may have left results that can be wrong and can be the only copy. Nothing is written then, and you say when they can go. So copy each file and its packs before you upgrade. Checkpoints in long runs take less work. The format of the files has not changed. If nothing was found to be wrong in a file, the fault cannot have hit it."
+	"version": "0.10.3",
+	"text": "v0.10.3. A way to read all or much of a stored graph once, in order, without keeping it. Graph::visit gives each node with its connections. On a graph of a million nodes it took between a quarter and a third of the instructions of asking for each one. If something is damaged, it ends there with an error, so what it gave is complete only if it ends without one. Nothing else in the engine has changed. Files stay as they are, and files of v0.10.2 open without a step."
 }

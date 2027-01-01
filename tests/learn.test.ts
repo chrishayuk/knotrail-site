@@ -8,7 +8,7 @@ const run = load(readFileSync("public/lessons.wasm"));
 
 test("the Learn page's story is what Knotrail Learn really finds", async () => {
 	const manifest = readFileSync("playground/lessons/Cargo.toml", "utf8"), teach = await run;
-	assert.ok(manifest.includes(`version = "=${VERSION}"`) && /^knotrail-learn = "=0\.1\.0"$/m.test(manifest));
+	assert.ok(manifest.includes(`version = "=${VERSION}"`) && /^knotrail-learn = "=0\.1\.1"$/m.test(manifest));
 	const tried = (topic: Topic, budget: number) => { const p = teach(topic, budget); return [p.control, p.withheld].map((t) => [t.steps[0].result.tried, Boolean(t.steps[0].result.rule)]); };
 	assert.deepEqual(tried("related", LESSONS.related.budget), [[16, true], [40, false]]);
 	assert.deepEqual(tried("unrelated", LESSONS.unrelated.budget), [[52, false], [49, true]]);
