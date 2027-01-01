@@ -16,7 +16,7 @@ export function Edition({ id }: { id: Id }) {
 	return (
 		<main className="z-page">
 			<header><h1>{name}</h1><p className="z-lede">{two ? "Zero III" : "Knotrail Zero"} against ARENA, a neural network trained by somebody else in the style of AlphaZero. It is not DeepMind&apos;s AlphaZero, which was never tested. The network has much the better instinct. Give both of them time to think, and see what happens.</p>
-				<nav className="z-tabs z-editions" aria-label="Edition"><Link href="/zero/championship">Championship III<small>The native rematch</small></Link>{(["ii", "i"] as const).map((e) => <Link key={e} href={EDITIONS[e].href} aria-current={e === id ? "page" : undefined}>{EDITIONS[e].name}<small>{e === "ii" ? "Zero III" : "The original player"}</small></Link>)}</nav></header>
+				<nav className="z-tabs z-editions" aria-label="Edition"><Link href="/zero/championship/iv">Championship IV<small>Without search</small></Link><Link href="/zero/championship">Championship III<small>The native rematch</small></Link>{(["ii", "i"] as const).map((e) => <Link key={e} href={EDITIONS[e].href} aria-current={e === id ? "page" : undefined}>{EDITIONS[e].name}<small>{e === "ii" ? "Zero III" : "The original player"}</small></Link>)}</nav></header>
 			<Championship edition={id} />
 			<Curve id={id} />
 			<p className="z-claim">With one second a move, {player} scored <b>{pct(main.score)}</b>: {main.wins} wins, {main.draws} draws, {main.losses} losses. This was the test named beforehand. Without search the network wins clearly.</p>

@@ -85,7 +85,7 @@ export const CHAPTERS: { title: string; text: string[]; results: [kind: Kind, wh
 	},
 	{
 		title: "Championship II, and what is still missing",
-		text: ["The new player, trained without a solver, sat down against ARENA on 512 new openings. Without search it went from 23.24% to 35.55% on the same openings. With one second a move it scored 58.45%, which is a win by the rules set beforehand, and no clear change from the first championship.", "Without search the network still wins. That is the open problem."],
+		text: ["The new player, trained without a solver, sat down against ARENA on 512 new openings. Without search it went from 23.24% to 35.55% on the same openings. With one second a move it scored 58.45%, which is a win by the rules set beforehand, and no clear change from the first championship.", "Without search the network still beat this player. A later Zero won that match, in Championship IV."],
 		results: [["test", "One second a move", "58.45%"], ["test", "Without search", "35.55%"], ["test", "Without search, right answers on solved positions", "89.08%, and ARENA 89.87%"]],
 		open: "Zero III answers solved positions about as well as the network and still loses to it. Why right answers do not add up to won games is not known.",
 		link: ["/zero/championship/ii", "See every game"],
