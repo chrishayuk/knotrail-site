@@ -16,7 +16,7 @@ const work = mkdtempSync(join(tmpdir(), "knotrail-recovery-"));
 const crate = join(work, "crate");
 cpSync("playground/restart", crate, { recursive: true, filter: (path) => !path.endsWith("/target") });
 const manifest = join(crate, "Cargo.toml"), text = readFileSync(manifest, "utf8");
-const local = text.replace(/^knotrail = \{ (?:git = "[^"]+", rev = "[^"]+"|version = "[^"]+"), /m, `knotrail = { path = ${JSON.stringify(repo)}, `);
+const local = text.replace(/^knotrail = \{ (?:git = "[^"]+", rev = "[^"]+"|version = "[^"]+"(?:, path = "[^"]+")?), /m, `knotrail = { path = ${JSON.stringify(repo)}, `);
 if (local === text) throw new Error("The shop names Knotrail in another way now.");
 writeFileSync(manifest, local);
 const wanted = Object.keys(SCENARIOS), recovers = wanted.includes("order");
