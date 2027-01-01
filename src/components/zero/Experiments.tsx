@@ -16,7 +16,7 @@ export function Experiments() {
 				return <section key={game}>
 					<div><p className="z-ordinal">0{second ? 2 : 1} / {game}</p>
 						<h2>{second ? "What can never change?" : "What does winning look like?"}</h2>
-						<p>{second ? "Zero discovered which pieces could never be taken. One discovery led to the next, even on a board sixteen times the size." : "Zero discovered what winning looks like by studying unfinished games. Then it built a tactic from the patterns it found."}</p>
+						<p>{second ? "Zero discovered which pieces could never be taken. One discovery led to the next, even on a board sixteen times the size." : "A learner that was never told how to win found out from unfinished games. Then it built a tactic from the patterns it found."}</p>
 					</div>
 					<Link className="z-cover" prefetch={false} href={second ? "/zero/othello/discovery" : "/zero/discovery"} aria-label={"See the " + game + " discovery"}>
 						{second ? <div className="z-mini" aria-hidden>{[...example].map((disc, k) => <span key={k} data-disc={disc} />)}</div> :
