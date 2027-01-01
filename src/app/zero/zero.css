@@ -259,3 +259,4 @@
 }
 /* What Zero advises. It speaks, so it looks like a remark and not like a result. */
 .z-advice { border-left: 3px solid var(--z-amber); padding-left: 1rem; margin-top: .9rem; min-height: 6.4rem; } .z-advice p + p { margin-top: .3rem; } .z-said { font: 480 1.35rem/1.25 var(--font-display); }
+.z-step { min-height: 11rem; margin-top: 1rem; } .z-step h3 { font: 480 1.35rem/1.25 var(--font-display); } .z-step p { max-width: 52rem; margin-top: .5rem; } .z-step + .z-note { margin-top: 1rem; } .z-asks { margin: .8rem 0; padding-left: 1.3rem; list-style: decimal; } .z-asks li + li { margin-top: .4rem; } .z-asks b { color: var(--z-green); }
