@@ -3,6 +3,9 @@ import { useState, useEffect } from "react";
 import variants from "@/lib/qlm/variants.json";
 import changes from "@/lib/qlm/interventions.json";
 import examples from "@/lib/qlm/guide.json";
+import measured from "@/lib/qlm/measured.json";
+import vocabulary from "@/lib/qlm/vocabulary.json";
+import recorded from "@/lib/qlm/sources.json";
 import { bytes, format, percent } from "@/lib/qlm";
 
 const lessons = {
@@ -22,18 +25,18 @@ const lessons = {
 		"Next word",
 		"What could come next?",
 		"Choose a sentence beginning. Which word does the model expect after a space?",
-		"Replace “little” with “happy”. Which words remain on the list?",
+		"Switch off one source of evidence at a time. Which one was holding “girl” back?",
 	],
 	invent: [
 		"Invent a word",
 		"Can QLM use a word you just made up?",
 		"Put a new word in a short story twice. Can QLM spell it, suggest it and actually write it?",
-		"Compare your word with “happy”, a word in the lesson. Copying alone can’t show understanding.",
+		"Try “happy”, then “girl”. Both are in the lesson. What does QLM write each time? Copying alone can’t show understanding.",
 	],
 };
 type Lesson = keyof typeof lessons;
 type Report = typeof examples.spans;
-function Candidates({ rows }: { rows: typeof examples.next.proposals }) {
+function Candidates({ rows }: { rows: { form: string; probability: number; sources: string[] }[] }) {
 	if (!rows.length) return <p>No complete word was proposed. The model can still predict individual bytes.</p>;
 	const ranked = [...rows].sort((a, b) => b.probability - a.probability);
 	return (
@@ -206,30 +209,110 @@ function Evidence() {
 				</div>
 			)}
 			{!x && rows.length > 0 && <p>Choose a contributing piece to test its effect.</p>}
+			{key === "un" && !one && <Checks />}
 		</>
 	);
 }
+/** The later checks that decided whether “un” passed, from the recorded report. */
+function Checks() {
+	const { witnesses, matched } = measured.result.audit;
+	const letters = witnesses.map((w) => {
+		const line = vocabulary.lesson[w.occurrence.story % vocabulary.lesson.length];
+		const from = line.lastIndexOf(" ", w.occurrence.start) + 1;
+		return { ...w, word: line.slice(from).split(/[ .]/)[0] };
+	});
+	return (
+		<details className="inset">
+			<summary>See the {letters.length} checks behind “un”</summary>
+			<p>
+				Each row is one place in the last 20 stories where “un” was followed by a letter. It shows the chance QLM gave that letter from the
+				shorter pieces that passed, then with “un” added. These are the pieces alone, before whole words are blended in.
+			</p>
+			{letters.map((w, i) => (
+				<div className="q-row" key={i}>
+					<b>{w.word}</b>
+					<span>
+						next “{String.fromCharCode(w.next)}” · story {w.occurrence.story + 1}
+					</span>
+					<span>
+						{(100 * w.prior).toFixed(1)}% → {(100 * w.candidate).toFixed(1)}%
+					</span>
+					<strong>{w.candidate > w.prior ? "Better" : "Worse"}</strong>
+				</div>
+			))}
+			<p>
+				{matched.improved} better, {matched.degraded} worse. Net gain · {matched.net.toFixed(3)} bits. The ten lines repeat, so each check
+				appears twice.
+			</p>
+		</details>
+	);
+}
+const sourceNames: Record<string, string> = {
+	"history-0": "The word so far",
+	"history-1": "One word back",
+	"history-2": "Two words back",
+	"history-3": "Three words back",
+	prompt: "Your own prompt",
+};
 function Next() {
 	const [happy, change] = useState(false);
+	const [off, withdraw] = useState("");
+	const row = recorded.sources.find((s) => s.name === off);
 	return (
 		<>
 			<small>Recorded Rust CLI · 100 synthetic stories</small>
 			<div className="toolbar">
 				{["little", "happy"].map((word, i) => (
-					<button key={word} aria-pressed={happy === !!i} onClick={() => change(!!i)}>
+					<button
+						key={word}
+						aria-pressed={happy === !!i}
+						onClick={() => {
+							change(!!i);
+							withdraw("");
+						}}
+					>
 						In the garden the {word}
 					</button>
 				))}
 			</div>
-			<Candidates rows={happy ? variants.next : examples.next.proposals} />
+			<Candidates rows={happy ? variants.next : (row?.withdrawn.proposals ?? recorded.original.proposals)} />
+			{!happy && (
+				<div className="inset">
+					<h3>Where does the word evidence come from?</h3>
+					<p>
+						QLM looks up earlier places that match the word so far and up to three words before it, and also looks inside your own prompt. Each
+						of these five sources is a record in the graph. Switch one off and the prediction is worked out again without it.
+					</p>
+					<div className="toolbar">
+						<button aria-pressed={!off} onClick={() => withdraw("")}>
+							All five on
+						</button>
+						{recorded.sources.map((s) => (
+							<button key={s.name} aria-pressed={off === s.name} onClick={() => withdraw(s.name)}>
+								Without · {sourceNames[s.name].toLowerCase()}
+							</button>
+						))}
+					</div>
+					<p aria-live="polite">
+						{row
+							? `${sourceNames[row.name]} (${row.name}) is off. Over ${format(row.checks)} checks in the last 20 stories it had ${row.gain < 0 ? "cost" : "saved"} ${Math.abs(row.gain).toFixed(1)} bits in the word estimate. `
+							: "All five sources are on. "}
+						Reading this prompt now costs {(row?.withdrawn.bits ?? recorded.original.bits).toFixed(2)} bits
+						{row ? `, against ${recorded.original.bits.toFixed(2)} with everything on.` : "."}
+					</p>
+					<small>Restoring a source brought back every recorded number exactly.</small>
+				</div>
+			)}
 		</>
 	);
 }
 
+const controls = ["happy", "girl", "bird", "zog"] as const;
 export function Invention() {
 	const [word, edit] = useState("flibberwock");
 	const valid = word.length > 0 && !/[\s\p{Cc}]/u.test(word) && bytes(word).length <= 96;
-	const y = word === "happy" ? variants.happy : word === "flibberwock" ? examples.invent.invention : null;
+	const control = controls.find((w) => w === word);
+	const y = word === "flibberwock" ? examples.invent.invention : control ? variants[control] : null;
 	return (
 		<>
 			<label>
@@ -237,7 +320,7 @@ export function Invention() {
 				<input aria-label="Invent a word" maxLength={96} value={word} onChange={(e) => edit(e.target.value)} />
 			</label>
 			<div className="toolbar">
-				{["flibberwock", "happy"].map((w) => (
+				{["flibberwock", ...controls].map((w) => (
 					<button key={w} aria-pressed={w === word} onClick={() => edit(w)}>
 						{w}
 					</button>
@@ -276,7 +359,7 @@ export function Invention() {
 					) : (
 						<p>
 							The text preserves both occurrences. The byte alphabet can spell your word. To see an actual recorded prediction, choose
-							flibberwock or happy above.
+							one of the words above.
 						</p>
 					)}
 				</>

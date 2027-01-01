@@ -41,7 +41,7 @@ export default function Page() {
 			<section>
 				<h2>Where does the vocabulary come from?</h2>
 				<p>
-					Foundation 1 fixes the words it can say early in training. Foundation 2, an experimental version of QLM, keeps the original bytes and tests overlapping pieces as
+					QLM’s default learner fixes the words it can say early in training. Its experimental lexical learner keeps the original bytes and tests overlapping pieces as
 					it learns. Explore both, starting with a flibberwock.
 				</p>
 				<Link className="action" href="/qlm/relate">
@@ -57,7 +57,7 @@ export default function Page() {
 					<b>Settings → Engine</b>.
 				</p>
 				<p>
-					Use <b>Explore tokens</b> beneath a reply to inspect probabilities and graph reads. The experimental Foundation 2 web laboratory is
+					Use <b>Explore tokens</b> beneath a reply to inspect probabilities and graph reads. The experimental lexical learner’s web laboratory is
 					separate from this Mac release.
 				</p>
 				<h3>Install from Terminal</h3>
