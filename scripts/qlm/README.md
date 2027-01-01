@@ -1,9 +1,9 @@
 # QLM recordings
 
-The QLM pages show recorded results. `record.py` makes every one of them from a checkout of [QLM](https://github.com/chrishayuk/qlm) at `a176b399` (lexical-native-v4, Knotrail 0.11.0). From the site root:
+The QLM pages show recorded results. `record.py` makes every one of them from a checkout of [QLM](https://github.com/chrishayuk/qlm) at `ba8e3db8` (lexical-native-v5, Knotrail 0.11.0). From the site root:
 
     git clone https://github.com/chrishayuk/qlm ../qlm-recording
-    git -C ../qlm-recording checkout a176b399ea39382be320ca7dc558947ff4987139
+    git -C ../qlm-recording checkout ba8e3db863d4393d9855f0fc8bd9fbf2cfa2f819
     python3 scripts/qlm/record.py ../qlm-recording
     npm test
 
@@ -41,3 +41,12 @@ The recordings moved from the Foundation 2 preview build `c865be85` to QLM `a176
 - Control words: `girl`, `bird` and `zog` join `happy`. QLM continues the story with "happy bird." for all four, and writes the given word first only for `happy`.
 - Word sources: each of `history-0` to `history-3` and `prompt` is withdrawn in turn with `qlm tokenization sources`, the prompt is read again with `qlm tokenization inspect`, and the source is restored. The script checks that every number comes back.
 - The study figures quoted on the tokenisation page (random letters, and 235 to 165 on ordinary stories) are copied from `docs/lexical-qualification.md` in the QLM checkout. They are not recorded here.
+
+## What changed later on 1 January 2027, for lexical v5
+
+The recordings moved from QLM `a176b399` to `ba8e3db8`.
+
+- Every number, decision, ranking and generated text is the same. Only the identities of the graph revisions changed: 37 pins in `guide.json`, `measured.json`, `snapshots.json` and `variants.json`.
+- `measured.json` now carries the word behind each of the ten checks, which the tool has reported since `beef1e5d`.
+- In v5 a span states one byte and a link to its shorter parent, and whether it contributes follows from its stored evidence under the stored rule.
+
