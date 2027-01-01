@@ -180,3 +180,22 @@ test("The small tokenizer finds un in unhappy and in found after twenty merges",
 	assert.deepEqual(["happy", "unhappy", "unhappiness", "found", "flibberwock"].map(cut), ["happy", "un happy", "un happ in e s s", "f o un d", "f l i b b e r w o c k"]);
 	assert.equal(learn(text, 400).length, 126);
 });
+test("Every merge glues a pair that no other pair outnumbers, and most are ties", () => {
+	const text = vocabulary.lesson.join("\n");
+	const words = text.toLowerCase().match(/[a-z]+/g)!;
+	const rules = learn(text, 400);
+	let ties = 0;
+	rules.forEach(([left, right, seen], i) => {
+		const counts = new Map<string, number>();
+		for (const word of words) {
+			const pieces = split(word, rules.slice(0, i));
+			for (let j = 0; j + 1 < pieces.length; j++) counts.set(pieces[j] + " " + pieces[j + 1], (counts.get(pieces[j] + " " + pieces[j + 1]) ?? 0) + 1);
+		}
+		const top = Math.max(...counts.values());
+		assert.equal(counts.get(left + " " + right), seen);
+		assert.equal(seen, top);
+		if ([...counts.values()].filter((n) => n === top).length > 1) ties++;
+	});
+	assert.equal(ties, 115);
+});
+

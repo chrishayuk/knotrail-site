@@ -38,7 +38,7 @@ export function Builder() {
 			</div>
 			<p aria-live="polite">
 				{last
-					? `Merge ${count} glued “${last[0]}” and “${last[1]}”. That pair of neighbours appeared ${last[2]} times, more than any other.`
+					? `Merge ${count} glued “${last[0]}” and “${last[1]}”. That pair of neighbours appeared ${last[2]} ${last[2] === 1 ? "time" : "times"}. No pair appeared more often.`
 					: "No merges yet. Every word is single letters."}
 			</p>
 			{rules.length > 0 && (
