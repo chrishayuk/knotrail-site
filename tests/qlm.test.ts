@@ -6,10 +6,10 @@ import examples from "../src/lib/qlm/pieces.json";
 import history from "../src/lib/qlm/snapshots.json";
 import graph from "../src/lib/qlm/measured.json";
 
-test("The two pinned encoders reconstruct both examples and agree on the byte offsets", () => {
+test("The recorded encoders reconstruct their examples and agree on the byte offsets", () => {
 	assert.deepEqual(
 		examples.map((s) => s.piece_count),
-		[18, 1, 14, 3],
+		[18, 1, 14, 3, 14, 3, 2],
 	);
 	for (const sample of examples) {
 		assert.equal(sample.decoded, sample.text);
@@ -142,3 +142,60 @@ test("The shuffle control counts each recorded candidate once per fit and exclud
 	});
 	assert.deepEqual([passed, recorded, (100 * passed / recorded).toFixed(2)], [1290, 25312, "5.10"]);
 });
+
+import variants from "../src/lib/qlm/variants.json";
+import recorded from "../src/lib/qlm/sources.json";
+import vocabulary from "../src/lib/qlm/vocabulary.json";
+import { learn, split } from "../src/lib/qlm/bpe";
+test("Every control word gets the same continuation, and only happy is written first", () => {
+	for (const word of ["happy", "girl", "bird", "zog"] as const) {
+		const y = variants[word];
+		assert.deepEqual([y.word, y.generation.text, y.proposed, y.generated], [word, "happy bird.", false, word === "happy"]);
+	}
+});
+test("Each of the five word sources changes the recorded prediction when withdrawn", () => {
+	assert.deepEqual(
+		recorded.sources.map((s) => s.name),
+		["history-0", "history-1", "history-2", "history-3", "prompt"],
+	);
+	assert.deepEqual(recorded.original.proposals, guide.next.proposals.map(({ form, probability, sources }) => ({ form, probability, sources })));
+	const girl = (rows: { form: string; probability: number }[]) => rows.find((p) => p.form === "girl")!.probability;
+	assert.equal(girl(recorded.original.proposals).toFixed(4), "0.7636");
+	for (const s of recorded.sources) assert.notEqual(s.withdrawn.bits, recorded.original.bits);
+	assert.equal(girl(recorded.sources[3].withdrawn.proposals).toFixed(4), "0.6382");
+	assert.equal(girl(recorded.sources[4].withdrawn.proposals).toFixed(4), "0.9186");
+	assert.ok(recorded.sources[4].gain < 0 && recorded.sources[0].gain > recorded.sources[1].gain);
+});
+test("GPT-4o’s recorded pieces change when a space comes first", () => {
+	const pieces = (text: string) => examples.find((s) => s.arm === "o200k" && s.text === text)!.pieces.map((p) => p.token);
+	assert.deepEqual(pieces("unhappiness"), ["un", "h", "appiness"]);
+	assert.deepEqual(pieces(" unhappiness"), ["▁unh", "appiness"]);
+});
+test("The small tokenizer finds un in unhappy and in found after twenty merges", () => {
+	const text = vocabulary.lesson.join("\n");
+	assert.deepEqual(learn(text, 1), [["h", "e", 18]]);
+	const rules = learn(text, 20);
+	assert.equal(rules.slice(0, 8).map(([a, b]) => a + b).join(" "), "he the le it lit litt little ir");
+	const cut = (word: string) => split(word, rules).join(" ");
+	assert.deepEqual(["happy", "unhappy", "unhappiness", "found", "flibberwock"].map(cut), ["happy", "un happy", "un happ in e s s", "f o un d", "f l i b b e r w o c k"]);
+	assert.equal(learn(text, 400).length, 126);
+});
+test("Every merge glues a pair that no other pair outnumbers, and most are ties", () => {
+	const text = vocabulary.lesson.join("\n");
+	const words = text.toLowerCase().match(/[a-z]+/g)!;
+	const rules = learn(text, 400);
+	let ties = 0;
+	rules.forEach(([left, right, seen], i) => {
+		const counts = new Map<string, number>();
+		for (const word of words) {
+			const pieces = split(word, rules.slice(0, i));
+			for (let j = 0; j + 1 < pieces.length; j++) counts.set(pieces[j] + " " + pieces[j + 1], (counts.get(pieces[j] + " " + pieces[j + 1]) ?? 0) + 1);
+		}
+		const top = Math.max(...counts.values());
+		assert.equal(counts.get(left + " " + right), seen);
+		assert.equal(seen, top);
+		if ([...counts.values()].filter((n) => n === top).length > 1) ties++;
+	});
+	assert.equal(ties, 115);
+});
+

@@ -99,13 +99,40 @@ with tempfile.TemporaryDirectory() as tmp:
     save("interventions", changes)
     one = demo(tmp, n=1)["result"]["spans"]
     assert not [s for s in one if s.get("evidence") and s["evidence"]["contributes"]]
-    save(
-        "variants",
-        dict(
-            happy=demo(tmp, "happy", word="happy")["result"]["invention"],
-            next=demo(tmp, "In the garden the happy")["result"]["proposals"],
-        ),
-    )
+    # Control words for the invented-word exercise: three the lesson knows, one it doesn't.
+    controls = ["happy", "girl", "bird", "zog"]
+    variants = {w: demo(tmp, w, word=w)["result"]["invention"] for w in controls}
+    variants["next"] = demo(tmp, "In the garden the happy")["result"]["proposals"]
+    save("variants", variants)
+
+    # The five word and prompt sources, and the same prompt with each one switched off.
+    prompt = guide["next"]["text"]
+    kept = tmp + "/sources.db"
+
+    def tool(*args):
+        out = subprocess.check_output([cli, "tokenization"] + list(args))
+        return json.loads(out)["result"]
+
+    def read(pin):
+        r = tool("inspect", kept, "--pin", pin, "--text", prompt, "--word", "flibberwock")
+        keep = ("form", "probability", "sources")  # each entry also names its revision
+        return dict(bits=r["score"]["bits"], proposals=[{k: p[k] for k in keep} for p in r["proposals"]])
+
+    start = ["demo", kept, "--stories", "100", "--text", prompt, "--word", "flibberwock"]
+    base = tool(*start)
+    assert base["pin"] == guide["next"]["pin"]
+    assert base["proposals"] == guide["next"]["proposals"]
+    pin, original, word_sources = base["pin"], read(base["pin"]), []
+    for s in base["sources"]:
+        off = tool("sources", kept, "--pin", pin, "--withdraw", s["name"])
+        states = {x["name"]: x["contributes"] for x in off["sources"]}
+        assert states == {x["name"]: x["name"] != s["name"] for x in base["sources"]}
+        withdrawn = read(off["pin"])
+        pin = tool("sources", kept, "--pin", off["pin"], "--restore", s["name"])["pin"]
+        assert read(pin) == original
+        row = {k: s[k] for k in ("name", "preceding_words", "checks", "gain")}
+        word_sources.append(dict(row, withdrawn=withdrawn))
+    save("sources", dict(text=prompt, stories=100, original=original, sources=word_sources))
 
     # The default word model on its own lesson: each prompt followed for ten words.
     limits = ["--max-stories", "10000", "--max-tokens", "3000000"]
@@ -165,6 +192,8 @@ with tempfile.TemporaryDirectory() as tmp:
                 shuffles_with_a_pass=sum(r[3] > 0 for r in shuffles),
                 shuffled_recorded=sum(r[2] for r in shuffles),
                 shuffled_passed=sum(r[3] for r in shuffles),
+                controls={w: variants[w]["generation"]["text"] for w in controls},
+                sources={r["name"]: round(r["gain"], 1) for r in word_sources},
             ),
             indent=1,
         )

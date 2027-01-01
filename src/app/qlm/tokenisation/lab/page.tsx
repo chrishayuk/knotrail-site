@@ -15,11 +15,11 @@ export default function Page() {
 	return (
 		<main className="guide">
 			<p className="eyebrow">
-				<Link href="/qlm/tokenisation">← Tokenisation</Link> · Web laboratory · Experimental Foundation 2
+				<Link href="/qlm/tokenisation">← Tokenisation</Link> · Web laboratory · Experimental lexical learner
 			</p>
 			<Guide />
 			<p className="note">
-				Foundation 2 is an experimental version of QLM. The 100-story lesson repeats ten synthetic stories ten times each. Checks can reward repetition. The{" "}
+				QLM’s lexical learner is experimental. The 100-story lesson repeats ten synthetic stories ten times each. Checks can reward repetition. The{" "}
 				<Link className="action" href="/qlm#workbench">
 					released QLM Workbench {workbenchVersion} for Mac
 				</Link>{" "}
