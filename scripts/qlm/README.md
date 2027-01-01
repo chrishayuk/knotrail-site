@@ -1,9 +1,9 @@
 # QLM recordings
 
-The QLM pages show recorded results. `record.py` makes every one of them from a checkout of [QLM](https://github.com/chrishayuk/qlm) at `ba8e3db8` (lexical-native-v5, Knotrail 0.11.0). From the site root:
+The QLM pages show recorded results. `record.py` makes every one of them from a checkout of [QLM](https://github.com/chrishayuk/qlm) at `9057712e` (lexical-native-v6, Knotrail 0.11.0). From the site root:
 
     git clone https://github.com/chrishayuk/qlm ../qlm-recording
-    git -C ../qlm-recording checkout ba8e3db863d4393d9855f0fc8bd9fbf2cfa2f819
+    git -C ../qlm-recording checkout 9057712e247950272f9bd5aed080f377e042847d
     python3 scripts/qlm/record.py ../qlm-recording
     npm test
 
@@ -49,4 +49,11 @@ The recordings moved from QLM `a176b399` to `ba8e3db8`.
 - Every number, decision, ranking and generated text is the same. Only the identities of the graph revisions changed: 37 pins in `guide.json`, `measured.json`, `snapshots.json` and `variants.json`.
 - `measured.json` now carries the word behind each of the ten checks, which the tool has reported since `beef1e5d`.
 - In v5 a span states one byte and a link to its shorter parent, and whether it contributes follows from its stored evidence under the stored rule.
+
+## What changed on the evening of 1 January 2027, for lexical v6
+
+The recordings moved from QLM `ba8e3db8` to `9057712e`.
+
+- Every number, decision, ranking and generated text is the same. Only the identities of the graph revisions changed: 46 pins in `guide.json`, `measured.json`, `snapshots.json` and `variants.json`.
+- In v6 each word context seen at least twice is stored in the graph, and contexts seen once no longer vote. The lesson repeats its lines, so nothing recorded here depends on a context seen once.
 
