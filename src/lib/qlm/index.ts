@@ -6,7 +6,7 @@ export const chapters = [
 	["generation", "How does a sequence become a story?"],
 ] as const;
 export const sections = ["playground", "inside", "vocabulary", "relate", "championship", "learn", "doubts"];
-export const source = "https://github.com/chrishayuk/qlm/tree/ba8e3db863d4393d9855f0fc8bd9fbf2cfa2f819";
+export const source = "https://github.com/chrishayuk/qlm/tree/9057712e247950272f9bd5aed080f377e042847d";
 export type Unit = [string, number, number, number, boolean];
 export type Span = [string, number, number];
 export type Analysis = { words: Unit[]; pieces: Unit[]; overlaps: Span[] };

@@ -93,7 +93,7 @@ test("Workbench recordings keep spelling identity separate from occurrence, rank
 	assert.equal((best.probability * 100).toFixed(3), "76.363");
 	const y = guide.invent.invention;
 	assert.deepEqual([y.proposed, y.generated, y.generation.text], [false, false, "happy bird."]);
-	assert.ok(history.snapshots.at(-1)?.pin.startsWith("b45f5488"));
+	assert.ok(history.snapshots.at(-1)?.pin.startsWith("9d55aafb"));
 });
 
 import changes from "../src/lib/qlm/interventions.json";
