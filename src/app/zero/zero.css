@@ -26,7 +26,7 @@
 .z-page > header h1 { font-size: clamp(2.3rem, 4vw, 3.4rem); }
 .z-page > header .z-lede { margin: .7rem 0 0; font-size: 1.1rem; max-width: 52rem; }
 .z-wide-section { border-top: 1px solid var(--z-edge); padding: 3.5rem 0; }
-.z-wide-section > h2 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); max-width: 46rem; }
+.z-wide-section > h2, .z-hero.z-wide-section h2 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); max-width: 46rem; }
 .z-columns { display: grid; gap: 1rem 3rem; }
 .z-prose { max-width: 44rem; }
 .z-prose p + p { margin-top: 1rem; }

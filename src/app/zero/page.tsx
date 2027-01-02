@@ -14,21 +14,10 @@ export default function Page() {
 	return (
 		<main>
 			<Experiments />
-			<section className="z-hero z-wide-section">
-				<div>
-					<h2>An AI that taught itself Connect Four</h2>
-					<p className="z-lede"><strong>Knotrail Zero is an experimental AI that taught itself Connect Four by playing against itself.</strong> It runs in your browser. Play it, watch it learn, and take its decisions apart.</p>
-					<p className="z-lede">It worked out that four in a row wins by examining unfinished games, and used that to learn a new tactic. See the three shapes it found, then try to stop it winning.</p>
-					<div className="z-row"><Link className="z-button z-primary" href="/zero/discovery">See what it discovered</Link><Link className="z-button" href="/zero/connect-four">Play against Zero</Link><Link className="z-button" href="/zero/championship">Championship III</Link></div>
-					<p className="z-record">We made the neural opponent nearly five times faster.</p>
-					<p>Then we played 8,192 games. At 100 ms per move the network won. At 250 ms they were level. At 500 ms Zero pulled ahead. At one CPU second, Zero Guided scored 53.91% against native ARENA. Ordinary search scored 44.68%. <Link href="/zero/championship">Explore the native rematch</Link></p>
-					<p>And with no search on either side, a new Zero beat the same network: 53.98% over 4,096 games. <Link href="/zero/championship/iv">Watch the match without search</Link></p>
-				</div>
-				<Hero />
-			</section>
 			<section className="z-wide-section">
 				<h2>Nobody told this learner that four in a row wins.</h2>
-				<p className="z-lede">The game engine knows the rules, and stops each game when somebody wins. The learner sees only the boards from before that moment, and looks for patterns that never appear. Run it.</p>
+				<p className="z-lede">Zero has two learners for Connect Four. One was given the rules and learned to play. This is the other. It sees only boards from unfinished games, and looks for patterns that never appear. Run it.</p>
+				<p className="z-note">The game engine knows the rules, and stops each game when somebody wins. The learner is not told why.</p>
 				<Finder small />
 				<ul className="z-facts">
 					<li><b>7 of 8</b><span>games whose winning lines it found, in a later test</span></li>
@@ -38,12 +27,23 @@ export default function Page() {
 				</section>
 			<section className="z-wide-section" id="tactic">
 				<h2>It built this from them. Now break it.</h2>
-				<p className="z-lede">Zero used those patterns to build a tactic: leave two ways to win, so that one move cannot block both. Take a pattern out, and see whether the tactic survives.</p>
+				<p className="z-lede">The same learner used those patterns to build a tactic: leave two ways to win, so that one move cannot block both. Take a pattern out, and see whether the tactic survives.</p>
 				<TacticGraph small />
 				<div className="z-row"><Link className="z-button z-primary" href="/zero/inside">Try other positions</Link><Link className="z-button" href="/zero/discovery#beat">Try to beat it</Link></div>
 			</section>
+			<section className="z-hero z-wide-section" id="player">
+				<div>
+					<h2>The other learner plays.</h2>
+					<p className="z-lede"><strong>This one was given the rules, including what counts as a win.</strong> It learned to play well from games against itself, with no neural network and no human games. Zero III also uses the tactic above.</p>
+					<div className="z-row"><Link className="z-button z-primary" href="/zero/connect-four">Play against Zero</Link><Link className="z-button" href="/zero/training">How the newest Zero was trained</Link></div>
+					<p className="z-record">Then it met a neural network.</p>
+					<p>The opponent is a network that someone else trained in the style of AlphaZero. We made it nearly five times faster, and played 8,192 games. At 100 ms per move the network won. At 250 ms they were level. At one second Zero scored 53.91%, and ordinary search with nothing learned scored 44.68%. <Link href="/zero/championship">See the rematch</Link></p>
+					<p>And with no search on either side, a newer Zero beat the same network: 53.98% over 4,096 games. <Link href="/zero/championship/iv">Watch the match without search</Link></p>
+				</div>
+				<Hero />
+			</section>
 			<section className="z-wide-section">
-				{SOURCE && <p className="z-lede">You need not take our word for it. <a href={SOURCE}>The source is public</a>, with one command for each claim.</p>}
+				{SOURCE && <p className="z-lede">You need not take our word for it. <a href={SOURCE}>The source is public</a>, with commands that run the discovery again and recount the championships. Training Zero III again <Link href="/zero/doubts">still needs files that are not in it</Link>.</p>}
 				<div className="z-both">{[{ game: "Connect Four", pages: ZERO_PAGES }, { game: "Othello", pages: OTHELLO_PAGES }].map(({ game, pages }) => <div key={game}>
 					<h2>{game}</h2>
 					<ul className="z-index">{pages.map((p) => <li key={p.href}><Link prefetch={false} href={p.href}><b>{p.title}</b><span>{p.text}</span></Link></li>)}</ul>

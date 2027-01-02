@@ -22,6 +22,13 @@ const PROJECTS: [href: string, name: string, text: string, more: string][] = [
 	["/zero", "Knotrail Zero", "An AI without a neural network that taught itself to play.", "Play against it"],
 ];
 
+/** What people already use, and when that is the better choice. */
+const OTHERS: [name: string, when: string, knotrail: string][] = [
+	["Salsa", "You are writing a compiler or an editor tool in Rust, and want the latest answer quickly.", "You also want the earlier versions, and to change the connections as well as the inputs."],
+	["Bazel", "You build and test software, and your steps are commands that turn files into files.", "Your steps are calculations inside your own program, and they can carry on from one day to the next."],
+	["Git", "You keep versions of files that people write.", "You keep versions of a calculation, and need to know which results a change affects."],
+];
+
 /** One idea, one picture. Anything longer belongs on another page. */
 function Idea({ title, text, more, children, first = false }: { title: string; text: string; more?: [href: string, label: string]; children: ReactNode; first?: boolean }) {
 	const H = first ? "h1" : "h2";
@@ -49,7 +56,7 @@ export default function Home() {
 			<Idea first title="Change one thing. See what it affects." text="Knotrail is a free, open-source engine for calculations where one step feeds the next. It redoes only what a change affects, keeps every version, and can tell you why a result is what it is." more={["/execution", "How it knows what to redo"]}><ChangePicture steps={STEPS} /></Idea>
 			<section className="zero z-band" id="zero">
 				<h2>Take a thought out of an AI.</h2>
-				<p className="z-lede">Knotrail Zero taught itself Connect Four, without a neural network. It found three patterns, and built a tactic from them. Take one out. Knotrail works out what that affects, runs only that, and saves it as a new version.</p>
+				<p className="z-lede">A learner in Knotrail Zero was never told how to win at Connect Four. It found three patterns in unfinished games, and built a tactic from them. Take one out. Knotrail works out what that affects, runs only that, and saves it as a new version.</p>
 				<TacticGraph small />
 				<div className="z-row"><Link className="z-button z-primary" href="/zero">Meet Knotrail Zero</Link></div>
 			</section>
@@ -72,6 +79,20 @@ export default function Home() {
 				<MatterCards />
 			</section>
 			<Idea title="The problem it solves." text="Spreadsheets, software builds and AI models are all computational graphs. Change one step and you need to know three things. What is out of date? What is still good? What was it before? Knotrail is built to answer them." more={["/how-it-works", "How it works"]}><ProblemPicture /></Idea>
+			<section id="compare" className="hause-grid gap-y-8 py-20 sm:py-28 border-t" style={{ borderColor: "var(--color-mist)" }}>
+				<div className="col-span-12 lg:col-span-9">
+					<h2 className="voice-editorial text-4xl sm:text-6xl leading-[1]">Who is it for?</h2>
+					<p className="voice-system text-lg sm:text-xl leading-relaxed opacity-85 mt-6 max-w-3xl">Programmers whose calculations run for a long time, change often, and have to be explained later. If you only need one part of that, you may already have the right tool.</p>
+				</div>
+				{OTHERS.map(([name, when, knotrail]) => (
+					<div key={name} className="col-span-12 md:col-span-4 border-t pt-5 voice-system text-lg leading-relaxed" style={{ borderColor: "var(--color-mist)" }}>
+						<h3 className="voice-editorial text-3xl">{name}, or Knotrail?</h3>
+						<p className="opacity-85 mt-3"><strong>{name}:</strong> {when}</p>
+						<p className="opacity-85 mt-3"><strong>Knotrail:</strong> {knotrail}</p>
+					</div>
+				))}
+				<p className="col-span-12 voice-system text-base opacity-70">Knotrail is younger than all three. Its calls and its file format may still change.</p>
+			</section>
 			<Idea title="Go back any time." text="Every change is a new version. The old one is never lost." more={["/demos", "More demos to press"]}><BackPicture /></Idea>
 			<Idea title="Stop today. Carry on tomorrow." text="Save a running calculation. Close the program. Come back later and carry on. Even change something that happened before you stopped." more={["/carry-on", "Try it"]}><CarryOnPicture short /></Idea>
 			<Idea title="A million steps. One look." text="If a change leaves the answer the same, Knotrail can stop right there. Everything after it stays as it was." more={["/demos#reason", "Same answer, different reason"]}><EarlyPicture run={EARLY} /></Idea>

@@ -130,7 +130,7 @@ export default function Page() {
 				<h2 className="col-span-12 voice-editorial text-3xl sm:text-4xl">What it can&apos;t tell you</h2>
 				<div className="col-span-12 md:col-span-9 voice-system text-base leading-relaxed opacity-80 mt-4 space-y-4">
 					<p>It doesn&apos;t learn anything itself, and it doesn&apos;t say that building on old knowledge is always good. In the experiment above it sometimes gets in the way.</p>
-					<p>It checks what your learner reports. It can&apos;t see something that your learner read and didn&apos;t mention. This is version 0.1.1, an experiment, and its calls may change.</p>
+					<p>It checks what your learner reports. It can&apos;t see something that your learner read and didn&apos;t mention. This is version {LEARN_VERSION}, an experiment, and its calls may change.</p>
 				</div>
 			</section>
 			<Connection text="Where next?" links={[{ href: "/learns", label: "WATCH ONE GRAPH LEARN" }, { href: "/zero", label: "MEET KNOTRAIL ZERO" }, { href: "/how-it-works", label: "HOW KNOTRAIL WORKS" }]} />
